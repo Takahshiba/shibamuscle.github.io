@@ -19,6 +19,7 @@ const glyphs = {
     qr: '<rect x="3" y="3" width="6.5" height="6.5" rx=".75"/><rect x="3" y="14.5" width="6.5" height="6.5" rx=".75"/><rect x="14.5" y="3" width="6.5" height="6.5" rx=".75"/><path d="M14 14h3v3h4m0-3h.1M14 17.5V21m4 0h3"/>',
     zoom: '<path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6"/>',
     search: '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
+    filters: '<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
     grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
     plan: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 15.2l2.4 2.3L16 13"/>',
     log: '<path d="M6 6v12m12-12v12M2 12h1m18 0h1M6 12h12"/><rect x="3" y="5" width="3.5" height="14" rx="1.4"/><rect x="17.5" y="5" width="3.5" height="14" rx="1.4"/>',

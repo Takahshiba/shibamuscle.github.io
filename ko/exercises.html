@@ -61,7 +61,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32x32.png?v=shiba-4892f51d">
     <link rel="manifest" href="../assets/manifest.json?v=shiba-4892f51d">
 
-    <link rel="stylesheet" href="../styles.css?v=3c56e47da1">
+    <link rel="stylesheet" href="../styles.css?v=6df11e24f7">
 
     <meta name="description" content="Shiba Muscle 운동 라이브러리에서 287개 운동을 부위, 근육, 운동명으로 검색하고 평균 중량, 근력 기준, 자극 근육 정보를 확인하세요.">
     <meta name="author" content="Shiba Muscle">
@@ -174,12 +174,13 @@
                     <svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="sr-only">운동 검색</span>
                     <input id="exercise-library-search" type="search" data-library-search aria-controls="exercise-library-grid" autocomplete="off" placeholder="운동명 또는 근육명 검색">
                 </label>
+                <button type="button" class="filter-toggle" aria-controls="library-categories" aria-label="부위로 필터링" hidden><svg class="icon icon-filters" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button>
             </div>
         </div>
         <section class="container exercise-library-index" aria-labelledby="exercise-library-title">
             <h2 class="sr-only" id="exercise-library-title">전체 운동</h2>
             <div class="exercise-library-controls">
-                <fieldset class="exercise-library-filter-fieldset">
+                <fieldset id="library-categories" class="exercise-library-filter-fieldset">
                     <legend class="sr-only">부위로 필터링</legend>
                     <div class="exercise-library-filter-group">
                         <button type="button" class="exercise-library-filter is-active" data-library-category="all" aria-pressed="true" aria-controls="exercise-library-grid">
@@ -217,7 +218,10 @@
                     </div>
                 </fieldset>
             </div>
-            <p class="exercise-library-results" data-library-results role="status" aria-live="polite" aria-atomic="true">운동 287개 표시</p>
+            <div class="library-status">
+                <button type="button" class="clear-category" hidden><span></span><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg><span class="sr-only">전체</span></button>
+                <p class="exercise-library-results" data-library-results role="status" aria-live="polite" aria-atomic="true">운동 287개 표시</p>
+            </div>
             <ul id="exercise-library-grid" class="exercise-cards-container exercise-library-grid" data-library-grid>
                 <li class="exercise-library-item">
             <a class="card-link" href="kg_deadlift.html">
@@ -5712,7 +5716,7 @@
         </div>
     </footer>
 
-    <script src="../app.js?v=a78b2d47db"></script>
+    <script src="../app.js?v=4552ae89b9"></script>
 
 </body>
 

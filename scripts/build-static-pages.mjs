@@ -472,12 +472,13 @@ ${renderBreadcrumb(breadcrumbs, locale)}
                     ${icon("search")}<span class="sr-only">${escapeHtml(page.searchLabel || "Search")}</span>
                     <input id="exercise-library-search" type="search" data-library-search aria-controls="exercise-library-grid" autocomplete="off" placeholder="${escapeAttribute(page.searchPlaceholder || "")}">
                 </label>
+                <button type="button" class="filter-toggle" aria-controls="library-categories" aria-label="${escapeAttribute(page.categoryLabel)}" hidden>${icon("filters")}</button>
             </div>
         </div>
         <section class="container exercise-library-index" aria-labelledby="exercise-library-title">
             <h2 class="sr-only" id="exercise-library-title">${escapeHtml(page.libraryHeading || page.heading)}</h2>
             <div class="exercise-library-controls">
-                <fieldset class="exercise-library-filter-fieldset">
+                <fieldset id="library-categories" class="exercise-library-filter-fieldset">
                     <legend class="sr-only">${escapeHtml(page.categoryLabel || "Categories")}</legend>
                     <div class="exercise-library-filter-group">
                         <button type="button" class="exercise-library-filter is-active" data-library-category="all" aria-pressed="true" aria-controls="exercise-library-grid">
@@ -488,7 +489,10 @@ ${categoryButtons}
                     </div>
                 </fieldset>
             </div>
-            <p class="exercise-library-results" data-library-results role="status" aria-live="polite" aria-atomic="true">${escapeHtml(resultText)}</p>
+            <div class="library-status">
+                <button type="button" class="clear-category" hidden><span></span>${icon("close")}<span class="sr-only">${escapeHtml(page.allCategories)}</span></button>
+                <p class="exercise-library-results" data-library-results role="status" aria-live="polite" aria-atomic="true">${escapeHtml(resultText)}</p>
+            </div>
             <ul id="exercise-library-grid" class="exercise-cards-container exercise-library-grid" data-library-grid>
 ${cards}
             </ul>

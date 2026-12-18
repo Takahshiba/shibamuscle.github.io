@@ -1,5 +1,7 @@
 "use strict";
 
+const compactView = window.matchMedia("(max-width: 720px)");
+
 document.addEventListener("DOMContentLoaded", () => {
     const { body } = document;
     const pageType = body.classList.contains("home-page") ? "home"
@@ -15,7 +17,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (pageType === "home") initPreview();
     if (pageType === "library") enhanceLibraryPage(document.querySelector("main"));
-    if (pageType === "exercise") initStandardsTabs();
+    if (pageType === "exercise") {
+        initStandardsTabs();
+        initCompactExercise();
+    }
 });
 
 function initNavigation() {
@@ -165,11 +170,27 @@ function attachSwipe(element, onSwipe) {
 }
 
 function initStandardsTabs() {
+    // Only tables that need horizontal scrolling should add a keyboard stop.
+    const tableSizes = new ResizeObserver((entries) => {
+        for (const { target } of entries) {
+            if (target.scrollWidth > target.clientWidth) target.tabIndex = 0;
+            else target.removeAttribute("tabindex");
+        }
+    });
     document.querySelectorAll('[data-tab-group="Standards Exercise"]').forEach((group) => {
         const genders = [...group.querySelectorAll(".image-group [data-tab]")];
         const categories = [...group.querySelectorAll(".category-group [data-tab]")];
         const tables = [...group.querySelectorAll(".tab")];
         if (!genders.length || !categories.length || !tables.length) return;
+
+        for (const scroller of group.querySelectorAll(".table-container")) {
+            const label = scroller.parentElement.querySelector(".subtitle-standards");
+            if (label) {
+                scroller.setAttribute("role", "region");
+                scroller.setAttribute("aria-label", label.textContent.trim());
+            }
+            tableSizes.observe(scroller);
+        }
 
         const active = (items) => items.find((item) => item.classList.contains("is-active")) || items[0];
         function display() {
@@ -195,6 +216,73 @@ function initStandardsTabs() {
         }
         display();
     });
+}
+
+// On phones keep the averages in view. Reuse the original sections so the
+// selected table, links and fragment targets survive a change in orientation.
+function initCompactExercise() {
+    const main = document.querySelector("main[data-exercise-slug]");
+    if (!main) return;
+    const average = main.querySelector(".average-section-table");
+    const standards = main.querySelector('[data-tab-group="Standards Exercise"]');
+    const units = document.querySelector(".header-actions .toggle-buttons");
+    const menu = units?.nextElementSibling;
+    const cta = main.querySelector(".exercise-app-cta-band");
+    const ctaNext = cta?.nextElementSibling;
+    const sections = [standards, main.querySelector(".record-cards"), main.querySelector("#about-table")]
+        .filter(Boolean).map((el) => el.closest(".container"));
+    const headings = new Map();
+    for (const [table, label] of [[average, main.dataset.averageLabel], [standards, main.dataset.standardsLabel]]) {
+        const title = table?.previousElementSibling;
+        if (!title?.matches(".section-title") || !label) continue;
+        const full = title.textContent;
+        const unit = full.trim().match(/\[1RM\]$|\((?:kg|lb)\)$/i)?.[0];
+        headings.set(title, { full, short: unit ? label + " " + unit : label });
+    }
+
+    function showTarget() {
+        const target = document.querySelector(":target");
+        const panel = target?.closest(".exercise-disclosure");
+        if (panel && !panel.open) {
+            panel.open = true;
+            target.scrollIntoView();
+        }
+    }
+
+    function arrange() {
+        if (average && units && menu) {
+            (compactView.matches ? average : menu).before(units);
+        }
+        if (cta && ctaNext) {
+            if (compactView.matches) main.append(cta);
+            else ctaNext.before(cta);
+        }
+        for (const [title, text] of headings) {
+            title.textContent = compactView.matches ? text.short : text.full;
+        }
+        for (const section of sections) {
+            const panel = section.querySelector(":scope > .exercise-disclosure");
+            if (compactView.matches && !panel) {
+                const title = section.querySelector(":scope > .section-title");
+                if (!title) continue;
+                const details = document.createElement("details");
+                details.className = "exercise-disclosure";
+                const summary = document.createElement("summary");
+                summary.append(title);
+                details.append(summary, ...section.childNodes);
+                section.append(details);
+            } else if (!compactView.matches && panel) {
+                const summary = panel.querySelector("summary");
+                summary.replaceWith(...summary.childNodes);
+                panel.replaceWith(...panel.childNodes);
+            }
+        }
+        showTarget();
+    }
+
+    arrange();
+    compactView.addEventListener("change", arrange);
+    window.addEventListener("hashchange", showTarget);
 }
 
 function initGrowthAnalytics(pageType, locale) {
@@ -268,6 +356,9 @@ function enhanceLibraryPage(main) {
     const emptyNode = root.querySelector("[data-library-empty]");
     const resetButton = root.querySelector("[data-library-reset]");
     const buttons = Array.from(root.querySelectorAll("[data-library-category]"));
+    const filterToggle = root.querySelector(".filter-toggle");
+    const filterPanel = root.querySelector("#library-categories");
+    const clearCategory = root.querySelector(".clear-category");
     const cards = Array.from(root.querySelectorAll("[data-library-grid] > .exercise-library-item > .card-link")).map((anchor) => {
         const card = anchor.querySelector(".exercise-card");
         const categoryIds = new Set(String(card?.dataset.categoryIds || "").split(/\s+/).filter(Boolean));
@@ -292,6 +383,22 @@ function enhanceLibraryPage(main) {
     let activeCategory = categoryFromHash(validCategories);
     let searchAnalyticsTimer = 0;
 
+    function showCategories(expanded) {
+        if (!filterToggle || !filterPanel) return;
+        filterToggle.hidden = !compactView.matches;
+        filterPanel.hidden = compactView.matches && !expanded;
+        filterToggle.setAttribute("aria-expanded", String(!filterPanel.hidden));
+    }
+    showCategories(false);
+    compactView.addEventListener("change", () => showCategories(false));
+    filterToggle?.addEventListener("click", () => showCategories(filterPanel.hidden));
+    root.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && compactView.matches && filterPanel && !filterPanel.hidden) {
+            showCategories(false);
+            filterToggle.focus();
+        }
+    });
+
     function applyFilters() {
         const query = normalizeLibrarySearchText(searchInput?.value || "");
         let visibleCount = 0;
@@ -314,8 +421,11 @@ function enhanceLibraryPage(main) {
             const isActive = button.dataset.libraryCategory === activeCategory;
             button.classList.toggle("is-active", isActive);
             button.setAttribute("aria-pressed", isActive ? "true" : "false");
+            if (isActive && clearCategory) clearCategory.firstElementChild.textContent = button.querySelector("span").firstChild.textContent;
         });
 
+        if (clearCategory) clearCategory.hidden = activeCategory === "all";
+        root.toggleAttribute("data-filtered", Boolean(query) || activeCategory !== "all");
         if (resultNode) {
             resultNode.textContent = resultTemplate.replace("{count}", String(visibleCount));
         }
@@ -326,20 +436,20 @@ function enhanceLibraryPage(main) {
         return visibleCount;
     }
 
-    buttons.forEach((button) => {
-        button.addEventListener("click", () => {
-            activeCategory = button.dataset.libraryCategory || "all";
-            const nextUrl = activeCategory === "all"
-                ? `${window.location.pathname}${window.location.search}`
-                : `${window.location.pathname}${window.location.search}#${activeCategory}`;
-            window.history.replaceState(null, "", nextUrl);
-            const visibleCount = applyFilters();
-            trackGrowthEvent("exercise_filter", {
-                filter_category: activeCategory,
-                result_count: visibleCount
-            });
-        });
-    });
+    function selectCategory(category) {
+        activeCategory = category;
+        const url = new URL(location.href);
+        url.hash = category === "all" ? "" : category;
+        history.replaceState(history.state, "", url);
+        const visibleCount = applyFilters();
+        showCategories(false);
+        if (compactView.matches) filterToggle?.focus({ preventScroll: true });
+        trackGrowthEvent("exercise_filter", { filter_category: category, result_count: visibleCount });
+    }
+    for (const button of buttons) {
+        button.addEventListener("click", () => selectCategory(button.dataset.libraryCategory));
+    }
+    clearCategory?.addEventListener("click", () => selectCategory("all"));
 
     searchInput?.addEventListener("input", () => {
         const visibleCount = applyFilters();
@@ -368,6 +478,7 @@ function enhanceLibraryPage(main) {
             searchInput.value = "";
         }
         window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+        showCategories(false);
         const visibleCount = applyFilters();
         trackGrowthEvent("exercise_filter_reset", { result_count: visibleCount });
         searchInput?.focus();
