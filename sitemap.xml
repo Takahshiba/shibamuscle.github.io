@@ -2,8 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://shibamuscle.com/</loc>
-    <lastmod>2026-08-02T10:52:18.000Z</lastmod>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shibamuscle.com/ja/" />
+    <lastmod>2026-12-18T19:10:26.000Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shibamuscle.com/" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://shibamuscle.com/ko/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://shibamuscle.com/zh-hant/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://shibamuscle.com/zh-hans/" />
@@ -12,31 +12,31 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://shibamuscle.com/de/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://shibamuscle.com/id/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://shibamuscle.com/pt-br/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://shibamuscle.com/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shibamuscle.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://shibamuscle.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shibamuscle.com/en/" />
     <image:image>
       <image:loc>https://shibamuscle.com/assets/app/shiba-social-card.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/website/today.jpg</image:loc>
+      <image:loc>https://shibamuscle.com/assets/app/plates.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/website/rest-timer.jpg</image:loc>
+      <image:loc>https://shibamuscle.com/assets/app/website/ja/today.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/website/analytics.jpg</image:loc>
+      <image:loc>https://shibamuscle.com/assets/app/website/ja/rest-timer.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/website/heatmap.jpg</image:loc>
+      <image:loc>https://shibamuscle.com/assets/app/website/ja/analytics.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/website/share-summary.jpg</image:loc>
+      <image:loc>https://shibamuscle.com/assets/app/website/ja/heatmap.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/website/overview.jpg</image:loc>
+      <image:loc>https://shibamuscle.com/assets/app/website/ja/overview.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/shiba-mascot.png</image:loc>
+      <image:loc>https://shibamuscle.com/assets/app/website/ja/share-summary.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -95,8 +95,8 @@
   </url>
   <url>
     <loc>https://shibamuscle.com/de/</loc>
-    <lastmod>2026-08-02T10:52:18.000Z</lastmod>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shibamuscle.com/ja/" />
+    <lastmod>2026-12-18T19:10:26.000Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shibamuscle.com/" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://shibamuscle.com/ko/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://shibamuscle.com/zh-hant/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://shibamuscle.com/zh-hans/" />
@@ -105,10 +105,13 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://shibamuscle.com/de/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://shibamuscle.com/id/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://shibamuscle.com/pt-br/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://shibamuscle.com/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shibamuscle.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://shibamuscle.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shibamuscle.com/en/" />
     <image:image>
       <image:loc>https://shibamuscle.com/assets/app/shiba-social-card.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://shibamuscle.com/assets/app/plates.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://shibamuscle.com/assets/app/website/de/today.jpg</image:loc>
@@ -123,13 +126,10 @@
       <image:loc>https://shibamuscle.com/assets/app/website/de/heatmap.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/website/de/share-summary.jpg</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://shibamuscle.com/assets/app/website/de/overview.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/shiba-mascot.png</image:loc>
+      <image:loc>https://shibamuscle.com/assets/app/website/de/share-summary.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -5404,6 +5404,45 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://shibamuscle.com/en/privacy-policy.html" />
     <image:image>
       <image:loc>https://shibamuscle.com/assets/app/shiba-social-card.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://shibamuscle.com/en/</loc>
+    <lastmod>2026-12-18T19:10:26.000Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shibamuscle.com/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://shibamuscle.com/ko/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://shibamuscle.com/zh-hant/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://shibamuscle.com/zh-hans/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://shibamuscle.com/es/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shibamuscle.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://shibamuscle.com/de/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://shibamuscle.com/id/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://shibamuscle.com/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://shibamuscle.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shibamuscle.com/en/" />
+    <image:image>
+      <image:loc>https://shibamuscle.com/assets/app/shiba-social-card.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://shibamuscle.com/assets/app/plates.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://shibamuscle.com/assets/app/website/today.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://shibamuscle.com/assets/app/website/rest-timer.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://shibamuscle.com/assets/app/website/analytics.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://shibamuscle.com/assets/app/website/heatmap.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://shibamuscle.com/assets/app/website/overview.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://shibamuscle.com/assets/app/website/share-summary.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -10682,8 +10721,8 @@
   </url>
   <url>
     <loc>https://shibamuscle.com/es/</loc>
-    <lastmod>2026-08-02T10:52:18.000Z</lastmod>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shibamuscle.com/ja/" />
+    <lastmod>2026-12-18T19:10:26.000Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shibamuscle.com/" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://shibamuscle.com/ko/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://shibamuscle.com/zh-hant/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://shibamuscle.com/zh-hans/" />
@@ -10692,10 +10731,13 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://shibamuscle.com/de/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://shibamuscle.com/id/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://shibamuscle.com/pt-br/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://shibamuscle.com/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shibamuscle.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://shibamuscle.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shibamuscle.com/en/" />
     <image:image>
       <image:loc>https://shibamuscle.com/assets/app/shiba-social-card.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://shibamuscle.com/assets/app/plates.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://shibamuscle.com/assets/app/website/es/today.jpg</image:loc>
@@ -10710,13 +10752,10 @@
       <image:loc>https://shibamuscle.com/assets/app/website/es/heatmap.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/website/es/share-summary.jpg</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://shibamuscle.com/assets/app/website/es/overview.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/shiba-mascot.png</image:loc>
+      <image:loc>https://shibamuscle.com/assets/app/website/es/share-summary.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -16013,8 +16052,8 @@
   </url>
   <url>
     <loc>https://shibamuscle.com/fr/</loc>
-    <lastmod>2026-08-02T10:52:18.000Z</lastmod>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shibamuscle.com/ja/" />
+    <lastmod>2026-12-18T19:10:26.000Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shibamuscle.com/" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://shibamuscle.com/ko/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://shibamuscle.com/zh-hant/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://shibamuscle.com/zh-hans/" />
@@ -16023,10 +16062,13 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://shibamuscle.com/de/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://shibamuscle.com/id/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://shibamuscle.com/pt-br/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://shibamuscle.com/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shibamuscle.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://shibamuscle.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shibamuscle.com/en/" />
     <image:image>
       <image:loc>https://shibamuscle.com/assets/app/shiba-social-card.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://shibamuscle.com/assets/app/plates.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://shibamuscle.com/assets/app/website/fr/today.jpg</image:loc>
@@ -16041,13 +16083,10 @@
       <image:loc>https://shibamuscle.com/assets/app/website/fr/heatmap.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/website/fr/share-summary.jpg</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://shibamuscle.com/assets/app/website/fr/overview.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/shiba-mascot.png</image:loc>
+      <image:loc>https://shibamuscle.com/assets/app/website/fr/share-summary.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -21326,8 +21365,8 @@
   </url>
   <url>
     <loc>https://shibamuscle.com/id/</loc>
-    <lastmod>2026-08-02T10:52:18.000Z</lastmod>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shibamuscle.com/ja/" />
+    <lastmod>2026-12-18T19:10:26.000Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shibamuscle.com/" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://shibamuscle.com/ko/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://shibamuscle.com/zh-hant/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://shibamuscle.com/zh-hans/" />
@@ -21336,10 +21375,13 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://shibamuscle.com/de/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://shibamuscle.com/id/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://shibamuscle.com/pt-br/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://shibamuscle.com/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shibamuscle.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://shibamuscle.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shibamuscle.com/en/" />
     <image:image>
       <image:loc>https://shibamuscle.com/assets/app/shiba-social-card.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://shibamuscle.com/assets/app/plates.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://shibamuscle.com/assets/app/website/id/today.jpg</image:loc>
@@ -21354,13 +21396,10 @@
       <image:loc>https://shibamuscle.com/assets/app/website/id/heatmap.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/website/id/share-summary.jpg</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://shibamuscle.com/assets/app/website/id/overview.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/shiba-mascot.png</image:loc>
+      <image:loc>https://shibamuscle.com/assets/app/website/id/share-summary.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -26638,45 +26677,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://shibamuscle.com/ja/</loc>
-    <lastmod>2026-08-02T10:52:18.000Z</lastmod>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shibamuscle.com/ja/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://shibamuscle.com/ko/" />
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://shibamuscle.com/zh-hant/" />
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://shibamuscle.com/zh-hans/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://shibamuscle.com/es/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://shibamuscle.com/fr/" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://shibamuscle.com/de/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://shibamuscle.com/id/" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://shibamuscle.com/pt-br/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://shibamuscle.com/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shibamuscle.com/" />
-    <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/shiba-social-card.png</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/website/ja/today.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/website/ja/rest-timer.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/website/ja/analytics.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/website/ja/heatmap.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/website/ja/share-summary.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/website/ja/overview.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/shiba-mascot.png</image:loc>
-    </image:image>
-  </url>
-  <url>
     <loc>https://shibamuscle.com/kg_ab-wheel-rollout.html</loc>
     <lastmod>2026-07-15T19:40:35.000Z</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://shibamuscle.com/kg_ab-wheel-rollout.html" />
@@ -31844,8 +31844,8 @@
   </url>
   <url>
     <loc>https://shibamuscle.com/ko/</loc>
-    <lastmod>2026-08-02T10:52:18.000Z</lastmod>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shibamuscle.com/ja/" />
+    <lastmod>2026-12-18T19:10:26.000Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shibamuscle.com/" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://shibamuscle.com/ko/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://shibamuscle.com/zh-hant/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://shibamuscle.com/zh-hans/" />
@@ -31854,10 +31854,13 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://shibamuscle.com/de/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://shibamuscle.com/id/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://shibamuscle.com/pt-br/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://shibamuscle.com/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shibamuscle.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://shibamuscle.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shibamuscle.com/en/" />
     <image:image>
       <image:loc>https://shibamuscle.com/assets/app/shiba-social-card.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://shibamuscle.com/assets/app/plates.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://shibamuscle.com/assets/app/website/ko/today.jpg</image:loc>
@@ -31872,13 +31875,10 @@
       <image:loc>https://shibamuscle.com/assets/app/website/ko/heatmap.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/website/ko/share-summary.jpg</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://shibamuscle.com/assets/app/website/ko/overview.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/shiba-mascot.png</image:loc>
+      <image:loc>https://shibamuscle.com/assets/app/website/ko/share-summary.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -37193,8 +37193,8 @@
   </url>
   <url>
     <loc>https://shibamuscle.com/pt-br/</loc>
-    <lastmod>2026-08-02T10:52:18.000Z</lastmod>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shibamuscle.com/ja/" />
+    <lastmod>2026-12-18T19:10:26.000Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shibamuscle.com/" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://shibamuscle.com/ko/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://shibamuscle.com/zh-hant/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://shibamuscle.com/zh-hans/" />
@@ -37203,10 +37203,13 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://shibamuscle.com/de/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://shibamuscle.com/id/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://shibamuscle.com/pt-br/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://shibamuscle.com/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shibamuscle.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://shibamuscle.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shibamuscle.com/en/" />
     <image:image>
       <image:loc>https://shibamuscle.com/assets/app/shiba-social-card.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://shibamuscle.com/assets/app/plates.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://shibamuscle.com/assets/app/website/pt-br/today.jpg</image:loc>
@@ -37221,13 +37224,10 @@
       <image:loc>https://shibamuscle.com/assets/app/website/pt-br/heatmap.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/website/pt-br/share-summary.jpg</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://shibamuscle.com/assets/app/website/pt-br/overview.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/shiba-mascot.png</image:loc>
+      <image:loc>https://shibamuscle.com/assets/app/website/pt-br/share-summary.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -42513,8 +42513,8 @@
   </url>
   <url>
     <loc>https://shibamuscle.com/zh-hans/</loc>
-    <lastmod>2026-08-02T10:52:18.000Z</lastmod>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shibamuscle.com/ja/" />
+    <lastmod>2026-12-18T19:10:26.000Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shibamuscle.com/" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://shibamuscle.com/ko/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://shibamuscle.com/zh-hant/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://shibamuscle.com/zh-hans/" />
@@ -42523,10 +42523,13 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://shibamuscle.com/de/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://shibamuscle.com/id/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://shibamuscle.com/pt-br/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://shibamuscle.com/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shibamuscle.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://shibamuscle.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shibamuscle.com/en/" />
     <image:image>
       <image:loc>https://shibamuscle.com/assets/app/shiba-social-card.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://shibamuscle.com/assets/app/plates.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://shibamuscle.com/assets/app/website/zh-hans/today.jpg</image:loc>
@@ -42541,13 +42544,10 @@
       <image:loc>https://shibamuscle.com/assets/app/website/zh-hans/heatmap.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/website/zh-hans/share-summary.jpg</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://shibamuscle.com/assets/app/website/zh-hans/overview.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/shiba-mascot.png</image:loc>
+      <image:loc>https://shibamuscle.com/assets/app/website/zh-hans/share-summary.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -47826,8 +47826,8 @@
   </url>
   <url>
     <loc>https://shibamuscle.com/zh-hant/</loc>
-    <lastmod>2026-08-02T10:52:18.000Z</lastmod>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://shibamuscle.com/ja/" />
+    <lastmod>2026-12-18T19:10:26.000Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://shibamuscle.com/" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://shibamuscle.com/ko/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://shibamuscle.com/zh-hant/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://shibamuscle.com/zh-hans/" />
@@ -47836,10 +47836,13 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://shibamuscle.com/de/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://shibamuscle.com/id/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://shibamuscle.com/pt-br/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://shibamuscle.com/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://shibamuscle.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://shibamuscle.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shibamuscle.com/en/" />
     <image:image>
       <image:loc>https://shibamuscle.com/assets/app/shiba-social-card.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://shibamuscle.com/assets/app/plates.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://shibamuscle.com/assets/app/website/zh-hant/today.jpg</image:loc>
@@ -47854,13 +47857,10 @@
       <image:loc>https://shibamuscle.com/assets/app/website/zh-hant/heatmap.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/website/zh-hant/share-summary.jpg</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://shibamuscle.com/assets/app/website/zh-hant/overview.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://shibamuscle.com/assets/app/shiba-mascot.png</image:loc>
+      <image:loc>https://shibamuscle.com/assets/app/website/zh-hant/share-summary.jpg</image:loc>
     </image:image>
   </url>
   <url>
