@@ -1,0 +1,35 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { SRC_ROOT } from "./source-data.mjs";
+
+const translations = JSON.parse(readFileSync(join(SRC_ROOT, "interface.json"), "utf8"));
+
+export function interfaceCopy(locale) {
+    const copy = translations[locale];
+    if (!copy) throw new Error(`Missing interface copy for ${locale}`);
+    return copy;
+}
+
+const glyphs = {
+    globe: '<circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.25" ry="9.25"/><path d="M3 12h18"/>',
+    down: '<path d="m6 9 6 6 6-6"/>',
+    menu: '<path d="M3 8h18M3 16h18"/>',
+    close: '<path d="m6 6 12 12M6 18 18 6"/>',
+    plus: '<path d="M4 12h16M12 4v16"/>',
+    qr: '<rect x="3" y="3" width="6.5" height="6.5" rx=".75"/><rect x="3" y="14.5" width="6.5" height="6.5" rx=".75"/><rect x="14.5" y="3" width="6.5" height="6.5" rx=".75"/><path d="M14 14h3v3h4m0-3h.1M14 17.5V21m4 0h3"/>',
+    zoom: '<path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6"/>',
+    search: '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    plan: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 15.2l2.4 2.3L16 13"/>',
+    log: '<path d="M6 6v12m12-12v12M2 12h1m18 0h1M6 12h12"/><rect x="3" y="5" width="3.5" height="14" rx="1.4"/><rect x="17.5" y="5" width="3.5" height="14" rx="1.4"/>',
+    analytics: '<path d="M3 20h18M5 16v-5m7 5V4m7 12V8" stroke-width="2.2"/>',
+    heatmap: '<path d="M19.5 14c0 4.1-3.4 7.5-7.5 7.5S4.5 18.2 4.5 14c0-3 1.6-5.1 3.9-7.6.2 1.5.6 2.6 1.5 3.3 2.4-2.4 3.2-5 2.5-7.7 4.1 2.8 7.1 7.3 7.1 12Z"/><path d="M15 18a3 3 0 0 1-6 0c0-1.7 1.8-3.3 3.2-5.1 1.7 1.9 2.8 3.1 2.8 5.1Z"/>',
+    overview: '<rect x="5" y="4.5" width="14" height="17" rx="2.5"/><rect x="9" y="2.5" width="6" height="4" rx="1.5" fill="var(--panel, #101011)"/><path d="M9 11.5h6M9 16h4"/>',
+    share: '<path d="M8 9H5.5A1.5 1.5 0 0 0 4 10.5v9A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 18.5 9H16M12 15V2.5m-4.5 4L12 2l4.5 4.5"/>',
+    shield: '<path d="m12 2 8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V5l8-3Z"/><path d="m8.5 12 2.2 2.2L16 9"/>'
+};
+
+export function icon(name) {
+    if (!glyphs[name]) throw new Error(`Unknown icon ${name}`);
+    return `<svg class="icon icon-${name}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyphs[name]}</svg>`;
+}

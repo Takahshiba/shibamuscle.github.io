@@ -1,0 +1,3 @@
+# Raw, often full-resolution, iPhone captures stay local. Publish the optimized JPGs.
+*/*
+!ja/.gitkeep

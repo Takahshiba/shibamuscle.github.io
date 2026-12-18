@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { icon, interfaceCopy } from "./interface.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -24,8 +26,7 @@ const SITE_ORIGIN = "https://shibamuscle.com";
 const SITE_NAME = "Shiba Muscle";
 const SITE_DESCRIPTION = "Shiba Muscle provides localized strength training standards and the Shiba workout planning and logging app.";
 const SUPPORT_EMAIL = "info@shibamuscle.com";
-const THEME_COLOR = "#148a6a";
-const APP_THEME_COLOR = "#ff6a00";
+const THEME_COLOR = "#0a0a0b";
 const APP_STORE_ID = "6785443075";
 const APP_STORE_STOREFRONTS = {
     ja: "jp",
@@ -41,12 +42,18 @@ const APP_STORE_STOREFRONTS = {
 };
 const APP_STORE_URL = `https://apps.apple.com/us/app/id${APP_STORE_ID}`;
 const APP_STORE_BADGE_ASSET = "app/download-on-the-app-store.svg";
-const SITE_STYLESHEET = "styles.css?v=site-ui-20260802-share-carousel-no-frame-2f2f4e1059";
+const SITE_STYLESHEET = versionedFile("styles.css");
+const SITE_SCRIPT = versionedFile("app.js");
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/app/shiba-mascot.png`;
 const ICON_ASSET_VERSION = "shiba-20260726";
 const ROOT = process.cwd();
 const INDEXABLE_ROBOTS = "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1";
 const imageMetadataCache = new Map();
+
+function versionedFile(file) {
+    const hash = createHash("sha256").update(readFileSync(join(process.cwd(), file))).digest("hex").slice(0, 10);
+    return `${file}?v=${hash}`;
+}
 
 function buildFontBlock(locale = "ja") {
     const family = locale === "ko"
@@ -124,11 +131,13 @@ export {
     ADSENSE_CLIENT_ID,
     APP_STORE_BADGE_ASSET,
     APP_STORE_URL,
+    SITE_SCRIPT,
     cleanSectionLabel,
     escapeAttribute,
     escapeHtml,
     getAppStoreUrl,
     imageSizeAttributes,
+    readImageDimensions,
     normalizeText,
     renderDiscoveryGrid,
     renderAdSlot,
@@ -161,13 +170,15 @@ ${comment}<html lang="${escapeAttribute(documentLang)}" dir="${escapeAttribute(l
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${escapeHtml(title)}</title>
 ${adsenseScript}
+    <link rel="preload" href="${assetHref("fonts/inter.woff2", resourceLocale)}" as="font" type="font/woff2" crossorigin>${bodyClass.includes("home-page") ? `
+    <link rel="preload" href="${assetHref("fonts/anton.woff2", resourceLocale)}" as="font" type="font/woff2" crossorigin>` : ""}
 ${buildFontBlock(fontLocale || locale)}
 ${buildFaviconBlock(resourceLocale)}
 ${stylesheetLinks}
 ${seoBlock}
 </head>
 <body${bodyClassAttribute}>
-${body}
+${body.replace(/[ \t]+$/gm, "")}
 </body>
 
 </html>
@@ -175,10 +186,6 @@ ${body}
 }
 
 function resolveStylesheetHref(href) {
-    if (href.startsWith("styles.css?v=app-home-") || href.startsWith("styles.css?v=library-controls-")) {
-        return href;
-    }
-
     return href === "styles.css" || href.startsWith("styles.css?")
         ? SITE_STYLESHEET
         : href;
@@ -709,52 +716,51 @@ function serializeJsonLd(value) {
         .replace(/\u2029/g, "\\u2029");
 }
 
-function renderStaticHeader({ pageType = "content", unitSwitchHtml = "", locale = "ja", textLocale = locale, resourceLocale = locale, showCategoryNav = pageType !== "home" } = {}) {
-    if (pageType === "home") {
-        return renderAppHeader(locale, textLocale, resourceLocale);
-    }
-
-    const categoryNav = showCategoryNav ? renderLegacyCategoryNav(pageType, locale) : "";
-    const subNavHtml = categoryNav ? `
-            <nav class="sub-nav" id="global-category-nav" aria-label="${escapeAttribute(getUiText(locale, "categories"))}">
-${categoryNav}
-            </nav>` : "";
-
-    return `    <header class="site-header">
-        <nav class="site-topbar" aria-label="Shiba Muscle">
-            <div class="header-brand">
-                <a href="${escapeAttribute(absoluteUrlForFile("index.html", locale))}" class="header-link">
-                    <img src="${assetHref("dumbbell-logo.png", resourceLocale)}" alt="" aria-hidden="true" class="header-dumbbell-logo"${imageSizeAttributes(assetHref("dumbbell-logo.png", resourceLocale))}>
-                    <span class="header-text">Shiba Muscle</span>
-                </a>
-            </div>
-${unitSwitchHtml ? `            <div class="header-actions">\n                ${unitSwitchHtml}\n            </div>\n` : ""}        </nav>
-${subNavHtml}
-    </header>`;
+function renderBrand(locale, resourceLocale) {
+    const img = assetHref("app/mark.svg", resourceLocale);
+    return `<a href="${absoluteUrlForFile("index.html", locale)}" class="brand"><img src="${img}" width="48" height="44" alt="" aria-hidden="true"><span>Shiba</span></a>`;
 }
 
-function renderAppHeader(locale = "ja", textLocale = locale, resourceLocale = locale) {
-    const appStoreBadgeSrc = assetHref(APP_STORE_BADGE_ASSET, resourceLocale);
-    const appStoreUrl = getAppStoreUrl(textLocale);
-    const navItems = [
-        ["#today", getAppHeaderText(textLocale, "today")],
-        ["#analytics", getAppHeaderText(textLocale, "analytics")],
-        [absoluteUrlForFile("exercises.html", textLocale), getAppHeaderText(textLocale, "library")]
-    ];
+function renderStaticHeader({ pageType = "content", file = "index.html", unitSwitchHtml = "", locale = "ja", textLocale = locale, resourceLocale = locale } = {}) {
+    const copy = interfaceCopy(textLocale);
+    const links = [
+        ["index.html", copy.app, pageType === "home"],
+        ["exercises.html", copy.library, pageType === "library" || pageType === "exercise"],
+        ["about.html", copy.about, file === "about.html"]
+    ].map(([url, label, active]) =>
+        `<a href="${absoluteUrlForFile(url, textLocale)}"${active ? ' aria-current="page"' : ""}>${escapeHtml(label)}</a>`
+    ).join("\n                ");
+    const languageLinks = languageAlternates(file).map((item) =>
+        `<a href="${escapeAttribute(item.href)}" data-lang="${item.code}" lang="${item.hreflang}"${item.code === textLocale ? ' aria-current="true"' : ""}>${escapeHtml(item.displayName)}</a>`
+    ).join("\n                    ");
+    const localeLabel = { ja: "日本語", ko: "한국어", "zh-hans": "简体中文", "zh-hant": "繁體中文", "pt-br": "PT" }[textLocale] || textLocale.toUpperCase();
+    const action = pageType === "home"
+        ? `<a class="button header-download" href="${getAppStoreUrl(textLocale)}" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="header">${escapeHtml(copy.download)}</a>`
+        : unitSwitchHtml;
 
-    return `    <header class="site-header app-local-header">
-        <nav class="site-topbar app-local-topbar" aria-label="Shiba">
-            <a href="${escapeAttribute(absoluteUrlForFile("index.html", locale))}" class="app-local-brand">
-                <img src="${assetHref("dumbbell-logo.png", resourceLocale)}" alt="" aria-hidden="true" class="app-local-brand-icon"${imageSizeAttributes(assetHref("dumbbell-logo.png", resourceLocale))}>
-                <span>Shiba</span>
-            </a>
-            <div class="app-local-nav">
-${navItems.map(([href, label]) => `                <a href="${escapeAttribute(href)}" class="app-local-nav-link">${escapeHtml(label)}</a>`).join("\n")}
-                <a href="${escapeAttribute(appStoreUrl)}" class="app-local-cta app-local-store-badge" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="header">
-                    <img src="${escapeAttribute(appStoreBadgeSrc)}" alt="Download on the App Store"${imageSizeAttributes(appStoreBadgeSrc)}>
-                </a>
+    return `    <a class="skip-link" href="#main">${escapeHtml(copy.skip)}</a>
+    <header class="site-header">
+        <div class="wrapper topbar">
+            ${renderBrand(textLocale, resourceLocale)}
+            <nav class="desktop-links" aria-label="Shiba">
+                ${links}
+            </nav>
+            <div class="header-actions">
+                <details class="language-picker" name="header" data-dropdown>
+                    <summary aria-label="${escapeAttribute(getUiText(textLocale, "language"))} · ${escapeAttribute(localeLabel)}">${icon("globe")}<span>${escapeHtml(localeLabel)}</span>${icon("down")}</summary>
+                    <div class="dropdown">
+                    ${languageLinks}
+                    </div>
+                </details>
+                ${action}
+                <details class="mobile-menu" name="header" data-dropdown>
+                    <summary aria-label="${escapeAttribute(copy.menu)}">${icon("menu")}${icon("close")}</summary>
+                    <nav class="dropdown" aria-label="Shiba">
+                        ${links}
+                    </nav>
+                </details>
             </div>
-        </nav>
+        </div>
     </header>`;
 }
 
@@ -763,93 +769,39 @@ function getAppStoreUrl(locale = "en") {
     return `https://apps.apple.com/${storefront}/app/id${APP_STORE_ID}`;
 }
 
-function getAppHeaderText(locale, key) {
-    const text = {
-        ja: { today: "今日", analytics: "分析", library: "種目" },
-        ko: { today: "Today", analytics: "Analytics", library: "Library" },
-        "zh-hant": { today: "Today", analytics: "Analytics", library: "Library" },
-        "zh-hans": { today: "Today", analytics: "Analytics", library: "Library" },
-        es: { today: "Today", analytics: "Analytics", library: "Library" },
-        fr: { today: "Today", analytics: "Analytics", library: "Library" },
-        de: { today: "Today", analytics: "Analytics", library: "Library" },
-        id: { today: "Today", analytics: "Analytics", library: "Library" },
-        en: { today: "Today", analytics: "Analytics", library: "Library" }
-    };
-
-    return text[locale]?.[key] || text.ja[key] || key;
-}
-
-function renderLegacyCategoryNav(pageType, locale = "ja") {
-    const categoryLinks = getCategoryNavItems(locale);
-    return categoryLinks.map((item) => {
-        const href = categoryNavHref(item.id, pageType, locale);
-        return `                <a href="${escapeAttribute(href)}" class="category-nav-link">
-                    <span class="category-nav-icon" aria-hidden="true">
-                        <img src="${escapeAttribute(item.icon)}" alt="" aria-hidden="true"${imageSizeAttributes(item.icon)}>
-                    </span>
-                    <span class="category-nav-label">${escapeHtml(item.label)}</span>
-                </a>`;
-    }).join("\n");
-}
-
-function categoryNavHref(sectionId, pageType, locale = "ja") {
-    if (pageType === "home" || pageType === "library") {
-        return `#${sectionId}`;
-    }
-
-    if (pageType === "exercise") {
-        return `exercises.html#${sectionId}`;
-    }
-
-    return `exercises.html#${sectionId}`;
-}
-
-function renderStaticFooter(file, locale = "ja") {
-    const alternates = languageAlternates(file);
-    const pageType = file === "exercises.html"
-        ? "library"
-        : /^(?:kg|lb)_.+\.html$/.test(file)
-            ? "exercise"
-            : "content";
-    const categoryLinks = getCategoryNavItems(locale).map((item) => {
-        return `                    <a href="${escapeAttribute(categoryNavHref(item.id, pageType, locale))}" class="footer-category-link">
-                        <span class="category-nav-icon" aria-hidden="true"><img src="${escapeAttribute(item.icon)}" alt="" aria-hidden="true"${imageSizeAttributes(item.icon)}></span>
-                        <span class="category-nav-label">${escapeHtml(item.label)}</span>
-                    </a>`;
-    }).join("\n");
-
-    return `
-    <footer class="site-footer">
-        <div class="footer-grid">
-            <div class="footer-column">
-                <div class="footer-brand">
-                    <img src="${assetHref("dumbbell-logo.png", locale)}" alt="" aria-hidden="true" class="footer-brand-logo"${imageSizeAttributes(assetHref("dumbbell-logo.png", locale))}>
-                    <h4>Shiba Muscle</h4>
-                </div>
+function renderStaticFooter(file, locale = "ja", resourceLocale = locale) {
+    const copy = interfaceCopy(locale);
+    const home = absoluteUrlForFile("index.html", locale);
+    const link = (file, key) => `<a href="${absoluteUrlForFile(file, locale)}">${escapeHtml(getUiText(locale, key))}</a>`;
+    const isExercise = /^(kg|lb)_/.test(file);
+    const categoryLinks = isExercise ? `
+            <nav class="footer-categories" id="global-category-nav" aria-label="${escapeAttribute(getUiText(locale, "categories"))}">
+                ${getCategoryNavItems(locale).map(({ id, label }) => `<a href="exercises.html#${id}">${escapeHtml(label)}</a>`).join("\n                ")}
+            </nav>` : "";
+    const appleCredit = file === "index.html"
+        ? '<small lang="en">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</small>'
+        : "";
+    return `    <footer class="site-footer">
+        <div class="wrapper">${categoryLinks}
+            <div class="footer-main">
+                ${renderBrand(locale, resourceLocale)}
+                <nav aria-label="${escapeAttribute(getUiText(locale, "links"))}">
+                    <a href="${home}#analytics">${escapeHtml(copy.features)}</a>
+                    ${link("exercises.html", "exerciseLibrary")}
+                    ${link("about.html", "about")}
+                    ${link("methodology.html", "methodology")}
+                    ${link("contact.html", "contact")}
+                </nav>
             </div>
-            <div class="footer-column">
-                <h4>${escapeHtml(getUiText(locale, "categories"))}</h4>
-                <div class="footer-link-list footer-link-list--categories">
-${categoryLinks}
-                </div>
+            <div class="footer-bottom">
+                <span>© Shiba Muscle</span>
+                <nav aria-label="${escapeAttribute(getUiText(locale, "support"))}">
+                    ${link("data-terms.html", "dataTerms")}
+                    ${link("privacy-policy.html", "privacy")}
+                    <a href="${absoluteUrlForFile("shiba-privacy-policy.html", "ja")}" hreflang="en">${escapeHtml(copy.privacy)}</a>
+                </nav>
             </div>
-            <div class="footer-column">
-                <h4>${escapeHtml(getUiText(locale, "support"))}</h4>
-                <div class="footer-link-list footer-link-list--support">
-                    <a href="exercises.html">${escapeHtml(getUiText(locale, "exerciseLibrary"))}</a>
-                    <a href="about.html">${escapeHtml(getUiText(locale, "about"))}</a>
-                    <a href="methodology.html">${escapeHtml(getUiText(locale, "methodology"))}</a>
-                    <a href="data-terms.html">${escapeHtml(getUiText(locale, "dataTerms"))}</a>
-                    <a href="contact.html">${escapeHtml(getUiText(locale, "contact"))}</a>
-                    <a href="privacy-policy.html">${escapeHtml(getUiText(locale, "privacy"))}</a>
-                </div>
-            </div>
-        </div>
-        <div class="footer-meta">
-            <div class="footer-languages">
-${alternates.map((item) => `                <a href="${escapeAttribute(item.href)}" data-lang="${escapeAttribute(item.code)}">${escapeHtml(item.displayName)}</a>`).join("\n")}
-            </div>
-            <p>© Shiba Muscle</p>
+            ${appleCredit}
         </div>
     </footer>`;
 }
@@ -948,7 +900,7 @@ function renderCard(card, unit, locale = "ja", section = {}, { includeImage = tr
         ? card.sectionIds
         : [section.id].filter(Boolean);
     const imageHtml = includeImage
-        ? `                    <img src="${escapeAttribute(image)}" alt="${escapeAttribute(name || card.imageAlt)}" loading="lazy" decoding="async" fetchpriority="low"${imageSizeAttributes(image)}>\n`
+        ? `                    <img src="${escapeAttribute(image)}" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low"${imageSizeAttributes(image)}>\n`
         : "";
 
     return `            <a class="card-link" href="${escapeAttribute(`${unit}_${card.slug}.html`)}">

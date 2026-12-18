@@ -1,1655 +1,446 @@
 {
   "file": "index.html",
   "kind": "home",
-  "title": "Shiba | 筋トレを記録し、成果を残すアプリ",
-  "description": "Shibaは、筋トレの計画、速いセット記録、PR・推定1RM・ボリューム・筋肉ヒートマップによる進捗分析、種目選び、完了ワークアウトの共有カードをひとつにまとめたiPhone向け筋トレアプリです。",
   "ogImage": "https://shibamuscle.com/assets/app/shiba-social-card.png",
-  "heroHeading": "本気の筋トレを、\n記録から判断へ。",
-  "heading": "Shibaを見る",
-  "intro": [
-    "セット入力は速く、分析は深く。PR、推定1RM、ボリューム、筋肉ヒートマップで、自分の成長と偏りを把握できます。",
-    "ただ保存するだけのログではなく、次の重量・種目・メニューを決めるためのワークアウトデータに。"
-  ],
-  "overview": {
-    "eyebrow": "Shiba App",
-    "sectionEyebrow": "コンセプト",
-    "title": "速く記録し、\n深く見返し、次を決める。",
-    "copy": "今日のメニュー、セット入力、PR・1RM・ボリューム分析、筋肉ヒートマップをひとつの流れに。",
-    "items": [
-      {
-        "eyebrow": "Today",
-        "heading": "迷わず今日のメニューへ",
-        "paragraphs": [
-          "トレーニング前の判断を減らし、最初の1セットに集中できます。"
-        ]
-      },
-      {
-        "eyebrow": "Analytics",
-        "heading": "成長を数字で見る",
-        "paragraphs": [
-          "PR、推定1RM、ボリューム、筋力パーセンタイルで伸びを確認。"
-        ]
-      },
-      {
-        "eyebrow": "Library",
-        "heading": "次の種目を選ぶ",
-        "paragraphs": [
-          "鍛えた部位や偏りを見て、次に狙う種目を探せます。"
-        ]
-      }
-    ]
-  },
   "unit": "kg",
   "ads": false,
-  "appImages": {
-    "today": "app/website/ja/today.jpg",
-    "logging": "app/website/ja/rest-timer.jpg",
-    "strength": "app/website/ja/analytics.jpg",
-    "heatmap": "app/website/ja/heatmap.jpg",
-    "heatmapDetail": "app/website/ja/heatmap.jpg",
-    "lcp": "app/website/ja/share-summary.jpg",
-    "gymHero": "app/website/ja/share-summary.jpg",
-    "heroBackground": "",
-    "shareCard": "app/website/ja/share-summary.jpg",
-    "overview": "app/website/ja/overview.jpg",
-    "analytics": "app/website/ja/analytics.jpg",
-    "mascot": "app/shiba-mascot.png"
-  },
-  "story": {
-    "heroPromise": "Lift. Track. Share.",
-    "heroProof": "完了したワークアウトを、残したくなる証拠に。",
-    "shareAction": "共有画面を見る",
-    "heroCardLabel": "Share-ready result",
-    "heroCardValue": "Shiba基準との比較",
-    "metrics": [
-      {
-        "label": "入力",
-        "value": "数秒"
-      },
-      {
-        "label": "証拠",
-        "value": "Shiba基準"
-      },
-      {
-        "label": "分析",
-        "value": "1RM"
-      }
-    ],
-    "rhythm": [
-      {
-        "kicker": "Lift",
-        "heading": "Log sets fast",
-        "copy": "ジムの流れを止めず、今日の1セットへ。"
-      },
-      {
-        "kicker": "Track",
-        "heading": "See your strength",
-        "copy": "PR、推定1RM、ボリューム、ヒートマップで確認。"
-      },
-      {
-        "kicker": "Share",
-        "heading": "Share the work",
-        "copy": "完了した記録を、保存・共有したくなるカードに。"
-      }
-    ],
-    "sections": [
-      {
-        "id": "lift",
-        "kicker": "Lift",
-        "heading": "筋トレを\n数秒で記録",
-        "copy": "今日のメニューから記録まで、迷わず進めます。",
-        "items": [
-          "今日のワークアウトをすぐ開始",
-          "重量・回数・メモを素早く保存",
-          "インターバル中も進行中のセットへ戻れる"
-        ]
-      },
-      {
-        "id": "track",
-        "kicker": "Track",
-        "heading": "筋力の現在地が\n見える",
-        "copy": "PR、推定1RM、ボリューム、筋肉ヒートマップを確認。",
-        "items": [
-          "PRと推定1RMの変化を確認",
-          "Shibaの筋力基準データとの比較を確認",
-          "鍛えた筋肉をオレンジの強度で可視化"
-        ]
-      }
-    ],
-    "share": {
-      "kicker": "Share",
-      "heading": "見せたくなる\nワークアウトカード。",
-      "copy": "完了したワークアウトが、保存・共有したくなる成果カードになります。",
-      "screens": [
-        {
-          "id": "top",
-          "heading": "トップ",
-          "alt": "完了したワークアウトの共有サマリー画面",
-          "image": "app/website/ja/share-summary.jpg"
-        },
-        {
-          "id": "heatmap",
-          "heading": "ヒートマップ",
-          "alt": "トレーニング量を筋肉ヒートマップで示す画面",
-          "image": "app/website/ja/heatmap.jpg"
-        },
-        {
-          "id": "summary",
-          "heading": "概要",
-          "alt": "完了したワークアウトの概要共有カード画面",
-          "image": "app/website/ja/overview.jpg"
-        }
-      ]
+  "title": "Shiba | iPhoneで筋トレを記録・分析",
+  "description": "ShibaはiPhoneで使える筋トレ記録アプリ。トレーニングの計画、セット記録、推定1RMや総重量の進捗分析、次の種目選びまで。鍛えた部位はヒートマップで確認できます。",
+  "heading": "筋トレ記録アプリ",
+  "lead": "毎セットを記録。成長をグラフで実感。",
+  "libraryAction": "全{count}種目を見る",
+  "privacy": "登録不要。記録はiPhoneに保存。",
+  "premium": "すべての記録と長期トレンドを確認できます。",
+  "screens": {
+    "today": {
+      "label": "メニュー",
+      "alt": "今日のトレーニングメニューとセット数"
     },
-    "library": {
-      "kicker": "Find lifts",
-      "heading": "鍛えたい部位から\n種目を探す",
-      "copy": "部位や器具から、次の種目へ。"
+    "logging": {
+      "label": "セット記録",
+      "alt": "重量・回数の入力と休憩タイマー"
     },
-    "privacy": {
-      "kicker": "Privacy",
-      "heading": "集中を邪魔しない\nプライベート設計",
-      "copy": "アカウント登録なしで記録できます。"
+    "analytics": {
+      "label": "分析",
+      "alt": "総重量と推定1RMの推移（kg）"
     },
-    "premium": {
-      "kicker": "Premium",
-      "heading": "長く続けるほど、\n見えるものが増える。",
-      "copy": "全履歴、長期トレンド、メニュー拡張を使えます。",
-      "items": [
-        "Full history",
-        "Longer trends",
-        "Expanded menus",
-        "Muscle balance"
-      ]
+    "heatmap": {
+      "label": "ヒートマップ",
+      "alt": "鍛えた部位を示す筋肉ヒートマップ"
     },
-    "analyticsProof": {
-      "aria": "Shiba analytics proof preview",
-      "kicker": "e1RM trend",
-      "value": "+12.5 kg",
-      "copy": "次の重量へ。"
+    "overview": {
+      "label": "サマリー",
+      "alt": "合計重量、時間、種目数のまとめ"
+    },
+    "shareCard": {
+      "label": "シェア",
+      "alt": "筋力の順位をシェアできるカード"
     }
   },
-  "stylesheets": [
-    "styles.css?v=app-home-share-carousel-no-frame-2f2f4e1059"
-  ],
+  "appImages": {
+    "lcp": "app/plates.webp",
+    "today": "app/website/ja/today.jpg",
+    "logging": "app/website/ja/rest-timer.jpg",
+    "analytics": "app/website/ja/analytics.jpg",
+    "heatmap": "app/website/ja/heatmap.jpg",
+    "overview": "app/website/ja/overview.jpg",
+    "shareCard": "app/website/ja/share-summary.jpg"
+  },
   "locales": {
     "en": {
-      "title": "Shiba | Lift. Track. Share.",
-      "description": "Shiba helps lifters plan strength workouts, log sets fast, review progress, choose exercises, and turn completed workouts into proof with PRs, e1RM, volume, and heatmaps.",
+      "title": "Shiba | Strength training tracker for iPhone",
+      "description": "Plan strength workouts, log sets, review progress and choose exercises on iPhone. Track volume and estimated 1RM, explore muscle heatmaps and share your results with Shiba.",
+      "heading": "Workout tracker for iPhone",
+      "lead": "Log your sets. See your strength grow.",
+      "libraryAction": "See all {count} exercises",
+      "privacy": "No sign-up. Your workouts stay on your iPhone.",
+      "premium": "See your full history and long-term trends.",
+      "screens": {
+        "today": {
+          "label": "Plan",
+          "alt": "Today’s workout with exercises and sets"
+        },
+        "logging": {
+          "label": "Log sets",
+          "alt": "Weight, reps and rest timer"
+        },
+        "analytics": {
+          "label": "Analytics",
+          "alt": "Training volume and estimated 1RM trends in lb"
+        },
+        "heatmap": {
+          "label": "Heatmap",
+          "alt": "Muscle heatmap showing the areas trained"
+        },
+        "overview": {
+          "label": "Summary",
+          "alt": "Workout volume, duration and exercises"
+        },
+        "shareCard": {
+          "label": "Share",
+          "alt": "Shareable strength percentile card"
+        }
+      },
       "appImages": {
+        "lcp": "app/plates.webp",
         "today": "app/website/today.jpg",
         "logging": "app/website/rest-timer.jpg",
-        "strength": "app/website/analytics.jpg",
-        "heatmap": "app/website/heatmap.jpg",
-        "heatmapDetail": "app/website/heatmap.jpg",
-        "lcp": "app/website/share-summary.jpg",
-        "gymHero": "app/website/share-summary.jpg",
-        "heroBackground": "",
-        "shareCard": "app/website/share-summary.jpg",
-        "overview": "app/website/overview.jpg",
         "analytics": "app/website/analytics.jpg",
-        "mascot": "app/shiba-mascot.png"
-      },
-      "heroHeading": "Turn every workout\ninto proof.",
-      "heading": "Explore Shiba",
-      "intro": [
-        "Fast set input, deeper training insight. Review PRs, estimated 1RM, volume, and muscle heatmaps to understand progress and gaps.",
-        "Shiba turns your workout log into data for the next weight, exercise, and plan."
-      ],
-      "overview": {
-        "eyebrow": "Shiba App",
-        "sectionEyebrow": "Concept",
-        "title": "Log fast,\nreview deeply, choose the next move.",
-        "copy": "Today’s plan, set logging, PRs, estimated 1RM, volume, muscle heatmaps, and share-ready results stay in one flow.",
-        "items": [
-          {
-            "eyebrow": "Today",
-            "heading": "Start without friction",
-            "paragraphs": [
-              "Reduce pre-workout decisions and get into the first set."
-            ]
-          },
-          {
-            "eyebrow": "Analytics",
-            "heading": "Review strength and progress",
-            "paragraphs": [
-              "Track PRs, estimated 1RM, volume, and comparisons with Shiba strength standards."
-            ]
-          },
-          {
-            "eyebrow": "Library",
-            "heading": "Choose the next exercise",
-            "paragraphs": [
-              "Use trained areas and gaps to guide what to train next."
-            ]
-          }
-        ]
-      },
-      "story": {
-        "heroPromise": "Lift. Track. Share.",
-        "heroProof": "Turn every completed workout into proof worth keeping.",
-        "shareAction": "See share cards",
-        "heroCardLabel": "Share-ready result",
-        "heroCardValue": "Shiba standard",
-        "metrics": [
-          {
-            "label": "Input",
-            "value": "Seconds"
-          },
-          {
-            "label": "Proof",
-            "value": "Shiba standard"
-          },
-          {
-            "label": "Insight",
-            "value": "1RM"
-          }
-        ],
-        "rhythm": [
-          {
-            "kicker": "Lift",
-            "heading": "Log sets fast",
-            "copy": "Get into today’s work without breaking gym rhythm."
-          },
-          {
-            "kicker": "Track",
-            "heading": "See your strength",
-            "copy": "Review PRs, e1RM, volume, and muscle heatmaps."
-          },
-          {
-            "kicker": "Share",
-            "heading": "Share the work",
-            "copy": "Turn the finished session into proof worth saving and sharing."
-          }
-        ],
-        "sections": [
-          {
-            "id": "lift",
-            "kicker": "Lift",
-            "heading": "Log sets\nin seconds",
-            "copy": "Start and log without extra steps.",
-            "items": [
-              "Start today’s workout quickly",
-              "Save weight, reps, and notes fast",
-              "Return to active sets between rests"
-            ]
-          },
-          {
-            "id": "track",
-            "kicker": "Track",
-            "heading": "See where your\nstrength stands",
-            "copy": "Review PRs, estimated 1RM, training volume, and muscle heatmaps. Compare with Shiba strength standards—not a social leaderboard.",
-            "items": [
-              "Review PR and e1RM changes",
-              "Compare a lift with Shiba strength standards",
-              "See trained muscles through orange intensity"
-            ]
-          }
-        ],
-        "share": {
-          "kicker": "Share",
-          "heading": "Your workout becomes\nproof worth sharing.",
-          "copy": "Every completed workout becomes a polished result card you can save, revisit, and share.",
-          "screens": [
-            {
-              "id": "top",
-              "heading": "Top",
-              "alt": "Top percentile share card screen",
-              "image": "app/website/share-summary.jpg"
-            },
-            {
-              "id": "heatmap",
-              "heading": "Heatmap",
-              "alt": "Muscle heatmap screen showing trained areas",
-              "image": "app/website/heatmap.jpg"
-            },
-            {
-              "id": "summary",
-              "heading": "Overview",
-              "alt": "Completed workout overview share card screen",
-              "image": "app/website/overview.jpg"
-            }
-          ]
-        },
-        "library": {
-          "kicker": "Find lifts",
-          "heading": "Find the next lift\nfrom the gap.",
-          "copy": "Search by muscle or equipment when your training history shows what needs attention."
-        },
-        "privacy": {
-          "kicker": "Privacy",
-          "heading": "Private by default,\nfocused by design.",
-          "copy": "No required account. No social feed. No distractions—just a focused workout history you control."
-        },
-        "premium": {
-          "kicker": "Premium",
-          "heading": "The longer you train,\nthe more you can see.",
-          "copy": "Full history, longer trends, expanded menus.",
-          "items": [
-            "Full history",
-            "Longer trends",
-            "Expanded menus",
-            "Muscle balance"
-          ]
-        },
-        "analyticsProof": {
-          "aria": "Shiba analytics proof preview",
-          "kicker": "e1RM trend",
-          "value": "+27.6 lb",
-          "copy": "Set the next weight."
-        }
+        "heatmap": "app/website/heatmap.jpg",
+        "overview": "app/website/overview.jpg",
+        "shareCard": "app/website/share-summary.jpg"
       }
     },
     "ko": {
       "title": "Shiba | 진지한 근력 운동 기록·분석 앱",
       "description": "Shiba는 진지하게 훈련하는 리프터가 근력 운동 계획, 세트 기록, 진행 분석, 운동 선택을 한 흐름에서 판단하도록 돕는 기록·분석 앱입니다.",
+      "heading": "아이폰 근력 운동 기록 앱",
+      "lead": "세트마다 기록하고, 변화를 그래프로 확인하세요.",
+      "libraryAction": "운동 {count}개 모두 보기",
+      "privacy": "가입 없이 기록을 iPhone에 저장하세요.",
+      "premium": "전체 기록과 장기 추세를 확인하세요.",
+      "screens": {
+        "today": {
+          "label": "루틴",
+          "alt": "오늘의 운동 루틴과 세트 수"
+        },
+        "logging": {
+          "label": "세트 기록",
+          "alt": "중량, 반복 횟수 입력과 휴식 타이머"
+        },
+        "analytics": {
+          "label": "분석",
+          "alt": "총 운동량과 추정 1RM 추이(kg)"
+        },
+        "heatmap": {
+          "label": "히트맵",
+          "alt": "운동한 부위를 보여 주는 근육 히트맵"
+        },
+        "overview": {
+          "label": "요약",
+          "alt": "총 운동량, 시간, 종목 수"
+        },
+        "shareCard": {
+          "label": "공유",
+          "alt": "근력 백분위가 표시된 공유 카드"
+        }
+      },
       "appImages": {
+        "lcp": "app/plates.webp",
         "today": "app/website/ko/today.jpg",
         "logging": "app/website/ko/rest-timer.jpg",
-        "strength": "app/website/ko/analytics.jpg",
-        "heatmap": "app/website/ko/heatmap.jpg",
-        "heatmapDetail": "app/website/ko/heatmap.jpg",
-        "lcp": "app/website/ko/share-summary.jpg",
-        "gymHero": "app/website/ko/share-summary.jpg",
-        "heroBackground": "",
-        "shareCard": "app/website/ko/share-summary.jpg",
-        "overview": "app/website/ko/overview.jpg",
         "analytics": "app/website/ko/analytics.jpg",
-        "mascot": "app/shiba-mascot.png"
-      },
-      "heroHeading": "진지한 훈련을\n기록에서 판단으로.",
-      "heading": "Shiba 살펴보기",
-      "intro": [
-        "세트 입력은 빠르게, 분석은 깊게. PR, 추정 1RM, 볼륨, 근육 히트맵으로 성장과 부족한 부분을 확인하세요.",
-        "단순 저장용 로그가 아니라 다음 중량, 운동, 루틴을 정하는 훈련 데이터로 바꿉니다."
-      ],
-      "overview": {
-        "eyebrow": "Shiba App",
-        "sectionEyebrow": "콘셉트",
-        "title": "빠르게 기록하고,\n깊게 돌아보고, 다음을 정합니다.",
-        "copy": "오늘 루틴, 세트 입력, PR·1RM·볼륨 분석, 근육 히트맵을 한 흐름에 담았습니다.",
-        "items": [
-          {
-            "eyebrow": "Today",
-            "heading": "망설임 없이 오늘 루틴으로",
-            "paragraphs": [
-              "운동 전 결정을 줄이고 첫 세트에 집중합니다."
-            ]
-          },
-          {
-            "eyebrow": "Analytics",
-            "heading": "성장을 숫자로 확인",
-            "paragraphs": [
-              "PR, 추정 1RM, 볼륨, 근력 퍼센타일로 변화를 봅니다."
-            ]
-          },
-          {
-            "eyebrow": "Library",
-            "heading": "다음 운동 선택",
-            "paragraphs": [
-              "훈련 부위와 빈틈을 보고 다음 운동을 찾습니다."
-            ]
-          }
-        ]
-      },
-      "story": {
-        "heroPromise": "Lift, Track, Share",
-        "heroProof": "",
-        "shareAction": "공유 카드 보기",
-        "heroCardLabel": "Share-ready result",
-        "heroCardValue": "Top 1%",
-        "metrics": [
-          {
-            "label": "입력",
-            "value": "몇 초"
-          },
-          {
-            "label": "증거",
-            "value": "Top 1%"
-          },
-          {
-            "label": "분석",
-            "value": "1RM"
-          }
-        ],
-        "rhythm": [
-          {
-            "kicker": "Lift",
-            "heading": "Log sets fast",
-            "copy": "운동 흐름을 끊지 않고 오늘 세트로."
-          },
-          {
-            "kicker": "Track",
-            "heading": "See your strength",
-            "copy": "PR, 추정 1RM, 볼륨, 히트맵 확인."
-          },
-          {
-            "kicker": "Share",
-            "heading": "Share the work",
-            "copy": "끝난 운동을 저장하고 싶은 카드로."
-          }
-        ],
-        "sections": [
-          {
-            "id": "lift",
-            "kicker": "Lift",
-            "heading": "세트를\n몇 초 만에 기록",
-            "copy": "오늘 루틴부터 기록까지 빠르게 이어집니다.",
-            "items": [
-              "오늘 운동을 빠르게 시작",
-              "중량, 반복, 메모를 즉시 저장",
-              "휴식 중에도 진행 중 세트로 복귀"
-            ]
-          },
-          {
-            "id": "track",
-            "kicker": "Track",
-            "heading": "근력의 현재 위치를\n확인",
-            "copy": "PR, 1RM, 퍼센타일, 히트맵을 확인합니다.",
-            "items": [
-              "PR과 추정 1RM 변화 확인",
-              "Top Percentile로 현재 위치 파악",
-              "운동한 근육을 오렌지 강도로 표시"
-            ]
-          }
-        ],
-        "share": {
-          "kicker": "Share",
-          "heading": "공유하고 싶은\n운동 카드.",
-          "copy": "Top, 히트맵, 요약을 세련된 공유 카드로 남길 수 있습니다.",
-          "screens": [
-            {
-              "id": "top",
-              "heading": "Top",
-              "alt": "Top 공유 카드 화면"
-            },
-            {
-              "id": "heatmap",
-              "heading": "히트맵",
-              "alt": "히트맵 공유 카드 화면"
-            },
-            {
-              "id": "summary",
-              "heading": "개요",
-              "alt": "완료한 운동 개요 공유 카드 화면"
-            }
-          ]
-        },
-        "library": {
-          "kicker": "Find lifts",
-          "heading": "빈틈에서\n다음 운동 찾기",
-          "copy": "부위나 장비로 다음 운동을 찾습니다."
-        },
-        "privacy": {
-          "kicker": "Privacy",
-          "heading": "집중을 지키는\n개인 중심 설계",
-          "copy": "계정 없이 바로 기록합니다."
-        },
-        "premium": {
-          "kicker": "Premium",
-          "heading": "오래 훈련할수록\n더 많이 보입니다.",
-          "copy": "전체 기록, 장기 추세, 확장 메뉴.",
-          "items": [
-            "Full history",
-            "Longer trends",
-            "Expanded menus",
-            "Muscle balance"
-          ]
-        },
-        "analyticsProof": {
-          "aria": "Shiba analytics proof preview",
-          "kicker": "e1RM trend",
-          "value": "+12.5 kg",
-          "copy": "다음 중량으로."
-        }
+        "heatmap": "app/website/ko/heatmap.jpg",
+        "overview": "app/website/ko/overview.jpg",
+        "shareCard": "app/website/ko/share-summary.jpg"
       }
     },
     "zh-hant": {
       "title": "Shiba | 認真重訓的紀錄與分析 App",
       "description": "Shiba 是給認真重訓者使用的紀錄與分析 App，幫你規劃訓練、記錄組數、查看進度，並從肌肉熱力圖選擇下一個動作。",
+      "heading": "iPhone 重訓紀錄 App",
+      "lead": "記錄每一組，從圖表看見進步。",
+      "libraryAction": "查看全部 {count} 個動作",
+      "privacy": "免註冊，訓練紀錄保存在 iPhone。",
+      "premium": "查看完整紀錄與長期趨勢。",
+      "screens": {
+        "today": {
+          "label": "課表",
+          "alt": "今天的訓練課表與組數"
+        },
+        "logging": {
+          "label": "紀錄",
+          "alt": "輸入重量和次數，並計時組間休息"
+        },
+        "analytics": {
+          "label": "分析",
+          "alt": "總訓練量與預估 1RM 趨勢（kg）"
+        },
+        "heatmap": {
+          "label": "熱力圖",
+          "alt": "顯示訓練部位的肌肉熱力圖"
+        },
+        "overview": {
+          "label": "摘要",
+          "alt": "總訓練量、時間與動作數"
+        },
+        "shareCard": {
+          "label": "分享",
+          "alt": "可分享的肌力百分位卡片"
+        }
+      },
       "appImages": {
+        "lcp": "app/plates.webp",
         "today": "app/website/zh-hant/today.jpg",
         "logging": "app/website/zh-hant/rest-timer.jpg",
-        "strength": "app/website/zh-hant/analytics.jpg",
-        "heatmap": "app/website/zh-hant/heatmap.jpg",
-        "heatmapDetail": "app/website/zh-hant/heatmap.jpg",
-        "lcp": "app/website/zh-hant/share-summary.jpg",
-        "gymHero": "app/website/zh-hant/share-summary.jpg",
-        "heroBackground": "",
-        "shareCard": "app/website/zh-hant/share-summary.jpg",
-        "overview": "app/website/zh-hant/overview.jpg",
         "analytics": "app/website/zh-hant/analytics.jpg",
-        "mascot": "app/shiba-mascot.png"
-      },
-      "heroHeading": "認真的重訓，\n從紀錄走向判斷。",
-      "heading": "認識 Shiba",
-      "intro": [
-        "組數輸入要快，分析要深入。用 PR、估算 1RM、訓練量與肌肉熱力圖，看清成長與缺口。",
-        "不只是保存紀錄，而是把每次訓練變成下一個重量、動作與課表的依據。"
-      ],
-      "overview": {
-        "eyebrow": "Shiba App",
-        "sectionEyebrow": "概念",
-        "title": "快速記錄，\n深入回顧，再決定下一步。",
-        "copy": "今日課表、組數輸入、PR、1RM、訓練量分析與肌肉熱力圖，接在同一個流程。",
-        "items": [
-          {
-            "eyebrow": "Today",
-            "heading": "少一點猶豫，開始今日課表",
-            "paragraphs": [
-              "減少訓練前的判斷，把注意力放到第一組。"
-            ]
-          },
-          {
-            "eyebrow": "Analytics",
-            "heading": "用數字看見成長",
-            "paragraphs": [
-              "用 PR、估算 1RM、訓練量與肌力百分位確認變化。"
-            ]
-          },
-          {
-            "eyebrow": "Library",
-            "heading": "選擇下一個動作",
-            "paragraphs": [
-              "依訓練部位與缺口，找到下一個要練的動作。"
-            ]
-          }
-        ]
-      },
-      "story": {
-        "heroPromise": "Lift, Track, Share",
-        "heroProof": "",
-        "shareAction": "查看分享卡",
-        "heroCardLabel": "Share-ready result",
-        "heroCardValue": "Top 1%",
-        "metrics": [
-          {
-            "label": "輸入",
-            "value": "幾秒"
-          },
-          {
-            "label": "證據",
-            "value": "Top 1%"
-          },
-          {
-            "label": "分析",
-            "value": "1RM"
-          }
-        ],
-        "rhythm": [
-          {
-            "kicker": "Lift",
-            "heading": "Log sets fast",
-            "copy": "不打斷健身房節奏，直接進入今天的組數。"
-          },
-          {
-            "kicker": "Track",
-            "heading": "See your strength",
-            "copy": "查看 PR、估算 1RM、訓練量與熱力圖。"
-          },
-          {
-            "kicker": "Share",
-            "heading": "Share the work",
-            "copy": "把完成的訓練變成值得保存的卡片。"
-          }
-        ],
-        "sections": [
-          {
-            "id": "lift",
-            "kicker": "Lift",
-            "heading": "幾秒內\n記錄組數",
-            "copy": "從今日課表到紀錄，快速完成。",
-            "items": [
-              "快速開始今日訓練",
-              "立即保存重量、次數與筆記",
-              "休息間也能回到進行中的組數"
-            ]
-          },
-          {
-            "id": "track",
-            "kicker": "Track",
-            "heading": "看見肌力的\n目前位置",
-            "copy": "查看 PR、1RM、百分位與熱力圖。",
-            "items": [
-              "查看 PR 與估算 1RM 變化",
-              "用 Top Percentile 掌握位置",
-              "以橘色強度呈現訓練肌群"
-            ]
-          }
-        ],
-        "share": {
-          "kicker": "Share",
-          "heading": "想分享的\n訓練卡片。",
-          "copy": "將 Top、熱力圖與摘要，保存成精緻的分享卡片。",
-          "screens": [
-            {
-              "id": "top",
-              "heading": "Top",
-              "alt": "Top 分享卡片畫面"
-            },
-            {
-              "id": "heatmap",
-              "heading": "熱力圖",
-              "alt": "熱力圖分享卡片畫面"
-            },
-            {
-              "id": "summary",
-              "heading": "概覽",
-              "alt": "完成訓練的概覽分享卡片畫面"
-            }
-          ]
-        },
-        "library": {
-          "kicker": "Find lifts",
-          "heading": "從缺口找到\n下一個動作",
-          "copy": "依肌群或器材找下一個動作。"
-        },
-        "privacy": {
-          "kicker": "Privacy",
-          "heading": "預設私密，\n專注訓練。",
-          "copy": "不用帳號也能開始記錄。"
-        },
-        "premium": {
-          "kicker": "Premium",
-          "heading": "訓練越久，\n看見越多。",
-          "copy": "完整歷史、長期趨勢、進階課表。",
-          "items": [
-            "Full history",
-            "Longer trends",
-            "Expanded menus",
-            "Muscle balance"
-          ]
-        },
-        "analyticsProof": {
-          "aria": "Shiba analytics proof preview",
-          "kicker": "e1RM trend",
-          "value": "+12.5 kg",
-          "copy": "下一個重量。"
-        }
+        "heatmap": "app/website/zh-hant/heatmap.jpg",
+        "overview": "app/website/zh-hant/overview.jpg",
+        "shareCard": "app/website/zh-hant/share-summary.jpg"
       }
     },
     "zh-hans": {
       "title": "Shiba | 认真力量训练的记录与分析 App",
       "description": "Shiba 是给认真力量训练者使用的记录与分析 App，帮你规划训练、记录组数、查看进度，并从肌肉热力图选择下一个动作。",
+      "heading": "iPhone 力量训练记录 App",
+      "lead": "记录每一组，用图表看见进步。",
+      "libraryAction": "查看全部 {count} 个动作",
+      "privacy": "免注册，训练记录保存在 iPhone 上。",
+      "premium": "查看全部记录和长期趋势。",
+      "screens": {
+        "today": {
+          "label": "计划",
+          "alt": "今天的训练计划和组数"
+        },
+        "logging": {
+          "label": "记录",
+          "alt": "记录重量和次数，并为组间休息计时"
+        },
+        "analytics": {
+          "label": "分析",
+          "alt": "总训练量与预估 1RM 趋势（kg）"
+        },
+        "heatmap": {
+          "label": "热力图",
+          "alt": "显示训练部位的肌肉热力图"
+        },
+        "overview": {
+          "label": "总结",
+          "alt": "总训练量、时长和动作数"
+        },
+        "shareCard": {
+          "label": "分享",
+          "alt": "可分享的力量百分位卡片"
+        }
+      },
       "appImages": {
+        "lcp": "app/plates.webp",
         "today": "app/website/zh-hans/today.jpg",
         "logging": "app/website/zh-hans/rest-timer.jpg",
-        "strength": "app/website/zh-hans/analytics.jpg",
-        "heatmap": "app/website/zh-hans/heatmap.jpg",
-        "heatmapDetail": "app/website/zh-hans/heatmap.jpg",
-        "lcp": "app/website/zh-hans/share-summary.jpg",
-        "gymHero": "app/website/zh-hans/share-summary.jpg",
-        "heroBackground": "",
-        "shareCard": "app/website/zh-hans/share-summary.jpg",
-        "overview": "app/website/zh-hans/overview.jpg",
         "analytics": "app/website/zh-hans/analytics.jpg",
-        "mascot": "app/shiba-mascot.png"
-      },
-      "heroHeading": "认真的力量训练，\n从记录走向判断。",
-      "heading": "了解 Shiba",
-      "intro": [
-        "组数输入要快，分析要深入。用 PR、预估 1RM、训练量和肌肉热力图，看清成长与短板。",
-        "不只是保存记录，而是把每次训练变成下一重量、动作和计划的依据。"
-      ],
-      "overview": {
-        "eyebrow": "Shiba App",
-        "sectionEyebrow": "概念",
-        "title": "快速记录，\n深入回顾，再决定下一步。",
-        "copy": "今日计划、组数输入、PR、1RM、训练量分析和肌肉热力图，接在同一个流程。",
-        "items": [
-          {
-            "eyebrow": "Today",
-            "heading": "少一点犹豫，开始今日计划",
-            "paragraphs": [
-              "减少训练前的判断，把注意力放到第一组。"
-            ]
-          },
-          {
-            "eyebrow": "Analytics",
-            "heading": "用数字看见成长",
-            "paragraphs": [
-              "用 PR、预估 1RM、训练量和力量百分位确认变化。"
-            ]
-          },
-          {
-            "eyebrow": "Library",
-            "heading": "选择下一个动作",
-            "paragraphs": [
-              "按训练部位和短板，找到下一项要练的动作。"
-            ]
-          }
-        ]
-      },
-      "story": {
-        "heroPromise": "Lift, Track, Share",
-        "heroProof": "",
-        "shareAction": "查看分享卡",
-        "heroCardLabel": "Share-ready result",
-        "heroCardValue": "Top 1%",
-        "metrics": [
-          {
-            "label": "输入",
-            "value": "几秒"
-          },
-          {
-            "label": "证据",
-            "value": "Top 1%"
-          },
-          {
-            "label": "分析",
-            "value": "1RM"
-          }
-        ],
-        "rhythm": [
-          {
-            "kicker": "Lift",
-            "heading": "Log sets fast",
-            "copy": "不打断健身房节奏，直接进入今天的组数。"
-          },
-          {
-            "kicker": "Track",
-            "heading": "See your strength",
-            "copy": "查看 PR、预估 1RM、训练量和热力图。"
-          },
-          {
-            "kicker": "Share",
-            "heading": "Share the work",
-            "copy": "把完成的训练变成值得保存的卡片。"
-          }
-        ],
-        "sections": [
-          {
-            "id": "lift",
-            "kicker": "Lift",
-            "heading": "几秒内\n记录组数",
-            "copy": "从今日计划到记录，快速完成。",
-            "items": [
-              "快速开始今日训练",
-              "立即保存重量、次数和笔记",
-              "休息间也能回到进行中的组数"
-            ]
-          },
-          {
-            "id": "track",
-            "kicker": "Track",
-            "heading": "看见力量的\n当前位置",
-            "copy": "查看 PR、1RM、百分位和热力图。",
-            "items": [
-              "查看 PR 与预估 1RM 变化",
-              "用 Top Percentile 掌握位置",
-              "以橙色强度呈现训练肌群"
-            ]
-          }
-        ],
-        "share": {
-          "kicker": "Share",
-          "heading": "想分享的\n训练卡片。",
-          "copy": "将 Top、热力图和摘要，保存成精致的分享卡片。",
-          "screens": [
-            {
-              "id": "top",
-              "heading": "Top",
-              "alt": "Top 分享卡片画面"
-            },
-            {
-              "id": "heatmap",
-              "heading": "热力图",
-              "alt": "热力图分享卡片画面"
-            },
-            {
-              "id": "summary",
-              "heading": "概览",
-              "alt": "完成训练的概览分享卡片画面"
-            }
-          ]
-        },
-        "library": {
-          "kicker": "Find lifts",
-          "heading": "从短板找到\n下一项动作",
-          "copy": "按肌群或器械找下一项动作。"
-        },
-        "privacy": {
-          "kicker": "Privacy",
-          "heading": "默认私密，\n专注训练。",
-          "copy": "无需账号即可开始记录。"
-        },
-        "premium": {
-          "kicker": "Premium",
-          "heading": "训练越久，\n看见越多。",
-          "copy": "完整历史、长期趋势、进阶计划。",
-          "items": [
-            "Full history",
-            "Longer trends",
-            "Expanded menus",
-            "Muscle balance"
-          ]
-        },
-        "analyticsProof": {
-          "aria": "Shiba analytics proof preview",
-          "kicker": "e1RM trend",
-          "value": "+12.5 kg",
-          "copy": "下一个重量。"
-        }
+        "heatmap": "app/website/zh-hans/heatmap.jpg",
+        "overview": "app/website/zh-hans/overview.jpg",
+        "shareCard": "app/website/zh-hans/share-summary.jpg"
       }
     },
     "es": {
       "title": "Shiba | Registro y análisis para entrenar en serio",
       "description": "Shiba ayuda a planificar entrenamientos de fuerza, registrar series rápido, revisar progreso con PR, 1RM, volumen y mapa muscular, y elegir ejercicios.",
+      "heading": "Diario de fuerza para iPhone",
+      "lead": "Registra cada serie y sigue tu progreso.",
+      "libraryAction": "Ver los {count} ejercicios",
+      "privacy": "Sin cuenta. Tus datos se quedan en tu iPhone.",
+      "premium": "Consulta todo tu historial y las tendencias a largo plazo.",
+      "screens": {
+        "today": {
+          "label": "Rutina",
+          "alt": "Rutina de hoy con ejercicios y series"
+        },
+        "logging": {
+          "label": "Registro",
+          "alt": "Peso, repeticiones y temporizador de descanso"
+        },
+        "analytics": {
+          "label": "Análisis",
+          "alt": "Evolución del volumen y del 1RM estimado en kg"
+        },
+        "heatmap": {
+          "label": "Músculos",
+          "alt": "Mapa de calor de los músculos trabajados"
+        },
+        "overview": {
+          "label": "Resumen",
+          "alt": "Volumen, duración y número de ejercicios"
+        },
+        "shareCard": {
+          "label": "Compartir",
+          "alt": "Tarjeta para compartir tu percentil de fuerza"
+        }
+      },
       "appImages": {
+        "lcp": "app/plates.webp",
         "today": "app/website/es/today.jpg",
         "logging": "app/website/es/rest-timer.jpg",
-        "strength": "app/website/es/analytics.jpg",
-        "heatmap": "app/website/es/heatmap.jpg",
-        "heatmapDetail": "app/website/es/heatmap.jpg",
-        "lcp": "app/website/es/share-summary.jpg",
-        "gymHero": "app/website/es/share-summary.jpg",
-        "heroBackground": "",
-        "shareCard": "app/website/es/share-summary.jpg",
-        "overview": "app/website/es/overview.jpg",
         "analytics": "app/website/es/analytics.jpg",
-        "mascot": "app/shiba-mascot.png"
-      },
-      "heroHeading": "Entrena en serio.\nConvierte registros en decisiones.",
-      "heading": "Explora Shiba",
-      "intro": [
-        "Entrada rápida de series, análisis más profundo. Revisa PR, 1RM estimado, volumen y mapa muscular para entender avances y huecos.",
-        "Shiba convierte tu registro en datos para elegir el siguiente peso, ejercicio y plan."
-      ],
-      "overview": {
-        "eyebrow": "Shiba App",
-        "sectionEyebrow": "Concepto",
-        "title": "Registra rápido,\nrevisa a fondo y decide lo siguiente.",
-        "copy": "Rutina de hoy, registro de series, PR, 1RM, volumen y mapa muscular en un solo flujo.",
-        "items": [
-          {
-            "eyebrow": "Today",
-            "heading": "Empieza sin fricción",
-            "paragraphs": [
-              "Reduce decisiones antes de entrenar y entra en la primera serie."
-            ]
-          },
-          {
-            "eyebrow": "Analytics",
-            "heading": "Revisa fuerza y progreso",
-            "paragraphs": [
-              "Sigue PR, 1RM estimado, volumen y percentil de fuerza."
-            ]
-          },
-          {
-            "eyebrow": "Library",
-            "heading": "Elige el siguiente ejercicio",
-            "paragraphs": [
-              "Usa zonas trabajadas y huecos para decidir qué entrenar."
-            ]
-          }
-        ]
-      },
-      "story": {
-        "heroPromise": "Lift, Track, Share",
-        "heroProof": "",
-        "shareAction": "Ver tarjetas",
-        "heroCardLabel": "Share-ready result",
-        "heroCardValue": "Top 1%",
-        "metrics": [
-          {
-            "label": "Entrada",
-            "value": "Segundos"
-          },
-          {
-            "label": "Prueba",
-            "value": "Top 1%"
-          },
-          {
-            "label": "Análisis",
-            "value": "1RM"
-          }
-        ],
-        "rhythm": [
-          {
-            "kicker": "Lift",
-            "heading": "Log sets fast",
-            "copy": "Entra en la rutina sin romper el ritmo del gimnasio."
-          },
-          {
-            "kicker": "Track",
-            "heading": "See your strength",
-            "copy": "Revisa PR, 1RM estimado, volumen y mapa muscular."
-          },
-          {
-            "kicker": "Share",
-            "heading": "Share the work",
-            "copy": "Convierte la sesión terminada en una tarjeta guardable."
-          }
-        ],
-        "sections": [
-          {
-            "id": "lift",
-            "kicker": "Lift",
-            "heading": "Registra series\nen segundos",
-            "copy": "Del plan de hoy al registro, sin vueltas.",
-            "items": [
-              "Empieza la rutina rápido",
-              "Guarda peso, reps y notas",
-              "Vuelve a series activas entre descansos"
-            ]
-          },
-          {
-            "id": "track",
-            "kicker": "Track",
-            "heading": "Ve dónde está\ntu fuerza",
-            "copy": "Revisa PR, 1RM, percentiles y mapa muscular.",
-            "items": [
-              "Revisa cambios de PR y 1RM",
-              "Compara con Top Percentile",
-              "Ve músculos trabajados en intensidad naranja"
-            ]
-          }
-        ],
-        "share": {
-          "kicker": "Share",
-          "heading": "Tarjetas de entrenamiento,\nlistas para compartir.",
-          "copy": "Elige Top, mapa muscular o resumen y guarda una tarjeta pulida al terminar.",
-          "screens": [
-            {
-              "id": "top",
-              "heading": "Top",
-              "alt": "Pantalla de tarjeta Top"
-            },
-            {
-              "id": "heatmap",
-              "heading": "Mapa muscular",
-              "alt": "Pantalla de tarjeta de mapa muscular"
-            },
-            {
-              "id": "summary",
-              "heading": "Vista general",
-              "alt": "Pantalla de tarjeta con la vista general del entrenamiento completado"
-            }
-          ]
-        },
-        "library": {
-          "kicker": "Find lifts",
-          "heading": "Encuentra el siguiente ejercicio\ndesde el hueco.",
-          "copy": "Busca por músculo o equipo."
-        },
-        "privacy": {
-          "kicker": "Privacy",
-          "heading": "Privado por defecto,\nenfocado por diseño.",
-          "copy": "Registra sin crear cuenta."
-        },
-        "premium": {
-          "kicker": "Premium",
-          "heading": "Cuanto más entrenas,\nmás puedes ver.",
-          "copy": "Historial completo, tendencias y menús ampliados.",
-          "items": [
-            "Full history",
-            "Longer trends",
-            "Expanded menus",
-            "Muscle balance"
-          ]
-        },
-        "analyticsProof": {
-          "aria": "Shiba analytics proof preview",
-          "kicker": "e1RM trend",
-          "value": "+12.5 kg",
-          "copy": "El siguiente peso."
-        }
+        "heatmap": "app/website/es/heatmap.jpg",
+        "overview": "app/website/es/overview.jpg",
+        "shareCard": "app/website/es/share-summary.jpg"
       }
     },
     "fr": {
       "title": "Shiba | Suivi et analyse pour s'entraîner sérieusement",
       "description": "Shiba aide à planifier tes séances de musculation, noter les séries vite, suivre les progrès avec PR, 1RM et volume, et choisir les exercices.",
+      "heading": "Carnet de musculation pour iPhone",
+      "lead": "Notez vos séries et suivez vos progrès.",
+      "libraryAction": "Voir les {count} exercices",
+      "privacy": "Sans compte. Vos séances restent sur votre iPhone.",
+      "premium": "Consultez votre historique complet et vos tendances à long terme.",
+      "screens": {
+        "today": {
+          "label": "Séance",
+          "alt": "Exercices et séries du jour"
+        },
+        "logging": {
+          "label": "Séries",
+          "alt": "Charge, répétitions et minuteur de repos"
+        },
+        "analytics": {
+          "label": "Analyse",
+          "alt": "Évolution du volume et du 1RM estimé en kg"
+        },
+        "heatmap": {
+          "label": "Muscles",
+          "alt": "Carte des muscles sollicités"
+        },
+        "overview": {
+          "label": "Bilan",
+          "alt": "Volume, durée et nombre d’exercices"
+        },
+        "shareCard": {
+          "label": "Partage",
+          "alt": "Carte à partager avec votre percentile de force"
+        }
+      },
       "appImages": {
+        "lcp": "app/plates.webp",
         "today": "app/website/fr/today.jpg",
         "logging": "app/website/fr/rest-timer.jpg",
-        "strength": "app/website/fr/analytics.jpg",
-        "heatmap": "app/website/fr/heatmap.jpg",
-        "heatmapDetail": "app/website/fr/heatmap.jpg",
-        "lcp": "app/website/fr/share-summary.jpg",
-        "gymHero": "app/website/fr/share-summary.jpg",
-        "heroBackground": "",
-        "shareCard": "app/website/fr/share-summary.jpg",
-        "overview": "app/website/fr/overview.jpg",
         "analytics": "app/website/fr/analytics.jpg",
-        "mascot": "app/shiba-mascot.png"
-      },
-      "heroHeading": "S'entraîner sérieusement,\ndu suivi à la décision.",
-      "heading": "Découvrir Shiba",
-      "intro": [
-        "Saisie rapide des séries, analyse plus profonde. PR, 1RM estimé, volume et carte musculaire montrent les progrès et les manques.",
-        "Shiba transforme le journal d'entraînement en données pour choisir la prochaine charge, l'exercice et la séance."
-      ],
-      "overview": {
-        "eyebrow": "Shiba App",
-        "sectionEyebrow": "Concept",
-        "title": "Noter vite,\nrelire en profondeur, décider la suite.",
-        "copy": "Séance du jour, saisie des séries, PR, 1RM, volume et carte musculaire dans un seul flux.",
-        "items": [
-          {
-            "eyebrow": "Today",
-            "heading": "Démarrer sans friction",
-            "paragraphs": [
-              "Moins de décisions avant l'entraînement, plus de focus sur la première série."
-            ]
-          },
-          {
-            "eyebrow": "Analytics",
-            "heading": "Relire force et progression",
-            "paragraphs": [
-              "Suivre PR, 1RM estimé, volume et percentile de force."
-            ]
-          },
-          {
-            "eyebrow": "Library",
-            "heading": "Choisir le prochain exercice",
-            "paragraphs": [
-              "Utiliser les zones travaillées et les manques pour guider la suite."
-            ]
-          }
-        ]
-      },
-      "story": {
-        "heroPromise": "Lift, Track, Share",
-        "heroProof": "",
-        "shareAction": "Voir les cartes",
-        "heroCardLabel": "Share-ready result",
-        "heroCardValue": "Top 1%",
-        "metrics": [
-          {
-            "label": "Saisie",
-            "value": "Secondes"
-          },
-          {
-            "label": "Preuve",
-            "value": "Top 1%"
-          },
-          {
-            "label": "Analyse",
-            "value": "1RM"
-          }
-        ],
-        "rhythm": [
-          {
-            "kicker": "Lift",
-            "heading": "Log sets fast",
-            "copy": "Entrer dans la séance sans casser le rythme."
-          },
-          {
-            "kicker": "Track",
-            "heading": "See your strength",
-            "copy": "Relire PR, 1RM estimé, volume et carte musculaire."
-          },
-          {
-            "kicker": "Share",
-            "heading": "Share the work",
-            "copy": "Transformer la séance finie en carte à garder."
-          }
-        ],
-        "sections": [
-          {
-            "id": "lift",
-            "kicker": "Lift",
-            "heading": "Noter les séries\nen quelques secondes",
-            "copy": "De la séance du jour au suivi, sans détour.",
-            "items": [
-              "Lancer vite la séance du jour",
-              "Enregistrer charge, reps et notes",
-              "Revenir aux séries en cours entre deux repos"
-            ]
-          },
-          {
-            "id": "track",
-            "kicker": "Track",
-            "heading": "Voir où se situe\nta force",
-            "copy": "Voir PR, 1RM, percentiles et carte musculaire.",
-            "items": [
-              "Relire les changements de PR et 1RM",
-              "Se situer avec Top Percentile",
-              "Voir les muscles travaillés en intensité orange"
-            ]
-          }
-        ],
-        "share": {
-          "kicker": "Share",
-          "heading": "Des cartes d'entraînement,\nprêtes à partager.",
-          "copy": "Choisis Top, carte musculaire ou résumé et garde une carte soignée après la séance.",
-          "screens": [
-            {
-              "id": "top",
-              "heading": "Top",
-              "alt": "Écran de carte Top"
-            },
-            {
-              "id": "heatmap",
-              "heading": "Carte musculaire",
-              "alt": "Écran de carte musculaire"
-            },
-            {
-              "id": "summary",
-              "heading": "Vue d’ensemble",
-              "alt": "Carte de vue d’ensemble de la séance terminée"
-            }
-          ]
-        },
-        "library": {
-          "kicker": "Find lifts",
-          "heading": "Trouver le prochain exercice\ndepuis le manque.",
-          "copy": "Chercher par muscle ou équipement."
-        },
-        "privacy": {
-          "kicker": "Privacy",
-          "heading": "Privé par défaut,\ncentré sur l'entraînement.",
-          "copy": "Noter sans créer de compte."
-        },
-        "premium": {
-          "kicker": "Premium",
-          "heading": "Plus tu t'entraînes,\nplus tu peux voir.",
-          "copy": "Historique complet, tendances et menus étendus.",
-          "items": [
-            "Full history",
-            "Longer trends",
-            "Expanded menus",
-            "Muscle balance"
-          ]
-        },
-        "analyticsProof": {
-          "aria": "Shiba analytics proof preview",
-          "kicker": "e1RM trend",
-          "value": "+12.5 kg",
-          "copy": "La prochaine charge."
-        }
+        "heatmap": "app/website/fr/heatmap.jpg",
+        "overview": "app/website/fr/overview.jpg",
+        "shareCard": "app/website/fr/share-summary.jpg"
       }
     },
     "de": {
       "title": "Shiba | Ernsthaftes Krafttraining loggen und analysieren",
       "description": "Shiba hilft, Krafttrainings zu planen, Sätze zu loggen, Fortschritt zu prüfen und Übungen aus Lücken zu wählen, mit PRs, 1RM, Volumen und Heatmaps.",
+      "heading": "Trainingstagebuch fürs iPhone",
+      "lead": "Jeder Satz zählt. Sieh, wie du stärker wirst.",
+      "libraryAction": "Alle {count} Übungen ansehen",
+      "privacy": "Ohne Konto. Dein Training bleibt auf dem iPhone.",
+      "premium": "Sieh dir den gesamten Verlauf und langfristige Trends an.",
+      "screens": {
+        "today": {
+          "label": "Plan",
+          "alt": "Heutiges Training mit Übungen und Sätzen"
+        },
+        "logging": {
+          "label": "Sätze",
+          "alt": "Gewicht, Wiederholungen und Pausentimer"
+        },
+        "analytics": {
+          "label": "Analyse",
+          "alt": "Trainingsvolumen und geschätztes 1RM in kg"
+        },
+        "heatmap": {
+          "label": "Heatmap",
+          "alt": "Heatmap der beanspruchten Muskeln"
+        },
+        "overview": {
+          "label": "Überblick",
+          "alt": "Volumen, Dauer und Anzahl der Übungen"
+        },
+        "shareCard": {
+          "label": "Teilen",
+          "alt": "Karte mit deinem Kraftperzentil zum Teilen"
+        }
+      },
       "appImages": {
+        "lcp": "app/plates.webp",
         "today": "app/website/de/today.jpg",
         "logging": "app/website/de/rest-timer.jpg",
-        "strength": "app/website/de/analytics.jpg",
-        "heatmap": "app/website/de/heatmap.jpg",
-        "heatmapDetail": "app/website/de/heatmap.jpg",
-        "lcp": "app/website/de/share-summary.jpg",
-        "gymHero": "app/website/de/share-summary.jpg",
-        "heroBackground": "",
-        "shareCard": "app/website/de/share-summary.jpg",
-        "overview": "app/website/de/overview.jpg",
         "analytics": "app/website/de/analytics.jpg",
-        "mascot": "app/shiba-mascot.png"
-      },
-      "heroHeading": "Ernsthaft trainieren.\nAus Logs werden Entscheidungen.",
-      "heading": "Shiba entdecken",
-      "intro": [
-        "Schnelle Satzeingabe, tiefere Trainingsanalyse. PRs, geschätztes 1RM, Volumen und Muskel-Heatmaps zeigen Fortschritt und Lücken.",
-        "Shiba macht aus dem Workout-Log Daten für das nächste Gewicht, die nächste Übung und den nächsten Plan."
-      ],
-      "overview": {
-        "eyebrow": "Shiba App",
-        "sectionEyebrow": "Konzept",
-        "title": "Schnell loggen,\ntief auswerten, den nächsten Schritt wählen.",
-        "copy": "Heutiges Workout, Satzeingabe, PR-, 1RM- und Volumenanalyse plus Muskel-Heatmaps in einem Ablauf.",
-        "items": [
-          {
-            "eyebrow": "Today",
-            "heading": "Ohne Reibung starten",
-            "paragraphs": [
-              "Weniger Entscheidungen vor dem Training, mehr Fokus auf den ersten Satz."
-            ]
-          },
-          {
-            "eyebrow": "Analytics",
-            "heading": "Kraft und Fortschritt prüfen",
-            "paragraphs": [
-              "PRs, geschätztes 1RM, Volumen und Kraft-Perzentil verfolgen."
-            ]
-          },
-          {
-            "eyebrow": "Library",
-            "heading": "Die nächste Übung wählen",
-            "paragraphs": [
-              "Trainierte Bereiche und Lücken zeigen, was als Nächstes dran ist."
-            ]
-          }
-        ]
-      },
-      "story": {
-        "heroPromise": "Lift, Track, Share",
-        "heroProof": "",
-        "shareAction": "Karten ansehen",
-        "heroCardLabel": "Share-ready result",
-        "heroCardValue": "Top 1%",
-        "metrics": [
-          {
-            "label": "Eingabe",
-            "value": "Sekunden"
-          },
-          {
-            "label": "Beweis",
-            "value": "Top 1%"
-          },
-          {
-            "label": "Analyse",
-            "value": "1RM"
-          }
-        ],
-        "rhythm": [
-          {
-            "kicker": "Lift",
-            "heading": "Log sets fast",
-            "copy": "Ins heutige Training gehen, ohne den Rhythmus zu brechen."
-          },
-          {
-            "kicker": "Track",
-            "heading": "See your strength",
-            "copy": "PRs, geschätztes 1RM, Volumen und Heatmap prüfen."
-          },
-          {
-            "kicker": "Share",
-            "heading": "Share the work",
-            "copy": "Die fertige Einheit als speicherwürdige Karte."
-          }
-        ],
-        "sections": [
-          {
-            "id": "lift",
-            "kicker": "Lift",
-            "heading": "Sätze in Sekunden\nloggen",
-            "copy": "Vom heutigen Plan zum Log, ohne Umwege.",
-            "items": [
-              "Workout schnell starten",
-              "Gewicht, Wdh. und Notizen sichern",
-              "Zwischen Pausen zurück zu aktiven Sätzen"
-            ]
-          },
-          {
-            "id": "track",
-            "kicker": "Track",
-            "heading": "Sehen, wo deine\nKraft steht",
-            "copy": "PRs, 1RM, Percentiles und Heatmap prüfen.",
-            "items": [
-              "PR- und 1RM-Änderungen prüfen",
-              "Mit Top Percentile einordnen",
-              "Trainierte Muskeln in Orange sehen"
-            ]
-          }
-        ],
-        "share": {
-          "kicker": "Share",
-          "heading": "Workout-Karten,\nbereit zum Teilen.",
-          "copy": "Wähle Top, Muskel-Heatmap oder Zusammenfassung und speichere eine hochwertige Karte nach dem Training.",
-          "screens": [
-            {
-              "id": "top",
-              "heading": "Top",
-              "alt": "Top-Share-Karten-Screen"
-            },
-            {
-              "id": "heatmap",
-              "heading": "Muskel-Heatmap",
-              "alt": "Muskel-Heatmap-Share-Karten-Screen"
-            },
-            {
-              "id": "summary",
-              "heading": "Übersicht",
-              "alt": "Übersichtskarte für das abgeschlossene Workout"
-            }
-          ]
-        },
-        "library": {
-          "kicker": "Find lifts",
-          "heading": "Die nächste Übung\naus der Lücke finden.",
-          "copy": "Nach Muskel oder Equipment suchen."
-        },
-        "privacy": {
-          "kicker": "Privacy",
-          "heading": "Privat voreingestellt,\nfokussiert gebaut.",
-          "copy": "Ohne Konto loggen."
-        },
-        "premium": {
-          "kicker": "Premium",
-          "heading": "Je länger du trainierst,\ndesto mehr siehst du.",
-          "copy": "Volle Historie, Trends und erweiterte Menüs.",
-          "items": [
-            "Full history",
-            "Longer trends",
-            "Expanded menus",
-            "Muscle balance"
-          ]
-        },
-        "analyticsProof": {
-          "aria": "Shiba analytics proof preview",
-          "kicker": "e1RM trend",
-          "value": "+12.5 kg",
-          "copy": "Das nächste Gewicht."
-        }
+        "heatmap": "app/website/de/heatmap.jpg",
+        "overview": "app/website/de/overview.jpg",
+        "shareCard": "app/website/de/share-summary.jpg"
       }
     },
     "id": {
       "title": "Shiba | Catatan dan analitik untuk latihan serius",
       "description": "Shiba membantu merencanakan latihan beban, mencatat set cepat, melihat progres lewat PR, 1RM, volume, dan heatmap otot, lalu memilih latihan berikutnya.",
+      "heading": "Catatan latihan beban untuk iPhone",
+      "lead": "Catat tiap set. Lihat progresmu.",
+      "libraryAction": "Lihat semua {count} latihan",
+      "privacy": "Tanpa akun. Catatan latihan tetap di iPhone.",
+      "premium": "Lihat seluruh riwayat dan tren jangka panjang.",
+      "screens": {
+        "today": {
+          "label": "Program",
+          "alt": "Latihan dan set hari ini"
+        },
+        "logging": {
+          "label": "Catat set",
+          "alt": "Beban, repetisi, dan pengatur waktu istirahat"
+        },
+        "analytics": {
+          "label": "Analisis",
+          "alt": "Tren volume latihan dan estimasi 1RM dalam kg"
+        },
+        "heatmap": {
+          "label": "Peta otot",
+          "alt": "Peta intensitas otot yang dilatih"
+        },
+        "overview": {
+          "label": "Ringkasan",
+          "alt": "Volume, durasi, dan jumlah latihan"
+        },
+        "shareCard": {
+          "label": "Bagikan",
+          "alt": "Kartu persentil kekuatan untuk dibagikan"
+        }
+      },
       "appImages": {
+        "lcp": "app/plates.webp",
         "today": "app/website/id/today.jpg",
         "logging": "app/website/id/rest-timer.jpg",
-        "strength": "app/website/id/analytics.jpg",
-        "heatmap": "app/website/id/heatmap.jpg",
-        "heatmapDetail": "app/website/id/heatmap.jpg",
-        "lcp": "app/website/id/share-summary.jpg",
-        "gymHero": "app/website/id/share-summary.jpg",
-        "heroBackground": "",
-        "shareCard": "app/website/id/share-summary.jpg",
-        "overview": "app/website/id/overview.jpg",
         "analytics": "app/website/id/analytics.jpg",
-        "mascot": "app/shiba-mascot.png"
-      },
-      "heroHeading": "Latihan serius,\ndari catatan ke keputusan.",
-      "heading": "Jelajahi Shiba",
-      "intro": [
-        "Input set cepat, analitik lebih dalam. PR, estimasi 1RM, volume, dan heatmap otot membantu melihat progres serta celah.",
-        "Shiba mengubah log latihan menjadi data untuk memilih beban, gerakan, dan menu berikutnya."
-      ],
-      "overview": {
-        "eyebrow": "Shiba App",
-        "sectionEyebrow": "Konsep",
-        "title": "Catat cepat,\ntinjau dalam, pilih langkah berikutnya.",
-        "copy": "Menu hari ini, input set, analitik PR, 1RM, volume, dan heatmap otot dalam satu alur.",
-        "items": [
-          {
-            "eyebrow": "Today",
-            "heading": "Mulai tanpa ragu",
-            "paragraphs": [
-              "Kurangi keputusan sebelum latihan dan fokus ke set pertama."
-            ]
-          },
-          {
-            "eyebrow": "Analytics",
-            "heading": "Tinjau kekuatan dan progres",
-            "paragraphs": [
-              "Pantau PR, estimasi 1RM, volume, dan persentil kekuatan."
-            ]
-          },
-          {
-            "eyebrow": "Library",
-            "heading": "Pilih latihan berikutnya",
-            "paragraphs": [
-              "Gunakan area terlatih dan celah untuk menentukan latihan selanjutnya."
-            ]
-          }
-        ]
-      },
-      "story": {
-        "heroPromise": "Lift, Track, Share",
-        "heroProof": "",
-        "shareAction": "Lihat kartu",
-        "heroCardLabel": "Share-ready result",
-        "heroCardValue": "Top 1%",
-        "metrics": [
-          {
-            "label": "Input",
-            "value": "Detik"
-          },
-          {
-            "label": "Bukti",
-            "value": "Top 1%"
-          },
-          {
-            "label": "Analitik",
-            "value": "1RM"
-          }
-        ],
-        "rhythm": [
-          {
-            "kicker": "Lift",
-            "heading": "Log sets fast",
-            "copy": "Masuk ke latihan hari ini tanpa memutus ritme gym."
-          },
-          {
-            "kicker": "Track",
-            "heading": "See your strength",
-            "copy": "Tinjau PR, estimasi 1RM, volume, dan heatmap."
-          },
-          {
-            "kicker": "Share",
-            "heading": "Share the work",
-            "copy": "Ubah sesi selesai menjadi kartu yang layak disimpan."
-          }
-        ],
-        "sections": [
-          {
-            "id": "lift",
-            "kicker": "Lift",
-            "heading": "Catat set\ndalam hitungan detik",
-            "copy": "Dari menu hari ini ke catatan, tanpa langkah ekstra.",
-            "items": [
-              "Mulai latihan hari ini cepat",
-              "Simpan beban, repetisi, catatan",
-              "Kembali ke set aktif saat istirahat"
-            ]
-          },
-          {
-            "id": "track",
-            "kicker": "Track",
-            "heading": "Lihat posisi\nkekuatanmu",
-            "copy": "Lihat PR, 1RM, percentile, dan heatmap.",
-            "items": [
-              "Tinjau perubahan PR dan 1RM",
-              "Pahami posisi lewat Top Percentile",
-              "Lihat otot terlatih dengan intensitas oranye"
-            ]
-          }
-        ],
-        "share": {
-          "kicker": "Share",
-          "heading": "Kartu latihan,\nsiap dibagikan.",
-          "copy": "Pilih Top, heatmap otot, atau ringkasan lalu simpan kartu yang rapi setelah latihan.",
-          "screens": [
-            {
-              "id": "top",
-              "heading": "Top",
-              "alt": "Layar kartu Top"
-            },
-            {
-              "id": "heatmap",
-              "heading": "Heatmap otot",
-              "alt": "Layar kartu heatmap otot"
-            },
-            {
-              "id": "summary",
-              "heading": "Ikhtisar",
-              "alt": "Layar kartu ikhtisar latihan yang selesai"
-            }
-          ]
-        },
-        "library": {
-          "kicker": "Find lifts",
-          "heading": "Temukan latihan berikut\ndari celah.",
-          "copy": "Cari berdasarkan otot atau alat."
-        },
-        "privacy": {
-          "kicker": "Privacy",
-          "heading": "Privat sejak awal,\nfokus sejak desain.",
-          "copy": "Catat tanpa membuat akun."
-        },
-        "premium": {
-          "kicker": "Premium",
-          "heading": "Semakin lama berlatih,\nsemakin banyak yang terlihat.",
-          "copy": "Riwayat penuh, tren panjang, menu lanjutan.",
-          "items": [
-            "Full history",
-            "Longer trends",
-            "Expanded menus",
-            "Muscle balance"
-          ]
-        },
-        "analyticsProof": {
-          "aria": "Shiba analytics proof preview",
-          "kicker": "e1RM trend",
-          "value": "+12.5 kg",
-          "copy": "Beban berikutnya."
-        }
+        "heatmap": "app/website/id/heatmap.jpg",
+        "overview": "app/website/id/overview.jpg",
+        "shareCard": "app/website/id/share-summary.jpg"
       }
     },
     "pt-br": {
       "title": "Shiba | Registro e análise para treino de força sério",
       "description": "Shiba ajuda a planejar treinos de força, registrar séries rápido, acompanhar progresso com PR, 1RM e mapas musculares, e escolher exercícios.",
+      "heading": "Diário de treino para iPhone",
+      "lead": "Registre as séries. Veja seu progresso.",
+      "libraryAction": "Ver os {count} exercícios",
+      "privacy": "Sem cadastro. Seus treinos ficam no iPhone.",
+      "premium": "Veja o histórico completo e as tendências de longo prazo.",
+      "screens": {
+        "today": {
+          "label": "Treino",
+          "alt": "Exercícios e séries de hoje"
+        },
+        "logging": {
+          "label": "Registro",
+          "alt": "Carga, repetições e cronômetro de descanso"
+        },
+        "analytics": {
+          "label": "Análise",
+          "alt": "Evolução do volume e da estimativa de 1RM em kg"
+        },
+        "heatmap": {
+          "label": "Músculos",
+          "alt": "Mapa de calor dos músculos trabalhados"
+        },
+        "overview": {
+          "label": "Resumo",
+          "alt": "Volume, duração e número de exercícios"
+        },
+        "shareCard": {
+          "label": "Compartilhar",
+          "alt": "Cartão para compartilhar seu percentil de força"
+        }
+      },
       "appImages": {
+        "lcp": "app/plates.webp",
         "today": "app/website/pt-br/today.jpg",
         "logging": "app/website/pt-br/rest-timer.jpg",
-        "strength": "app/website/pt-br/analytics.jpg",
-        "heatmap": "app/website/pt-br/heatmap.jpg",
-        "heatmapDetail": "app/website/pt-br/heatmap.jpg",
-        "lcp": "app/website/pt-br/share-summary.jpg",
-        "gymHero": "app/website/pt-br/share-summary.jpg",
-        "heroBackground": "",
-        "shareCard": "app/website/pt-br/share-summary.jpg",
-        "overview": "app/website/pt-br/overview.jpg",
         "analytics": "app/website/pt-br/analytics.jpg",
-        "mascot": "app/shiba-mascot.png"
-      },
-      "heroHeading": "Treino sério,\ndo registro à decisão.",
-      "heading": "Conheça o Shiba",
-      "intro": [
-        "Entrada de séries rápida, análises mais profundas. PR, 1RM estimado, volume e mapas musculares ajudam a enxergar progresso e lacunas.",
-        "Shiba transforma o registro de treino em dados para escolher a próxima carga, exercício e rotina."
-      ],
-      "overview": {
-        "eyebrow": "Shiba App",
-        "sectionEyebrow": "Conceito",
-        "title": "Registre rápido,\nrevise melhor e decida o próximo passo.",
-        "copy": "Treino de hoje, entrada de séries, PR, 1RM, volume e mapas musculares em um só fluxo.",
-        "items": [
-          {
-            "eyebrow": "Today",
-            "heading": "Comece sem atrito",
-            "paragraphs": [
-              "Reduza decisões antes do treino e vá direto para a primeira série."
-            ]
-          },
-          {
-            "eyebrow": "Analytics",
-            "heading": "Revise força e progresso",
-            "paragraphs": [
-              "Acompanhe PR, 1RM estimado, volume e percentil de força."
-            ]
-          },
-          {
-            "eyebrow": "Library",
-            "heading": "Escolha o próximo exercício",
-            "paragraphs": [
-              "Use músculos treinados e lacunas para decidir o que fazer em seguida."
-            ]
-          }
-        ]
-      },
-      "story": {
-        "heroPromise": "Lift, Track, Share",
-        "heroProof": "",
-        "shareAction": "Ver cartões",
-        "heroCardLabel": "Share-ready result",
-        "heroCardValue": "Top 1%",
-        "metrics": [
-          {
-            "label": "Entrada",
-            "value": "Segundos"
-          },
-          {
-            "label": "Prova",
-            "value": "Top 1%"
-          },
-          {
-            "label": "Análise",
-            "value": "1RM"
-          }
-        ],
-        "rhythm": [
-          {
-            "kicker": "Lift",
-            "heading": "Log sets fast",
-            "copy": "Entre no treino de hoje sem quebrar o ritmo da academia."
-          },
-          {
-            "kicker": "Track",
-            "heading": "See your strength",
-            "copy": "Revise PR, 1RM estimado, volume e mapa muscular."
-          },
-          {
-            "kicker": "Share",
-            "heading": "Share the work",
-            "copy": "Transforme a sessão concluída em um cartão que dá vontade de salvar."
-          }
-        ],
-        "sections": [
-          {
-            "id": "lift",
-            "kicker": "Lift",
-            "heading": "Registre séries\nem segundos",
-            "copy": "Do treino de hoje ao registro, sem rodeios.",
-            "items": [
-              "Comece o treino de hoje rapidamente",
-              "Salve carga, repetições e notas",
-              "Volte às séries ativas entre descansos"
-            ]
-          },
-          {
-            "id": "track",
-            "kicker": "Track",
-            "heading": "Veja onde sua\nforça está",
-            "copy": "Veja PR, 1RM, percentis e mapa muscular.",
-            "items": [
-              "Revise mudanças de PR e 1RM",
-              "Entenda seu nível com Top Percentile",
-              "Veja músculos treinados com intensidade laranja"
-            ]
-          }
-        ],
-        "share": {
-          "kicker": "Share",
-          "heading": "Cartões de treino,\nprontos para compartilhar.",
-          "copy": "Escolha Top, mapa muscular ou resumo e salve um cartão bonito ao terminar.",
-          "screens": [
-            {
-              "id": "top",
-              "heading": "Top",
-              "alt": "Tela do cartão Top"
-            },
-            {
-              "id": "heatmap",
-              "heading": "Mapa muscular",
-              "alt": "Tela do cartão de mapa muscular"
-            },
-            {
-              "id": "summary",
-              "heading": "Visão geral",
-              "alt": "Tela do cartão de visão geral do treino concluído"
-            }
-          ]
-        },
-        "library": {
-          "kicker": "Find lifts",
-          "heading": "Encontre o próximo exercício\npela lacuna.",
-          "copy": "Busque por músculo ou equipamento."
-        },
-        "privacy": {
-          "kicker": "Privacy",
-          "heading": "Privado por padrão,\nfocado por design.",
-          "copy": "Registre sem criar conta."
-        },
-        "premium": {
-          "kicker": "Premium",
-          "heading": "Quanto mais você treina,\nmais consegue ver.",
-          "copy": "Histórico completo, tendências e menus expandidos.",
-          "items": [
-            "Histórico completo",
-            "Tendências longas",
-            "Menus expandidos",
-            "Equilíbrio muscular"
-          ]
-        },
-        "analyticsProof": {
-          "aria": "Prévia de análise do Shiba",
-          "kicker": "Tendência de 1RM",
-          "value": "+12.5 kg",
-          "copy": "A próxima carga."
-        }
+        "heatmap": "app/website/pt-br/heatmap.jpg",
+        "overview": "app/website/pt-br/overview.jpg",
+        "shareCard": "app/website/pt-br/share-summary.jpg"
       }
     }
   }

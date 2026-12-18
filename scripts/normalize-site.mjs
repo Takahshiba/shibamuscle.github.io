@@ -117,7 +117,7 @@ function listHtmlEntries() {
         }
 
         readdirSync(dir)
-            .filter((file) => file.endsWith(".html") && !(locale.code === "ja" && file === "index.html"))
+            .filter((file) => file.endsWith(".html"))
             .sort((left, right) => left.localeCompare(right))
             .forEach((file) => {
                 entries.push({
@@ -140,16 +140,6 @@ function listHtmlEntries() {
             }
         }
     });
-
-    const englishHomePath = join(ROOT, "index.html");
-    if (existsSync(englishHomePath)) {
-        entries.push({
-            file: "index.html",
-            locale: "en",
-            relativePath: "index.html",
-            path: englishHomePath
-        });
-    }
 
     return entries;
 }
@@ -201,7 +191,7 @@ function normalizeHtml(entry, html) {
 function buildPageContext(entry, html) {
     const { file, locale } = entry;
     const resourceLocale = entry.relativePath === "index.html" ? "ja" : entry.relativePath === "ja/index.html" ? "en" : locale;
-    const isLegacyEnglishHome = entry.relativePath === "en/index.html";
+    const isJapaneseHomeAlias = entry.relativePath === "ja/index.html";
     const canonicalUrl = absoluteUrlForFile(file, locale);
     const alternates = buildAlternateUrls(file);
     const discoveryPage = discoveryFileIndex.get(file);
@@ -242,7 +232,7 @@ function buildPageContext(entry, html) {
             isToolPage: false,
             isHomePage: true,
             isAppPage: true,
-            ...(isLegacyEnglishHome ? { robots: "noindex,follow,noarchive", standalone: true } : {})
+            ...(isJapaneseHomeAlias ? { robots: "noindex,follow,noarchive", standalone: true } : {})
         };
     }
 
@@ -932,7 +922,7 @@ function isSitemapEntry(entry) {
         && !entry.file.startsWith("lb_")
         && !slugAliases[getBaseSlugFromFile(entry.file)]
         && !isNoindexStaticPage(entry.file)
-        && entry.relativePath !== "en/index.html"
+        && entry.relativePath !== "ja/index.html"
         && !(isEnglishOnlyStaticPage(entry.file) && entry.locale !== "ja");
 }
 

@@ -12,6 +12,7 @@ import {
     getMeasurementCopy,
     getOgLocale,
     getUiText,
+    localizeExerciseHtml,
     localizeStaticPage,
     stripIntentionalLanguageSwitchText
 } from "./localization.mjs";
@@ -128,8 +129,8 @@ for (const entry of htmlEntries) {
     const isEnglishOnlyPage = sourceStaticPage?.englishOnly === true;
     const isEnglishOnlyDuplicate = isEnglishOnlyPage && entry.locale !== "ja";
     const isNoindexStaticPage = sourceStaticPage?.noindex === true;
-    const isLegacyEnglishHome = entry.relativePath === "en/index.html";
-    const isNoindexPage = isNoindexStaticPage || isLegacyEnglishHome;
+    const isJapaneseHomeAlias = entry.relativePath === "ja/index.html";
+    const isNoindexPage = isNoindexStaticPage || isJapaneseHomeAlias;
     const isIndexablePage = !isToolPage && !isSecondaryUnitPage && !isEnglishOnlyDuplicate && !isNoindexPage && !isLegacyAliasPage;
     const localeConfig = getLocaleConfig(entry.locale);
     const expectedHtmlLang = localizedStaticPage?.htmlLang || localeConfig.hreflang;
@@ -138,7 +139,7 @@ for (const entry of htmlEntries) {
         ? `kg_${legacyCanonicalSlug}.html`
         : isSecondaryUnitPage ? entry.file.replace(/^lb_/, "kg_") : entry.file;
     const canonicalUrl = absoluteUrlForFile(canonicalFile, isEnglishOnlyPage ? "ja" : entry.locale);
-    const pageUrl = isLegacyEnglishHome ? `${SITE_ORIGIN}/en/` : absoluteUrlForFile(entry.file, entry.locale);
+    const pageUrl = isJapaneseHomeAlias ? `${SITE_ORIGIN}/ja/` : absoluteUrlForFile(entry.file, entry.locale);
 
     assert(/^<!DOCTYPE html>/i.test(html), `${entry.relativePath}: HTML5 doctype is missing`);
     assert(!/https:\/\/(?:ko|zh-hant|zh-hans|es|fr|de|id|pt-br|en)\.shibamuscle\.com/i.test(localeConfig.origin), `${entry.locale}: old locale subdomain origin remains`);
@@ -246,7 +247,7 @@ for (const entry of htmlEntries) {
         assert(html.includes(`<link rel="alternate" hreflang="x-default" href="${absoluteUrlForFile(canonicalFile, "en")}">`), `${entry.relativePath}: x-default hreflang target is incorrect`);
         auditOpenGraphLocaleAlternates(entry, html, expectedHtmlLang);
         getGeneratedLocales().forEach((locale) => {
-            assert(html.includes(`href="${absoluteUrlForFile(canonicalFile, locale.code)}" data-lang="${locale.code}"`), `${entry.relativePath}: footer language link for ${locale.code} is incorrect`);
+            assert(html.includes(`href="${absoluteUrlForFile(canonicalFile, locale.code)}" data-lang="${locale.code}"`), `${entry.relativePath}: language link for ${locale.code} is incorrect`);
         });
     }
 
@@ -303,6 +304,8 @@ for (const entry of htmlEntries) {
         auditExerciseTitleLocalization(entry, html);
         auditExercisePrimaryImageAlt(entry, html);
         auditRecordImageLoading(entry, html);
+        assert(count(html, /<li\b[^>]*\bdata-tab="[^"]+"><button type="button" aria-pressed="(?:true|false)">/g) === 4,
+            `${entry.relativePath}: missing keyboard-accessible standards filters`);
         auditExerciseCategoryLinks(entry, html);
         auditExerciseUnitDisplay(entry, html);
         auditExerciseGrowthFeatures(entry, html, isIndexablePage);
@@ -1141,26 +1144,32 @@ function auditAppHomeDescription(entry, html) {
 }
 
 function auditAppHomeLocalizedImages(entry, html, sourceStaticPage) {
-    const page = sourceStaticPage ? localizeStaticPageForAudit(sourceStaticPage, entry.locale) : null;
-    const resourceLocale = entry.relativePath === "ja/index.html"
-        ? "en"
-        : entry.relativePath === "index.html"
-            ? "ja"
-            : entry.locale;
-    const imageKeys = ["shareCard", "analytics", "heatmap", "today", "logging"];
+    const page = localizeStaticPageForAudit(sourceStaticPage, entry.locale);
+    const resourceLocale = entry.relativePath === "ja/index.html" ? "en" : entry.locale;
+    const expected = { today: "today", logging: "lift", analytics: "analytics", heatmap: "heatmap", overview: "summary", shareCard: "share" };
+    const screens = Array.from(html.matchAll(/<img\b[^>]*\bdata-screen="([^"]+)"[^>]*>/g));
+    const controls = Array.from(html.matchAll(/<button\b[^>]*\bdata-select="([^"]+)"[^>]*>/g));
+    assert(screens.length === Object.keys(expected).length, `${entry.relativePath}: app preview should show each screen once`);
+    assert(controls.length === screens.length, `${entry.relativePath}: preview controls do not match the screenshots`);
+    assert(controls.filter(([tag]) => tag.includes('aria-pressed="true"')).length === 1, `${entry.relativePath}: there must be one active preview`);
 
-    imageKeys.forEach((key) => {
-        const image = page?.appImages?.[key];
-        assert(Boolean(image), `${entry.relativePath}: localized app image ${key} is missing from the source page`);
-        if (image) {
-            assert(html.includes(`src="${assetHref(image, resourceLocale)}"`), `${entry.relativePath}: localized app image ${key} is not used by the LP`);
+    for (const [key, id] of Object.entries(expected)) {
+        const file = page.appImages[key];
+        const screen = screens.find(([, value]) => value === id)?.[0] || "";
+        const src = extractHtmlAttribute(screen, "src");
+        const alt = extractHtmlAttribute(screen, "alt");
+        const prefix = entry.locale === "en" ? "app/website/" : `app/website/${entry.locale}/`;
+        assert(file?.startsWith(prefix), `${entry.relativePath}: missing localized asset for ${id}`);
+        assert(src.split("?")[0] === assetHref(file, resourceLocale), `${entry.relativePath}: incorrect image for ${id}`);
+        assert(alt && page.screens[key]?.label, `${entry.relativePath}: missing localized alt text or label for ${id}`);
+        assert(controls.some(([, value]) => value === id), `${entry.relativePath}: missing preview control for ${id}`);
+        assert(Number(extractHtmlAttribute(screen, "height")) > Number(extractHtmlAttribute(screen, "width")), `${entry.relativePath}: ${id} should be a portrait screenshot`);
+        if (key === "analytics") {
+            const unit = entry.locale === "en" ? "lb" : "kg";
+            assert(alt.includes(unit), `${entry.relativePath}: analytics screen should use ${unit}`);
         }
-    });
-
+    }
     assert(!/assets\/app\/(?:screenshots|share-cards)\//.test(html), `${entry.relativePath}: localized LP should not mix legacy screenshot sets`);
-    const displayedUnit = extractFirstGroup(html, /<strong>\+[^<]+\s(kg|lb)<\/strong>/i)?.toLowerCase();
-    const expectedUnit = entry.locale === "en" ? "lb" : "kg";
-    assert(displayedUnit === expectedUnit, `${entry.relativePath}: app proof card should use ${expectedUnit}`);
 }
 
 function auditAppTrustNavigation(entry, html, expectedLanguage) {
@@ -2554,6 +2563,13 @@ function auditExerciseUnitDisplay(entry, html) {
     const averageTable = extractFirstMatch(html, /<table class="average-section-table">[\s\S]*?<\/table>/i);
     const recordWeights = Array.from(html.matchAll(/<p class="record-weight">([\s\S]*?)<\/p>/gi)).map((match) => match[1]).join("\n");
     const oppositeUnit = unit === "kg" ? "lb" : "kg";
+    const exercise = exerciseFileIndex.byFile.get(entry.file)?.exercise;
+    if (exercise?.sharedBlocks?.records) {
+        const source = localizeExerciseHtml(exercise.sharedBlocks.records, { exercise, unit, locale: entry.locale, block: "records" });
+        const values = (content) => Array.from(content.matchAll(/<p class="record-weight">([^<]*)<\/p>/gi),
+            (match) => match[1].match(/[\d.,]+|\b(?:kg|lb|oz)\b/g)?.join(" ")).join("|");
+        assert(values(source) === values(html), `${entry.relativePath}: a record value or unit changed during presentation`);
+    }
 
     [
         ["average summary", averageSummary],
@@ -2665,7 +2681,7 @@ function listHtmlEntries() {
         }
 
         readdirSync(dir)
-            .filter((file) => file.endsWith(".html") && !(locale.code === "ja" && file === "index.html"))
+            .filter((file) => file.endsWith(".html"))
             .sort((left, right) => left.localeCompare(right))
             .forEach((file) => {
                 entries.push({
@@ -2688,16 +2704,6 @@ function listHtmlEntries() {
             }
         }
     });
-
-    const englishHomePath = join(ROOT, "index.html");
-    if (existsSync(englishHomePath)) {
-        entries.push({
-            file: "index.html",
-            locale: "en",
-            relativePath: "index.html",
-            path: englishHomePath
-        });
-    }
 
     return entries;
 }
@@ -3038,6 +3044,7 @@ function isNoindexHtmlEntry(entry) {
     const staticPage = staticPageByFile.get(entry.file);
 
     return entry.file === "Shift2ics.html"
+        || entry.relativePath === "ja/index.html"
         || entry.file.startsWith("lb_")
         || Boolean(slugAliases[getBaseSlugFromFile(entry.file)])
         || staticPage?.noindex === true

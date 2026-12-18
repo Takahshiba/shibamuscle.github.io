@@ -7,6 +7,7 @@ import {
     escapeAttribute,
     escapeHtml,
     getAppStoreUrl,
+    SITE_SCRIPT,
     imageSizeAttributes,
     renderAdSlot,
     renderBreadcrumb,
@@ -37,6 +38,8 @@ import {
 import {
     CATALOG_PATH,
     EXERCISE_SRC_ROOT,
+    SRC_ROOT,
+    readJson,
     ensureDirectory,
     getSourceCreatedIso,
     getSourceLastmodIso,
@@ -47,11 +50,12 @@ import {
 
 const catalog = loadCatalog();
 const exercises = loadExercises();
+const recordLabels = readJson(join(SRC_ROOT, "record-labels.json"));
 const slugAliases = loadSlugAliases();
 const exerciseBySlug = new Map(exercises.map((exercise) => [exercise.slug, exercise]));
 const locales = getGeneratedLocales();
 const SITE_ORIGIN = "https://shibamuscle.com";
-const APP_THEME_COLOR = "#ff6a00";
+const APP_THEME_COLOR = "#0a0a0b";
 const INDEXABLE_ROBOTS = "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1";
 assertExpectedLocales(locales);
 
@@ -136,11 +140,11 @@ function renderExercisePage(exercise, catalogData, unit, variant, locale) {
                 <a href="kg_${exercise.slug}.html"${kgSwitchAttributes}>kg</a>
                 <a href="lb_${exercise.slug}.html"${lbSwitchAttributes}>lb</a>
             </div>`;
-    const body = `${renderStaticHeader({ pageType: "exercise", unitSwitchHtml, locale })}
+    const body = `${renderStaticHeader({ pageType: "exercise", file: currentFile, unitSwitchHtml, locale })}
 
     <hr class="top-divider">
 
-    <main class="page-main"
+    <main class="page-main" id="main"
         data-exercise-slug="${escapeAttribute(exercise.slug)}"
         data-category-id="${escapeAttribute(exercise.categoryId)}"
         data-category-label="${escapeAttribute(categoryLabel)}"
@@ -157,7 +161,7 @@ ${renderAverageSummary(exercise, variant, measurementKind, locale)}
 ${renderLocalizedExerciseBlock(variant.averageBlock, { exercise, unit, locale, block: "average" })}
 ${renderLocalizedExerciseBlock(variant.standardsBlock, { exercise, unit, locale, block: "standards" })}
 ${postMusclesAdSlotHtml}
-${renderAppAnalysisCta(exercise, locale)}
+${renderAppAnalysisCta(locale)}
 ${exercise.sharedBlocks.records ? renderLocalizedExerciseBlock(exercise.sharedBlocks.records, { exercise, unit, locale, block: "records" }) : ""}
 ${exercise.sharedBlocks.about ? renderLocalizedExerciseBlock(exercise.sharedBlocks.about, { exercise, unit, locale, block: "about" }) : ""}
 ${postDetailsAdSlotHtml}
@@ -177,7 +181,7 @@ ${preFooterAdSlotHtml}
 
 ${renderStaticFooter(currentFile, locale)}
 
-    <script src="${stylesheetHref("app.js?v=site-ui-20260802-share-carousel", locale)}"></script>
+    <script src="${stylesheetHref(SITE_SCRIPT, locale)}"></script>
 `;
 
     return renderDocument({
@@ -243,10 +247,10 @@ function renderLegacyExerciseAliasPage(exercise, legacySlug, unit, aliasFile, lo
         { label: getUiText(locale, "home"), href: absoluteUrlForFile("index.html", locale) },
         { label: name, href: targetFile }
     ];
-    const body = `${renderStaticHeader({ pageType: "content", locale })}
+    const body = `${renderStaticHeader({ pageType: "content", file: targetFile, locale })}
 
     <hr class="top-divider">
-    <main class="page-main" data-legacy-exercise-slug="${escapeAttribute(legacySlug)}" data-canonical-exercise-slug="${escapeAttribute(exercise.slug)}">
+    <main class="page-main" id="main" data-legacy-exercise-slug="${escapeAttribute(legacySlug)}" data-canonical-exercise-slug="${escapeAttribute(exercise.slug)}">
 ${renderBreadcrumb(breadcrumbs, locale)}
         <section class="container content-shell legacy-exercise-alias">
             <div class="content-intro">
@@ -547,62 +551,66 @@ function absoluteAssetUrl(file) {
 }
 
 function renderLocalizedExerciseBlock(html, options) {
-    return normalizeTargetBlankRel(normalizeContentImageLoading(normalizeRecordFlagAltText(localizeExerciseHtml(html, options), options.locale))).trim().replace(/[ \t]+$/gm, "");
+    const { locale, block } = options;
+    let content = localizeExerciseHtml(html, options);
+    if (block === "average") {
+        content = content.replace(/<img class="gender-icon"[^>]*\/(male|female)-icon\.webp"[^>]*>/gi,
+            (_, gender) => escapeHtml(getUiText(locale, gender.toLowerCase())));
+    }
+    if (block === "standards") {
+        // Source blocks keep the original table data and panel keys in every locale.
+        content = content
+            .replace(/(<li\b[^>]*data-tab="([^"]+)"[^>]*>)\s*<a\b[^>]*>([\s\S]*?)<\/a>\s*<\/li>/gi,
+                (_, start, key, label) => {
+                    const text = /^(Male|Female)$/.test(key) ? escapeHtml(getUiText(locale, key.toLowerCase())) : label.trim();
+                    const selected = start.includes("is-active");
+                    return `${start}<button type="button" aria-pressed="${selected}">${text}</button></li>`;
+                })
+            .replace(/<(\/?)h4\b/g, "<$1h3");
+    }
+    if (block === "records") content = localizeRecordDetails(content, locale);
+    return normalizeTargetBlankRel(normalizeContentImageLoading(content)).trim().replace(/[ \t]+$/gm, "");
 }
 
-function normalizeRecordFlagAltText(html, locale) {
-    return html.replace(/<img\b(?=[^>]*countryflags\.com)(?=[^>]*\bclass="[^"]*\bflag-icon\b[^"]*")[^>]*\salt="([^"]*)"[^>]*>/gi, (tag, alt) => {
-        const cleanAlt = alt.trim();
-        if (!cleanAlt || isDescriptiveFlagAlt(cleanAlt)) {
-            return tag;
-        }
+function localizeRecordDetails(html, locale) {
+    const countries = new Intl.DisplayNames([locale], { type: "region" });
+    const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" });
+    const labels = recordLabels[locale];
 
-        return tag.replace(/\salt="[^"]*"/i, ` alt="${escapeAttribute(buildRecordFlagAlt(cleanAlt, locale))}"`);
-    });
-}
+    // Show country names from the source instead of requesting third-party images
+    // for each athlete. Keep the holder's name and original source link intact.
+    let content = html
+        .replace(/^\s*<img\b[^>]*\bclass="profile-photo"[^>]*>\s*$/gmi, "")
+        .replace(/<img\b(?=[^>]*countryflags\.com)[^>]*\salt="([^"]+)"[^>]*>/gi, (_, country) => {
+            const code = recordLabels.regions[country.trim()];
+            return `<span class="record-country">${escapeHtml(code ? countries.of(code) : country)}</span>`;
+        })
+        .replace(/<p class="record-title">([^<]+)<\/p>/g, (_, raw) => {
+            const title = decodeHtml(raw);
+            const label = labels?.titles?.[title];
+            return label
+                ? `<p class="record-title" title="${escapeAttribute(title)}">${escapeHtml(label)}</p>`
+                : `<p class="record-title" lang="en">${raw}</p>`;
+        })
+        .replace(/<p class="update-info">([^<]+)<\/p>/g, (_, text) => {
+            const dateMatch = text.match(/([A-Za-z]+\s+\d{1,2},\s+\d{4})$/);
+            if (dateMatch) {
+                const rendered = text.replace(dateMatch[1], date.format(new Date(`${dateMatch[1]} 00:00:00 UTC`)))
+                    .replace(/^Last Updated:\s*/, locale === "ja" ? "最終更新　" : "Last updated ");
+                return `<p class="update-info">${rendered}</p>`;
+            }
+            const note = labels?.info?.[decodeHtml(text)];
+            return note
+                ? `<p class="update-info">${escapeHtml(note)}</p>`
+                : `<p class="update-info" lang="en">${text}</p>`;
+        });
 
-function isDescriptiveFlagAlt(value) {
-    return /flag|国旗|國旗|Bandera|Drapeau|Flagge|Bendera|Bandeira/i.test(value);
-}
-
-function buildRecordFlagAlt(country, locale) {
     if (locale === "ja") {
-        return `${country}の国旗`;
+        content = content.replace(/alt="Official Record"/g, 'alt="公式記録"')
+            .replace(/(<p class="record-weight">)([\d,.]+ (?:kg|lb)) added weight<\/p>/g, "$1加重 $2</p>")
+            .replace(/(<p class="record-weight">)([\d,.]+) (?:reps|burpees|chin-ups|dips|handstand push-ups|jump squats|jumping jacks|lunges|muscle-ups|pistol squats|pull-ups|push[ -]ups|ring dips|ring muscle-ups|squats|sumo squats)<\/p>/gi, "$1$2回</p>");
     }
-
-    if (locale === "ko") {
-        return `${country} 국기`;
-    }
-
-    if (locale === "zh-hant") {
-        return `${country}國旗`;
-    }
-
-    if (locale === "zh-hans") {
-        return `${country}国旗`;
-    }
-
-    if (locale === "es") {
-        return `Bandera de ${country}`;
-    }
-
-    if (locale === "fr") {
-        return `Drapeau de ${country}`;
-    }
-
-    if (locale === "de") {
-        return `Flagge ${country}`;
-    }
-
-    if (locale === "id") {
-        return `Bendera ${country}`;
-    }
-
-    if (locale === "pt-br") {
-        return `Bandeira de ${country}`;
-    }
-
-    return `${country} flag`;
+    return content;
 }
 
 function normalizeContentImageLoading(html) {
@@ -641,14 +649,6 @@ function getContentImageSizeAttributes(tag) {
         return "";
     }
 
-    if (/countryflags\.com/i.test(src) || /\bclass="[^"]*\bflag-icon\b/i.test(tag)) {
-        return imageSizeAttributes(src, { fallbackWidth: "32", fallbackHeight: "20" });
-    }
-
-    if (/\bclass="[^"]*\bprofile-photo\b/i.test(tag)) {
-        return imageSizeAttributes(src, { fallbackWidth: "64", fallbackHeight: "64" });
-    }
-
     return imageSizeAttributes(src);
 }
 
@@ -672,14 +672,14 @@ function normalizeTargetBlankRel(html) {
 
 function renderHero(exercise, locale) {
     const name = getExerciseName(exercise, locale);
-    const summary = buildExerciseSummary(exercise, null, exercise.metadata?.measurementKind || "weight", locale);
-    const appCta = getExerciseHeroCtaText(locale, name);
+    const muscles = getLocalizedPrimaryMuscles(exercise, locale);
+    const appCta = getExerciseHeroCtaText(locale);
 
     return `
     <section class="container exercise-hero">
         <div class="exercise-hero-copy">
             <h1>${escapeHtml(name)}</h1>
-            <p class="hero-description">${escapeHtml(summary)}</p>
+            ${muscles.length ? `<p class="hero-description"><span>${escapeHtml(getUiText(locale, "musclesHeading"))}</span>${escapeHtml(muscles.join(" · "))}</p>` : ""}
             <div class="exercise-hero-actions">
                 <a href="${escapeAttribute(getAppStoreUrl(locale))}" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">${escapeHtml(appCta)}</a>
             </div>
@@ -710,7 +710,6 @@ function renderAverageSummary(exercise, variant, measurementKind, locale) {
     <section class="container exercise-average-summary" aria-labelledby="average-summary-title">
         <div class="exercise-average-summary-copy">
             <h2 id="average-summary-title">${escapeHtml(copy.title)}</h2>
-            <p>${escapeHtml(copy.note)}</p>
         </div>
         <div class="exercise-average-summary-grid">
 ${statCards}
@@ -853,9 +852,8 @@ function renderAverageStatCard(label, value) {
             </div>`;
 }
 
-function renderAppAnalysisCta(exercise, locale) {
-    const name = getExerciseName(exercise, locale);
-    const copy = getAppAnalysisCtaCopy(locale, name);
+function renderAppAnalysisCta(locale) {
+    const copy = getAppAnalysisCtaCopy(locale);
 
     return `
     <section class="container exercise-app-cta-band">
@@ -863,7 +861,7 @@ function renderAppAnalysisCta(exercise, locale) {
             <h2>${escapeHtml(copy.title)}</h2>
             <p>${escapeHtml(copy.description)}</p>
         </div>
-        <a href="${escapeAttribute(getAppStoreUrl(locale))}" class="exercise-app-cta-button" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_mid">${escapeHtml(copy.cta)}</a>
+        <a href="${escapeAttribute(getAppStoreUrl(locale))}" class="exercise-app-cta-button" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_mid">${escapeHtml(getExerciseHeroCtaText(locale))}</a>
     </section>
 `;
 }
@@ -987,74 +985,64 @@ function getIntermediateLabel(locale) {
     return labels[locale] || "Intermediate";
 }
 
-function getAppAnalysisCtaCopy(locale, name) {
+function getAppAnalysisCtaCopy(locale) {
     const copy = {
         ja: {
             title: "記録と分析はShibaアプリで",
-            description: "重量、回数、成長の変化をまとめて確認できます。",
-            cta: `${name}をShibaで記録`
+            description: "重量、回数、成長の変化をまとめて確認できます。"
         },
         ko: {
             title: "기록과 분석은 Shiba 앱에서",
-            description: "중량, 반복 횟수, 성장 변화를 한곳에서 확인할 수 있습니다.",
-            cta: `${name} Shiba에서 기록`
+            description: "중량, 반복 횟수, 성장 변화를 한곳에서 확인할 수 있습니다."
         },
         "zh-hant": {
             title: "用 Shiba App 記錄與分析",
-            description: "集中查看重量、次數與進步變化。",
-            cta: `用 Shiba 記錄${name}`
+            description: "集中查看重量、次數與進步變化。"
         },
         "zh-hans": {
             title: "用 Shiba App 记录与分析",
-            description: "集中查看重量、次数与进步变化。",
-            cta: `用 Shiba 记录${name}`
+            description: "集中查看重量、次数与进步变化。"
         },
         es: {
             title: "Registra y analiza en la app Shiba",
-            description: "Consulta pesos, repeticiones y progreso en un solo lugar.",
-            cta: `Registrar ${name} en Shiba`
+            description: "Consulta pesos, repeticiones y progreso en un solo lugar."
         },
         fr: {
             title: "Suivi et analyse dans l'app Shiba",
-            description: "Consultez poids, répétitions et progression au même endroit.",
-            cta: `Noter ${name} dans Shiba`
+            description: "Consultez poids, répétitions et progression au même endroit."
         },
         de: {
             title: "Tracking und Analyse in der Shiba App",
-            description: "Gewichte, Wiederholungen und Fortschritt an einem Ort.",
-            cta: `${name} in Shiba loggen`
+            description: "Gewichte, Wiederholungen und Fortschritt an einem Ort."
         },
         id: {
             title: "Catat dan analisis di aplikasi Shiba",
-            description: "Lihat beban, repetisi, dan perkembangan di satu tempat.",
-            cta: `Catat ${name} di Shiba`
+            description: "Lihat beban, repetisi, dan perkembangan di satu tempat."
         },
         "pt-br": {
             title: "Registre e analise no app Shiba",
-            description: "Revise carga, repetições e progresso em um só lugar.",
-            cta: `Registrar ${name} no Shiba`
+            description: "Revise carga, repetições e progresso em um só lugar."
         }
     };
 
     return copy[locale] || {
         title: "Track and analyze in the Shiba app",
-        description: "Review weight, reps, and progress in one place.",
-        cta: `Log ${name} in Shiba`
+        description: "Review weight, reps, and progress in one place."
     };
 }
 
-function getExerciseHeroCtaText(locale, name) {
+function getExerciseHeroCtaText(locale) {
     const text = {
-        ja: `${name}を記録する`,
-        ko: `${name} 기록하기`,
-        "zh-hant": `記錄${name}`,
-        "zh-hans": `记录${name}`,
-        es: `Registrar ${name}`,
-        fr: `Noter ${name}`,
-        de: `${name} loggen`,
-        id: `Catat ${name}`,
-        "pt-br": `Registrar ${name}`
+        ja: "Shibaで記録する",
+        ko: "Shiba에서 기록하기",
+        "zh-hant": "用 Shiba 記錄",
+        "zh-hans": "用 Shiba 记录",
+        es: "Registrar en Shiba",
+        fr: "Noter dans Shiba",
+        de: "In Shiba loggen",
+        id: "Catat di Shiba",
+        "pt-br": "Registrar no Shiba"
     };
 
-    return text[locale] || `Log ${name}`;
+    return text[locale] || "Log in Shiba";
 }
