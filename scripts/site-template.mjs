@@ -26,7 +26,7 @@ const SITE_ORIGIN = "https://shibamuscle.com";
 const SITE_NAME = "Shiba Muscle";
 const SITE_DESCRIPTION = "Shiba Muscle provides localized strength training standards and the Shiba workout planning and logging app.";
 const SUPPORT_EMAIL = "info@shibamuscle.com";
-const THEME_COLOR = "#0a0a0b";
+const THEME_COLOR = "#ffffff";
 const APP_STORE_ID = "6785443075";
 const APP_STORE_STOREFRONTS = {
     ja: "jp",
@@ -136,6 +136,7 @@ export {
     escapeAttribute,
     escapeHtml,
     getAppStoreUrl,
+    iconAssetHref,
     imageSizeAttributes,
     readImageDimensions,
     normalizeText,
@@ -831,7 +832,6 @@ function renderExerciseLibrary(catalogData, {
     locale = "ja",
     containerClass = "container",
     introText = "",
-    includeCardImages = true,
     sectionIds = [],
     excludeSlugs = [],
     cardLimit = 0,
@@ -871,8 +871,8 @@ ${introBlock}
 ${sections.map((section) => {
         const localizedTitle = locale === "ja" ? section.titles.ja : getCategoryLabel(section, locale);
         return `        <h2 id="${escapeAttribute(section.id)}" class="section-title">${escapeHtml(localizedTitle)}</h2>
-        <div class="exercise-cards-container${includeCardImages ? "" : " exercise-cards-container--text"}">
-${section.cards.map((card) => renderCard(card, unit, locale, section, { includeImage: includeCardImages })).join("\n")}
+        <div class="exercise-cards-container">
+${section.cards.map((card) => renderCard(card, unit, locale, section)).join("\n")}
         </div>`;
     }).join("\n")}${viewAllLink}
     </div>`;
@@ -885,7 +885,7 @@ ${cards.map((card) => renderCard(card, unit, locale)).join("\n")}
         </div>`;
 }
 
-function renderCard(card, unit, locale = "ja", section = {}, { includeImage = true } = {}) {
+function renderCard(card, unit, locale = "ja", section = {}) {
     const localizedCard = buildLocalizedCard(card, section, locale);
     const tags = (localizedCard.tags?.[locale] || localizedCard.tags?.ja || []).join(" | ");
     const aliases = (localizedCard.aliases?.[locale] || localizedCard.aliases?.ja || []).join(" | ");
@@ -899,12 +899,9 @@ function renderCard(card, unit, locale = "ja", section = {}, { includeImage = tr
     const categoryIds = Array.isArray(card.sectionIds) && card.sectionIds.length
         ? card.sectionIds
         : [section.id].filter(Boolean);
-    const imageHtml = includeImage
-        ? `                    <img src="${escapeAttribute(image)}" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low"${imageSizeAttributes(image)}>\n`
-        : "";
 
     return `            <a class="card-link" href="${escapeAttribute(`${unit}_${card.slug}.html`)}">
-                <div class="exercise-card${includeImage ? "" : " exercise-card--text-only"}"
+                <div class="exercise-card"
                     data-card-slug="${escapeAttribute(card.slug)}"
                     data-category-ids="${escapeAttribute(categoryIds.join(" "))}"
                     ${imageAttribute}
@@ -913,7 +910,8 @@ function renderCard(card, unit, locale = "ja", section = {}, { includeImage = tr
                     data-primary-muscles="${escapeAttribute(primaryMuscles)}"
                     data-tags="${escapeAttribute(tags)}"
                     data-aliases="${escapeAttribute(aliases)}">
-${imageHtml}                    <div class="exercise-details">
+                    <img src="${escapeAttribute(image)}" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low"${imageSizeAttributes(image)}>
+                    <div class="exercise-details">
                         <div class="name">${escapeHtml(name)}</div>
                         <div class="category">${escapeHtml(category)}</div>
                     </div>

@@ -55,7 +55,6 @@ const slugAliases = loadSlugAliases();
 const exerciseBySlug = new Map(exercises.map((exercise) => [exercise.slug, exercise]));
 const locales = getGeneratedLocales();
 const SITE_ORIGIN = "https://shibamuscle.com";
-const APP_THEME_COLOR = "#0a0a0b";
 const INDEXABLE_ROBOTS = "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1";
 assertExpectedLocales(locales);
 
@@ -168,7 +167,6 @@ ${postDetailsAdSlotHtml}
 ${renderExerciseLibrary(catalogData, {
         unit,
         locale,
-        includeCardImages: false,
         sectionIds: [exercise.categoryId],
         excludeSlugs: [exercise.slug],
         cardLimit: 12,
@@ -200,7 +198,6 @@ ${renderStaticFooter(currentFile, locale)}
             type: "article",
             twitterCard: "summary_large_image",
             appleAppId: isIndexableUnit ? "6785443075" : "",
-            themeColor: APP_THEME_COLOR,
             webPageType: "ItemPage",
             preloadImages: isIndexableUnit ? [assetHref(exercise.image.src, locale)] : [],
             articlePublishedTime: isIndexableUnit ? datePublished : null,
@@ -280,8 +277,7 @@ ${renderStaticFooter(targetFile, locale)}
             includeAlternates: false,
             robots: "noindex,follow,noarchive",
             type: "website",
-            twitterCard: "summary_large_image",
-            themeColor: APP_THEME_COLOR
+            twitterCard: "summary_large_image"
         },
         enableAds: false,
         bodyClass: "content-page legacy-exercise-alias-page",

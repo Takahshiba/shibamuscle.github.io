@@ -38,7 +38,7 @@
     }
   },
   "appImages": {
-    "lcp": "app/plates.webp",
+    "lcp": "app/white-plates.webp",
     "today": "app/website/ja/today.jpg",
     "logging": "app/website/ja/rest-timer.jpg",
     "analytics": "app/website/ja/analytics.jpg",
@@ -82,7 +82,7 @@
         }
       },
       "appImages": {
-        "lcp": "app/plates.webp",
+        "lcp": "app/white-plates.webp",
         "today": "app/website/today.jpg",
         "logging": "app/website/rest-timer.jpg",
         "analytics": "app/website/analytics.jpg",
@@ -126,7 +126,7 @@
         }
       },
       "appImages": {
-        "lcp": "app/plates.webp",
+        "lcp": "app/white-plates.webp",
         "today": "app/website/ko/today.jpg",
         "logging": "app/website/ko/rest-timer.jpg",
         "analytics": "app/website/ko/analytics.jpg",
@@ -170,7 +170,7 @@
         }
       },
       "appImages": {
-        "lcp": "app/plates.webp",
+        "lcp": "app/white-plates.webp",
         "today": "app/website/zh-hant/today.jpg",
         "logging": "app/website/zh-hant/rest-timer.jpg",
         "analytics": "app/website/zh-hant/analytics.jpg",
@@ -214,7 +214,7 @@
         }
       },
       "appImages": {
-        "lcp": "app/plates.webp",
+        "lcp": "app/white-plates.webp",
         "today": "app/website/zh-hans/today.jpg",
         "logging": "app/website/zh-hans/rest-timer.jpg",
         "analytics": "app/website/zh-hans/analytics.jpg",
@@ -258,7 +258,7 @@
         }
       },
       "appImages": {
-        "lcp": "app/plates.webp",
+        "lcp": "app/white-plates.webp",
         "today": "app/website/es/today.jpg",
         "logging": "app/website/es/rest-timer.jpg",
         "analytics": "app/website/es/analytics.jpg",
@@ -302,7 +302,7 @@
         }
       },
       "appImages": {
-        "lcp": "app/plates.webp",
+        "lcp": "app/white-plates.webp",
         "today": "app/website/fr/today.jpg",
         "logging": "app/website/fr/rest-timer.jpg",
         "analytics": "app/website/fr/analytics.jpg",
@@ -346,7 +346,7 @@
         }
       },
       "appImages": {
-        "lcp": "app/plates.webp",
+        "lcp": "app/white-plates.webp",
         "today": "app/website/de/today.jpg",
         "logging": "app/website/de/rest-timer.jpg",
         "analytics": "app/website/de/analytics.jpg",
@@ -390,7 +390,7 @@
         }
       },
       "appImages": {
-        "lcp": "app/plates.webp",
+        "lcp": "app/white-plates.webp",
         "today": "app/website/id/today.jpg",
         "logging": "app/website/id/rest-timer.jpg",
         "analytics": "app/website/id/analytics.jpg",
@@ -434,7 +434,7 @@
         }
       },
       "appImages": {
-        "lcp": "app/plates.webp",
+        "lcp": "app/white-plates.webp",
         "today": "app/website/pt-br/today.jpg",
         "logging": "app/website/pt-br/rest-timer.jpg",
         "analytics": "app/website/pt-br/analytics.jpg",

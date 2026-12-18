@@ -29,7 +29,7 @@ const markup = `<!doctype html><html lang="en">
     @font-face { font-family: Inter; font-weight: 100 900; src: url("${data("fonts/inter.woff2", "font/woff2")}"); }
     @font-face { font-family: Anton; src: url("${data("fonts/anton.woff2", "font/woff2")}"); }
     body {
-        color: #fafafa; background: linear-gradient(90deg, #080809aa 12%, #080809aa 34%, transparent 70%),
+        color: #111113; background: linear-gradient(90deg, white 24%, transparent 58%),
             url("${data(assets.lcp, "image/webp")}") center / cover;
         margin: 0; width: 1200px; height: 630px; overflow: hidden;
     }
@@ -37,11 +37,11 @@ const markup = `<!doctype html><html lang="en">
     header img { border-radius: 13px; width: 56px; }
     strong { font: 850 50px/1 Inter; letter-spacing: -.065em; transform: skewX(-8deg); }
     h1 { margin: 0; position: absolute; top: 144px; left: 82px; font: 400 139px/1.015 Anton; transform: skewX(-9deg) scaleX(1.09); }
-    span { color: #ff6b19; }
+    span { color: #ed5400; }
     .phone {
         position: absolute; width: 202px; padding: 5px;
         border: 2px solid #999; border-radius: 44px; background: #050505;
-        box-shadow: inset 0 0 0 1px #111, 4px 2px 1px #343434, 8px 20px 40px #000c;
+        box-shadow: inset 0 0 0 1px #111, 4px 2px 1px #343434, 8px 20px 40px #25221e45;
     }
     .phone img { display: block; width: 100%; border-radius: 37px; aspect-ratio: 442 / 960; object-fit: contain; }
     .today { top: 86px; left: 522px; transform: rotate(-9deg); }

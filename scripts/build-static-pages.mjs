@@ -10,6 +10,7 @@ import {
     escapeAttribute,
     escapeHtml,
     getAppStoreUrl,
+    iconAssetHref,
     SITE_SCRIPT,
     imageSizeAttributes,
     renderBreadcrumb,
@@ -45,7 +46,6 @@ const catalog = loadCatalog();
 const pages = loadPages();
 const staticPageByFile = new Map(pages.map((page) => [page.file, page]));
 const locales = getGeneratedLocales();
-const APP_THEME_COLOR = "#0a0a0b";
 const SITE_ORIGIN = "https://shibamuscle.com";
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/app/shiba-favicon.png`;
 const previews = [
@@ -147,7 +147,6 @@ ${renderStaticFooter(page.file, textLocale, resourceLocale)}
             type: "website",
             twitterCard: "summary_large_image",
             appleAppId: "6785443075",
-            themeColor: APP_THEME_COLOR,
             includeAlternates: !robots,
             ...(robots ? { robots } : {}),
             webPageType: "CollectionPage",
@@ -313,6 +312,7 @@ ${libraryCards}
             </section>
             <section class="install" id="privacy" aria-labelledby="install-title">
                 <div class="wrapper install-inner">
+                    <img class="install-icon" src="${iconAssetHref("icon-384x384.png", assetLocale)}" alt="" width="384" height="384" loading="lazy" decoding="async">
                     <div class="install-copy">
                         <h2 id="install-title">Shiba</h2>
                         <p>${escapeHtml(page.privacy)}</p>
@@ -439,12 +439,26 @@ function renderLibraryPage(page, catalogData, locale) {
         { label: getUiText(locale, "home"), href: absoluteUrlForFile("index.html", locale) },
         { label: page.heading }
     ];
+    const categoryPreviews = {
+        "whole-body-section": "deadlift",
+        "chest-section": "bench-press",
+        "back-section": "pull-up",
+        "shoulder-section": "dumbbell-lateral-raise",
+        "arm-section": "dumbbell-curl",
+        "leg-section": "squat",
+        "core-section": "sit-up"
+    };
     const categoryButtons = catalogData.sections.map((section) => {
+        const sample = section.cards.find((card) => card.slug === categoryPreviews[section.id]) || section.cards[0];
+        const image = assetHref(sample.image, locale);
         const label = locale === "ja" ? section.titles.ja : getCategoryLabel(section, locale);
-        return `                        <button type="button" id="${escapeAttribute(section.id)}" class="exercise-library-filter" data-library-category="${escapeAttribute(section.id)}" aria-pressed="false" aria-controls="exercise-library-grid"><span>${escapeHtml(label)}</span><span class="exercise-library-filter-count">${section.cards.length}</span></button>`;
+        return `                        <button type="button" id="${escapeAttribute(section.id)}" class="exercise-library-filter" data-library-category="${escapeAttribute(section.id)}" aria-pressed="false" aria-controls="exercise-library-grid">
+                            <img class="filter-art" src="${escapeAttribute(image)}" alt="" loading="lazy" decoding="async"${imageSizeAttributes(image)}>
+                            <span>${escapeHtml(label)}<span class="exercise-library-filter-count"> ${section.cards.length}</span></span>
+                        </button>`;
     }).join("\n");
     const cards = records.map(({ card, section, sectionIds }) => {
-        return `                <li class="exercise-library-item">\n${renderCard({ ...card, sectionIds }, unit, locale, section, { includeImage: true })}\n                </li>`;
+        return `                <li class="exercise-library-item">\n${renderCard({ ...card, sectionIds }, unit, locale, section)}\n                </li>`;
     }).join("\n");
     const resultText = String(page.resultTemplate || "{count}").replace("{count}", String(records.length));
     const body = `${renderStaticHeader({ pageType: "library", locale, file: page.file })}
@@ -453,25 +467,28 @@ function renderLibraryPage(page, catalogData, locale) {
 ${renderBreadcrumb(breadcrumbs, locale)}
         <div class="container exercise-library-hero">
             <h1>${escapeHtml(page.heading)}</h1>
-            <p class="exercise-library-results" data-library-results role="status" aria-live="polite" aria-atomic="true">${escapeHtml(resultText)}</p>
+            <div class="exercise-library-search-row">
+                <label class="exercise-library-search" for="exercise-library-search">
+                    ${icon("search")}<span class="sr-only">${escapeHtml(page.searchLabel || "Search")}</span>
+                    <input id="exercise-library-search" type="search" data-library-search aria-controls="exercise-library-grid" autocomplete="off" placeholder="${escapeAttribute(page.searchPlaceholder || "")}">
+                </label>
+            </div>
         </div>
         <section class="container exercise-library-index" aria-labelledby="exercise-library-title">
             <h2 class="sr-only" id="exercise-library-title">${escapeHtml(page.libraryHeading || page.heading)}</h2>
             <div class="exercise-library-controls">
-                <div class="exercise-library-search-row">
-                    <label class="exercise-library-search" for="exercise-library-search">
-                        ${icon("search")}<span class="sr-only">${escapeHtml(page.searchLabel || "Search")}</span>
-                        <input id="exercise-library-search" type="search" data-library-search aria-controls="exercise-library-grid" autocomplete="off" placeholder="${escapeAttribute(page.searchPlaceholder || "")}">
-                    </label>
-                </div>
                 <fieldset class="exercise-library-filter-fieldset">
                     <legend class="sr-only">${escapeHtml(page.categoryLabel || "Categories")}</legend>
                     <div class="exercise-library-filter-group">
-                        <button type="button" class="exercise-library-filter is-active" data-library-category="all" aria-pressed="true" aria-controls="exercise-library-grid"><span>${escapeHtml(page.allCategories || "All")}</span><span class="exercise-library-filter-count">${records.length}</span></button>
+                        <button type="button" class="exercise-library-filter is-active" data-library-category="all" aria-pressed="true" aria-controls="exercise-library-grid">
+                            ${icon("grid")}
+                            <span>${escapeHtml(page.allCategories || "All")}<span class="exercise-library-filter-count"> ${records.length}</span></span>
+                        </button>
 ${categoryButtons}
                     </div>
                 </fieldset>
             </div>
+            <p class="exercise-library-results" data-library-results role="status" aria-live="polite" aria-atomic="true">${escapeHtml(resultText)}</p>
             <ul id="exercise-library-grid" class="exercise-cards-container exercise-library-grid" data-library-grid>
 ${cards}
             </ul>
@@ -502,7 +519,6 @@ ${renderStaticFooter(page.file, locale)}
             type: "website",
             twitterCard: "summary_large_image",
             appleAppId: "6785443075",
-            themeColor: APP_THEME_COLOR,
             webPageType: "CollectionPage",
             breadcrumbs,
             mainEntity: { "@id": `${canonicalUrl}#exercise-list` },
@@ -646,7 +662,6 @@ ${renderStaticFooter(page.file, textLocale, locale)}
             ogLocale: appShell && page.htmlLang === "en" ? "en_US" : undefined,
             type: "article",
             twitterCard: "summary",
-            themeColor: appShell ? APP_THEME_COLOR : undefined,
             webPageType: getStaticWebPageType(page.file),
             canonicalLocale,
             includeAlternates: !englishOnly && !explicitNoindex,

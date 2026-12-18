@@ -16,7 +16,7 @@ import {
     localizeStaticPage,
     stripIntentionalLanguageSwitchText
 } from "./localization.mjs";
-import { buildExerciseFileIndex, getBaseSlugFromFile, loadExercises, loadPages, loadSlugAliases } from "./source-data.mjs";
+import { buildExerciseFileIndex, getBaseSlugFromFile, loadCatalog, loadExercises, loadPages, loadSlugAliases } from "./source-data.mjs";
 
 const ROOT = process.cwd();
 const ANALYTICS_ID = "G-D9K58THBFM";
@@ -65,6 +65,9 @@ const sitemapLastmodByUrl = new Map(sitemapUrlBlocks.map((match) => {
 const sitemapAlternateLinkCount = (sitemap.match(/<xhtml:link\b/g) || []).length;
 const staticPageByFile = new Map(loadPages().map((page) => [page.file, page]));
 const exerciseFileIndex = buildExerciseFileIndex(loadExercises());
+const catalogSections = loadCatalog().sections;
+const cardImages = new Map(catalogSections.flatMap(({ cards }) =>
+    cards.map(({ slug, image }) => [slug, image])));
 const slugAliases = loadSlugAliases();
 const localFileExistsCache = new Map();
 const headCache = new Map();
@@ -297,6 +300,10 @@ for (const entry of htmlEntries) {
         auditSectionDrift(entry, html);
     }
 
+    if (isExercisePage || sourceStaticPage?.kind === "library") {
+        auditExerciseCards(entry, html);
+    }
+
     if (isExercisePage) {
         assert(/<main class="page-main"/.test(html), `${entry.relativePath}: static main wrapper is missing`);
         assert(/<nav class="breadcrumb" aria-label="/.test(html), `${entry.relativePath}: static breadcrumb is missing`);
@@ -382,8 +389,36 @@ function auditExerciseCategoryLinks(entry, html) {
     });
 }
 
+function auditExerciseCards(entry, html) {
+    const detailPage = exerciseFileIndex.byFile.get(entry.file);
+    const unit = detailPage?.unit || staticPageByFile.get(entry.file)?.unit || "kg";
+    if (!detailPage) {
+        const filters = new Map(Array.from(html.matchAll(/<button\b[^>]*data-library-category="([^"]+)"[^>]*>([\s\S]*?)<\/button>/g),
+            ([, id, content]) => [id, extractHtmlAttribute(extractFirstMatch(content, /<img\b[^>]*>/i), "src")]));
+        for (const section of catalogSections) {
+            const image = filters.get(section.id);
+            assert(section.cards.some((card) => image === assetHref(card.image, entry.locale)),
+                `${entry.relativePath}: ${section.id} needs an image from that exercise group`);
+        }
+    }
+    const expectedCount = detailPage ? 12 : exerciseFileIndex.bySlug.size;
+    const seen = new Set();
+    for (const [anchor, href] of html.matchAll(/<a class="card-link" href="([^"]+)">[\s\S]*?<\/a>/g)) {
+        const slug = extractHtmlAttribute(anchor, "data-card-slug");
+        const image = cardImages.get(slug);
+        const tag = extractFirstMatch(anchor, /<img\b[^>]*>/i);
+        const label = `${entry.relativePath}: exercise card ${href}`;
+        assert(exerciseFileIndex.bySlug.has(slug) && href === `${unit}_${slug}.html` && href !== entry.file, `${label} links to the wrong workout or unit`);
+        assert(/<div class="name">\s*[^\s<]/.test(anchor), `${label} is missing its accessible name`);
+        assert(image && extractHtmlAttribute(tag, "src") === assetHref(image, entry.locale), `${label} needs its catalog image`);
+        assert(extractHtmlAttribute(tag, "loading") === "lazy", `${label} should load its image lazily`);
+        assert(!seen.has(slug), `${label} appears twice`);
+        seen.add(slug);
+    }
+    assert(seen.size === expectedCount, `${entry.relativePath}: expected ${expectedCount} distinct exercise cards`);
+}
+
 function auditExerciseGrowthFeatures(entry, html, isIndexablePage) {
-    const relatedCardCount = (html.match(/<div class="exercise-card(?:\s|")/g) || []).length;
     const storefront = APP_STORE_STOREFRONT_BY_LOCALE[entry.locale] || "";
     const appStoreUrl = `https://apps.apple.com/${storefront}/app/id${APP_STORE_ID}`;
     const calculatorCount = (html.match(/<section\b(?=[^>]*\bdata-strength-level-tool(?:\s|=|>))[^>]*>/gi) || []).length;
@@ -394,7 +429,6 @@ function auditExerciseGrowthFeatures(entry, html, isIndexablePage) {
     const expectedPlacements = ["exercise_hero", "exercise_mid"];
 
     assert(Boolean(storefront), `${entry.relativePath}: App Store storefront is not configured for ${entry.locale}`);
-    assert(relatedCardCount === 12, `${entry.relativePath}: related exercise cards should stay at 12`);
     assert(Buffer.byteLength(html, "utf8") <= 120_000, `${entry.relativePath}: exercise HTML exceeds the 120 KB performance budget`);
     assert(appStoreLinks.length === expectedPlacements.length, `${entry.relativePath}: direct App Store CTA count is incorrect`);
     appStoreLinks.forEach((tag) => {

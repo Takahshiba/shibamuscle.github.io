@@ -41,7 +41,7 @@ const ROOT = process.cwd();
 const SITE_ORIGIN = "https://shibamuscle.com";
 const SITE_NAME = "Shiba Muscle";
 const ANALYTICS_ID = "G-D9K58THBFM";
-const SITE_THEME_COLOR = "#148a6a";
+const SITE_THEME_COLOR = "#ffffff";
 const APP_THEME_COLOR = "#ff6a00";
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/app/shiba-favicon.png`;
 const INDEXABLE_ROBOTS = "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1";
@@ -506,7 +506,7 @@ function buildSeoBlock(context) {
     <meta name="description" content="${escapeAttribute(context.description)}">
     <meta name="author" content="${SITE_NAME}">
     <meta name="robots" content="${escapeAttribute(robots)}">
-    <meta name="theme-color" content="${context.isAppPage || context.isExercisePage ? APP_THEME_COLOR : SITE_THEME_COLOR}">
+    <meta name="theme-color" content="${SITE_THEME_COLOR}">
     <link rel="canonical" href="${context.canonicalUrl}">
 ${imagePreloadBlock}
 ${alternateLinks}${xDefaultLink}
