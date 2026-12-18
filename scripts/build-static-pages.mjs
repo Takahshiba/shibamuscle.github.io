@@ -312,7 +312,7 @@ ${libraryCards}
             </section>
             <section class="install" id="privacy" aria-labelledby="install-title">
                 <div class="wrapper install-inner">
-                    <img class="install-icon" src="${iconAssetHref("icon-384x384.png", assetLocale)}" alt="" width="384" height="384" loading="lazy" decoding="async">
+                    <img class="install-icon" src="${iconAssetHref("icon-384x384.png", assetLocale)}" alt="" aria-hidden="true" width="384" height="384" loading="lazy" fetchpriority="low" decoding="async">
                     <div class="install-copy">
                         <h2 id="install-title">Shiba</h2>
                         <p>${escapeHtml(page.privacy)}</p>
@@ -453,7 +453,7 @@ function renderLibraryPage(page, catalogData, locale) {
         const image = assetHref(sample.image, locale);
         const label = locale === "ja" ? section.titles.ja : getCategoryLabel(section, locale);
         return `                        <button type="button" id="${escapeAttribute(section.id)}" class="exercise-library-filter" data-library-category="${escapeAttribute(section.id)}" aria-pressed="false" aria-controls="exercise-library-grid">
-                            <img class="filter-art" src="${escapeAttribute(image)}" alt="" loading="lazy" decoding="async"${imageSizeAttributes(image)}>
+                            <img class="filter-art" src="${escapeAttribute(image)}" alt="" aria-hidden="true" loading="lazy" fetchpriority="low" decoding="async"${imageSizeAttributes(image)}>
                             <span>${escapeHtml(label)}<span class="exercise-library-filter-count"> ${section.cards.length}</span></span>
                         </button>`;
     }).join("\n");

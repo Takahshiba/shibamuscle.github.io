@@ -392,7 +392,6 @@ dialog[open] { animation: enter .25s ease; }
     text-wrap: balance;
     overflow-wrap: anywhere;
 }
-.exercise-details .name:lang(ja) { word-break: auto-phrase; }
 .featured-lift > span, .exercise-cards-container .exercise-details .category { display: block; font-size: .90625rem; color: #606068; line-height: 1.5; overflow-wrap: anywhere; }
 .featured-lift, .exercise-cards-container .card-link { display: block; }
 .featured-lift img { transition: transform .45s cubic-bezier(.22,.74,.28,1); }
