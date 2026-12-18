@@ -61,7 +61,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/icon-32x32.png?v=shiba-4892f51d">
     <link rel="manifest" href="./assets/manifest.json?v=shiba-4892f51d">
 
-    <link rel="stylesheet" href="styles.css?v=6df11e24f7">
+    <link rel="stylesheet" href="styles.css?v=e3f007d6df">
 
     <meta name="description" content="ヘックスバーデッドリフトの平均重量・筋力基準をlb表で確認できます。 全身の代表種目です。 主働筋は大臀筋・大腿四頭筋。 体重別・年齢別の基準表も確認できます。">
     <meta name="author" content="Shiba Muscle">
@@ -147,11 +147,15 @@
 
     <main class="page-main" id="main"
         data-exercise-slug="hex-bar-deadlift"
+        data-return-results="検索結果に戻る"
+        data-return-library="種目一覧に戻る"
         data-category-id="whole-body-section"
         data-category-label="全身"
         data-measurement-kind="weight"
         data-average-label="平均重量"
-        data-standards-label="基準重量"
+        data-standards-label="体重・年齢別の基準"
+        data-unit="lb"
+        data-row-copy="{&quot;all&quot;:&quot;一覧表を開く&quot;,&quot;years&quot;:&quot;歳&quot;,&quot;reps&quot;:&quot;回&quot;,&quot;choose&quot;:&quot;選択してください&quot;}"
         data-summary="ヘックスバーデッドリフトの平均重量と基準重量を、全身の代表種目として確認できます。主働筋は大臀筋・大腿四頭筋・ハムストリングスです。"
         data-description="ヘックスバーデッドリフトは全身の代表種目です。大臀筋・大腿四頭筋・ハムストリングスを主働筋として使い、平均重量、基準重量、関連種目を横断して確認できます。"
         data-primary-muscles="大臀筋 | 大腿四頭筋 | ハムストリングス"
@@ -168,13 +172,20 @@
     <section class="container exercise-hero">
         <div class="exercise-hero-copy">
             <h1>ヘックスバーデッドリフト</h1>
-            <p class="hero-description"><span>鍛えられる筋肉</span>大臀筋 · 大腿四頭筋 · ハムストリングス</p>
+            <p class="hero-description"><span>鍛えられる筋肉</span><span class="muscle">大臀筋</span> · <span class="muscle">大腿四頭筋</span> · <span class="muscle">ハムストリングス</span></p>
             <div class="exercise-hero-actions">
-                <a href="https://apps.apple.com/jp/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">Shibaで記録する</a>
+                <a href="https://apps.apple.com/jp/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">ShibaをApp Storeで見る</a>
             </div>
         </div>
         <div class="exercise-hero-media">
-            <img loading="eager" fetchpriority="high" decoding="async" src="./assets/hex-bar-deadlift-gif.webp" alt="ヘックスバーデッドリフト" class="workout-main-image" width="1080" height="1080">
+            <picture data-motion>
+                <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hex-bar-deadlift.webp">
+                <img loading="eager" fetchpriority="high" decoding="async" src="./assets/hex-bar-deadlift-gif.webp" alt="ヘックスバーデッドリフト" class="workout-main-image" width="1080" height="1080">
+            </picture>
+            <button class="motion-toggle" hidden type="button">
+                <span data-play><svg class="icon icon-play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="m8.5 5 10 7-10 7Z"/></svg><span>再生</span></span>
+                <span data-pause><svg class="icon icon-pause" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6v12m8-12v12" stroke-width="3"/></svg><span>停止</span></span>
+            </button>
         </div>
     </section>
 
@@ -182,6 +193,7 @@
     <section class="container exercise-average-summary" aria-labelledby="average-summary-title">
         <div class="exercise-average-summary-copy">
             <h2 id="average-summary-title">中級の平均重量</h2>
+            <p class="headline-note">1回の最大重量（1RM）</p>
         </div>
         <div class="exercise-average-summary-grid">
             <div class="exercise-stat-card">
@@ -195,48 +207,48 @@
         </div>
     </section>
 
-<div class="container">
+<div class="container summary-table">
         <h2 class="section-title">
             ヘックスバーデッドリフト 平均重量 [1RM]
         </h2>
+        <p class="headline-note">1回の最大重量（1RM）</p>
         <table class="average-section-table">
             <thead>
                 <tr>
-                    <th>レベル</th>
-                    <th>男性</th>
-                    <th>女性</th>
+                    <th scope="col">レベル</th>
+                    <th scope="col">男性</th>
+                    <th scope="col">女性</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <th>基礎</th>
+                    <th scope="row">基礎</th>
                     <td>200 lb</td>
                     <td>103 lb</td>
                 </tr>
                 <tr>
-                    <th>初級</th>
+                    <th scope="row">初級</th>
                     <td>276 lb</td>
                     <td>152 lb</td>
                 </tr>
                 <tr>
-                    <th>中級</th>
+                    <th scope="row">中級</th>
                     <td>368 lb</td>
                     <td>213 lb</td>
                 </tr>
                 <tr>
-                    <th>上級</th>
+                    <th scope="row">上級</th>
                     <td>473 lb</td>
                     <td>285 lb</td>
                 </tr>
                 <tr>
-                    <th>プロ</th>
+                    <th scope="row">プロ</th>
                     <td>586 lb</td>
                     <td>364 lb</td>
                 </tr>
             </tbody>
         </table>
-        <p class="average-section-note">注：これらの基準は平均的なリフターを基準にした1RMの目安です。体重や年齢などの個人的要因によって異なる場合があります。より詳細なデータは以下のとおりです。
-        </p>
+        <p class="avg-note">体重や経験で変わる目安です。 <a href="methodology.html">基準の見方</a></p>
     </div>
 <div class="container">
         <h2 class="section-title">ヘックスバーデッドリフト 基準重量(lb)</h2>
@@ -256,43 +268,41 @@
                 </div>
                 <div class="tab is-active" id="Male-By bodyweight">
                     <div class="section-box">
-                        <h3 class="subtitle-standards">
-                            男性・体重別(lb)データ [1RM]
-                        </h3>
+                        <h3 class="subtitle-standards"><span class="sr-only">男性 · </span>体重別の基準重量（lb）</h3>
                         <div class="table-container">
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
-                                        <th>体重</th>
-                                        <th>基礎</th>
-                                        <th>初級</th>
-                                        <th>中級</th>
-                                        <th>上級</th>
-                                        <th>プロ</th>
+                                        <th scope="col">体重<small class="head-unit"> lb</small></th>
+                                        <th scope="col">基礎</th>
+                                        <th scope="col">初級</th>
+                                        <th scope="col">中級</th>
+                                        <th scope="col">上級</th>
+                                        <th scope="col">プロ</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>110</td><td>120</td><td>172</td><td>236</td><td>311</td><td>392</td></tr>
-                                    <tr><td>120</td><td>135</td><td>190</td><td>258</td><td>335</td><td>419</td></tr>
-                                    <tr><td>130</td><td>150</td><td>208</td><td>278</td><td>359</td><td>445</td></tr>
-                                    <tr><td>140</td><td>165</td><td>225</td><td>298</td><td>381</td><td>470</td></tr>
-                                    <tr><td>150</td><td>179</td><td>241</td><td>316</td><td>402</td><td>494</td></tr>
-                                    <tr><td>160</td><td>192</td><td>257</td><td>335</td><td>423</td><td>516</td></tr>
-                                    <tr><td>170</td><td>206</td><td>272</td><td>352</td><td>442</td><td>538</td></tr>
-                                    <tr><td>180</td><td>219</td><td>287</td><td>369</td><td>461</td><td>559</td></tr>
-                                    <tr><td>190</td><td>231</td><td>302</td><td>385</td><td>479</td><td>579</td></tr>
-                                    <tr><td>200</td><td>244</td><td>316</td><td>401</td><td>497</td><td>598</td></tr>
-                                    <tr><td>210</td><td>256</td><td>329</td><td>417</td><td>514</td><td>617</td></tr>
-                                    <tr><td>220</td><td>267</td><td>343</td><td>432</td><td>531</td><td>635</td></tr>
-                                    <tr><td>230</td><td>279</td><td>356</td><td>446</td><td>547</td><td>653</td></tr>
-                                    <tr><td>240</td><td>290</td><td>368</td><td>460</td><td>562</td><td>670</td></tr>
-                                    <tr><td>250</td><td>301</td><td>380</td><td>474</td><td>578</td><td>686</td></tr>
-                                    <tr><td>260</td><td>312</td><td>392</td><td>487</td><td>592</td><td>702</td></tr>
-                                    <tr><td>270</td><td>322</td><td>404</td><td>500</td><td>607</td><td>718</td></tr>
-                                    <tr><td>280</td><td>332</td><td>416</td><td>513</td><td>621</td><td>733</td></tr>
-                                    <tr><td>290</td><td>342</td><td>427</td><td>526</td><td>635</td><td>748</td></tr>
-                                    <tr><td>300</td><td>352</td><td>438</td><td>538</td><td>648</td><td>763</td></tr>
-                                    <tr><td>310</td><td>362</td><td>449</td><td>550</td><td>661</td><td>777</td></tr>
+                                    <tr><th scope="row">110</th><td>120</td><td>172</td><td>236</td><td>311</td><td>392</td></tr>
+                                    <tr><th scope="row">120</th><td>135</td><td>190</td><td>258</td><td>335</td><td>419</td></tr>
+                                    <tr><th scope="row">130</th><td>150</td><td>208</td><td>278</td><td>359</td><td>445</td></tr>
+                                    <tr><th scope="row">140</th><td>165</td><td>225</td><td>298</td><td>381</td><td>470</td></tr>
+                                    <tr><th scope="row">150</th><td>179</td><td>241</td><td>316</td><td>402</td><td>494</td></tr>
+                                    <tr><th scope="row">160</th><td>192</td><td>257</td><td>335</td><td>423</td><td>516</td></tr>
+                                    <tr><th scope="row">170</th><td>206</td><td>272</td><td>352</td><td>442</td><td>538</td></tr>
+                                    <tr><th scope="row">180</th><td>219</td><td>287</td><td>369</td><td>461</td><td>559</td></tr>
+                                    <tr><th scope="row">190</th><td>231</td><td>302</td><td>385</td><td>479</td><td>579</td></tr>
+                                    <tr><th scope="row">200</th><td>244</td><td>316</td><td>401</td><td>497</td><td>598</td></tr>
+                                    <tr><th scope="row">210</th><td>256</td><td>329</td><td>417</td><td>514</td><td>617</td></tr>
+                                    <tr><th scope="row">220</th><td>267</td><td>343</td><td>432</td><td>531</td><td>635</td></tr>
+                                    <tr><th scope="row">230</th><td>279</td><td>356</td><td>446</td><td>547</td><td>653</td></tr>
+                                    <tr><th scope="row">240</th><td>290</td><td>368</td><td>460</td><td>562</td><td>670</td></tr>
+                                    <tr><th scope="row">250</th><td>301</td><td>380</td><td>474</td><td>578</td><td>686</td></tr>
+                                    <tr><th scope="row">260</th><td>312</td><td>392</td><td>487</td><td>592</td><td>702</td></tr>
+                                    <tr><th scope="row">270</th><td>322</td><td>404</td><td>500</td><td>607</td><td>718</td></tr>
+                                    <tr><th scope="row">280</th><td>332</td><td>416</td><td>513</td><td>621</td><td>733</td></tr>
+                                    <tr><th scope="row">290</th><td>342</td><td>427</td><td>526</td><td>635</td><td>748</td></tr>
+                                    <tr><th scope="row">300</th><td>352</td><td>438</td><td>538</td><td>648</td><td>763</td></tr>
+                                    <tr><th scope="row">310</th><td>362</td><td>449</td><td>550</td><td>661</td><td>777</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -300,38 +310,36 @@
                 </div>
                 <div class="tab" id="Male-By Age">
                     <div class="section-box">
-                        <h3 class="subtitle-standards">
-                            男性・年齢別データ [1RM]
-                        </h3>
+                        <h3 class="subtitle-standards"><span class="sr-only">男性 · </span>年齢別の基準重量（lb）</h3>
                         <div class="table-container">
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
-                                        <th>年齢</th>
-                                        <th>基礎</th>
-                                        <th>初級</th>
-                                        <th>中級</th>
-                                        <th>上級</th>
-                                        <th>プロ</th>
+                                        <th scope="col">年齢</th>
+                                        <th scope="col">基礎</th>
+                                        <th scope="col">初級</th>
+                                        <th scope="col">中級</th>
+                                        <th scope="col">上級</th>
+                                        <th scope="col">プロ</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>15</td><td>170</td><td>235</td><td>313</td><td>403</td><td>499</td></tr>
-                                    <tr><td>20</td><td>195</td><td>269</td><td>358</td><td>461</td><td>571</td></tr>
-                                    <tr><td>25</td><td>200</td><td>276</td><td>368</td><td>473</td><td>586</td></tr>
-                                    <tr><td>30</td><td>200</td><td>276</td><td>368</td><td>473</td><td>586</td></tr>
-                                    <tr><td>35</td><td>200</td><td>276</td><td>368</td><td>473</td><td>586</td></tr>
-                                    <tr><td>40</td><td>200</td><td>276</td><td>368</td><td>473</td><td>586</td></tr>
-                                    <tr><td>45</td><td>190</td><td>261</td><td>349</td><td>449</td><td>556</td></tr>
-                                    <tr><td>50</td><td>178</td><td>245</td><td>327</td><td>421</td><td>522</td></tr>
-                                    <tr><td>55</td><td>165</td><td>227</td><td>303</td><td>390</td><td>483</td></tr>
-                                    <tr><td>60</td><td>150</td><td>207</td><td>276</td><td>356</td><td>441</td></tr>
-                                    <tr><td>65</td><td>136</td><td>187</td><td>250</td><td>321</td><td>398</td></tr>
-                                    <tr><td>70</td><td>122</td><td>168</td><td>224</td><td>288</td><td>357</td></tr>
-                                    <tr><td>75</td><td>109</td><td>150</td><td>200</td><td>258</td><td>320</td></tr>
-                                    <tr><td>80</td><td>97</td><td>134</td><td>179</td><td>231</td><td>286</td></tr>
-                                    <tr><td>85</td><td>87</td><td>120</td><td>161</td><td>207</td><td>256</td></tr>
-                                    <tr><td>90</td><td>79</td><td>108</td><td>145</td><td>186</td><td>231</td></tr>
+                                    <tr><th scope="row">15</th><td>170</td><td>235</td><td>313</td><td>403</td><td>499</td></tr>
+                                    <tr><th scope="row">20</th><td>195</td><td>269</td><td>358</td><td>461</td><td>571</td></tr>
+                                    <tr><th scope="row">25</th><td>200</td><td>276</td><td>368</td><td>473</td><td>586</td></tr>
+                                    <tr><th scope="row">30</th><td>200</td><td>276</td><td>368</td><td>473</td><td>586</td></tr>
+                                    <tr><th scope="row">35</th><td>200</td><td>276</td><td>368</td><td>473</td><td>586</td></tr>
+                                    <tr><th scope="row">40</th><td>200</td><td>276</td><td>368</td><td>473</td><td>586</td></tr>
+                                    <tr><th scope="row">45</th><td>190</td><td>261</td><td>349</td><td>449</td><td>556</td></tr>
+                                    <tr><th scope="row">50</th><td>178</td><td>245</td><td>327</td><td>421</td><td>522</td></tr>
+                                    <tr><th scope="row">55</th><td>165</td><td>227</td><td>303</td><td>390</td><td>483</td></tr>
+                                    <tr><th scope="row">60</th><td>150</td><td>207</td><td>276</td><td>356</td><td>441</td></tr>
+                                    <tr><th scope="row">65</th><td>136</td><td>187</td><td>250</td><td>321</td><td>398</td></tr>
+                                    <tr><th scope="row">70</th><td>122</td><td>168</td><td>224</td><td>288</td><td>357</td></tr>
+                                    <tr><th scope="row">75</th><td>109</td><td>150</td><td>200</td><td>258</td><td>320</td></tr>
+                                    <tr><th scope="row">80</th><td>97</td><td>134</td><td>179</td><td>231</td><td>286</td></tr>
+                                    <tr><th scope="row">85</th><td>87</td><td>120</td><td>161</td><td>207</td><td>256</td></tr>
+                                    <tr><th scope="row">90</th><td>79</td><td>108</td><td>145</td><td>186</td><td>231</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -339,40 +347,38 @@
                 </div>
                 <div class="tab" id="Female-By bodyweight">
                     <div class="section-box">
-                        <h3 class="subtitle-standards">
-                            女性・体重別(lb)データ [1RM]
-                        </h3>
+                        <h3 class="subtitle-standards"><span class="sr-only">女性 · </span>体重別の基準重量（lb）</h3>
                         <div class="table-container">
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
-                                        <th>体重</th>
-                                        <th>基礎</th>
-                                        <th>初級</th>
-                                        <th>中級</th>
-                                        <th>上級</th>
-                                        <th>プロ</th>
+                                        <th scope="col">体重<small class="head-unit"> lb</small></th>
+                                        <th scope="col">基礎</th>
+                                        <th scope="col">初級</th>
+                                        <th scope="col">中級</th>
+                                        <th scope="col">上級</th>
+                                        <th scope="col">プロ</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>90</td><td>68</td><td>107</td><td>156</td><td>214</td><td>279</td></tr>
-                                    <tr><td>100</td><td>76</td><td>116</td><td>167</td><td>228</td><td>294</td></tr>
-                                    <tr><td>110</td><td>83</td><td>125</td><td>178</td><td>240</td><td>308</td></tr>
-                                    <tr><td>120</td><td>90</td><td>134</td><td>188</td><td>252</td><td>322</td></tr>
-                                    <tr><td>130</td><td>97</td><td>142</td><td>198</td><td>263</td><td>334</td></tr>
-                                    <tr><td>140</td><td>104</td><td>150</td><td>207</td><td>274</td><td>346</td></tr>
-                                    <tr><td>150</td><td>110</td><td>157</td><td>216</td><td>284</td><td>357</td></tr>
-                                    <tr><td>160</td><td>116</td><td>164</td><td>224</td><td>293</td><td>368</td></tr>
-                                    <tr><td>170</td><td>121</td><td>171</td><td>232</td><td>302</td><td>378</td></tr>
-                                    <tr><td>180</td><td>127</td><td>178</td><td>240</td><td>311</td><td>388</td></tr>
-                                    <tr><td>190</td><td>132</td><td>184</td><td>247</td><td>319</td><td>397</td></tr>
-                                    <tr><td>200</td><td>137</td><td>190</td><td>254</td><td>327</td><td>406</td></tr>
-                                    <tr><td>210</td><td>142</td><td>196</td><td>261</td><td>335</td><td>414</td></tr>
-                                    <tr><td>220</td><td>147</td><td>201</td><td>267</td><td>342</td><td>423</td></tr>
-                                    <tr><td>230</td><td>152</td><td>207</td><td>274</td><td>350</td><td>431</td></tr>
-                                    <tr><td>240</td><td>157</td><td>212</td><td>280</td><td>356</td><td>438</td></tr>
-                                    <tr><td>250</td><td>161</td><td>217</td><td>286</td><td>363</td><td>446</td></tr>
-                                    <tr><td>260</td><td>165</td><td>222</td><td>291</td><td>370</td><td>453</td></tr>
+                                    <tr><th scope="row">90</th><td>68</td><td>107</td><td>156</td><td>214</td><td>279</td></tr>
+                                    <tr><th scope="row">100</th><td>76</td><td>116</td><td>167</td><td>228</td><td>294</td></tr>
+                                    <tr><th scope="row">110</th><td>83</td><td>125</td><td>178</td><td>240</td><td>308</td></tr>
+                                    <tr><th scope="row">120</th><td>90</td><td>134</td><td>188</td><td>252</td><td>322</td></tr>
+                                    <tr><th scope="row">130</th><td>97</td><td>142</td><td>198</td><td>263</td><td>334</td></tr>
+                                    <tr><th scope="row">140</th><td>104</td><td>150</td><td>207</td><td>274</td><td>346</td></tr>
+                                    <tr><th scope="row">150</th><td>110</td><td>157</td><td>216</td><td>284</td><td>357</td></tr>
+                                    <tr><th scope="row">160</th><td>116</td><td>164</td><td>224</td><td>293</td><td>368</td></tr>
+                                    <tr><th scope="row">170</th><td>121</td><td>171</td><td>232</td><td>302</td><td>378</td></tr>
+                                    <tr><th scope="row">180</th><td>127</td><td>178</td><td>240</td><td>311</td><td>388</td></tr>
+                                    <tr><th scope="row">190</th><td>132</td><td>184</td><td>247</td><td>319</td><td>397</td></tr>
+                                    <tr><th scope="row">200</th><td>137</td><td>190</td><td>254</td><td>327</td><td>406</td></tr>
+                                    <tr><th scope="row">210</th><td>142</td><td>196</td><td>261</td><td>335</td><td>414</td></tr>
+                                    <tr><th scope="row">220</th><td>147</td><td>201</td><td>267</td><td>342</td><td>423</td></tr>
+                                    <tr><th scope="row">230</th><td>152</td><td>207</td><td>274</td><td>350</td><td>431</td></tr>
+                                    <tr><th scope="row">240</th><td>157</td><td>212</td><td>280</td><td>356</td><td>438</td></tr>
+                                    <tr><th scope="row">250</th><td>161</td><td>217</td><td>286</td><td>363</td><td>446</td></tr>
+                                    <tr><th scope="row">260</th><td>165</td><td>222</td><td>291</td><td>370</td><td>453</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -380,44 +386,42 @@
                 </div>
                 <div class="tab" id="Female-By Age">
                     <div class="section-box">
-                        <h3 class="subtitle-standards">
-                            女性・年齢別データ [1RM]
-                        </h3>
+                        <h3 class="subtitle-standards"><span class="sr-only">女性 · </span>年齢別の基準重量（lb）</h3>
                         <div class="table-container">
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
-                                        <th>年齢</th>
-                                        <th>基礎</th>
-                                        <th>初級</th>
-                                        <th>中級</th>
-                                        <th>上級</th>
-                                        <th>プロ</th>
+                                        <th scope="col">年齢</th>
+                                        <th scope="col">基礎</th>
+                                        <th scope="col">初級</th>
+                                        <th scope="col">中級</th>
+                                        <th scope="col">上級</th>
+                                        <th scope="col">プロ</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>15</td><td>88</td><td>129</td><td>182</td><td>243</td><td>310</td></tr>
-                                    <tr><td>20</td><td>100</td><td>148</td><td>208</td><td>278</td><td>354</td></tr>
-                                    <tr><td>25</td><td>103</td><td>152</td><td>213</td><td>285</td><td>364</td></tr>
-                                    <tr><td>30</td><td>103</td><td>152</td><td>213</td><td>285</td><td>364</td></tr>
-                                    <tr><td>35</td><td>103</td><td>152</td><td>213</td><td>285</td><td>364</td></tr>
-                                    <tr><td>40</td><td>103</td><td>152</td><td>213</td><td>285</td><td>364</td></tr>
-                                    <tr><td>45</td><td>98</td><td>144</td><td>202</td><td>271</td><td>345</td></tr>
-                                    <tr><td>50</td><td>92</td><td>135</td><td>190</td><td>254</td><td>324</td></tr>
-                                    <tr><td>55</td><td>85</td><td>125</td><td>176</td><td>235</td><td>300</td></tr>
-                                    <tr><td>60</td><td>77</td><td>114</td><td>160</td><td>214</td><td>273</td></tr>
-                                    <tr><td>65</td><td>70</td><td>103</td><td>145</td><td>194</td><td>247</td></tr>
-                                    <tr><td>70</td><td>63</td><td>93</td><td>130</td><td>174</td><td>222</td></tr>
-                                    <tr><td>75</td><td>56</td><td>83</td><td>116</td><td>155</td><td>198</td></tr>
-                                    <tr><td>80</td><td>50</td><td>74</td><td>104</td><td>139</td><td>177</td></tr>
-                                    <tr><td>85</td><td>45</td><td>66</td><td>93</td><td>125</td><td>159</td></tr>
-                                    <tr><td>90</td><td>41</td><td>60</td><td>84</td><td>112</td><td>143</td></tr>
+                                    <tr><th scope="row">15</th><td>88</td><td>129</td><td>182</td><td>243</td><td>310</td></tr>
+                                    <tr><th scope="row">20</th><td>100</td><td>148</td><td>208</td><td>278</td><td>354</td></tr>
+                                    <tr><th scope="row">25</th><td>103</td><td>152</td><td>213</td><td>285</td><td>364</td></tr>
+                                    <tr><th scope="row">30</th><td>103</td><td>152</td><td>213</td><td>285</td><td>364</td></tr>
+                                    <tr><th scope="row">35</th><td>103</td><td>152</td><td>213</td><td>285</td><td>364</td></tr>
+                                    <tr><th scope="row">40</th><td>103</td><td>152</td><td>213</td><td>285</td><td>364</td></tr>
+                                    <tr><th scope="row">45</th><td>98</td><td>144</td><td>202</td><td>271</td><td>345</td></tr>
+                                    <tr><th scope="row">50</th><td>92</td><td>135</td><td>190</td><td>254</td><td>324</td></tr>
+                                    <tr><th scope="row">55</th><td>85</td><td>125</td><td>176</td><td>235</td><td>300</td></tr>
+                                    <tr><th scope="row">60</th><td>77</td><td>114</td><td>160</td><td>214</td><td>273</td></tr>
+                                    <tr><th scope="row">65</th><td>70</td><td>103</td><td>145</td><td>194</td><td>247</td></tr>
+                                    <tr><th scope="row">70</th><td>63</td><td>93</td><td>130</td><td>174</td><td>222</td></tr>
+                                    <tr><th scope="row">75</th><td>56</td><td>83</td><td>116</td><td>155</td><td>198</td></tr>
+                                    <tr><th scope="row">80</th><td>50</td><td>74</td><td>104</td><td>139</td><td>177</td></tr>
+                                    <tr><th scope="row">85</th><td>45</td><td>66</td><td>93</td><td>125</td><td>159</td></tr>
+                                    <tr><th scope="row">90</th><td>41</td><td>60</td><td>84</td><td>112</td><td>143</td></tr>
                                 </tbody>
                             </table>
                         </div>
                     </div>
                 </div>
-                <p class="average-section-note">注：ジムのバーベルは基本的に44lbです。</p>
+                <p class="average-section-note">1回の最大重量（1RM）</p>
             </div>
         </div>
     </div>
@@ -425,16 +429,16 @@
 
     <section class="container exercise-app-cta-band">
         <div>
-            <h2>記録と分析はShibaアプリで</h2>
+            <h2>トレーニングを記録</h2>
             <p>重量、回数、成長の変化をまとめて確認できます。</p>
         </div>
-        <a href="https://apps.apple.com/jp/app/id6785443075" class="exercise-app-cta-button" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_mid">Shibaで記録する</a>
+        <a href="https://apps.apple.com/jp/app/id6785443075" class="exercise-app-cta-button" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_mid">ShibaをApp Storeで見る</a>
     </section>
 
 <div class="container">
-        <h2 class="section-title">世界記録</h2>
+        <h2 class="section-title">競技記録・参考記録</h2>
 
-        <p class="update-info">最終更新　2023年10月6日</p>
+        <p class="update-info">最終更新　2026年12月18日</p>
 
         <div class="record-cards">
             <!-- Men's Hex Bar Deadlift -->
@@ -445,7 +449,7 @@
                     <div class="record-info">
                         <p class="record-weight">1,225 lb</p>
                         <p class="record-holder">
-                            <a href="https://wdc.international/world-trap-bar-records" target="_blank" rel="noopener noreferrer">
+                            <a href="https://wdc.international/wdc-overall-champions" target="_blank" rel="noopener noreferrer">
                                 Sharif El Kady
                                 <span class="record-country">カナダ</span>
                             </a>
@@ -462,7 +466,7 @@
                     <div class="record-info">
                         <p class="record-weight">605 lb</p>
                         <p class="record-holder">
-                            <a href="https://wdc.international/world-trap-bar-records" target="_blank" rel="noopener noreferrer">
+                            <a href="https://wdc.international/wdc-overall-champions" target="_blank" rel="noopener noreferrer">
                                 Rebecca Houston
                                 <span class="record-country">アメリカ合衆国</span>
                             </a>
@@ -473,38 +477,38 @@
         </div>
     </div>
 <div class="container">
-        <h2 class="section-title" id="about-table">テーブルの見方</h2>
+        <h2 class="section-title" id="about-table">レベルの見方</h2>
         <table>
             <thead>
                 <tr>
-                    <th>レベル</th>
-                    <th>説明</th>
-                    <th>分布</th>
+                    <th scope="col">レベル</th>
+                    <th scope="col">説明</th>
+                    <th scope="col">分布</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <th>基礎</th>
+                    <th scope="row">基礎</th>
                     <td>正しいフォームを身につけ、1か月以上継続してトレーニングに励む。</td>
                     <td>下位 5%</td>
                 </tr>
                 <tr>
-                    <th>初級</th>
+                    <th scope="row">初級</th>
                     <td>6か月以上継続的にトレーニングに励む。</td>
                     <td>上位 80%</td>
                 </tr>
                 <tr>
-                    <th>中級</th>
+                    <th scope="row">中級</th>
                     <td>２年以上継続的にトレーニングに励む。</td>
                     <td>上位 50%</td>
                 </tr>
                 <tr>
-                    <th>上級</th>
+                    <th scope="row">上級</th>
                     <td>5年以上継続的にトレーニングに励む。</td>
                     <td>上位 20%</td>
                 </tr>
                 <tr>
-                    <th>プロ</th>
+                    <th scope="row">プロ</th>
                     <td>5年以上当該メニューを専門にトレーニング。</td>
                     <td>上位 5%</td>
                 </tr>
@@ -512,12 +516,11 @@
         </table>
     </div>
 
-
     <div class="container">
-        <h2 class="section-title" id="other-workouts">その他のワークアウト</h2>
+        <h2 class="section-title" id="other-workouts">全身の関連種目</h2>
 
-        <h2 id="whole-body-section" class="section-title">全身</h2>
-        <div class="exercise-cards-container">
+        <h2 id="whole-body-section" class="section-title" hidden>全身</h2>
+        <div class="exercise-cards-container" aria-labelledby="other-workouts">
             <a class="card-link" href="lb_power-clean.html">
                 <div class="exercise-card"
                     data-card-slug="power-clean"
@@ -723,7 +726,7 @@
                 </div>
             </a>
         </div>
-        <div class="exercise-library-all"><a href="exercises.html#whole-body-section">種目ライブラリ</a></div>
+        <div class="exercise-library-all"><a href="exercises.html#whole-body-section">全身の種目をすべて見る</a></div>
     </div>
 
     </main>
@@ -754,14 +757,14 @@
                 <nav aria-label="サポート">
                     <a href="https://shibamuscle.com/data-terms.html">データ利用条件</a>
                     <a href="https://shibamuscle.com/privacy-policy.html">プライバシーポリシー</a>
-                    <a href="https://shibamuscle.com/shiba-privacy-policy.html" hreflang="en">アプリのプライバシー</a>
+                    <a href="https://shibamuscle.com/shiba-privacy-policy.html" hreflang="en">アプリのプライバシー（英語）</a>
                 </nav>
             </div>
 
         </div>
     </footer>
 
-    <script src="app.js?v=4552ae89b9"></script>
+    <script src="app.js?v=d323a289e0"></script>
 
 </body>
 

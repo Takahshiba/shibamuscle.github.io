@@ -61,7 +61,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32x32.png?v=shiba-4892f51d">
     <link rel="manifest" href="../assets/manifest.json?v=shiba-4892f51d">
 
-    <link rel="stylesheet" href="../styles.css?v=6df11e24f7">
+    <link rel="stylesheet" href="../styles.css?v=e3f007d6df">
 
     <meta name="description" content="Snatch: Durchschnittsgewicht und Kraftwerte (lb Tabelle). Bereich: Ganzkörper. Zielmuskulatur: Hamstrings, Gluteus maximus. Gewicht und Alter enthalten.">
     <meta name="author" content="Shiba Muscle">
@@ -147,11 +147,15 @@
 
     <main class="page-main" id="main"
         data-exercise-slug="snatch"
+        data-return-results="Zurück zu den Ergebnissen"
+        data-return-library="Zurück zur Übersicht"
         data-category-id="whole-body-section"
         data-category-label="Ganzkörper"
         data-measurement-kind="weight"
-        data-average-label="Durchschnittsgewicht"
-        data-standards-label="Kraftstandards"
+        data-average-label="Ø Gewicht"
+        data-standards-label="Nach Körpergewicht und Alter"
+        data-unit="lb"
+        data-row-copy="{&quot;all&quot;:&quot;Gesamte Tabelle&quot;,&quot;years&quot;:&quot;Jahre&quot;,&quot;reps&quot;:&quot;Wdh.&quot;,&quot;choose&quot;:&quot;Bitte auswählen&quot;}"
         data-summary="Für Snatch kannst du Durchschnittsgewicht und Kraftstandards als Referenz für den Bereich Ganzkörper vergleichen. Die Zielmuskulatur ist Hamstrings, Gluteus maximus, Rückenstrecker."
         data-description="Snatch ist eine typische Übung für den Bereich Ganzkörper. Sie beansprucht vor allem Hamstrings, Gluteus maximus, Rückenstrecker und hilft beim Vergleich von Durchschnittsgewicht, Kraftstandards und verwandten Übungen."
         data-primary-muscles="Hamstrings | Gluteus maximus | Rückenstrecker | Trapezmuskel | Deltamuskel"
@@ -168,13 +172,20 @@
     <section class="container exercise-hero">
         <div class="exercise-hero-copy">
             <h1>Snatch</h1>
-            <p class="hero-description"><span>Zielmuskulatur</span>Hamstrings · Gluteus maximus · Rückenstrecker · Trapezmuskel · Deltamuskel</p>
+            <p class="hero-description"><span>Zielmuskulatur</span><span class="muscle">Hamstrings</span> · <span class="muscle">Gluteus maximus</span> · <span class="muscle">Rückenstrecker</span> · <span class="muscle">Trapezmuskel</span> · <span class="muscle">Deltamuskel</span></p>
             <div class="exercise-hero-actions">
-                <a href="https://apps.apple.com/de/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">In Shiba loggen</a>
+                <a href="https://apps.apple.com/de/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">Shiba im App Store ansehen</a>
             </div>
         </div>
         <div class="exercise-hero-media">
-            <img loading="eager" fetchpriority="high" decoding="async" src="../assets/snatch-gif.webp" alt="Snatch" class="workout-main-image" width="1080" height="1080">
+            <picture data-motion>
+                <source media="(prefers-reduced-motion: reduce)" srcset="../assets/snatch.webp">
+                <img loading="eager" fetchpriority="high" decoding="async" src="../assets/snatch-gif.webp" alt="Snatch" class="workout-main-image" width="1080" height="1080">
+            </picture>
+            <button class="motion-toggle" hidden type="button">
+                <span data-play><svg class="icon icon-play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="m8.5 5 10 7-10 7Z"/></svg><span>Abspielen</span></span>
+                <span data-pause><svg class="icon icon-pause" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6v12m8-12v12" stroke-width="3"/></svg><span>Pause</span></span>
+            </button>
         </div>
     </section>
 
@@ -182,6 +193,7 @@
     <section class="container exercise-average-summary" aria-labelledby="average-summary-title">
         <div class="exercise-average-summary-copy">
             <h2 id="average-summary-title">Durchschnittsgewicht: Mittelstufe</h2>
+            <p class="headline-note">Maximalgewicht für eine Wiederholung (1RM)</p>
         </div>
         <div class="exercise-average-summary-grid">
             <div class="exercise-stat-card">
@@ -195,48 +207,48 @@
         </div>
     </section>
 
-<div class="container">
+<div class="container summary-table">
         <h2 class="section-title">
             Snatch: Durchschnittsgewicht [1RM]
         </h2>
+        <p class="headline-note">Maximalgewicht für eine Wiederholung (1RM)</p>
         <table class="average-section-table">
             <thead>
                 <tr>
-                    <th>Level</th>
-                    <th>Männer</th>
-                    <th>Frauen</th>
+                    <th scope="col">Level</th>
+                    <th scope="col">Männer</th>
+                    <th scope="col">Frauen</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <th>Einsteiger</th>
+                    <th scope="row">Einsteiger</th>
                     <td>77 lb</td>
                     <td>44 lb</td>
                 </tr>
                 <tr>
-                    <th>Anfänger</th>
+                    <th scope="row">Anfänger</th>
                     <td>117 lb</td>
                     <td>67 lb</td>
                 </tr>
                 <tr>
-                    <th>Fortgeschrittene</th>
+                    <th scope="row">Fortgeschrittene</th>
                     <td>168 lb</td>
                     <td>95 lb</td>
                 </tr>
                 <tr>
-                    <th>Erfahrene</th>
+                    <th scope="row">Erfahrene</th>
                     <td>227 lb</td>
                     <td>129 lb</td>
                 </tr>
                 <tr>
-                    <th>Elite</th>
+                    <th scope="row">Elite</th>
                     <td>293 lb</td>
                     <td>165 lb</td>
                 </tr>
             </tbody>
         </table>
-        <p class="average-section-note">Hinweis: Diese Standards sind 1RM-Schätzwerte auf Basis durchschnittlicher Kraftsportlerinnen und Kraftsportler. Körpergewicht, Alter und andere persönliche Faktoren können die Werte beeinflussen. Die detaillierten Daten stehen in der Tabelle unten.
-        </p>
+        <p class="avg-note">Die Werte hängen von Körpergewicht und Erfahrung ab. <a href="methodology.html">Hinweise zu den Werten</a></p>
     </div>
 <div class="container">
         <h2 class="section-title">Snatch: Kraftstandards(lb)</h2>
@@ -256,43 +268,41 @@
                 </div>
                 <div class="tab is-active" id="Male-By bodyweight">
                     <div class="section-box">
-                        <h3 class="subtitle-standards">
-                            Männer nach Körpergewicht (lb) [1RM]
-                        </h3>
+                        <h3 class="subtitle-standards"><span class="sr-only">Männer · </span>Körpergewicht · 1RM (lb)</h3>
                         <div class="table-container">
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
-                                        <th>Körpergewicht</th>
-                                        <th>Einsteiger</th>
-                                        <th>Anfänger</th>
-                                        <th>Fortgeschrittene</th>
-                                        <th>Erfahrene</th>
-                                        <th>Elite</th>
+                                        <th scope="col">Körpergewicht<small class="head-unit"> lb</small></th>
+                                        <th scope="col">Einsteiger</th>
+                                        <th scope="col">Anfänger</th>
+                                        <th scope="col">Fortgeschrittene</th>
+                                        <th scope="col">Erfahrene</th>
+                                        <th scope="col">Elite</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>110</td><td>43</td><td>72</td><td>110</td><td>156</td><td>208</td></tr>
-                                    <tr><td>120</td><td>49</td><td>80</td><td>120</td><td>168</td><td>221</td></tr>
-                                    <tr><td>130</td><td>55</td><td>87</td><td>129</td><td>178</td><td>233</td></tr>
-                                    <tr><td>140</td><td>61</td><td>95</td><td>138</td><td>189</td><td>245</td></tr>
-                                    <tr><td>150</td><td>67</td><td>102</td><td>146</td><td>199</td><td>256</td></tr>
-                                    <tr><td>160</td><td>72</td><td>108</td><td>154</td><td>208</td><td>267</td></tr>
-                                    <tr><td>170</td><td>78</td><td>115</td><td>162</td><td>217</td><td>277</td></tr>
-                                    <tr><td>180</td><td>83</td><td>121</td><td>169</td><td>226</td><td>287</td></tr>
-                                    <tr><td>190</td><td>88</td><td>127</td><td>177</td><td>234</td><td>296</td></tr>
-                                    <tr><td>200</td><td>93</td><td>133</td><td>184</td><td>242</td><td>305</td></tr>
-                                    <tr><td>210</td><td>98</td><td>139</td><td>191</td><td>250</td><td>314</td></tr>
-                                    <tr><td>220</td><td>102</td><td>145</td><td>197</td><td>258</td><td>323</td></tr>
-                                    <tr><td>230</td><td>107</td><td>150</td><td>204</td><td>265</td><td>331</td></tr>
-                                    <tr><td>240</td><td>112</td><td>156</td><td>210</td><td>272</td><td>339</td></tr>
-                                    <tr><td>250</td><td>116</td><td>161</td><td>216</td><td>279</td><td>347</td></tr>
-                                    <tr><td>260</td><td>120</td><td>166</td><td>222</td><td>286</td><td>354</td></tr>
-                                    <tr><td>270</td><td>125</td><td>171</td><td>228</td><td>292</td><td>361</td></tr>
-                                    <tr><td>280</td><td>129</td><td>176</td><td>233</td><td>299</td><td>369</td></tr>
-                                    <tr><td>290</td><td>133</td><td>181</td><td>239</td><td>305</td><td>375</td></tr>
-                                    <tr><td>300</td><td>137</td><td>186</td><td>244</td><td>311</td><td>382</td></tr>
-                                    <tr><td>310</td><td>141</td><td>190</td><td>250</td><td>317</td><td>389</td></tr>
+                                    <tr><th scope="row">110</th><td>43</td><td>72</td><td>110</td><td>156</td><td>208</td></tr>
+                                    <tr><th scope="row">120</th><td>49</td><td>80</td><td>120</td><td>168</td><td>221</td></tr>
+                                    <tr><th scope="row">130</th><td>55</td><td>87</td><td>129</td><td>178</td><td>233</td></tr>
+                                    <tr><th scope="row">140</th><td>61</td><td>95</td><td>138</td><td>189</td><td>245</td></tr>
+                                    <tr><th scope="row">150</th><td>67</td><td>102</td><td>146</td><td>199</td><td>256</td></tr>
+                                    <tr><th scope="row">160</th><td>72</td><td>108</td><td>154</td><td>208</td><td>267</td></tr>
+                                    <tr><th scope="row">170</th><td>78</td><td>115</td><td>162</td><td>217</td><td>277</td></tr>
+                                    <tr><th scope="row">180</th><td>83</td><td>121</td><td>169</td><td>226</td><td>287</td></tr>
+                                    <tr><th scope="row">190</th><td>88</td><td>127</td><td>177</td><td>234</td><td>296</td></tr>
+                                    <tr><th scope="row">200</th><td>93</td><td>133</td><td>184</td><td>242</td><td>305</td></tr>
+                                    <tr><th scope="row">210</th><td>98</td><td>139</td><td>191</td><td>250</td><td>314</td></tr>
+                                    <tr><th scope="row">220</th><td>102</td><td>145</td><td>197</td><td>258</td><td>323</td></tr>
+                                    <tr><th scope="row">230</th><td>107</td><td>150</td><td>204</td><td>265</td><td>331</td></tr>
+                                    <tr><th scope="row">240</th><td>112</td><td>156</td><td>210</td><td>272</td><td>339</td></tr>
+                                    <tr><th scope="row">250</th><td>116</td><td>161</td><td>216</td><td>279</td><td>347</td></tr>
+                                    <tr><th scope="row">260</th><td>120</td><td>166</td><td>222</td><td>286</td><td>354</td></tr>
+                                    <tr><th scope="row">270</th><td>125</td><td>171</td><td>228</td><td>292</td><td>361</td></tr>
+                                    <tr><th scope="row">280</th><td>129</td><td>176</td><td>233</td><td>299</td><td>369</td></tr>
+                                    <tr><th scope="row">290</th><td>133</td><td>181</td><td>239</td><td>305</td><td>375</td></tr>
+                                    <tr><th scope="row">300</th><td>137</td><td>186</td><td>244</td><td>311</td><td>382</td></tr>
+                                    <tr><th scope="row">310</th><td>141</td><td>190</td><td>250</td><td>317</td><td>389</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -300,38 +310,36 @@
                 </div>
                 <div class="tab" id="Male-By Age">
                     <div class="section-box">
-                        <h3 class="subtitle-standards">
-                            Männer nach Alter [1RM]
-                        </h3>
+                        <h3 class="subtitle-standards"><span class="sr-only">Männer · </span>Alter · 1RM (lb)</h3>
                         <div class="table-container">
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
-                                        <th>Alter</th>
-                                        <th>Einsteiger</th>
-                                        <th>Anfänger</th>
-                                        <th>Fortgeschrittene</th>
-                                        <th>Erfahrene</th>
-                                        <th>Elite</th>
+                                        <th scope="col">Alter</th>
+                                        <th scope="col">Einsteiger</th>
+                                        <th scope="col">Anfänger</th>
+                                        <th scope="col">Fortgeschrittene</th>
+                                        <th scope="col">Erfahrene</th>
+                                        <th scope="col">Elite</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>15</td><td>65</td><td>99</td><td>143</td><td>194</td><td>250</td></tr>
-                                    <tr><td>20</td><td>75</td><td>114</td><td>163</td><td>222</td><td>286</td></tr>
-                                    <tr><td>25</td><td>77</td><td>117</td><td>168</td><td>227</td><td>293</td></tr>
-                                    <tr><td>30</td><td>77</td><td>117</td><td>168</td><td>227</td><td>293</td></tr>
-                                    <tr><td>35</td><td>77</td><td>117</td><td>168</td><td>227</td><td>293</td></tr>
-                                    <tr><td>40</td><td>77</td><td>117</td><td>168</td><td>227</td><td>293</td></tr>
-                                    <tr><td>45</td><td>73</td><td>111</td><td>159</td><td>216</td><td>278</td></tr>
-                                    <tr><td>50</td><td>68</td><td>104</td><td>149</td><td>203</td><td>261</td></tr>
-                                    <tr><td>55</td><td>63</td><td>96</td><td>138</td><td>187</td><td>241</td></tr>
-                                    <tr><td>60</td><td>58</td><td>88</td><td>126</td><td>171</td><td>220</td></tr>
-                                    <tr><td>65</td><td>52</td><td>79</td><td>114</td><td>154</td><td>199</td></tr>
-                                    <tr><td>70</td><td>47</td><td>71</td><td>102</td><td>139</td><td>179</td></tr>
-                                    <tr><td>75</td><td>42</td><td>64</td><td>91</td><td>124</td><td>160</td></tr>
-                                    <tr><td>80</td><td>37</td><td>57</td><td>82</td><td>111</td><td>143</td></tr>
-                                    <tr><td>85</td><td>34</td><td>51</td><td>73</td><td>99</td><td>128</td></tr>
-                                    <tr><td>90</td><td>30</td><td>46</td><td>66</td><td>90</td><td>115</td></tr>
+                                    <tr><th scope="row">15</th><td>65</td><td>99</td><td>143</td><td>194</td><td>250</td></tr>
+                                    <tr><th scope="row">20</th><td>75</td><td>114</td><td>163</td><td>222</td><td>286</td></tr>
+                                    <tr><th scope="row">25</th><td>77</td><td>117</td><td>168</td><td>227</td><td>293</td></tr>
+                                    <tr><th scope="row">30</th><td>77</td><td>117</td><td>168</td><td>227</td><td>293</td></tr>
+                                    <tr><th scope="row">35</th><td>77</td><td>117</td><td>168</td><td>227</td><td>293</td></tr>
+                                    <tr><th scope="row">40</th><td>77</td><td>117</td><td>168</td><td>227</td><td>293</td></tr>
+                                    <tr><th scope="row">45</th><td>73</td><td>111</td><td>159</td><td>216</td><td>278</td></tr>
+                                    <tr><th scope="row">50</th><td>68</td><td>104</td><td>149</td><td>203</td><td>261</td></tr>
+                                    <tr><th scope="row">55</th><td>63</td><td>96</td><td>138</td><td>187</td><td>241</td></tr>
+                                    <tr><th scope="row">60</th><td>58</td><td>88</td><td>126</td><td>171</td><td>220</td></tr>
+                                    <tr><th scope="row">65</th><td>52</td><td>79</td><td>114</td><td>154</td><td>199</td></tr>
+                                    <tr><th scope="row">70</th><td>47</td><td>71</td><td>102</td><td>139</td><td>179</td></tr>
+                                    <tr><th scope="row">75</th><td>42</td><td>64</td><td>91</td><td>124</td><td>160</td></tr>
+                                    <tr><th scope="row">80</th><td>37</td><td>57</td><td>82</td><td>111</td><td>143</td></tr>
+                                    <tr><th scope="row">85</th><td>34</td><td>51</td><td>73</td><td>99</td><td>128</td></tr>
+                                    <tr><th scope="row">90</th><td>30</td><td>46</td><td>66</td><td>90</td><td>115</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -339,40 +347,38 @@
                 </div>
                 <div class="tab" id="Female-By bodyweight">
                     <div class="section-box">
-                        <h3 class="subtitle-standards">
-                            Frauen nach Körpergewicht (lb) [1RM]
-                        </h3>
+                        <h3 class="subtitle-standards"><span class="sr-only">Frauen · </span>Körpergewicht · 1RM (lb)</h3>
                         <div class="table-container">
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
-                                        <th>Körpergewicht</th>
-                                        <th>Einsteiger</th>
-                                        <th>Anfänger</th>
-                                        <th>Fortgeschrittene</th>
-                                        <th>Erfahrene</th>
-                                        <th>Elite</th>
+                                        <th scope="col">Körpergewicht<small class="head-unit"> lb</small></th>
+                                        <th scope="col">Einsteiger</th>
+                                        <th scope="col">Anfänger</th>
+                                        <th scope="col">Fortgeschrittene</th>
+                                        <th scope="col">Erfahrene</th>
+                                        <th scope="col">Elite</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>90</td><td>32</td><td>51</td><td>75</td><td>104</td><td>136</td></tr>
-                                    <tr><td>100</td><td>35</td><td>54</td><td>79</td><td>109</td><td>142</td></tr>
-                                    <tr><td>110</td><td>37</td><td>58</td><td>83</td><td>114</td><td>147</td></tr>
-                                    <tr><td>120</td><td>40</td><td>61</td><td>87</td><td>118</td><td>152</td></tr>
-                                    <tr><td>130</td><td>42</td><td>64</td><td>91</td><td>122</td><td>157</td></tr>
-                                    <tr><td>140</td><td>45</td><td>66</td><td>94</td><td>126</td><td>161</td></tr>
-                                    <tr><td>150</td><td>47</td><td>69</td><td>97</td><td>130</td><td>166</td></tr>
-                                    <tr><td>160</td><td>49</td><td>72</td><td>100</td><td>133</td><td>169</td></tr>
-                                    <tr><td>170</td><td>51</td><td>74</td><td>103</td><td>137</td><td>173</td></tr>
-                                    <tr><td>180</td><td>53</td><td>76</td><td>106</td><td>140</td><td>177</td></tr>
-                                    <tr><td>190</td><td>55</td><td>78</td><td>108</td><td>143</td><td>180</td></tr>
-                                    <tr><td>200</td><td>56</td><td>81</td><td>111</td><td>146</td><td>183</td></tr>
-                                    <tr><td>210</td><td>58</td><td>83</td><td>113</td><td>148</td><td>186</td></tr>
-                                    <tr><td>220</td><td>60</td><td>85</td><td>115</td><td>151</td><td>189</td></tr>
-                                    <tr><td>230</td><td>61</td><td>87</td><td>118</td><td>154</td><td>192</td></tr>
-                                    <tr><td>240</td><td>63</td><td>88</td><td>120</td><td>156</td><td>195</td></tr>
-                                    <tr><td>250</td><td>64</td><td>90</td><td>122</td><td>158</td><td>198</td></tr>
-                                    <tr><td>260</td><td>66</td><td>92</td><td>124</td><td>161</td><td>200</td></tr>
+                                    <tr><th scope="row">90</th><td>32</td><td>51</td><td>75</td><td>104</td><td>136</td></tr>
+                                    <tr><th scope="row">100</th><td>35</td><td>54</td><td>79</td><td>109</td><td>142</td></tr>
+                                    <tr><th scope="row">110</th><td>37</td><td>58</td><td>83</td><td>114</td><td>147</td></tr>
+                                    <tr><th scope="row">120</th><td>40</td><td>61</td><td>87</td><td>118</td><td>152</td></tr>
+                                    <tr><th scope="row">130</th><td>42</td><td>64</td><td>91</td><td>122</td><td>157</td></tr>
+                                    <tr><th scope="row">140</th><td>45</td><td>66</td><td>94</td><td>126</td><td>161</td></tr>
+                                    <tr><th scope="row">150</th><td>47</td><td>69</td><td>97</td><td>130</td><td>166</td></tr>
+                                    <tr><th scope="row">160</th><td>49</td><td>72</td><td>100</td><td>133</td><td>169</td></tr>
+                                    <tr><th scope="row">170</th><td>51</td><td>74</td><td>103</td><td>137</td><td>173</td></tr>
+                                    <tr><th scope="row">180</th><td>53</td><td>76</td><td>106</td><td>140</td><td>177</td></tr>
+                                    <tr><th scope="row">190</th><td>55</td><td>78</td><td>108</td><td>143</td><td>180</td></tr>
+                                    <tr><th scope="row">200</th><td>56</td><td>81</td><td>111</td><td>146</td><td>183</td></tr>
+                                    <tr><th scope="row">210</th><td>58</td><td>83</td><td>113</td><td>148</td><td>186</td></tr>
+                                    <tr><th scope="row">220</th><td>60</td><td>85</td><td>115</td><td>151</td><td>189</td></tr>
+                                    <tr><th scope="row">230</th><td>61</td><td>87</td><td>118</td><td>154</td><td>192</td></tr>
+                                    <tr><th scope="row">240</th><td>63</td><td>88</td><td>120</td><td>156</td><td>195</td></tr>
+                                    <tr><th scope="row">250</th><td>64</td><td>90</td><td>122</td><td>158</td><td>198</td></tr>
+                                    <tr><th scope="row">260</th><td>66</td><td>92</td><td>124</td><td>161</td><td>200</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -380,46 +386,42 @@
                 </div>
                 <div class="tab" id="Female-By Age">
                     <div class="section-box">
-                        <h3 class="subtitle-standards">
-                            Frauen nach Alter [1RM]
-                        </h3>
+                        <h3 class="subtitle-standards"><span class="sr-only">Frauen · </span>Alter · 1RM (lb)</h3><p class="data-source-note">Schätzwerte aus der kg-Tabelle, auf ganze Pfund gerundet.</p>
                         <div class="table-container">
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
-                                        <th>Alter</th>
-                                        <th>Einsteiger</th>
-                                        <th>Anfänger</th>
-                                        <th>Fortgeschrittene</th>
-                                        <th>Erfahrene</th>
-                                        <th>Elite</th>
+                                        <th scope="col">Alter</th>
+                                        <th scope="col">Einsteiger</th>
+                                        <th scope="col">Anfänger</th>
+                                        <th scope="col">Fortgeschrittene</th>
+                                        <th scope="col">Erfahrene</th>
+                                        <th scope="col">Elite</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>90</td><td>32</td><td>51</td><td>75</td><td>104</td><td>136</td></tr>
-                                    <tr><td>100</td><td>35</td><td>54</td><td>79</td><td>109</td><td>142</td></tr>
-                                    <tr><td>110</td><td>37</td><td>58</td><td>83</td><td>114</td><td>147</td></tr>
-                                    <tr><td>120</td><td>40</td><td>61</td><td>87</td><td>118</td><td>152</td></tr>
-                                    <tr><td>130</td><td>42</td><td>64</td><td>91</td><td>122</td><td>157</td></tr>
-                                    <tr><td>140</td><td>45</td><td>66</td><td>94</td><td>126</td><td>161</td></tr>
-                                    <tr><td>150</td><td>47</td><td>69</td><td>97</td><td>130</td><td>166</td></tr>
-                                    <tr><td>160</td><td>49</td><td>72</td><td>100</td><td>133</td><td>169</td></tr>
-                                    <tr><td>170</td><td>51</td><td>74</td><td>103</td><td>137</td><td>173</td></tr>
-                                    <tr><td>180</td><td>53</td><td>76</td><td>106</td><td>140</td><td>177</td></tr>
-                                    <tr><td>190</td><td>55</td><td>78</td><td>108</td><td>143</td><td>180</td></tr>
-                                    <tr><td>200</td><td>56</td><td>81</td><td>111</td><td>146</td><td>183</td></tr>
-                                    <tr><td>210</td><td>58</td><td>83</td><td>113</td><td>148</td><td>186</td></tr>
-                                    <tr><td>220</td><td>60</td><td>85</td><td>115</td><td>151</td><td>189</td></tr>
-                                    <tr><td>230</td><td>61</td><td>87</td><td>118</td><td>154</td><td>192</td></tr>
-                                    <tr><td>240</td><td>63</td><td>88</td><td>120</td><td>156</td><td>195</td></tr>
-                                    <tr><td>250</td><td>64</td><td>90</td><td>122</td><td>158</td><td>198</td></tr>
-                                    <tr><td>260</td><td>66</td><td>92</td><td>124</td><td>161</td><td>200</td></tr>
+                                    <tr><th scope="row">15</th><td>37</td><td>57</td><td>82</td><td>110</td><td>141</td></tr>
+                                    <tr><th scope="row">20</th><td>44</td><td>64</td><td>93</td><td>126</td><td>161</td></tr>
+                                    <tr><th scope="row">25</th><td>44</td><td>67</td><td>95</td><td>129</td><td>165</td></tr>
+                                    <tr><th scope="row">30</th><td>44</td><td>67</td><td>95</td><td>129</td><td>165</td></tr>
+                                    <tr><th scope="row">35</th><td>44</td><td>67</td><td>95</td><td>129</td><td>165</td></tr>
+                                    <tr><th scope="row">40</th><td>44</td><td>67</td><td>95</td><td>129</td><td>165</td></tr>
+                                    <tr><th scope="row">45</th><td>42</td><td>64</td><td>90</td><td>121</td><td>157</td></tr>
+                                    <tr><th scope="row">50</th><td>40</td><td>60</td><td>84</td><td>115</td><td>148</td></tr>
+                                    <tr><th scope="row">55</th><td>37</td><td>55</td><td>79</td><td>106</td><td>137</td></tr>
+                                    <tr><th scope="row">60</th><td>33</td><td>51</td><td>71</td><td>97</td><td>123</td></tr>
+                                    <tr><th scope="row">65</th><td>31</td><td>46</td><td>64</td><td>88</td><td>112</td></tr>
+                                    <tr><th scope="row">70</th><td>26</td><td>40</td><td>57</td><td>79</td><td>101</td></tr>
+                                    <tr><th scope="row">75</th><td>24</td><td>35</td><td>53</td><td>71</td><td>90</td></tr>
+                                    <tr><th scope="row">80</th><td>22</td><td>33</td><td>46</td><td>62</td><td>82</td></tr>
+                                    <tr><th scope="row">85</th><td>20</td><td>29</td><td>42</td><td>55</td><td>73</td></tr>
+                                    <tr><th scope="row">90</th><td>18</td><td>26</td><td>37</td><td>51</td><td>66</td></tr>
                                 </tbody>
                             </table>
                         </div>
                     </div>
                 </div>
-                <p class="average-section-note">Hinweis: Eine Standard-Langhantel im Fitnessstudio wiegt meist 44 lb.</p>
+                <p class="average-section-note">Maximalgewicht für eine Wiederholung (1RM)</p>
             </div>
         </div>
     </div>
@@ -427,174 +429,223 @@
 
     <section class="container exercise-app-cta-band">
         <div>
-            <h2>Tracking und Analyse in der Shiba App</h2>
+            <h2>Training aufzeichnen</h2>
             <p>Gewichte, Wiederholungen und Fortschritt an einem Ort.</p>
         </div>
-        <a href="https://apps.apple.com/de/app/id6785443075" class="exercise-app-cta-button" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_mid">In Shiba loggen</a>
+        <a href="https://apps.apple.com/de/app/id6785443075" class="exercise-app-cta-button" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_mid">Shiba im App Store ansehen</a>
     </section>
 
 <div class="container">
-        <h2 class="section-title">Weltrekord</h2>
+        <h2 class="section-title">Wettkampf- und Vergleichswerte</h2>
 
-        <p class="update-info">Aktualisiert: 1. Juli 2026</p>
-        <p class="update-info" lang="en">Current IWF senior bodyweight categories. Athlete-held records shown; world-standard-only classes are omitted.</p>
+        <p class="update-info">Aktualisiert: 18. Dezember 2026</p>
+        <p class="update-info">IWF-Gewichtsklassen der Aktiven. Nur von Athletinnen und Athleten erzielte Rekorde sind aufgeführt.</p>
 
         <div class="record-cards">
-            <!-- Men's Snatch (71 kg) -->
             <div class="record-card">
                 <img src="../assets/official-icon.webp" alt="Offizieller Rekord" class="official-icon" loading="lazy" decoding="async" fetchpriority="low" width="1335" height="1335">
-                <p class="record-title" lang="en">Men's Snatch (71 kg)</p>
+                <p class="record-title" title="Men&#39;s Snatch (65 kg)">Snatch · Männer · 65 kg</p>
                 <div class="record-content">
-
                     <div class="record-info">
-                        <p class="record-weight">352.7 lb</p>
+                        <p class="record-weight">335,1 lb</p>
                         <p class="record-holder">
                             <a href="https://iwf.sport/results/world-records/" target="_blank" rel="noopener noreferrer">
-                                He Yueji
+                                HE Yueji
                                 <span class="record-country">China</span>
                             </a>
                         </p>
                     </div>
                 </div>
             </div>
-
-            <!-- Men's Snatch (79 kg) -->
             <div class="record-card">
                 <img src="../assets/official-icon.webp" alt="Offizieller Rekord" class="official-icon" loading="lazy" decoding="async" fetchpriority="low" width="1335" height="1335">
-                <p class="record-title" lang="en">Men's Snatch (79 kg)</p>
+                <p class="record-title" title="Men&#39;s Snatch (70 kg)">Snatch · Männer · 70 kg</p>
                 <div class="record-content">
-
                     <div class="record-info">
-                        <p class="record-weight">366.0 lb</p>
+                        <p class="record-weight">346,1 lb</p>
                         <p class="record-holder">
                             <a href="https://iwf.sport/results/world-records/" target="_blank" rel="noopener noreferrer">
-                                Abdelrahman Younes
-                                <span class="record-country">Ägypten</span>
-                            </a>
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Men's Snatch (88 kg) -->
-            <div class="record-card">
-                <img src="../assets/official-icon.webp" alt="Offizieller Rekord" class="official-icon" loading="lazy" decoding="async" fetchpriority="low" width="1335" height="1335">
-                <p class="record-title" lang="en">Men's Snatch (88 kg)</p>
-                <div class="record-content">
-
-                    <div class="record-info">
-                        <p class="record-weight">401.2 lb</p>
-                        <p class="record-holder">
-                            <a href="https://iwf.sport/results/world-records/" target="_blank" rel="noopener noreferrer">
-                                Abdelrahman Younes
-                                <span class="record-country">Ägypten</span>
-                            </a>
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Men's Snatch (94 kg) -->
-            <div class="record-card">
-                <img src="../assets/official-icon.webp" alt="Offizieller Rekord" class="official-icon" loading="lazy" decoding="async" fetchpriority="low" width="1335" height="1335">
-                <p class="record-title" lang="en">Men's Snatch (94 kg)</p>
-                <div class="record-content">
-
-                    <div class="record-info">
-                        <p class="record-weight">401.2 lb</p>
-                        <p class="record-holder">
-                            <a href="https://iwf.sport/results/world-records/" target="_blank" rel="noopener noreferrer">
-                                Alireza Moeini
-                                <span class="record-country">Iran</span>
-                            </a>
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Men's Snatch (110 kg) -->
-            <div class="record-card">
-                <img src="../assets/official-icon.webp" alt="Offizieller Rekord" class="official-icon" loading="lazy" decoding="async" fetchpriority="low" width="1335" height="1335">
-                <p class="record-title" lang="en">Men's Snatch (110 kg)</p>
-                <div class="record-content">
-
-                    <div class="record-info">
-                        <p class="record-weight">432.1 lb</p>
-                        <p class="record-holder">
-                            <a href="https://iwf.sport/results/world-records/" target="_blank" rel="noopener noreferrer">
-                                Akbar Djuraev
-                                <span class="record-country">Usbekistan</span>
-                            </a>
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Women's Snatch (63 kg) -->
-            <div class="record-card">
-                <img src="../assets/official-icon.webp" alt="Offizieller Rekord" class="official-icon" loading="lazy" decoding="async" fetchpriority="low" width="1335" height="1335">
-                <p class="record-title" lang="en">Women's Snatch (63 kg)</p>
-                <div class="record-content">
-
-                    <div class="record-info">
-                        <p class="record-weight">246.9 lb</p>
-                        <p class="record-holder">
-                            <a href="https://iwf.sport/results/world-records/" target="_blank" rel="noopener noreferrer">
-                                Yang Liuyue
-                                <span class="record-country">China</span>
-                            </a>
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Women's Snatch (69 kg) -->
-            <div class="record-card">
-                <img src="../assets/official-icon.webp" alt="Offizieller Rekord" class="official-icon" loading="lazy" decoding="async" fetchpriority="low" width="1335" height="1335">
-                <p class="record-title" lang="en">Women's Snatch (69 kg)</p>
-                <div class="record-content">
-
-                    <div class="record-info">
-                        <p class="record-weight">264.6 lb</p>
-                        <p class="record-holder">
-                            <a href="https://iwf.sport/results/world-records/" target="_blank" rel="noopener noreferrer">
-                                Song Kuk-hyang
+                                PAK Pyol
                                 <span class="record-country">Nordkorea</span>
                             </a>
                         </p>
                     </div>
                 </div>
             </div>
-
-            <!-- Women's Snatch (77 kg) -->
             <div class="record-card">
                 <img src="../assets/official-icon.webp" alt="Offizieller Rekord" class="official-icon" loading="lazy" decoding="async" fetchpriority="low" width="1335" height="1335">
-                <p class="record-title" lang="en">Women's Snatch (77 kg)</p>
+                <p class="record-title" title="Men&#39;s Snatch (75 kg)">Snatch · Männer · 75 kg</p>
                 <div class="record-content">
-
                     <div class="record-info">
-                        <p class="record-weight">271.2 lb</p>
+                        <p class="record-weight">357,1 lb</p>
                         <p class="record-holder">
                             <a href="https://iwf.sport/results/world-records/" target="_blank" rel="noopener noreferrer">
-                                Olivia Reeves
-                                <span class="record-country">Vereinigte Staaten</span>
+                                RI Chong Song
+                                <span class="record-country">Nordkorea</span>
                             </a>
                         </p>
                     </div>
                 </div>
             </div>
-
-            <!-- Women's Snatch (+86 kg) -->
             <div class="record-card">
                 <img src="../assets/official-icon.webp" alt="Offizieller Rekord" class="official-icon" loading="lazy" decoding="async" fetchpriority="low" width="1335" height="1335">
-                <p class="record-title" lang="en">Women's Snatch (+86 kg)</p>
+                <p class="record-title" title="Men&#39;s Snatch (85 kg)">Snatch · Männer · 85 kg</p>
                 <div class="record-content">
-
                     <div class="record-info">
-                        <p class="record-weight">319.7 lb</p>
+                        <p class="record-weight">399,0 lb</p>
                         <p class="record-holder">
                             <a href="https://iwf.sport/results/world-records/" target="_blank" rel="noopener noreferrer">
-                                Li Yan
+                                LOPEZ LOPEZ Yeison
+                                <span class="record-country">Kolumbien</span>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="record-card">
+                <img src="../assets/official-icon.webp" alt="Offizieller Rekord" class="official-icon" loading="lazy" decoding="async" fetchpriority="low" width="1335" height="1335">
+                <p class="record-title" title="Men&#39;s Snatch (95 kg)">Snatch · Männer · 95 kg</p>
+                <div class="record-content">
+                    <div class="record-info">
+                        <p class="record-weight">407,9 lb</p>
+                        <p class="record-holder">
+                            <a href="https://iwf.sport/results/world-records/" target="_blank" rel="noopener noreferrer">
+                                NASAR Karlos May
+                                <span class="record-country">Bulgarien</span>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="record-card">
+                <img src="../assets/official-icon.webp" alt="Offizieller Rekord" class="official-icon" loading="lazy" decoding="async" fetchpriority="low" width="1335" height="1335">
+                <p class="record-title" title="Men&#39;s Snatch (110 kg)">Snatch · Männer · 110 kg</p>
+                <div class="record-content">
+                    <div class="record-info">
+                        <p class="record-weight">436,5 lb</p>
+                        <p class="record-holder">
+                            <a href="https://iwf.sport/results/world-records/" target="_blank" rel="noopener noreferrer">
+                                DJURAEV Akbar
+                                <span class="record-country">Usbekistan</span>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="record-card">
+                <img src="../assets/official-icon.webp" alt="Offizieller Rekord" class="official-icon" loading="lazy" decoding="async" fetchpriority="low" width="1335" height="1335">
+                <p class="record-title" title="Men&#39;s Snatch (+110 kg)">Snatch · Männer · +110 kg</p>
+                <div class="record-content">
+                    <div class="record-info">
+                        <p class="record-weight">485,0 lb</p>
+                        <p class="record-holder">
+                            <a href="https://iwf.sport/results/world-records/" target="_blank" rel="noopener noreferrer">
+                                RUBAIAWI Ali Ammar Yusur
+                                <span class="record-country">Irak</span>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="record-card">
+                <img src="../assets/official-icon.webp" alt="Offizieller Rekord" class="official-icon" loading="lazy" decoding="async" fetchpriority="low" width="1335" height="1335">
+                <p class="record-title" title="Women&#39;s Snatch (49 kg)">Snatch · Frauen · 49 kg</p>
+                <div class="record-content">
+                    <div class="record-info">
+                        <p class="record-weight">207,2 lb</p>
+                        <p class="record-holder">
+                            <a href="https://iwf.sport/results/world-records/?ranking_agegroup=Senior&amp;ranking_curprog=current&amp;ranking_gender=w&amp;x=16&amp;y=10" target="_blank" rel="noopener noreferrer">
+                                RI Song Gum
+                                <span class="record-country">Nordkorea</span>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="record-card">
+                <img src="../assets/official-icon.webp" alt="Offizieller Rekord" class="official-icon" loading="lazy" decoding="async" fetchpriority="low" width="1335" height="1335">
+                <p class="record-title" title="Women&#39;s Snatch (53 kg)">Snatch · Frauen · 53 kg</p>
+                <div class="record-content">
+                    <div class="record-info">
+                        <p class="record-weight">222,7 lb</p>
+                        <p class="record-holder">
+                            <a href="https://iwf.sport/results/world-records/?ranking_agegroup=Senior&amp;ranking_curprog=current&amp;ranking_gender=w&amp;x=16&amp;y=10" target="_blank" rel="noopener noreferrer">
+                                ZHAO Jinlan
+                                <span class="record-country">China</span>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="record-card">
+                <img src="../assets/official-icon.webp" alt="Offizieller Rekord" class="official-icon" loading="lazy" decoding="async" fetchpriority="low" width="1335" height="1335">
+                <p class="record-title" title="Women&#39;s Snatch (57 kg)">Snatch · Frauen · 57 kg</p>
+                <div class="record-content">
+                    <div class="record-info">
+                        <p class="record-weight">229,3 lb</p>
+                        <p class="record-holder">
+                            <a href="https://iwf.sport/results/world-records/?ranking_agegroup=Senior&amp;ranking_curprog=current&amp;ranking_gender=w&amp;x=16&amp;y=10" target="_blank" rel="noopener noreferrer">
+                                OH Kwang Ok
+                                <span class="record-country">Nordkorea</span>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="record-card">
+                <img src="../assets/official-icon.webp" alt="Offizieller Rekord" class="official-icon" loading="lazy" decoding="async" fetchpriority="low" width="1335" height="1335">
+                <p class="record-title" title="Women&#39;s Snatch (61 kg)">Snatch · Frauen · 61 kg</p>
+                <div class="record-content">
+                    <div class="record-info">
+                        <p class="record-weight">246,9 lb</p>
+                        <p class="record-holder">
+                            <a href="https://iwf.sport/results/world-records/?ranking_agegroup=Senior&amp;ranking_curprog=current&amp;ranking_gender=w&amp;x=16&amp;y=10" target="_blank" rel="noopener noreferrer">
+                                YANG Liuyue
+                                <span class="record-country">China</span>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="record-card">
+                <img src="../assets/official-icon.webp" alt="Offizieller Rekord" class="official-icon" loading="lazy" decoding="async" fetchpriority="low" width="1335" height="1335">
+                <p class="record-title" title="Women&#39;s Snatch (69 kg)">Snatch · Frauen · 69 kg</p>
+                <div class="record-content">
+                    <div class="record-info">
+                        <p class="record-weight">269,0 lb</p>
+                        <p class="record-holder">
+                            <a href="https://iwf.sport/results/world-records/?ranking_agegroup=Senior&amp;ranking_curprog=current&amp;ranking_gender=w&amp;x=16&amp;y=10" target="_blank" rel="noopener noreferrer">
+                                SONG Kuk Hyang
+                                <span class="record-country">Nordkorea</span>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="record-card">
+                <img src="../assets/official-icon.webp" alt="Offizieller Rekord" class="official-icon" loading="lazy" decoding="async" fetchpriority="low" width="1335" height="1335">
+                <p class="record-title" title="Women&#39;s Snatch (77 kg)">Snatch · Frauen · 77 kg</p>
+                <div class="record-content">
+                    <div class="record-info">
+                        <p class="record-weight">280,0 lb</p>
+                        <p class="record-holder">
+                            <a href="https://iwf.sport/results/world-records/?ranking_agegroup=Senior&amp;ranking_curprog=current&amp;ranking_gender=w&amp;x=16&amp;y=10" target="_blank" rel="noopener noreferrer">
+                                PENG Cuiting
+                                <span class="record-country">China</span>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="record-card">
+                <img src="../assets/official-icon.webp" alt="Offizieller Rekord" class="official-icon" loading="lazy" decoding="async" fetchpriority="low" width="1335" height="1335">
+                <p class="record-title" title="Women&#39;s Snatch (+86 kg)">Snatch · Frauen · +86 kg</p>
+                <div class="record-content">
+                    <div class="record-info">
+                        <p class="record-weight">324,1 lb</p>
+                        <p class="record-holder">
+                            <a href="https://iwf.sport/results/world-records/?ranking_agegroup=Senior&amp;ranking_curprog=current&amp;ranking_gender=w&amp;x=16&amp;y=10" target="_blank" rel="noopener noreferrer">
+                                LI Yan
                                 <span class="record-country">China</span>
                             </a>
                         </p>
@@ -604,38 +655,38 @@
         </div>
     </div>
 <div class="container">
-        <h2 class="section-title" id="about-table">Tabellenhinweise</h2>
+        <h2 class="section-title" id="about-table">Leistungsstufen</h2>
         <table>
             <thead>
                 <tr>
-                    <th>Level</th>
-                    <th>Beschreibung</th>
-                    <th>Verteilung</th>
+                    <th scope="col">Level</th>
+                    <th scope="col">Beschreibung</th>
+                    <th scope="col">Verteilung</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <th>Einsteiger</th>
+                    <th scope="row">Einsteiger</th>
                     <td>Beherrscht die saubere Technik und trainiert seit mindestens 1 Monat regelmäßig.</td>
                     <td>Untere 5%</td>
                 </tr>
                 <tr>
-                    <th>Anfänger</th>
+                    <th scope="row">Anfänger</th>
                     <td>Trainiert seit mindestens 6 Monaten regelmäßig.</td>
                     <td>Top 80%</td>
                 </tr>
                 <tr>
-                    <th>Fortgeschrittene</th>
+                    <th scope="row">Fortgeschrittene</th>
                     <td>Trainiert seit mindestens 2 Jahren regelmäßig.</td>
                     <td>Top 50%</td>
                 </tr>
                 <tr>
-                    <th>Erfahrene</th>
+                    <th scope="row">Erfahrene</th>
                     <td>Trainiert seit mehr als 5 Jahren regelmäßig.</td>
                     <td>Top 20%</td>
                 </tr>
                 <tr>
-                    <th>Elite</th>
+                    <th scope="row">Elite</th>
                     <td>Trainiert diese Übung seit mehr als 5 Jahren gezielt.</td>
                     <td>Top 5%</td>
                 </tr>
@@ -643,12 +694,11 @@
         </table>
     </div>
 
-
     <div class="container">
-        <h2 class="section-title" id="other-workouts">Weitere Übungen</h2>
+        <h2 class="section-title" id="other-workouts">Ähnliche Übungen · Ganzkörper</h2>
 
-        <h2 id="whole-body-section" class="section-title">Ganzkörper</h2>
-        <div class="exercise-cards-container">
+        <h2 id="whole-body-section" class="section-title" hidden>Ganzkörper</h2>
+        <div class="exercise-cards-container" aria-labelledby="other-workouts">
             <a class="card-link" href="lb_clean.html">
                 <div class="exercise-card"
                     data-card-slug="clean"
@@ -854,7 +904,7 @@
                 </div>
             </a>
         </div>
-        <div class="exercise-library-all"><a href="exercises.html#whole-body-section">Übungsbibliothek</a></div>
+        <div class="exercise-library-all"><a href="exercises.html#whole-body-section">Alle Übungen · Ganzkörper</a></div>
     </div>
 
     </main>
@@ -885,14 +935,14 @@
                 <nav aria-label="Support">
                     <a href="https://shibamuscle.com/de/data-terms.html">Datennutzung</a>
                     <a href="https://shibamuscle.com/de/privacy-policy.html">Datenschutzerklärung</a>
-                    <a href="https://shibamuscle.com/shiba-privacy-policy.html" hreflang="en">App-Datenschutz</a>
+                    <a href="https://shibamuscle.com/shiba-privacy-policy.html" hreflang="en">App-Datenschutz (Englisch)</a>
                 </nav>
             </div>
 
         </div>
     </footer>
 
-    <script src="../app.js?v=4552ae89b9"></script>
+    <script src="../app.js?v=d323a289e0"></script>
 
 </body>
 

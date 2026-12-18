@@ -3,11 +3,17 @@
 `src/` is the editable source of truth for the site pages that are generated into the repo root and locale subdirectories.
 
 - [app-screens/](app-screens/README.md)
-  ホームのアプリ画面を1枚ずつ更新するためのフォルダです。日本語のメニューは `app-screens/ja/today.png` で差し替えられます。
+  ホームのアプリ画面を1枚ずつ更新するためのフォルダです。先頭の分析画面は `app-screens/ja/analytics.png`、2枚目のセット記録は `app-screens/ja/rest-timer.png`、メニューは `app-screens/ja/today.png` で差し替えられます。
 - `interface.json`
   Short interface labels for the header, footer and preview controls in each language.
 - `record-labels.json`
-  Japanese display names for record events and the region codes used to print country names in the visitor’s language. The source values, athlete names and links stay in `exercises/*.json`.
+  Localized event names, competition conditions, notes and country codes. Figures, athlete names, link targets and dates are in `exercises/*.json`.
+- `exercise-names.json`
+  Reviewed local exercise names. Keep the Japanese source and public slugs stable when editing a translation.
+- `library-search.json`
+  Locale-specific terms, spelling variants and the reviewed set of equipment-free movements. To add a movement, check the animation as well as the thumbnail.
+- `standards-notes.json`
+  Source exceptions shown to readers. [基準値と広告配置の検証](verification.md) describes the original tables and how to check a change.
 - `catalog.json`
   Shared exercise library data used by the homepage, exercise library, and exercise pages. An exercise may appear in more than one category, so count unique slugs when displaying the library total.
 - `exercises/*.json`
@@ -34,6 +40,7 @@ The build keeps the existing site icons, social image and legacy App Store artwo
 
 The build also:
 
+- checks the original numeric tables with `node scripts/audit-standards.mjs` before writing derived metadata
 - syncs exercise metadata back into `src/exercises/*.json` and `src/catalog.json`
 - generates dedicated OG assets in `assets/og/`
 - audits SEO, analytics, breadcrumbs, locale routing, and localized output quality

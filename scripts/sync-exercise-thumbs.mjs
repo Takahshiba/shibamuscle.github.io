@@ -17,6 +17,14 @@ const SOURCE_SLUG_OVERRIDES = new Map([
     ["single-leg-press", "single-leg-leg-press"]
 ]);
 
+// Choose a distinct pose when the exported thumbnails for two lifts are identical.
+// This indexes the original WebP motion sequence, not a composited preview.
+const motionFrames = new Map([
+    ["half-squat", 6],
+    ["reverse-lunge", 6],
+    ["side-leg-raise", 6]
+]);
+
 const args = new Set(process.argv.slice(2));
 
 if (args.has("--write-map")) {
@@ -37,7 +45,8 @@ function writeMapping() {
 
 async function syncThumbs() {
     const mapping = readMapping();
-    validateMapping(mapping);
+    const motionOnly = args.has("--motion-only");
+    if (!motionOnly) validateMapping(mapping);
     const sharp = await loadSharp();
 
     let updated = 0;
@@ -46,9 +55,19 @@ async function syncThumbs() {
             throw new Error(`${entry.slug}: refusing to write gif WebP output ${entry.output}`);
         }
 
+        const frame = motionFrames.get(entry.slug);
+        if (motionOnly && frame === undefined) continue;
         const sourcePath = join(THUMB_ROOT, entry.sourceImageset, entry.sourceFile);
         const outputPath = join(ROOT, entry.output.replace(/^\.\//, ""));
         mkdirSync(dirname(outputPath), { recursive: true });
+
+        if (frame !== undefined) {
+            const { image } = JSON.parse(readFileSync(join(EXERCISES_DIR, entry.slug + ".json"), "utf8"));
+            await sharp(join(ROOT, image.src), { page: frame }).resize(512, 512, { fit: "contain",
+                background: "transparent" }).webp({ lossless: true }).toFile(outputPath);
+            updated += 1;
+            continue;
+        }
 
         const source = sharp(sourcePath, { animated: false });
         const metadata = await source.metadata();
@@ -60,7 +79,7 @@ async function syncThumbs() {
         updated += 1;
     }
 
-    console.log(`Synced ${updated} exercise thumb WebP assets from ${THUMB_ROOT}.`);
+    console.log(`Synced ${updated} exercise thumb WebP assets from ${motionOnly ? "workout frames" : THUMB_ROOT}.`);
 }
 
 function buildMapping() {
@@ -145,6 +164,7 @@ function validateMapping(mapping) {
 async function loadSharp() {
     const moduleDirs = [
         process.env.SHIBA_SHARP_MODULE_DIR,
+        ...(process.env.NODE_PATH || "").split(":"),
         DEFAULT_SHARP_MODULE_DIR
     ].filter(Boolean);
 

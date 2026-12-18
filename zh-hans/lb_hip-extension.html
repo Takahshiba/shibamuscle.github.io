@@ -61,7 +61,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32x32.png?v=shiba-4892f51d">
     <link rel="manifest" href="../assets/manifest.json?v=shiba-4892f51d">
 
-    <link rel="stylesheet" href="../styles.css?v=6df11e24f7">
+    <link rel="stylesheet" href="../styles.css?v=e3f007d6df">
 
     <meta name="description" content="可通过lb 表查看髋伸展的平均次数与标准次数。 这是腿部的训练参考页。 主要肌群为臀大肌、腿后肌群。 也可查看相关训练动作。">
     <meta name="author" content="Shiba Muscle">
@@ -147,11 +147,15 @@
 
     <main class="page-main" id="main"
         data-exercise-slug="hip-extension"
+        data-return-results="返回搜索结果"
+        data-return-library="返回动作列表"
         data-category-id="leg-section"
         data-category-label="腿部"
         data-measurement-kind="reps"
         data-average-label="平均次数"
-        data-standards-label="标准次数"
+        data-standards-label="体重与年龄标准"
+        data-unit="lb"
+        data-row-copy="{&quot;all&quot;:&quot;查看完整表格&quot;,&quot;years&quot;:&quot;岁&quot;,&quot;reps&quot;:&quot;次&quot;,&quot;choose&quot;:&quot;请选择&quot;}"
         data-summary="髋伸展是腿部中以臀大肌、腿后肌群为主的训练动作。你可以在同一页查看平均次数与标准次数。"
         data-description="髋伸展适合用于腿部的自重或低负重训练。你可以比较平均次数、标准次数，并确认臀大肌、腿后肌群的训练刺激。"
         data-primary-muscles="臀大肌 | 腿后肌群"
@@ -168,13 +172,20 @@
     <section class="container exercise-hero">
         <div class="exercise-hero-copy">
             <h1>髋伸展</h1>
-            <p class="hero-description"><span>目标肌群</span>臀大肌 · 腿后肌群</p>
+            <p class="hero-description"><span>目标肌群</span><span class="muscle">臀大肌</span> · <span class="muscle">腿后肌群</span></p>
             <div class="exercise-hero-actions">
-                <a href="https://apps.apple.com/cn/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">用 Shiba 记录</a>
+                <a href="https://apps.apple.com/cn/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">在 App Store 查看 Shiba</a>
             </div>
         </div>
         <div class="exercise-hero-media">
-            <img loading="eager" fetchpriority="high" decoding="async" src="../assets/hip-extension-gif.webp" alt="髋伸展" class="workout-main-image" width="1080" height="1080">
+            <picture data-motion>
+                <source media="(prefers-reduced-motion: reduce)" srcset="../assets/hip-extension.webp">
+                <img loading="eager" fetchpriority="high" decoding="async" src="../assets/hip-extension-gif.webp" alt="髋伸展" class="workout-main-image" width="1080" height="1080">
+            </picture>
+            <button class="motion-toggle" hidden type="button">
+                <span data-play><svg class="icon icon-play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="m8.5 5 10 7-10 7Z"/></svg><span>播放</span></span>
+                <span data-pause><svg class="icon icon-pause" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6v12m8-12v12" stroke-width="3"/></svg><span>暂停</span></span>
+            </button>
         </div>
     </section>
 
@@ -182,6 +193,7 @@
     <section class="container exercise-average-summary" aria-labelledby="average-summary-title">
         <div class="exercise-average-summary-copy">
             <h2 id="average-summary-title">中级平均次数</h2>
+            <p class="headline-note">每组</p>
         </div>
         <div class="exercise-average-summary-grid">
             <div class="exercise-stat-card">
@@ -195,48 +207,48 @@
         </div>
     </section>
 
-<div class="container">
+<div class="container summary-table">
         <h2 class="section-title">
             髋伸展平均次数
         </h2>
+        <p class="headline-note">每组</p>
         <table class="average-section-table">
             <thead>
                 <tr>
-                    <th>等级</th>
-                    <th>男性</th>
-                    <th>女性</th>
+                    <th scope="col">等级</th>
+                    <th scope="col">男性</th>
+                    <th scope="col">女性</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <th>初学者</th>
+                    <th scope="row">初学者</th>
                     <td>&lt; 1</td>
                     <td>&lt; 1</td>
                 </tr>
                 <tr>
-                    <th>初级者</th>
+                    <th scope="row">初级者</th>
                     <td>13</td>
                     <td>9</td>
                 </tr>
                 <tr>
-                    <th>中级者</th>
+                    <th scope="row">中级者</th>
                     <td>35</td>
                     <td>28</td>
                 </tr>
                 <tr>
-                    <th>进阶者</th>
+                    <th scope="row">进阶者</th>
                     <td>62</td>
                     <td>52</td>
                 </tr>
                 <tr>
-                    <th>菁英</th>
+                    <th scope="row">菁英</th>
                     <td>92</td>
                     <td>78</td>
                 </tr>
             </tbody>
         </table>
-        <p class="average-section-note">注：这些数值是单组可完成平均次数的估算。体重、动作幅度、节奏等个人因素都可能造成差异。详细数据请参考下方表格。
-        </p>
+        <p class="avg-note">数值因体重和训练经验而异。 <a href="methodology.html">标准说明</a></p>
     </div>
 <div class="container">
         <h2 class="section-title">髋伸展标准次数</h2>
@@ -256,43 +268,41 @@
                 </div>
                 <div class="tab is-active" id="Male-By bodyweight">
                     <div class="section-box">
-                        <h3 class="subtitle-standards">
-                            男性按体重(lb)数据 [次数]
-                        </h3>
+                        <h3 class="subtitle-standards"><span class="sr-only">男性 · </span>体重 · 每组</h3>
                         <div class="table-container">
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
-                                        <th>体重</th>
-                                        <th>初学者</th>
-                                        <th>初级者</th>
-                                        <th>中级者</th>
-                                        <th>进阶者</th>
-                                        <th>菁英</th>
+                                        <th scope="col">体重<small class="head-unit"> lb</small></th>
+                                        <th scope="col">初学者</th>
+                                        <th scope="col">初级者</th>
+                                        <th scope="col">中级者</th>
+                                        <th scope="col">进阶者</th>
+                                        <th scope="col">菁英</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>110</td><td>&lt; 1</td><td>10</td><td>33</td><td>63</td><td>97</td></tr>
-                                    <tr><td>120</td><td>&lt; 1</td><td>11</td><td>34</td><td>63</td><td>95</td></tr>
-                                    <tr><td>130</td><td>&lt; 1</td><td>12</td><td>35</td><td>62</td><td>93</td></tr>
-                                    <tr><td>140</td><td>&lt; 1</td><td>13</td><td>35</td><td>62</td><td>91</td></tr>
-                                    <tr><td>150</td><td>&lt; 1</td><td>14</td><td>35</td><td>61</td><td>89</td></tr>
-                                    <tr><td>160</td><td>&lt; 1</td><td>14</td><td>35</td><td>60</td><td>87</td></tr>
-                                    <tr><td>170</td><td>&lt; 1</td><td>15</td><td>35</td><td>59</td><td>85</td></tr>
-                                    <tr><td>180</td><td>&lt; 1</td><td>15</td><td>35</td><td>58</td><td>83</td></tr>
-                                    <tr><td>190</td><td>1</td><td>15</td><td>34</td><td>57</td><td>81</td></tr>
-                                    <tr><td>200</td><td>2</td><td>15</td><td>34</td><td>56</td><td>80</td></tr>
-                                    <tr><td>210</td><td>2</td><td>15</td><td>34</td><td>55</td><td>78</td></tr>
-                                    <tr><td>220</td><td>3</td><td>16</td><td>33</td><td>54</td><td>76</td></tr>
-                                    <tr><td>230</td><td>3</td><td>15</td><td>33</td><td>53</td><td>74</td></tr>
-                                    <tr><td>240</td><td>3</td><td>15</td><td>32</td><td>52</td><td>73</td></tr>
-                                    <tr><td>250</td><td>3</td><td>15</td><td>32</td><td>51</td><td>71</td></tr>
-                                    <tr><td>260</td><td>3</td><td>15</td><td>31</td><td>50</td><td>70</td></tr>
-                                    <tr><td>270</td><td>3</td><td>15</td><td>31</td><td>49</td><td>68</td></tr>
-                                    <tr><td>280</td><td>4</td><td>15</td><td>30</td><td>48</td><td>67</td></tr>
-                                    <tr><td>290</td><td>4</td><td>15</td><td>30</td><td>47</td><td>66</td></tr>
-                                    <tr><td>300</td><td>4</td><td>14</td><td>29</td><td>46</td><td>64</td></tr>
-                                    <tr><td>310</td><td>4</td><td>14</td><td>29</td><td>45</td><td>63</td></tr>
+                                    <tr><th scope="row">110</th><td>&lt; 1</td><td>10</td><td>33</td><td>63</td><td>97</td></tr>
+                                    <tr><th scope="row">120</th><td>&lt; 1</td><td>11</td><td>34</td><td>63</td><td>95</td></tr>
+                                    <tr><th scope="row">130</th><td>&lt; 1</td><td>12</td><td>35</td><td>62</td><td>93</td></tr>
+                                    <tr><th scope="row">140</th><td>&lt; 1</td><td>13</td><td>35</td><td>62</td><td>91</td></tr>
+                                    <tr><th scope="row">150</th><td>&lt; 1</td><td>14</td><td>35</td><td>61</td><td>89</td></tr>
+                                    <tr><th scope="row">160</th><td>&lt; 1</td><td>14</td><td>35</td><td>60</td><td>87</td></tr>
+                                    <tr><th scope="row">170</th><td>&lt; 1</td><td>15</td><td>35</td><td>59</td><td>85</td></tr>
+                                    <tr><th scope="row">180</th><td>&lt; 1</td><td>15</td><td>35</td><td>58</td><td>83</td></tr>
+                                    <tr><th scope="row">190</th><td>1</td><td>15</td><td>34</td><td>57</td><td>81</td></tr>
+                                    <tr><th scope="row">200</th><td>2</td><td>15</td><td>34</td><td>56</td><td>80</td></tr>
+                                    <tr><th scope="row">210</th><td>2</td><td>15</td><td>34</td><td>55</td><td>78</td></tr>
+                                    <tr><th scope="row">220</th><td>3</td><td>16</td><td>33</td><td>54</td><td>76</td></tr>
+                                    <tr><th scope="row">230</th><td>3</td><td>15</td><td>33</td><td>53</td><td>74</td></tr>
+                                    <tr><th scope="row">240</th><td>3</td><td>15</td><td>32</td><td>52</td><td>73</td></tr>
+                                    <tr><th scope="row">250</th><td>3</td><td>15</td><td>32</td><td>51</td><td>71</td></tr>
+                                    <tr><th scope="row">260</th><td>3</td><td>15</td><td>31</td><td>50</td><td>70</td></tr>
+                                    <tr><th scope="row">270</th><td>3</td><td>15</td><td>31</td><td>49</td><td>68</td></tr>
+                                    <tr><th scope="row">280</th><td>4</td><td>15</td><td>30</td><td>48</td><td>67</td></tr>
+                                    <tr><th scope="row">290</th><td>4</td><td>15</td><td>30</td><td>47</td><td>66</td></tr>
+                                    <tr><th scope="row">300</th><td>4</td><td>14</td><td>29</td><td>46</td><td>64</td></tr>
+                                    <tr><th scope="row">310</th><td>4</td><td>14</td><td>29</td><td>45</td><td>63</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -300,38 +310,36 @@
                 </div>
                 <div class="tab" id="Male-By Age">
                     <div class="section-box">
-                        <h3 class="subtitle-standards">
-                            男性按年龄数据 [次数]
-                        </h3>
+                        <h3 class="subtitle-standards"><span class="sr-only">男性 · </span>年龄 · 每组</h3>
                         <div class="table-container">
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
-                                        <th>年龄</th>
-                                        <th>初学者</th>
-                                        <th>初级者</th>
-                                        <th>中级者</th>
-                                        <th>进阶者</th>
-                                        <th>菁英</th>
+                                        <th scope="col">年龄</th>
+                                        <th scope="col">初学者</th>
+                                        <th scope="col">初级者</th>
+                                        <th scope="col">中级者</th>
+                                        <th scope="col">进阶者</th>
+                                        <th scope="col">菁英</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>15</td><td>&lt; 1</td><td>7</td><td>25</td><td>48</td><td>74</td></tr>
-                                    <tr><td>20</td><td>&lt; 1</td><td>12</td><td>33</td><td>60</td><td>89</td></tr>
-                                    <tr><td>25</td><td>&lt; 1</td><td>13</td><td>35</td><td>62</td><td>92</td></tr>
-                                    <tr><td>30</td><td>&lt; 1</td><td>13</td><td>35</td><td>62</td><td>92</td></tr>
-                                    <tr><td>35</td><td>&lt; 1</td><td>13</td><td>35</td><td>62</td><td>92</td></tr>
-                                    <tr><td>40</td><td>&lt; 1</td><td>13</td><td>35</td><td>62</td><td>92</td></tr>
-                                    <tr><td>45</td><td>&lt; 1</td><td>11</td><td>32</td><td>57</td><td>86</td></tr>
-                                    <tr><td>50</td><td>&lt; 1</td><td>9</td><td>28</td><td>52</td><td>79</td></tr>
-                                    <tr><td>55</td><td>&lt; 1</td><td>6</td><td>24</td><td>46</td><td>71</td></tr>
-                                    <tr><td>60</td><td>&lt; 1</td><td>4</td><td>19</td><td>39</td><td>62</td></tr>
-                                    <tr><td>65</td><td>&lt; 1</td><td>&lt; 1</td><td>14</td><td>33</td><td>53</td></tr>
-                                    <tr><td>70</td><td>&lt; 1</td><td>&lt; 1</td><td>10</td><td>26</td><td>45</td></tr>
-                                    <tr><td>75</td><td>&lt; 1</td><td>&lt; 1</td><td>7</td><td>20</td><td>37</td></tr>
-                                    <tr><td>80</td><td>&lt; 1</td><td>&lt; 1</td><td>3</td><td>15</td><td>30</td></tr>
-                                    <tr><td>85</td><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>10</td><td>24</td></tr>
-                                    <tr><td>90</td><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>8</td><td>18</td></tr>
+                                    <tr><th scope="row">15</th><td>&lt; 1</td><td>7</td><td>25</td><td>48</td><td>74</td></tr>
+                                    <tr><th scope="row">20</th><td>&lt; 1</td><td>12</td><td>33</td><td>60</td><td>89</td></tr>
+                                    <tr><th scope="row">25</th><td>&lt; 1</td><td>13</td><td>35</td><td>62</td><td>92</td></tr>
+                                    <tr><th scope="row">30</th><td>&lt; 1</td><td>13</td><td>35</td><td>62</td><td>92</td></tr>
+                                    <tr><th scope="row">35</th><td>&lt; 1</td><td>13</td><td>35</td><td>62</td><td>92</td></tr>
+                                    <tr><th scope="row">40</th><td>&lt; 1</td><td>13</td><td>35</td><td>62</td><td>92</td></tr>
+                                    <tr><th scope="row">45</th><td>&lt; 1</td><td>11</td><td>32</td><td>57</td><td>86</td></tr>
+                                    <tr><th scope="row">50</th><td>&lt; 1</td><td>9</td><td>28</td><td>52</td><td>79</td></tr>
+                                    <tr><th scope="row">55</th><td>&lt; 1</td><td>6</td><td>24</td><td>46</td><td>71</td></tr>
+                                    <tr><th scope="row">60</th><td>&lt; 1</td><td>4</td><td>19</td><td>39</td><td>62</td></tr>
+                                    <tr><th scope="row">65</th><td>&lt; 1</td><td>&lt; 1</td><td>14</td><td>33</td><td>53</td></tr>
+                                    <tr><th scope="row">70</th><td>&lt; 1</td><td>&lt; 1</td><td>10</td><td>26</td><td>45</td></tr>
+                                    <tr><th scope="row">75</th><td>&lt; 1</td><td>&lt; 1</td><td>7</td><td>20</td><td>37</td></tr>
+                                    <tr><th scope="row">80</th><td>&lt; 1</td><td>&lt; 1</td><td>3</td><td>15</td><td>30</td></tr>
+                                    <tr><th scope="row">85</th><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>10</td><td>24</td></tr>
+                                    <tr><th scope="row">90</th><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>8</td><td>18</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -339,40 +347,38 @@
                 </div>
                 <div class="tab" id="Female-By bodyweight">
                     <div class="section-box">
-                        <h3 class="subtitle-standards">
-                            女性按体重(lb)数据 [次数]
-                        </h3>
+                        <h3 class="subtitle-standards"><span class="sr-only">女性 · </span>体重 · 每组</h3>
                         <div class="table-container">
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
-                                        <th>体重</th>
-                                        <th>初学者</th>
-                                        <th>初级者</th>
-                                        <th>中级者</th>
-                                        <th>进阶者</th>
-                                        <th>菁英</th>
+                                        <th scope="col">体重<small class="head-unit"> lb</small></th>
+                                        <th scope="col">初学者</th>
+                                        <th scope="col">初级者</th>
+                                        <th scope="col">中级者</th>
+                                        <th scope="col">进阶者</th>
+                                        <th scope="col">菁英</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>90</td><td>&lt; 1</td><td>6</td><td>26</td><td>51</td><td>80</td></tr>
-                                    <tr><td>100</td><td>&lt; 1</td><td>8</td><td>27</td><td>51</td><td>79</td></tr>
-                                    <tr><td>110</td><td>&lt; 1</td><td>9</td><td>28</td><td>51</td><td>77</td></tr>
-                                    <tr><td>120</td><td>&lt; 1</td><td>10</td><td>28</td><td>50</td><td>75</td></tr>
-                                    <tr><td>130</td><td>&lt; 1</td><td>10</td><td>28</td><td>50</td><td>73</td></tr>
-                                    <tr><td>140</td><td>&lt; 1</td><td>11</td><td>28</td><td>49</td><td>71</td></tr>
-                                    <tr><td>150</td><td>&lt; 1</td><td>11</td><td>28</td><td>48</td><td>69</td></tr>
-                                    <tr><td>160</td><td>&lt; 1</td><td>11</td><td>28</td><td>47</td><td>67</td></tr>
-                                    <tr><td>170</td><td>&lt; 1</td><td>11</td><td>27</td><td>46</td><td>66</td></tr>
-                                    <tr><td>180</td><td>&lt; 1</td><td>11</td><td>27</td><td>45</td><td>64</td></tr>
-                                    <tr><td>190</td><td>&lt; 1</td><td>11</td><td>26</td><td>44</td><td>62</td></tr>
-                                    <tr><td>200</td><td>&lt; 1</td><td>11</td><td>26</td><td>43</td><td>61</td></tr>
-                                    <tr><td>210</td><td>1</td><td>11</td><td>25</td><td>42</td><td>59</td></tr>
-                                    <tr><td>220</td><td>1</td><td>11</td><td>25</td><td>41</td><td>58</td></tr>
-                                    <tr><td>230</td><td>1</td><td>11</td><td>24</td><td>40</td><td>56</td></tr>
-                                    <tr><td>240</td><td>1</td><td>11</td><td>24</td><td>39</td><td>55</td></tr>
-                                    <tr><td>250</td><td>1</td><td>11</td><td>23</td><td>38</td><td>53</td></tr>
-                                    <tr><td>260</td><td>1</td><td>10</td><td>23</td><td>37</td><td>52</td></tr>
+                                    <tr><th scope="row">90</th><td>&lt; 1</td><td>6</td><td>26</td><td>51</td><td>80</td></tr>
+                                    <tr><th scope="row">100</th><td>&lt; 1</td><td>8</td><td>27</td><td>51</td><td>79</td></tr>
+                                    <tr><th scope="row">110</th><td>&lt; 1</td><td>9</td><td>28</td><td>51</td><td>77</td></tr>
+                                    <tr><th scope="row">120</th><td>&lt; 1</td><td>10</td><td>28</td><td>50</td><td>75</td></tr>
+                                    <tr><th scope="row">130</th><td>&lt; 1</td><td>10</td><td>28</td><td>50</td><td>73</td></tr>
+                                    <tr><th scope="row">140</th><td>&lt; 1</td><td>11</td><td>28</td><td>49</td><td>71</td></tr>
+                                    <tr><th scope="row">150</th><td>&lt; 1</td><td>11</td><td>28</td><td>48</td><td>69</td></tr>
+                                    <tr><th scope="row">160</th><td>&lt; 1</td><td>11</td><td>28</td><td>47</td><td>67</td></tr>
+                                    <tr><th scope="row">170</th><td>&lt; 1</td><td>11</td><td>27</td><td>46</td><td>66</td></tr>
+                                    <tr><th scope="row">180</th><td>&lt; 1</td><td>11</td><td>27</td><td>45</td><td>64</td></tr>
+                                    <tr><th scope="row">190</th><td>&lt; 1</td><td>11</td><td>26</td><td>44</td><td>62</td></tr>
+                                    <tr><th scope="row">200</th><td>&lt; 1</td><td>11</td><td>26</td><td>43</td><td>61</td></tr>
+                                    <tr><th scope="row">210</th><td>1</td><td>11</td><td>25</td><td>42</td><td>59</td></tr>
+                                    <tr><th scope="row">220</th><td>1</td><td>11</td><td>25</td><td>41</td><td>58</td></tr>
+                                    <tr><th scope="row">230</th><td>1</td><td>11</td><td>24</td><td>40</td><td>56</td></tr>
+                                    <tr><th scope="row">240</th><td>1</td><td>11</td><td>24</td><td>39</td><td>55</td></tr>
+                                    <tr><th scope="row">250</th><td>1</td><td>11</td><td>23</td><td>38</td><td>53</td></tr>
+                                    <tr><th scope="row">260</th><td>1</td><td>10</td><td>23</td><td>37</td><td>52</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -380,44 +386,42 @@
                 </div>
                 <div class="tab" id="Female-By Age">
                     <div class="section-box">
-                        <h3 class="subtitle-standards">
-                            女性按年龄数据 [次数]
-                        </h3>
+                        <h3 class="subtitle-standards"><span class="sr-only">女性 · </span>年龄 · 每组</h3>
                         <div class="table-container">
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
-                                        <th>年龄</th>
-                                        <th>初学者</th>
-                                        <th>初级者</th>
-                                        <th>中级者</th>
-                                        <th>进阶者</th>
-                                        <th>菁英</th>
+                                        <th scope="col">年龄</th>
+                                        <th scope="col">初学者</th>
+                                        <th scope="col">初级者</th>
+                                        <th scope="col">中级者</th>
+                                        <th scope="col">进阶者</th>
+                                        <th scope="col">菁英</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>15</td><td>&lt; 1</td><td>4</td><td>20</td><td>40</td><td>62</td></tr>
-                                    <tr><td>20</td><td>&lt; 1</td><td>8</td><td>27</td><td>49</td><td>75</td></tr>
-                                    <tr><td>25</td><td>&lt; 1</td><td>9</td><td>28</td><td>52</td><td>78</td></tr>
-                                    <tr><td>30</td><td>&lt; 1</td><td>9</td><td>28</td><td>52</td><td>78</td></tr>
-                                    <tr><td>35</td><td>&lt; 1</td><td>9</td><td>28</td><td>52</td><td>78</td></tr>
-                                    <tr><td>40</td><td>&lt; 1</td><td>9</td><td>28</td><td>52</td><td>78</td></tr>
-                                    <tr><td>45</td><td>&lt; 1</td><td>8</td><td>25</td><td>47</td><td>72</td></tr>
-                                    <tr><td>50</td><td>&lt; 1</td><td>6</td><td>22</td><td>43</td><td>66</td></tr>
-                                    <tr><td>55</td><td>&lt; 1</td><td>3</td><td>18</td><td>37</td><td>59</td></tr>
-                                    <tr><td>60</td><td>&lt; 1</td><td>&lt; 1</td><td>14</td><td>31</td><td>51</td></tr>
-                                    <tr><td>65</td><td>&lt; 1</td><td>&lt; 1</td><td>10</td><td>26</td><td>43</td></tr>
-                                    <tr><td>70</td><td>&lt; 1</td><td>&lt; 1</td><td>7</td><td>20</td><td>36</td></tr>
-                                    <tr><td>75</td><td>&lt; 1</td><td>&lt; 1</td><td>3</td><td>15</td><td>29</td></tr>
-                                    <tr><td>80</td><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>10</td><td>23</td></tr>
-                                    <tr><td>85</td><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>7</td><td>17</td></tr>
-                                    <tr><td>90</td><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>4</td><td>13</td></tr>
+                                    <tr><th scope="row">15</th><td>&lt; 1</td><td>4</td><td>20</td><td>40</td><td>62</td></tr>
+                                    <tr><th scope="row">20</th><td>&lt; 1</td><td>8</td><td>27</td><td>49</td><td>75</td></tr>
+                                    <tr><th scope="row">25</th><td>&lt; 1</td><td>9</td><td>28</td><td>52</td><td>78</td></tr>
+                                    <tr><th scope="row">30</th><td>&lt; 1</td><td>9</td><td>28</td><td>52</td><td>78</td></tr>
+                                    <tr><th scope="row">35</th><td>&lt; 1</td><td>9</td><td>28</td><td>52</td><td>78</td></tr>
+                                    <tr><th scope="row">40</th><td>&lt; 1</td><td>9</td><td>28</td><td>52</td><td>78</td></tr>
+                                    <tr><th scope="row">45</th><td>&lt; 1</td><td>8</td><td>25</td><td>47</td><td>72</td></tr>
+                                    <tr><th scope="row">50</th><td>&lt; 1</td><td>6</td><td>22</td><td>43</td><td>66</td></tr>
+                                    <tr><th scope="row">55</th><td>&lt; 1</td><td>3</td><td>18</td><td>37</td><td>59</td></tr>
+                                    <tr><th scope="row">60</th><td>&lt; 1</td><td>&lt; 1</td><td>14</td><td>31</td><td>51</td></tr>
+                                    <tr><th scope="row">65</th><td>&lt; 1</td><td>&lt; 1</td><td>10</td><td>26</td><td>43</td></tr>
+                                    <tr><th scope="row">70</th><td>&lt; 1</td><td>&lt; 1</td><td>7</td><td>20</td><td>36</td></tr>
+                                    <tr><th scope="row">75</th><td>&lt; 1</td><td>&lt; 1</td><td>3</td><td>15</td><td>29</td></tr>
+                                    <tr><th scope="row">80</th><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>10</td><td>23</td></tr>
+                                    <tr><th scope="row">85</th><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>7</td><td>17</td></tr>
+                                    <tr><th scope="row">90</th><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>4</td><td>13</td></tr>
                                 </tbody>
                             </table>
                         </div>
                     </div>
                 </div>
-                <p class="average-section-note">注：表格中的数值是单组可完成次数的参考。按体重数据可用来估算相对负荷，按年龄数据可用来观察趋势差异。</p>
+                <p class="average-section-note">每组</p>
             </div>
         </div>
     </div>
@@ -425,46 +429,46 @@
 
     <section class="container exercise-app-cta-band">
         <div>
-            <h2>用 Shiba App 记录与分析</h2>
+            <h2>记录训练</h2>
             <p>集中查看重量、次数与进步变化。</p>
         </div>
-        <a href="https://apps.apple.com/cn/app/id6785443075" class="exercise-app-cta-button" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_mid">用 Shiba 记录</a>
+        <a href="https://apps.apple.com/cn/app/id6785443075" class="exercise-app-cta-button" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_mid">在 App Store 查看 Shiba</a>
     </section>
 
 
 <div class="container">
-        <h2 class="section-title" id="about-table">表格说明</h2>
+        <h2 class="section-title" id="about-table">等级说明</h2>
         <table>
             <thead>
                 <tr>
-                    <th>等级</th>
-                    <th>说明</th>
-                    <th>分布</th>
+                    <th scope="col">等级</th>
+                    <th scope="col">说明</th>
+                    <th scope="col">分布</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <th>初学者</th>
+                    <th scope="row">初学者</th>
                     <td>掌握正确动作，并持续训练至少 1 个月。</td>
                     <td>后 5%</td>
                 </tr>
                 <tr>
-                    <th>初级者</th>
+                    <th scope="row">初级者</th>
                     <td>持续规律训练至少 6 个月。</td>
                     <td>前 80%</td>
                 </tr>
                 <tr>
-                    <th>中级者</th>
+                    <th scope="row">中级者</th>
                     <td>持续规律训练至少 2 年。</td>
                     <td>前 50%</td>
                 </tr>
                 <tr>
-                    <th>进阶者</th>
+                    <th scope="row">进阶者</th>
                     <td>持续规律训练超过 5 年。</td>
                     <td>前 20%</td>
                 </tr>
                 <tr>
-                    <th>菁英</th>
+                    <th scope="row">菁英</th>
                     <td>针对该动作专项训练超过 5 年。</td>
                     <td>前 5%</td>
                 </tr>
@@ -472,12 +476,11 @@
         </table>
     </div>
 
-
     <div class="container">
-        <h2 class="section-title" id="other-workouts">其他训练动作</h2>
+        <h2 class="section-title" id="other-workouts">腿部相关动作</h2>
 
-        <h2 id="leg-section" class="section-title">腿部</h2>
-        <div class="exercise-cards-container">
+        <h2 id="leg-section" class="section-title" hidden>腿部</h2>
+        <div class="exercise-cards-container" aria-labelledby="other-workouts">
             <a class="card-link" href="lb_floor-hip-extension.html">
                 <div class="exercise-card"
                     data-card-slug="floor-hip-extension"
@@ -671,19 +674,19 @@
                     data-category-ids="leg-section"
                     data-image="../assets/lying-leg-curl.webp"
                     data-measurement-kind="weight"
-                    data-description="查看仰卧腿弯举在腿部中的平均重量与力量标准。主要肌群为腿后肌群。"
+                    data-description="查看俯卧腿弯举在腿部中的平均重量与力量标准。主要肌群为腿后肌群。"
                     data-primary-muscles="腿后肌群"
                     data-tags="腿部 | 腿部训练 | 下肢 | 腿后肌群 | 深蹲 | 重量"
                     data-aliases="腿部训练 | 下肢">
                     <img src="../assets/lying-leg-curl.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
-                        <div class="name">仰卧腿弯举</div>
+                        <div class="name">俯卧腿弯举</div>
                         <div class="category">腿部</div>
                     </div>
                 </div>
             </a>
         </div>
-        <div class="exercise-library-all"><a href="exercises.html#leg-section">动作库</a></div>
+        <div class="exercise-library-all"><a href="exercises.html#leg-section">查看所有腿部动作</a></div>
     </div>
 
     </main>
@@ -714,14 +717,14 @@
                 <nav aria-label="支持">
                     <a href="https://shibamuscle.com/zh-hans/data-terms.html">数据使用条款</a>
                     <a href="https://shibamuscle.com/zh-hans/privacy-policy.html">隐私政策</a>
-                    <a href="https://shibamuscle.com/shiba-privacy-policy.html" hreflang="en">App 隐私政策</a>
+                    <a href="https://shibamuscle.com/shiba-privacy-policy.html" hreflang="en">App 隐私政策（英文）</a>
                 </nav>
             </div>
 
         </div>
     </footer>
 
-    <script src="../app.js?v=4552ae89b9"></script>
+    <script src="../app.js?v=d323a289e0"></script>
 
 </body>
 

@@ -167,12 +167,11 @@ function renderDocument({ title, stylesheets = ["styles.css"], body, generatedCo
 ${comment}<html lang="${escapeAttribute(documentLang)}" dir="${escapeAttribute(localeConfig.dir || "ltr")}">
 
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8">${seo?.file === "404.html" ? `\n    <base href="${absoluteUrlForFile("index.html", locale)}">` : ""}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${escapeHtml(title)}</title>
 ${adsenseScript}
-    <link rel="preload" href="${assetHref("fonts/inter.woff2", resourceLocale)}" as="font" type="font/woff2" crossorigin>${bodyClass.includes("home-page") ? `
-    <link rel="preload" href="${assetHref("fonts/anton.woff2", resourceLocale)}" as="font" type="font/woff2" crossorigin>` : ""}
+    <link rel="preload" href="${assetHref("fonts/inter.woff2", resourceLocale)}" as="font" type="font/woff2" crossorigin>
 ${buildFontBlock(fontLocale || locale)}
 ${buildFaviconBlock(resourceLocale)}
 ${stylesheetLinks}
@@ -286,7 +285,8 @@ function renderImagePreloadLinks(images, robots = "") {
 
     const uniqueImages = normalizeStringList(images).slice(0, 2);
     return uniqueImages.map((href) => {
-        return `    <link rel="preload" as="image" href="${escapeAttribute(href)}" fetchpriority="high">`;
+        const media = href.endsWith("-gif.webp") ? ' media="(prefers-reduced-motion: no-preference)"' : "";
+        return `    <link rel="preload" as="image" href="${escapeAttribute(href)}" fetchpriority="high"${media}>`;
     }).join("\n");
 }
 
@@ -737,7 +737,9 @@ function renderStaticHeader({ pageType = "content", file = "index.html", unitSwi
     const localeLabel = { ja: "日本語", ko: "한국어", "zh-hans": "简体中文", "zh-hant": "繁體中文", "pt-br": "PT" }[textLocale] || textLocale.toUpperCase();
     const action = pageType === "home"
         ? `<a class="button header-download" href="${getAppStoreUrl(textLocale)}" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="header">${escapeHtml(copy.download)}</a>`
-        : unitSwitchHtml;
+        : pageType === "library"
+            ? `<button class="find-more" type="button" hidden aria-label="${escapeAttribute(copy.returnSearch)}" aria-controls="exercise-library-search">${icon("search")}</button>`
+            : unitSwitchHtml;
 
     return `    <a class="skip-link" href="#main">${escapeHtml(copy.skip)}</a>
     <header class="site-header">
@@ -836,6 +838,7 @@ function renderExerciseLibrary(catalogData, {
     excludeSlugs = [],
     cardLimit = 0,
     currentSlug = "",
+    middleAd = "",
     viewAllHref = "",
     viewAllText = ""
 } = {}) {
@@ -870,9 +873,16 @@ function renderExerciseLibrary(catalogData, {
 ${introBlock}
 ${sections.map((section) => {
         const localizedTitle = locale === "ja" ? section.titles.ja : getCategoryLabel(section, locale);
-        return `        <h2 id="${escapeAttribute(section.id)}" class="section-title">${escapeHtml(localizedTitle)}</h2>
-        <div class="exercise-cards-container">
-${section.cards.map((card) => renderCard(card, unit, locale, section)).join("\n")}
+        // Place the unit in the initial HTML. Moving a loaded AdSense node can
+        // reset its iframe or cause a second request on orientation changes.
+        const cards = section.cards.map((card) => renderCard(card, unit, locale, section));
+        if (middleAd) {
+            if (cards.length !== 12 || sections.length !== 1) throw new Error(`${currentSlug}: expected 12 related exercises`);
+            cards.splice(6, 0, middleAd);
+        }
+        return `        <h2 id="${escapeAttribute(section.id)}" class="section-title" hidden>${escapeHtml(localizedTitle)}</h2>
+        <div class="exercise-cards-container" aria-labelledby="${escapeAttribute(titleId)}">
+${cards.join("\n")}
         </div>`;
     }).join("\n")}${viewAllLink}
     </div>`;
@@ -940,11 +950,14 @@ ${pages.map((page) => {
     </section>`;
 }
 
-function renderAdSlot(placement = "") {
+function renderAdSlot(placement = "", locale = "ja") {
     const placementAttribute = placement ? ` data-ad-placement-key="${escapeAttribute(placement)}"` : "";
 
+    const index = ["after-muscles", "after-details", "before-footer"].indexOf(placement);
+    const label = escapeAttribute(getUiText(locale, "ad"));
+    const position = index < 0 ? "" : ` ${index + 1} / 3`;
     return `
-    <div class="container ad-slot-container"${placementAttribute}>
+    <div class="container ad-slot-container"${placementAttribute} role="complementary" data-ad-label="${label}" aria-label="${label}${position}">
         <!-- shiba-horizontal -->
         <ins class="adsbygoogle"
              style="display:block"

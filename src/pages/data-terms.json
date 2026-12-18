@@ -643,7 +643,72 @@
     "pt-br": {
       "title": "Termos de Uso dos Dados | Shiba Muscle",
       "description": "Termos para uso dos dados publicados no Shiba Muscle, incluindo cargas médias, padrões de força, repetições médias e metadados de exercícios.",
-      "heading": "Termos de Uso dos Dados"
+      "heading": "Termos de Uso dos Dados",
+      "intro": [
+        "Esta página explica as condições de uso dos dados de treino publicados no Shiba Muscle. Leia estes termos antes de citar, consultar ou compartilhar os dados.",
+        "Última atualização em 10 de julho de 2026"
+      ],
+      "sections": [
+        {
+          "className": "content-card policy-section",
+          "heading": "Dados abrangidos",
+          "paragraphs": [
+            "Estes termos se aplicam às cargas e repetições médias, aos padrões de força e aos metadados dos exercícios publicados no Shiba Muscle, como os músculos principais e as categorias.",
+            "Os textos das páginas, as imagens, o design e os materiais do aplicativo estão sujeitos aos direitos autorais e aos termos gerais de uso do site."
+          ]
+        },
+        {
+          "className": "content-card policy-section",
+          "heading": "Usos permitidos",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Consultar os dados para planejar treinos pessoais, estudar ou fazer comparações",
+                "Citar pequenos trechos ou resumos com um link para o Shiba Muscle",
+                "Apresentar páginas específicas em artigos, publicações nas redes sociais ou documentos, com indicação clara da fonte"
+              ]
+            }
+          ]
+        },
+        {
+          "className": "content-card policy-section",
+          "heading": "Condições",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Indique “Shiba Muscle” como fonte e inclua a URL da página correspondente.",
+                "Preserve o contexto, incluindo data de atualização, unidade, exercício, sexo, peso corporal e idade.",
+                "Não dê a entender que o Shiba Muscle recomenda ou aprova serviços, produtos ou afirmações de terceiros."
+              ]
+            }
+          ]
+        },
+        {
+          "className": "content-card policy-section",
+          "heading": "Usos proibidos",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Alterar, republicar ou redistribuir os dados de forma enganosa",
+                "Copiar a totalidade ou parte substancial da base de dados do Shiba Muscle para oferecer um serviço substituto ou um conjunto de dados para redistribuição",
+                "Fazer coleta automatizada, extração ou rastreamento de dados que sobrecarregue o servidor",
+                "Usar os dados para fins ilegais, perigosos ou maliciosos"
+              ]
+            }
+          ]
+        },
+        {
+          "className": "content-card policy-section",
+          "heading": "Responsabilidade e contato",
+          "paragraphs": [
+            "Os dados do Shiba Muscle servem como referência geral para atividades físicas. Não garantimos a exatidão, a integridade ou a adequação a um objetivo específico.",
+            "Em caso de dúvida sobre o uso dos dados ou se pretende usá-los em larga escala, fale conosco pela página de contato."
+          ]
+        }
+      ]
     }
   }
 }

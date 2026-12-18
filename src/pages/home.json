@@ -7,34 +7,40 @@
   "title": "Shiba | iPhoneで筋トレを記録・分析",
   "description": "ShibaはiPhoneで使える筋トレ記録アプリ。トレーニングの計画、セット記録、推定1RMや総重量の進捗分析、次の種目選びまで。鍛えた部位はヒートマップで確認できます。",
   "heading": "筋トレ記録アプリ",
-  "lead": "毎セットを記録。成長をグラフで実感。",
+  "lead": "重量と回数を記録すると、週ごとの変化がわかります。",
   "libraryAction": "全{count}種目を見る",
   "privacy": "登録不要。記録はiPhoneに保存。",
-  "premium": "すべての記録と長期トレンドを確認できます。",
+  "premium": "全履歴、長期の推移、追加メニューを利用できます。日本では月額380円または年額2,700円。最新価格はApp Storeでご確認ください。",
   "screens": {
     "today": {
       "label": "メニュー",
-      "alt": "今日のトレーニングメニューとセット数"
+      "alt": "今日のトレーニングメニューとセット数",
+      "caption": "今日のメニュー"
     },
     "logging": {
       "label": "セット記録",
-      "alt": "重量・回数の入力と休憩タイマー"
+      "alt": "重量・回数の入力と休憩タイマー",
+      "caption": "セット記録と休憩タイマー"
     },
     "analytics": {
       "label": "分析",
-      "alt": "総重量と推定1RMの推移（kg）"
+      "alt": "総重量と推定1RMの推移（kg）",
+      "caption": "総重量と推定1RMの推移"
     },
     "heatmap": {
       "label": "ヒートマップ",
-      "alt": "鍛えた部位を示す筋肉ヒートマップ"
+      "alt": "鍛えた部位を示す筋肉ヒートマップ",
+      "caption": "鍛えた部位を確認"
     },
     "overview": {
       "label": "サマリー",
-      "alt": "合計重量、時間、種目数のまとめ"
+      "alt": "合計重量、時間、種目数のまとめ",
+      "caption": "トレーニングのまとめ"
     },
     "shareCard": {
       "label": "シェア",
-      "alt": "筋力の順位をシェアできるカード"
+      "alt": "筋力の順位をシェアできるカード",
+      "caption": "成果をシェア"
     }
   },
   "appImages": {
@@ -51,34 +57,40 @@
       "title": "Shiba | Strength training tracker for iPhone",
       "description": "Plan strength workouts, log sets, review progress and choose exercises on iPhone. Track volume and estimated 1RM, explore muscle heatmaps and share your results with Shiba.",
       "heading": "Workout tracker for iPhone",
-      "lead": "Log your sets. See your strength grow.",
+      "lead": "Track weight and reps to see how your strength changes week by week.",
       "libraryAction": "See all {count} exercises",
       "privacy": "No sign-up. Your workouts stay on your iPhone.",
-      "premium": "See your full history and long-term trends.",
+      "premium": "Unlock your full history, long-term trends and more routines. See the App Store for local pricing.",
       "screens": {
         "today": {
           "label": "Plan",
-          "alt": "Today’s workout with exercises and sets"
+          "alt": "Today’s workout with exercises and sets",
+          "caption": "Today’s workout"
         },
         "logging": {
           "label": "Log sets",
-          "alt": "Weight, reps and rest timer"
+          "alt": "Weight, reps and rest timer",
+          "caption": "Log sets and time rests"
         },
         "analytics": {
           "label": "Analytics",
-          "alt": "Training volume and estimated 1RM trends in lb"
+          "alt": "Training volume and estimated 1RM trends in lb",
+          "caption": "Volume and estimated 1RM"
         },
         "heatmap": {
           "label": "Heatmap",
-          "alt": "Muscle heatmap showing the areas trained"
+          "alt": "Muscle heatmap showing the areas trained",
+          "caption": "Muscle heatmap"
         },
         "overview": {
           "label": "Summary",
-          "alt": "Workout volume, duration and exercises"
+          "alt": "Workout volume, duration and exercises",
+          "caption": "Workout summary"
         },
         "shareCard": {
           "label": "Share",
-          "alt": "Shareable strength percentile card"
+          "alt": "Shareable strength percentile card",
+          "caption": "Share your results"
         }
       },
       "appImages": {
@@ -89,40 +101,54 @@
         "heatmap": "app/website/heatmap.jpg",
         "overview": "app/website/overview.jpg",
         "shareCard": "app/website/share-summary.jpg"
-      }
+      },
+      "intro": "Log your lifts.",
+      "outcome": [
+        "",
+        "See your progress.",
+        ""
+      ],
+      "browse": "Explore exercises",
+      "install": "Start logging with Shiba"
     },
     "ko": {
       "title": "Shiba | 진지한 근력 운동 기록·분석 앱",
       "description": "Shiba는 진지하게 훈련하는 리프터가 근력 운동 계획, 세트 기록, 진행 분석, 운동 선택을 한 흐름에서 판단하도록 돕는 기록·분석 앱입니다.",
       "heading": "아이폰 근력 운동 기록 앱",
-      "lead": "세트마다 기록하고, 변화를 그래프로 확인하세요.",
+      "lead": "무게와 횟수를 기록하고 매주 달라지는 내 기록을 그래프로 확인하세요.",
       "libraryAction": "운동 {count}개 모두 보기",
       "privacy": "가입 없이 기록을 iPhone에 저장하세요.",
-      "premium": "전체 기록과 장기 추세를 확인하세요.",
+      "premium": "전체 기록과 장기 추세를 확인하고 더 많은 루틴을 만들 수 있어요. 가격은 App Store에서 확인하세요.",
       "screens": {
         "today": {
           "label": "루틴",
-          "alt": "오늘의 운동 루틴과 세트 수"
+          "alt": "오늘의 운동 루틴과 세트 수",
+          "caption": "오늘의 운동"
         },
         "logging": {
           "label": "세트 기록",
-          "alt": "중량, 반복 횟수 입력과 휴식 타이머"
+          "alt": "중량, 반복 횟수 입력과 휴식 타이머",
+          "caption": "세트 기록과 휴식 타이머"
         },
         "analytics": {
           "label": "분석",
-          "alt": "총 운동량과 추정 1RM 추이(kg)"
+          "alt": "총 운동량과 추정 1RM 추이(kg)",
+          "caption": "총 볼륨과 추정 1RM 추이"
         },
         "heatmap": {
           "label": "히트맵",
-          "alt": "운동한 부위를 보여 주는 근육 히트맵"
+          "alt": "운동한 부위를 보여 주는 근육 히트맵",
+          "caption": "근육 히트맵"
         },
         "overview": {
           "label": "요약",
-          "alt": "총 운동량, 시간, 종목 수"
+          "alt": "총 운동량, 시간, 종목 수",
+          "caption": "운동 요약"
         },
         "shareCard": {
           "label": "공유",
-          "alt": "근력 백분위가 표시된 공유 카드"
+          "alt": "근력 백분위가 표시된 공유 카드",
+          "caption": "성과 공유"
         }
       },
       "appImages": {
@@ -133,40 +159,54 @@
         "heatmap": "app/website/ko/heatmap.jpg",
         "overview": "app/website/ko/overview.jpg",
         "shareCard": "app/website/ko/share-summary.jpg"
-      }
+      },
+      "intro": "운동을 기록하고",
+      "outcome": [
+        "",
+        "성장",
+        "을 한눈에."
+      ],
+      "browse": "운동 찾기",
+      "install": "Shiba로 기록하기"
     },
     "zh-hant": {
       "title": "Shiba | 認真重訓的紀錄與分析 App",
       "description": "Shiba 是給認真重訓者使用的紀錄與分析 App，幫你規劃訓練、記錄組數、查看進度，並從肌肉熱力圖選擇下一個動作。",
       "heading": "iPhone 重訓紀錄 App",
-      "lead": "記錄每一組，從圖表看見進步。",
+      "lead": "記下重量與次數，掌握每週的變化。",
       "libraryAction": "查看全部 {count} 個動作",
       "privacy": "免註冊，訓練紀錄保存在 iPhone。",
-      "premium": "查看完整紀錄與長期趨勢。",
+      "premium": "查看完整紀錄、長期趨勢，建立更多課表。價格請見 App Store。",
       "screens": {
         "today": {
           "label": "課表",
-          "alt": "今天的訓練課表與組數"
+          "alt": "今天的訓練課表與組數",
+          "caption": "今日課表"
         },
         "logging": {
           "label": "紀錄",
-          "alt": "輸入重量和次數，並計時組間休息"
+          "alt": "輸入重量和次數，並計時組間休息",
+          "caption": "組數紀錄與休息計時"
         },
         "analytics": {
           "label": "分析",
-          "alt": "總訓練量與預估 1RM 趨勢（kg）"
+          "alt": "總訓練量與預估 1RM 趨勢（kg）",
+          "caption": "總訓練量與預估 1RM"
         },
         "heatmap": {
           "label": "熱力圖",
-          "alt": "顯示訓練部位的肌肉熱力圖"
+          "alt": "顯示訓練部位的肌肉熱力圖",
+          "caption": "肌群熱圖"
         },
         "overview": {
           "label": "摘要",
-          "alt": "總訓練量、時間與動作數"
+          "alt": "總訓練量、時間與動作數",
+          "caption": "訓練摘要"
         },
         "shareCard": {
           "label": "分享",
-          "alt": "可分享的肌力百分位卡片"
+          "alt": "可分享的肌力百分位卡片",
+          "caption": "分享成果"
         }
       },
       "appImages": {
@@ -177,40 +217,54 @@
         "heatmap": "app/website/zh-hant/heatmap.jpg",
         "overview": "app/website/zh-hant/overview.jpg",
         "shareCard": "app/website/zh-hant/share-summary.jpg"
-      }
+      },
+      "intro": "記錄每次訓練，",
+      "outcome": [
+        "用",
+        "圖表",
+        "看進步。"
+      ],
+      "browse": "探索訓練動作",
+      "install": "用 Shiba 記錄訓練"
     },
     "zh-hans": {
       "title": "Shiba | 认真力量训练的记录与分析 App",
       "description": "Shiba 是给认真力量训练者使用的记录与分析 App，帮你规划训练、记录组数、查看进度，并从肌肉热力图选择下一个动作。",
       "heading": "iPhone 力量训练记录 App",
-      "lead": "记录每一组，用图表看见进步。",
+      "lead": "记下重量和次数，了解每周的变化。",
       "libraryAction": "查看全部 {count} 个动作",
       "privacy": "免注册，训练记录保存在 iPhone 上。",
-      "premium": "查看全部记录和长期趋势。",
+      "premium": "查看完整记录、长期趋势，创建更多训练计划。价格请查看 App Store。",
       "screens": {
         "today": {
           "label": "计划",
-          "alt": "今天的训练计划和组数"
+          "alt": "今天的训练计划和组数",
+          "caption": "今日训练"
         },
         "logging": {
           "label": "记录",
-          "alt": "记录重量和次数，并为组间休息计时"
+          "alt": "记录重量和次数，并为组间休息计时",
+          "caption": "组数记录与休息计时"
         },
         "analytics": {
           "label": "分析",
-          "alt": "总训练量与预估 1RM 趋势（kg）"
+          "alt": "总训练量与预估 1RM 趋势（kg）",
+          "caption": "总训练量与预估 1RM"
         },
         "heatmap": {
           "label": "热力图",
-          "alt": "显示训练部位的肌肉热力图"
+          "alt": "显示训练部位的肌肉热力图",
+          "caption": "肌群热力图"
         },
         "overview": {
           "label": "总结",
-          "alt": "总训练量、时长和动作数"
+          "alt": "总训练量、时长和动作数",
+          "caption": "训练总结"
         },
         "shareCard": {
           "label": "分享",
-          "alt": "可分享的力量百分位卡片"
+          "alt": "可分享的力量百分位卡片",
+          "caption": "分享成果"
         }
       },
       "appImages": {
@@ -221,40 +275,54 @@
         "heatmap": "app/website/zh-hans/heatmap.jpg",
         "overview": "app/website/zh-hans/overview.jpg",
         "shareCard": "app/website/zh-hans/share-summary.jpg"
-      }
+      },
+      "intro": "记录每次训练，",
+      "outcome": [
+        "用",
+        "图表",
+        "看进步。"
+      ],
+      "browse": "查找训练动作",
+      "install": "用 Shiba 记录训练"
     },
     "es": {
       "title": "Shiba | Registro y análisis para entrenar en serio",
       "description": "Shiba ayuda a planificar entrenamientos de fuerza, registrar series rápido, revisar progreso con PR, 1RM, volumen y mapa muscular, y elegir ejercicios.",
       "heading": "Diario de fuerza para iPhone",
-      "lead": "Registra cada serie y sigue tu progreso.",
+      "lead": "Registra el peso y las repeticiones para ver tus avances cada semana.",
       "libraryAction": "Ver los {count} ejercicios",
       "privacy": "Sin cuenta. Tus datos se quedan en tu iPhone.",
-      "premium": "Consulta todo tu historial y las tendencias a largo plazo.",
+      "premium": "Consulta todo tu historial y las tendencias a largo plazo, y crea más rutinas. Precios en el App Store.",
       "screens": {
         "today": {
           "label": "Rutina",
-          "alt": "Rutina de hoy con ejercicios y series"
+          "alt": "Rutina de hoy con ejercicios y series",
+          "caption": "Entrenamiento de hoy"
         },
         "logging": {
           "label": "Registro",
-          "alt": "Peso, repeticiones y temporizador de descanso"
+          "alt": "Peso, repeticiones y temporizador de descanso",
+          "caption": "Series y descansos"
         },
         "analytics": {
           "label": "Análisis",
-          "alt": "Evolución del volumen y del 1RM estimado en kg"
+          "alt": "Evolución del volumen y del 1RM estimado en kg",
+          "caption": "Volumen y 1RM estimado"
         },
         "heatmap": {
           "label": "Músculos",
-          "alt": "Mapa de calor de los músculos trabajados"
+          "alt": "Mapa de calor de los músculos trabajados",
+          "caption": "Mapa muscular"
         },
         "overview": {
           "label": "Resumen",
-          "alt": "Volumen, duración y número de ejercicios"
+          "alt": "Volumen, duración y número de ejercicios",
+          "caption": "Resumen de la sesión"
         },
         "shareCard": {
           "label": "Compartir",
-          "alt": "Tarjeta para compartir tu percentil de fuerza"
+          "alt": "Tarjeta para compartir tu percentil de fuerza",
+          "caption": "Compartir resultados"
         }
       },
       "appImages": {
@@ -265,40 +333,54 @@
         "heatmap": "app/website/es/heatmap.jpg",
         "overview": "app/website/es/overview.jpg",
         "shareCard": "app/website/es/share-summary.jpg"
-      }
+      },
+      "intro": "Anota tus series.",
+      "outcome": [
+        "",
+        "Mira tu progreso.",
+        ""
+      ],
+      "browse": "Explora los ejercicios",
+      "install": "Entrena con Shiba"
     },
     "fr": {
       "title": "Shiba | Suivi et analyse pour s'entraîner sérieusement",
       "description": "Shiba aide à planifier tes séances de musculation, noter les séries vite, suivre les progrès avec PR, 1RM et volume, et choisir les exercices.",
-      "heading": "Carnet de musculation pour iPhone",
-      "lead": "Notez vos séries et suivez vos progrès.",
+      "heading": "Carnet pour iPhone",
+      "lead": "Enregistre tes charges et tes répétitions pour suivre ton évolution chaque semaine.",
       "libraryAction": "Voir les {count} exercices",
       "privacy": "Sans compte. Vos séances restent sur votre iPhone.",
-      "premium": "Consultez votre historique complet et vos tendances à long terme.",
+      "premium": "Accède à tout ton historique, à tes tendances à long terme et à plus de programmes. Tarifs dans l’App Store.",
       "screens": {
         "today": {
           "label": "Séance",
-          "alt": "Exercices et séries du jour"
+          "alt": "Exercices et séries du jour",
+          "caption": "Séance du jour"
         },
         "logging": {
           "label": "Séries",
-          "alt": "Charge, répétitions et minuteur de repos"
+          "alt": "Charge, répétitions et minuteur de repos",
+          "caption": "Séries et temps de repos"
         },
         "analytics": {
           "label": "Analyse",
-          "alt": "Évolution du volume et du 1RM estimé en kg"
+          "alt": "Évolution du volume et du 1RM estimé en kg",
+          "caption": "Volume et 1RM estimé"
         },
         "heatmap": {
           "label": "Muscles",
-          "alt": "Carte des muscles sollicités"
+          "alt": "Carte des muscles sollicités",
+          "caption": "Muscles sollicités"
         },
         "overview": {
           "label": "Bilan",
-          "alt": "Volume, durée et nombre d’exercices"
+          "alt": "Volume, durée et nombre d’exercices",
+          "caption": "Bilan de séance"
         },
         "shareCard": {
           "label": "Partage",
-          "alt": "Carte à partager avec votre percentile de force"
+          "alt": "Carte à partager avec votre percentile de force",
+          "caption": "Partager ses résultats"
         }
       },
       "appImages": {
@@ -309,40 +391,54 @@
         "heatmap": "app/website/fr/heatmap.jpg",
         "overview": "app/website/fr/overview.jpg",
         "shareCard": "app/website/fr/share-summary.jpg"
-      }
+      },
+      "intro": "Note tes séries.",
+      "outcome": [
+        "",
+        "Suis tes progrès.",
+        ""
+      ],
+      "browse": "Explorer les exercices",
+      "install": "S’entraîner avec Shiba"
     },
     "de": {
       "title": "Shiba | Ernsthaftes Krafttraining loggen und analysieren",
       "description": "Shiba hilft, Krafttrainings zu planen, Sätze zu loggen, Fortschritt zu prüfen und Übungen aus Lücken zu wählen, mit PRs, 1RM, Volumen und Heatmaps.",
-      "heading": "Trainingstagebuch fürs iPhone",
-      "lead": "Jeder Satz zählt. Sieh, wie du stärker wirst.",
+      "heading": "Krafttraining für iPhone",
+      "lead": "Trag Gewicht und Wiederholungen ein und sieh, wie du dich von Woche zu Woche entwickelst.",
       "libraryAction": "Alle {count} Übungen ansehen",
       "privacy": "Ohne Konto. Dein Training bleibt auf dem iPhone.",
-      "premium": "Sieh dir den gesamten Verlauf und langfristige Trends an.",
+      "premium": "Schalte den gesamten Verlauf, langfristige Trends und weitere Trainingspläne frei. Preise im App Store.",
       "screens": {
         "today": {
           "label": "Plan",
-          "alt": "Heutiges Training mit Übungen und Sätzen"
+          "alt": "Heutiges Training mit Übungen und Sätzen",
+          "caption": "Heutiges Training"
         },
         "logging": {
           "label": "Sätze",
-          "alt": "Gewicht, Wiederholungen und Pausentimer"
+          "alt": "Gewicht, Wiederholungen und Pausentimer",
+          "caption": "Sätze und Pausentimer"
         },
         "analytics": {
           "label": "Analyse",
-          "alt": "Trainingsvolumen und geschätztes 1RM in kg"
+          "alt": "Trainingsvolumen und geschätztes 1RM in kg",
+          "caption": "Volumen und geschätztes 1RM"
         },
         "heatmap": {
           "label": "Heatmap",
-          "alt": "Heatmap der beanspruchten Muskeln"
+          "alt": "Heatmap der beanspruchten Muskeln",
+          "caption": "Trainierte Muskeln"
         },
         "overview": {
           "label": "Überblick",
-          "alt": "Volumen, Dauer und Anzahl der Übungen"
+          "alt": "Volumen, Dauer und Anzahl der Übungen",
+          "caption": "Trainingsübersicht"
         },
         "shareCard": {
           "label": "Teilen",
-          "alt": "Karte mit deinem Kraftperzentil zum Teilen"
+          "alt": "Karte mit deinem Kraftperzentil zum Teilen",
+          "caption": "Ergebnisse teilen"
         }
       },
       "appImages": {
@@ -353,40 +449,54 @@
         "heatmap": "app/website/de/heatmap.jpg",
         "overview": "app/website/de/overview.jpg",
         "shareCard": "app/website/de/share-summary.jpg"
-      }
+      },
+      "intro": "Training erfassen.",
+      "outcome": [
+        "",
+        "Fortschritt sehen.",
+        ""
+      ],
+      "browse": "Übungen entdecken",
+      "install": "Mit Shiba trainieren"
     },
     "id": {
       "title": "Shiba | Catatan dan analitik untuk latihan serius",
       "description": "Shiba membantu merencanakan latihan beban, mencatat set cepat, melihat progres lewat PR, 1RM, volume, dan heatmap otot, lalu memilih latihan berikutnya.",
-      "heading": "Catatan latihan beban untuk iPhone",
-      "lead": "Catat tiap set. Lihat progresmu.",
+      "heading": "Latihan beban di iPhone",
+      "lead": "Catat beban dan repetisi untuk melihat perkembangan dari minggu ke minggu.",
       "libraryAction": "Lihat semua {count} latihan",
       "privacy": "Tanpa akun. Catatan latihan tetap di iPhone.",
-      "premium": "Lihat seluruh riwayat dan tren jangka panjang.",
+      "premium": "Buka semua riwayat, tren jangka panjang, dan lebih banyak program. Lihat harga di App Store.",
       "screens": {
         "today": {
           "label": "Program",
-          "alt": "Latihan dan set hari ini"
+          "alt": "Latihan dan set hari ini",
+          "caption": "Latihan hari ini"
         },
         "logging": {
           "label": "Catat set",
-          "alt": "Beban, repetisi, dan pengatur waktu istirahat"
+          "alt": "Beban, repetisi, dan pengatur waktu istirahat",
+          "caption": "Set dan waktu istirahat"
         },
         "analytics": {
           "label": "Analisis",
-          "alt": "Tren volume latihan dan estimasi 1RM dalam kg"
+          "alt": "Tren volume latihan dan estimasi 1RM dalam kg",
+          "caption": "Volume dan estimasi 1RM"
         },
         "heatmap": {
           "label": "Peta otot",
-          "alt": "Peta intensitas otot yang dilatih"
+          "alt": "Peta intensitas otot yang dilatih",
+          "caption": "Peta otot"
         },
         "overview": {
           "label": "Ringkasan",
-          "alt": "Volume, durasi, dan jumlah latihan"
+          "alt": "Volume, durasi, dan jumlah latihan",
+          "caption": "Ringkasan latihan"
         },
         "shareCard": {
           "label": "Bagikan",
-          "alt": "Kartu persentil kekuatan untuk dibagikan"
+          "alt": "Kartu persentil kekuatan untuk dibagikan",
+          "caption": "Bagikan hasil"
         }
       },
       "appImages": {
@@ -397,40 +507,54 @@
         "heatmap": "app/website/id/heatmap.jpg",
         "overview": "app/website/id/overview.jpg",
         "shareCard": "app/website/id/share-summary.jpg"
-      }
+      },
+      "intro": "Catat latihan.",
+      "outcome": [
+        "",
+        "Lihat progresmu.",
+        ""
+      ],
+      "browse": "Cari latihan",
+      "install": "Catat dengan Shiba"
     },
     "pt-br": {
       "title": "Shiba | Registro e análise para treino de força sério",
       "description": "Shiba ajuda a planejar treinos de força, registrar séries rápido, acompanhar progresso com PR, 1RM e mapas musculares, e escolher exercícios.",
       "heading": "Diário de treino para iPhone",
-      "lead": "Registre as séries. Veja seu progresso.",
+      "lead": "Anote a carga e as repetições para acompanhar sua evolução a cada semana.",
       "libraryAction": "Ver os {count} exercícios",
       "privacy": "Sem cadastro. Seus treinos ficam no iPhone.",
-      "premium": "Veja o histórico completo e as tendências de longo prazo.",
+      "premium": "Acesse o histórico completo, as tendências de longo prazo e mais rotinas. Consulte os preços na App Store.",
       "screens": {
         "today": {
           "label": "Treino",
-          "alt": "Exercícios e séries de hoje"
+          "alt": "Exercícios e séries de hoje",
+          "caption": "Treino de hoje"
         },
         "logging": {
           "label": "Registro",
-          "alt": "Carga, repetições e cronômetro de descanso"
+          "alt": "Carga, repetições e cronômetro de descanso",
+          "caption": "Séries e descanso"
         },
         "analytics": {
           "label": "Análise",
-          "alt": "Evolução do volume e da estimativa de 1RM em kg"
+          "alt": "Evolução do volume e da estimativa de 1RM em kg",
+          "caption": "Volume e 1RM estimado"
         },
         "heatmap": {
           "label": "Músculos",
-          "alt": "Mapa de calor dos músculos trabalhados"
+          "alt": "Mapa de calor dos músculos trabalhados",
+          "caption": "Mapa muscular"
         },
         "overview": {
           "label": "Resumo",
-          "alt": "Volume, duração e número de exercícios"
+          "alt": "Volume, duração e número de exercícios",
+          "caption": "Resumo do treino"
         },
         "shareCard": {
           "label": "Compartilhar",
-          "alt": "Cartão para compartilhar seu percentil de força"
+          "alt": "Cartão para compartilhar seu percentil de força",
+          "caption": "Compartilhar resultados"
         }
       },
       "appImages": {
@@ -441,7 +565,23 @@
         "heatmap": "app/website/pt-br/heatmap.jpg",
         "overview": "app/website/pt-br/overview.jpg",
         "shareCard": "app/website/pt-br/share-summary.jpg"
-      }
+      },
+      "intro": "Registre as séries.",
+      "outcome": [
+        "",
+        "Veja seu avanço.",
+        ""
+      ],
+      "browse": "Explorar exercícios",
+      "install": "Treine com o Shiba"
     }
-  }
+  },
+  "intro": "筋トレを記録。",
+  "outcome": [
+    "成長を",
+    "グラフ",
+    "に。"
+  ],
+  "browse": "種目から探す",
+  "install": "Shibaで記録する"
 }

@@ -15,7 +15,7 @@
     "privacy-policy.css"
   ],
   "intro": [
-    "Shiba Muscleは、筋力トレーニングの種目ごとに平均重量、基準重量、鍛えられる筋肉を整理し、比較しやすくするためのワークアウトデータベースです。"
+    "Shiba Muscleでは、種目ごとの平均重量や回数、鍛えられる筋肉を調べられます。"
   ],
   "sections": [
     {
@@ -56,7 +56,7 @@
       "description": "Learn what Shiba Muscle publishes, how to use average weight and strength standard data, and how the site is operated.",
       "heading": "About Shiba Muscle",
       "intro": [
-        "Shiba Muscle is a workout database that organizes average weights, strength standards, and muscles worked by exercise so they are easier to compare."
+        "Look up average weights, reps and muscles worked for each exercise."
       ],
       "sections": [
         {
@@ -97,7 +97,7 @@
       "description": "Shiba Muscle의 목적, 평균 중량과 근력 기준 데이터 활용법, 제공 정보, 운영 방침을 정리한 페이지입니다.",
       "heading": "Shiba Muscle 소개",
       "intro": [
-        "Shiba Muscle은 운동별 평균 중량, 기준 중량, 자극되는 근육을 정리해 비교하기 쉽게 만든 운동 데이터베이스입니다."
+        "Shiba Muscle에서 운동별 평균 중량과 횟수, 자극되는 근육을 확인하세요."
       ],
       "sections": [
         {
@@ -138,7 +138,7 @@
       "description": "Página sobre el propósito de Shiba Muscle, cómo usar los datos de peso medio y estándares de fuerza, y sus criterios de operación.",
       "heading": "Acerca de Shiba Muscle",
       "intro": [
-        "Shiba Muscle es una base de datos de entrenamiento que organiza peso medio, estándares de fuerza y músculos trabajados por ejercicio para facilitar la comparación."
+        "Consulta el peso medio, las repeticiones y los músculos que trabaja cada ejercicio."
       ],
       "sections": [
         {
@@ -179,7 +179,7 @@
       "description": "介紹 Shiba Muscle 的目的、平均重量與力量標準資料的使用方式、刊載資訊與營運方針。",
       "heading": "關於 Shiba Muscle",
       "intro": [
-        "Shiba Muscle 是整理各訓練動作平均重量、力量標準與目標肌群，方便比較的訓練資料庫。"
+        "在 Shiba Muscle 查看每個動作的平均重量、次數與訓練肌群。"
       ],
       "sections": [
         {
@@ -220,7 +220,7 @@
       "description": "介绍 Shiba Muscle 的目的、平均重量与力量标准数据的使用方式、刊载信息与运营方针。",
       "heading": "关于 Shiba Muscle",
       "intro": [
-        "Shiba Muscle 是整理各训练动作平均重量、力量标准与目标肌群，方便比较的训练数据库。"
+        "在 Shiba Muscle 查看各动作的平均重量、次数和训练肌群。"
       ],
       "sections": [
         {
@@ -261,7 +261,7 @@
       "description": "Présentation du but de Shiba Muscle, de l’utilisation des charges moyennes et standards de force, et des principes d’exploitation.",
       "heading": "À propos de Shiba Muscle",
       "intro": [
-        "Shiba Muscle est une base de données d’entraînement qui organise charges moyennes, standards de force et muscles travaillés par exercice pour faciliter la comparaison."
+        "Consulte les charges moyennes, les répétitions et les muscles sollicités par exercice."
       ],
       "sections": [
         {
@@ -302,7 +302,7 @@
       "description": "Informationen zum Zweck von Shiba Muscle, zur Nutzung von Durchschnittsgewicht und Kraftstandards sowie zu den Betriebsgrundsätzen.",
       "heading": "Über Shiba Muscle",
       "intro": [
-        "Shiba Muscle ist eine Trainingsdatenbank, die Durchschnittsgewicht, Kraftstandards und Zielmuskeln pro Übung vergleichbar macht."
+        "Hier findest du Durchschnittsgewichte, Wiederholungen und beanspruchte Muskeln für jede Übung."
       ],
       "sections": [
         {
@@ -343,7 +343,7 @@
       "description": "Halaman tentang tujuan Shiba Muscle, cara memakai data berat rata-rata dan standar kekuatan, serta prinsip pengelolaan situs.",
       "heading": "Tentang Shiba Muscle",
       "intro": [
-        "Shiba Muscle adalah database latihan yang menyusun berat rata-rata, standar kekuatan, dan otot yang dilatih per gerakan agar mudah dibandingkan."
+        "Lihat rata-rata beban, repetisi, dan otot yang dilatih untuk tiap latihan."
       ],
       "sections": [
         {
@@ -382,7 +382,41 @@
     "pt-br": {
       "title": "Sobre o Shiba Muscle | Shiba Muscle",
       "description": "Saiba o propósito do Shiba Muscle, como usar cargas médias e padrões de força, e os princípios de manutenção do site.",
-      "heading": "Sobre o Shiba Muscle"
+      "heading": "Sobre o Shiba Muscle",
+      "sections": [
+        {
+          "className": "content-card policy-section",
+          "heading": "Objetivo",
+          "paragraphs": [
+            "Organizamos os exercícios por região do corpo para facilitar a comparação de movimentos, equipamentos e cargas. Os dados são referências gerais."
+          ]
+        },
+        {
+          "className": "content-card policy-section",
+          "heading": "O que publicamos",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Carga ou repetições médias por exercício",
+                "Tabelas por peso corporal e idade para homens e mulheres",
+                "Músculos trabalhados",
+                "Exercícios relacionados"
+              ]
+            }
+          ]
+        },
+        {
+          "className": "content-card policy-section",
+          "heading": "Como mantemos o site",
+          "paragraphs": [
+            "Conferimos o conteúdo e os links entre idiomas. Consulte a metodologia e a política de privacidade para saber como os dados são apresentados e usados."
+          ]
+        }
+      ],
+      "intro": [
+        "Consulte a carga média, as repetições e os músculos trabalhados em cada exercício."
+      ]
     }
   }
 }

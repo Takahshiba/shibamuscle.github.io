@@ -15,7 +15,7 @@
     "privacy-policy.css"
   ],
   "intro": [
-    "Shiba Muscleの数値は、トレーニング計画や種目比較のための目安です。重量やレップ数だけで優劣を決めるのではなく、フォーム、可動域、経験年数、体調とあわせて確認してください。"
+    "重量や回数は目安です。体重、フォーム、経験によって変わります。"
   ],
   "sections": [
     {
@@ -28,11 +28,10 @@
     },
     {
       "className": "content-card policy-section",
-      "heading": "推定1RMとレベル判定",
+      "heading": "サイトの表とアプリの推定1RM",
       "paragraphs": [
-        "重量種目の計算では、1回なら入力重量をそのまま使い、2〜12回ならEpley式（重量 × (1 + 回数 ÷ 30)）で推定1RMを求めます。回数が多いほど誤差が大きくなるため、12回までに制限しています。",
-        "体重別のレベルは、入力体重をはさむ基準表の2行を線形補間して判定します。表の範囲外では、最も近い体重の行を使います。レップ数が基準の種目では1RM換算をせず、入力した1セットの回数を比較します。",
-        "どちらも競技判定や医療的評価ではなく、同じフォームと可動域で変化を見るための参考値です。"
+        "サイトでは性別と体重または年齢を選び、該当する行を読みます。掲載していない条件の値は補間しません。",
+        "Shibaアプリでは、1回なら挙げた重量、複数回なら重量 ×（1 ＋ 回数 ÷ 30）を推定1RMに使います。回数種目は1セットの回数を比べます。"
       ]
     },
     {
@@ -42,11 +41,11 @@
         {
           "type": "list",
           "items": [
-            "基礎: フォームを身につけ、継続を始めた段階の目安",
-            "初級: 半年以上、継続的にトレーニングしている段階の目安",
-            "中級: 2年以上の継続経験がある人の目安",
-            "上級: 5年以上、計画的に鍛えている人の目安",
-            "プロ: その種目を専門的に鍛えている高い水準の目安"
+            "基礎　フォームを身につけ、継続を始めた段階の目安",
+            "初級　半年以上、継続的にトレーニングしている段階の目安",
+            "中級　2年以上の継続経験がある人の目安",
+            "上級　5年以上、計画的に鍛えている人の目安",
+            "プロ　その種目を専門的に鍛えている高い水準の目安"
           ]
         }
       ]
@@ -61,10 +60,18 @@
     },
     {
       "className": "content-card policy-section",
-      "heading": "更新と品質管理",
+      "heading": "データの出典と換算",
       "paragraphs": [
-        "ページ生成時には、タイトル、説明文、H1、canonical、hreflang、サイトマップ、内部リンク、ローカライズの欠落をスクリプトで確認しています。",
-        "誤字、リンク切れ、数値の不自然さ、翻訳の違和感に気づいた場合は、お問い合わせページからご連絡ください。"
+        "Shibaの日本語の5段階の基準表を各言語で共用しています。標本数・対象集団・集計期間は確認できないため、全人口の統計としては扱えません。",
+        "kgとlbは端数処理や体重区分が異なります。スナッチの女性・年齢別とチンニングの女性・体重別のlb表は、kg原表を基に重量だけを換算しています。",
+        "基準表の照合日　2026年12月18日"
+      ],
+      "blocks": [
+        {
+          "type": "link",
+          "text": "NIST · 1 lb = 0.45359237 kg",
+          "href": "https://www.nist.gov/system/files/documents/2025/12/23/2026_HB130-IV_A_UPLR-20251215.pdf#page=42"
+        }
       ]
     }
   ],
@@ -74,7 +81,7 @@
       "description": "How to read average load, average reps, strength standards, muscle information, and kg/lb unit switching safely on Shiba Muscle.",
       "heading": "How to read the data",
       "intro": [
-        "The numbers on Shiba Muscle are reference points for workout planning and exercise comparison. Do not judge progress by weight or reps alone; read them together with form, range of motion, training experience, and how you feel."
+        "Weights and reps are benchmarks. Results vary with bodyweight, technique and experience."
       ],
       "sections": [
         {
@@ -87,11 +94,10 @@
         },
         {
           "className": "content-card policy-section",
-          "heading": "Estimated 1RM and level calculator",
+          "heading": "Tables and the app’s estimated 1RM",
           "paragraphs": [
-            "For weighted exercises, one rep uses the entered load directly. For 2–12 reps, estimated 1RM uses the Epley formula: load × (1 + reps ÷ 30). Higher-rep estimates are less reliable, so the calculator is limited to 12 reps.",
-            "The bodyweight level interpolates linearly between the two surrounding rows in the standards table. Outside the table range, it uses the nearest row. Rep-based exercises compare the entered reps directly without a 1RM conversion.",
-            "These results are reference points for tracking comparable form and range of motion, not competition judging or medical assessment."
+            "Choose a sex and a bodyweight or age row. The site shows the listed rows without interpolating new values.",
+            "The Shiba app uses the lifted weight for one rep or weight × (1 + reps ÷ 30) for multiple reps. Rep exercises use the number completed in a set."
           ]
         },
         {
@@ -101,11 +107,11 @@
             {
               "type": "list",
               "items": [
-                "Beginner: reference for someone learning form and starting consistent training",
-                "Novice: reference after at least six months of consistent training",
-                "Intermediate: reference for people with more than two years of practice",
-                "Advanced: reference for people who have trained with a plan for years",
-                "Elite: high reference level for people who specialize in that exercise"
+                "Beginner · reference for someone learning form and starting consistent training",
+                "Novice · reference after at least six months of consistent training",
+                "Intermediate · reference for people with more than two years of practice",
+                "Advanced · reference for people who have trained with a plan for years",
+                "Elite · high reference level for people who specialize in that exercise"
               ]
             }
           ]
@@ -120,10 +126,18 @@
         },
         {
           "className": "content-card policy-section",
-          "heading": "Updates and quality control",
+          "heading": "Source and conversion",
           "paragraphs": [
-            "During site generation, scripts check titles, descriptions, H1, canonical tags, hreflang links, the sitemap, internal links, and missing localization.",
-            "If you notice typos, broken links, unusual numbers, or awkward translation, please contact us through the contact page."
+            "All languages use Shiba’s Japanese five-level reference tables. Sample size, population and collection dates are unknown.",
+            "Rounding and bodyweight groups can differ by unit. The women’s snatch age table and chin-up bodyweight table in lb use the kg reference, converting only weights.",
+            "Tables reviewed December 18, 2026"
+          ],
+          "blocks": [
+            {
+              "type": "link",
+              "text": "NIST · 1 lb = 0.45359237 kg",
+              "href": "https://www.nist.gov/system/files/documents/2025/12/23/2026_HB130-IV_A_UPLR-20251215.pdf#page=42"
+            }
           ]
         }
       ]
@@ -133,7 +147,7 @@
       "description": "평균 중량, 평균 반복 횟수, 근력 기준표, 주동근 정보, kg/lb 단위 전환을 안전하게 읽는 방법을 설명합니다.",
       "heading": "데이터 읽는 법",
       "intro": [
-        "Shiba Muscle의 수치는 운동 계획과 운동 비교를 위한 참고값입니다. 중량이나 반복 횟수만으로 판단하지 말고 자세, 가동 범위, 운동 경력, 컨디션과 함께 확인해 주세요."
+        "중량과 횟수는 체중, 자세, 경험에 따라 달라지는 참고값입니다."
       ],
       "sections": [
         {
@@ -146,11 +160,10 @@
         },
         {
           "className": "content-card policy-section",
-          "heading": "추정 1RM과 레벨 계산",
+          "heading": "표와 앱의 추정 1RM",
           "paragraphs": [
-            "중량 운동은 1회일 때 입력 중량을 그대로 사용하고, 2~12회는 Epley 공식(중량 × (1 + 반복 횟수 ÷ 30))으로 추정 1RM을 계산합니다. 고반복일수록 오차가 커질 수 있어 12회로 제한합니다.",
-            "체중별 레벨은 입력 체중을 사이에 둔 기준표 두 행을 선형 보간합니다. 표 범위를 벗어나면 가장 가까운 체중 행을 사용합니다. 반복 횟수 기준 운동은 1RM으로 환산하지 않고 입력한 한 세트 횟수를 직접 비교합니다.",
-            "결과는 같은 자세와 가동 범위에서 변화를 확인하기 위한 참고값이며 경기 판정이나 의학적 평가는 아닙니다."
+            "성별과 체중 또는 나이를 선택하고 해당 행을 확인하세요. 표 사이의 값을 보간하지 않습니다.",
+            "Shiba 앱에서 1회는 실제 중량, 여러 회는 중량 × (1 + 횟수 ÷ 30)으로 1RM을 추정합니다. 횟수 운동은 한 세트 기준입니다."
           ]
         },
         {
@@ -160,11 +173,11 @@
             {
               "type": "list",
               "items": [
-                "기초: 자세를 익히고 꾸준히 시작한 단계의 기준",
-                "초급: 6개월 이상 지속적으로 운동한 단계의 기준",
-                "중급: 2년 이상 운동 경험이 있는 사람의 기준",
-                "상급: 5년 이상 계획적으로 훈련한 사람의 기준",
-                "프로: 해당 운동을 전문적으로 훈련하는 높은 수준의 기준"
+                "기초 · 자세를 익히고 꾸준히 시작한 단계의 기준",
+                "초급 · 6개월 이상 지속적으로 운동한 단계의 기준",
+                "중급 · 2년 이상 운동 경험이 있는 사람의 기준",
+                "상급 · 5년 이상 계획적으로 훈련한 사람의 기준",
+                "프로 · 해당 운동을 전문적으로 훈련하는 높은 수준의 기준"
               ]
             }
           ]
@@ -179,10 +192,18 @@
         },
         {
           "className": "content-card policy-section",
-          "heading": "업데이트와 품질 관리",
+          "heading": "출처와 단위 환산",
           "paragraphs": [
-            "페이지 생성 시 제목, 설명문, H1, canonical, hreflang, 사이트맵, 내부 링크, 번역 누락을 스크립트로 확인합니다.",
-            "오타, 깨진 링크, 부자연스러운 수치나 번역을 발견하면 문의 페이지로 알려 주세요."
+            "각 언어는 Shiba의 일본어 5단계 기준표를 공유합니다. 표본 수, 대상 집단 및 집계 기간은 확인되지 않았습니다.",
+            "단위별로 반올림과 체중 구간이 다를 수 있습니다. 여성 스내치 나이별 표와 친업 체중별 표는 kg 원표의 무게만 lb로 환산했습니다.",
+            "표 확인일 2026년 12월 18일"
+          ],
+          "blocks": [
+            {
+              "type": "link",
+              "text": "NIST · 1 lb = 0.45359237 kg",
+              "href": "https://www.nist.gov/system/files/documents/2025/12/23/2026_HB130-IV_A_UPLR-20251215.pdf#page=42"
+            }
           ]
         }
       ]
@@ -192,7 +213,7 @@
       "description": "Explicación de peso medio, repeticiones medias, estándares de fuerza, músculos trabajados y cambio de unidades kg/lb en Shiba Muscle.",
       "heading": "Cómo leer los datos",
       "intro": [
-        "Los valores de Shiba Muscle son referencias para planificar entrenamientos y comparar ejercicios. No conviene juzgar el progreso solo por peso o repeticiones; considera también técnica, rango de movimiento, experiencia y estado físico."
+        "Los pesos y repeticiones son orientativos. Varían según el peso corporal, la técnica y la experiencia."
       ],
       "sections": [
         {
@@ -205,11 +226,10 @@
         },
         {
           "className": "content-card policy-section",
-          "heading": "1RM estimado y cálculo de nivel",
+          "heading": "Tablas y 1RM estimado en la app",
           "paragraphs": [
-            "En ejercicios con carga, una repetición usa directamente el peso introducido. Para 2–12 repeticiones se estima el 1RM con la fórmula de Epley: peso × (1 + repeticiones ÷ 30). La precisión baja con muchas repeticiones, por eso el límite es 12.",
-            "El nivel por peso corporal se interpola linealmente entre las dos filas más cercanas de la tabla. Fuera del rango se usa la fila más próxima. Los ejercicios medidos por repeticiones comparan el valor introducido sin convertirlo a 1RM.",
-            "Los resultados son referencias para comparar una técnica y amplitud similares, no una evaluación médica ni un criterio de competición."
+            "Elige sexo y una fila de peso corporal o edad. La web muestra las filas originales sin interpolar valores.",
+            "La app Shiba utiliza el peso levantado para una repetición o peso × (1 + repeticiones ÷ 30) para varias. En ejercicios por repeticiones se compara una serie."
           ]
         },
         {
@@ -219,11 +239,11 @@
             {
               "type": "list",
               "items": [
-                "Base: referencia para quien está aprendiendo técnica y empezando a entrenar con constancia",
-                "Principiante: referencia tras al menos seis meses de entrenamiento regular",
-                "Intermedio: referencia para personas con más de dos años de práctica",
-                "Avanzado: referencia para quienes entrenan de forma planificada durante años",
-                "Pro: referencia alta para quienes especializan ese ejercicio"
+                "Base · referencia para quien está aprendiendo técnica y empezando a entrenar con constancia",
+                "Principiante · referencia tras al menos seis meses de entrenamiento regular",
+                "Intermedio · referencia para personas con más de dos años de práctica",
+                "Avanzado · referencia para quienes entrenan de forma planificada durante años",
+                "Pro · referencia alta para quienes especializan ese ejercicio"
               ]
             }
           ]
@@ -238,10 +258,18 @@
         },
         {
           "className": "content-card policy-section",
-          "heading": "Actualización y control de calidad",
+          "heading": "Fuente y conversión",
           "paragraphs": [
-            "Durante la generación del sitio comprobamos títulos, descripciones, H1, canonical, hreflang, sitemap, enlaces internos y posibles ausencias de localización.",
-            "Si detectas errores, enlaces rotos, datos extraños o traducciones poco naturales, puedes escribirnos desde la página de contacto."
+            "Todos los idiomas usan las tablas japonesas de Shiba con cinco niveles. Se desconocen la muestra, la población y el período de recogida.",
+            "El redondeo y los grupos pueden variar. En las tablas femeninas en lb de arrancada por edad y dominadas supinas por peso solo se convierten los pesos de la tabla en kg.",
+            "Tablas revisadas el 18 de diciembre de 2026"
+          ],
+          "blocks": [
+            {
+              "type": "link",
+              "text": "NIST · 1 lb = 0.45359237 kg",
+              "href": "https://www.nist.gov/system/files/documents/2025/12/23/2026_HB130-IV_A_UPLR-20251215.pdf#page=42"
+            }
           ]
         }
       ]
@@ -251,7 +279,7 @@
       "description": "說明如何安全解讀平均重量、平均次數、力量標準表、主動肌資訊，以及 kg/lb 單位切換方式。",
       "heading": "資料說明",
       "intro": [
-        "Shiba Muscle 的數值是訓練規劃與動作比較的參考。請不要只用重量或次數判斷優劣，也要一起確認姿勢、活動範圍、訓練年資與身體狀態。"
+        "重量和次數僅供參考，會隨體重、姿勢與經驗而有所不同。"
       ],
       "sections": [
         {
@@ -264,11 +292,10 @@
         },
         {
           "className": "content-card policy-section",
-          "heading": "估算 1RM 與等級判定",
+          "heading": "網站表格與 App 預估 1RM",
           "paragraphs": [
-            "重量動作在 1 次時直接使用輸入重量；2–12 次則以 Epley 公式（重量 × (1 + 次數 ÷ 30)）估算 1RM。高次數的誤差較大，因此計算器限制在 12 次以內。",
-            "體重等級會在標準表前後兩列之間做線性插值；超出表格範圍時使用最接近的列。以次數為標準的動作不換算 1RM，而是直接比較單組次數。",
-            "結果僅供在相同姿勢與活動範圍下追蹤變化，不是比賽判定或醫療評估。"
+            "選擇性別及體重或年齡，查看對應列。網站只顯示原表數值。",
+            "Shiba App 做一次時採用實際重量，多次時以重量 ×（1 ＋ 次數 ÷ 30）估算 1RM。次數型動作使用單組次數。"
           ]
         },
         {
@@ -278,11 +305,11 @@
             {
               "type": "list",
               "items": [
-                "基礎: 正在學習姿勢並開始穩定訓練的參考",
-                "初級: 持續訓練半年以上的參考",
-                "中級: 有兩年以上訓練經驗的參考",
-                "上級: 多年有計畫訓練者的參考",
-                "Pro: 專項訓練該動作的高水準參考"
+                "基礎 · 正在學習姿勢並開始穩定訓練的參考",
+                "初級 · 持續訓練半年以上的參考",
+                "中級 · 有兩年以上訓練經驗的參考",
+                "上級 · 多年有計畫訓練者的參考",
+                "Pro · 專項訓練該動作的高水準參考"
               ]
             }
           ]
@@ -297,10 +324,18 @@
         },
         {
           "className": "content-card policy-section",
-          "heading": "更新與品質管理",
+          "heading": "資料來源與換算",
           "paragraphs": [
-            "生成頁面時會檢查標題、說明文、H1、canonical、hreflang、網站地圖、內部連結與本地化缺漏。",
-            "若發現錯字、連結失效、不自然數值或翻譯問題，請透過聯絡頁面告訴我們。"
+            "各語言共用 Shiba 日文五級基準表。樣本數、對象與統計期間未確認。",
+            "單位的四捨五入與體重分組可能不同。女性抓舉年齡表和反手引體向上體重表僅將公斤原表的重量換算為磅。",
+            "基準表核對日期 2026 年 12 月 18 日"
+          ],
+          "blocks": [
+            {
+              "type": "link",
+              "text": "NIST · 1 lb = 0.45359237 kg",
+              "href": "https://www.nist.gov/system/files/documents/2025/12/23/2026_HB130-IV_A_UPLR-20251215.pdf#page=42"
+            }
           ]
         }
       ]
@@ -310,7 +345,7 @@
       "description": "说明如何安全解读平均重量、平均次数、力量标准表、主动肌信息，以及 kg/lb 单位切换方式。",
       "heading": "数据说明",
       "intro": [
-        "Shiba Muscle 的数值是训练规划与动作比较的参考。请不要只用重量或次数判断优劣，也要结合姿势、活动范围、训练年限与身体状态。"
+        "重量和次数仅供参考，会随体重、姿势和经验而变化。"
       ],
       "sections": [
         {
@@ -323,11 +358,10 @@
         },
         {
           "className": "content-card policy-section",
-          "heading": "估算 1RM 与等级判断",
+          "heading": "网站表格与 App 预估 1RM",
           "paragraphs": [
-            "重量动作在 1 次时直接使用输入重量；2–12 次则用 Epley 公式（重量 × (1 + 次数 ÷ 30)）估算 1RM。高次数的误差更大，因此计算器限制在 12 次以内。",
-            "体重等级会在标准表前后两行之间进行线性插值；超出表格范围时使用最接近的一行。以次数为标准的动作不换算 1RM，而是直接比较单组次数。",
-            "结果仅用于在相同动作姿势和活动范围下追踪变化，不是比赛判断或医疗评估。"
+            "选择性别及体重或年龄，查看对应行。网站只显示原表数值。",
+            "Shiba App 在单次时采用实际重量，多次时用重量 ×（1 ＋ 次数 ÷ 30）估算 1RM。次数类动作比较单组次数。"
           ]
         },
         {
@@ -337,11 +371,11 @@
             {
               "type": "list",
               "items": [
-                "基础: 正在学习姿势并开始稳定训练的参考",
-                "初级: 持续训练半年以上的参考",
-                "中级: 有两年以上训练经验的参考",
-                "高级: 多年有计划训练者的参考",
-                "Pro: 专项训练该动作的高水平参考"
+                "基础 · 正在学习姿势并开始稳定训练的参考",
+                "初级 · 持续训练半年以上的参考",
+                "中级 · 有两年以上训练经验的参考",
+                "高级 · 多年有计划训练者的参考",
+                "Pro · 专项训练该动作的高水平参考"
               ]
             }
           ]
@@ -356,10 +390,18 @@
         },
         {
           "className": "content-card policy-section",
-          "heading": "更新与质量管理",
+          "heading": "数据来源与换算",
           "paragraphs": [
-            "生成页面时会检查标题、说明文字、H1、canonical、hreflang、网站地图、内部链接与本地化缺漏。",
-            "如果发现错字、失效链接、不自然数据或翻译问题，请通过联系页面告诉我们。"
+            "各语言共用 Shiba 日文五级标准表。样本量、对象和统计期间尚未确认。",
+            "各单位的取整和体重分组可能不同。女性抓举年龄表和反握引体向上体重表仅将公斤原表的重量换算为磅。",
+            "标准表核对日期 2026 年 12 月 18 日"
+          ],
+          "blocks": [
+            {
+              "type": "link",
+              "text": "NIST · 1 lb = 0.45359237 kg",
+              "href": "https://www.nist.gov/system/files/documents/2025/12/23/2026_HB130-IV_A_UPLR-20251215.pdf#page=42"
+            }
           ]
         }
       ]
@@ -369,7 +411,7 @@
       "description": "Explication des charges moyennes, répétitions moyennes, standards de force, muscles travaillés et unités kg/lb dans Shiba Muscle.",
       "heading": "Lire les données",
       "intro": [
-        "Les valeurs de Shiba Muscle sont des repères pour planifier l’entraînement et comparer les exercices. Ne jugez pas uniquement par la charge ou les répétitions; tenez compte de la technique, de l’amplitude, de l’expérience et de l’état physique."
+        "Les charges et les répétitions sont des repères qui varient selon le poids, la technique et l’expérience."
       ],
       "sections": [
         {
@@ -382,11 +424,10 @@
         },
         {
           "className": "content-card policy-section",
-          "heading": "1RM estimé et calcul du niveau",
+          "heading": "Tableaux et 1RM estimé dans l’app",
           "paragraphs": [
-            "Pour un exercice chargé, une répétition reprend directement la charge saisie. De 2 à 12 répétitions, le 1RM estimé utilise la formule d’Epley : charge × (1 + répétitions ÷ 30). L’estimation devient moins fiable à hautes répétitions, d’où la limite de 12.",
-            "Le niveau par poids de corps est interpolé linéairement entre les deux lignes voisines du tableau. Hors plage, la ligne la plus proche est utilisée. Les exercices évalués en répétitions comparent directement la série saisie, sans conversion en 1RM.",
-            "Ces résultats sont des repères à technique et amplitude comparables, pas un jugement de compétition ni une évaluation médicale."
+            "Choisis le sexe puis la ligne de poids ou d’âge. Le site affiche les valeurs du tableau sans interpolation.",
+            "Shiba utilise la charge soulevée pour une répétition ou la formule charge × (1 + répétitions ÷ 30) pour plusieurs. Pour les exercices en répétitions, on compare une série."
           ]
         },
         {
@@ -396,11 +437,11 @@
             {
               "type": "list",
               "items": [
-                "Base: repère pour apprendre la technique et commencer régulièrement",
-                "Débutant: repère après au moins six mois d’entraînement",
-                "Intermédiaire: repère pour plus de deux ans de pratique",
-                "Avancé: repère pour un entraînement planifié sur plusieurs années",
-                "Pro: repère élevé pour une spécialisation sur l’exercice"
+                "Base · repère pour apprendre la technique et commencer régulièrement",
+                "Débutant · repère après au moins six mois d’entraînement",
+                "Intermédiaire · repère pour plus de deux ans de pratique",
+                "Avancé · repère pour un entraînement planifié sur plusieurs années",
+                "Pro · repère élevé pour une spécialisation sur l’exercice"
               ]
             }
           ]
@@ -415,10 +456,18 @@
         },
         {
           "className": "content-card policy-section",
-          "heading": "Mises à jour et qualité",
+          "heading": "Source et conversion",
           "paragraphs": [
-            "La génération vérifie titres, descriptions, H1, canonical, hreflang, sitemap, liens internes et localisations manquantes.",
-            "Si vous repérez une erreur, un lien cassé, une donnée étrange ou une traduction peu naturelle, écrivez-nous via la page contact."
+            "Chaque langue utilise les tableaux japonais à cinq niveaux de Shiba. L’échantillon, la population et la période de collecte sont inconnus.",
+            "Les arrondis et les groupes varient selon l’unité. Pour les femmes, les tableaux en lb de l’arraché par âge et des tractions en supination par poids convertissent uniquement les poids du tableau en kg.",
+            "Tableaux vérifiés le 18 décembre 2026"
+          ],
+          "blocks": [
+            {
+              "type": "link",
+              "text": "NIST · 1 lb = 0.45359237 kg",
+              "href": "https://www.nist.gov/system/files/documents/2025/12/23/2026_HB130-IV_A_UPLR-20251215.pdf#page=42"
+            }
           ]
         }
       ]
@@ -428,7 +477,7 @@
       "description": "Erklärung zu Durchschnittsgewicht, Wiederholungen, Kraftstandards, Zielmuskulatur und kg/lb-Einheiten bei Shiba Muscle.",
       "heading": "Daten verstehen",
       "intro": [
-        "Die Werte bei Shiba Muscle sind Orientierungspunkte für Trainingsplanung und Übungsvergleiche. Bewerte Fortschritt nicht nur über Gewicht oder Wiederholungen, sondern auch über Technik, Bewegungsumfang, Erfahrung und Tagesform."
+        "Gewichte und Wiederholungen sind Richtwerte. Sie hängen von Körpergewicht, Technik und Erfahrung ab."
       ],
       "sections": [
         {
@@ -441,11 +490,10 @@
         },
         {
           "className": "content-card policy-section",
-          "heading": "Geschätztes 1RM und Levelberechnung",
+          "heading": "Tabellen und geschätztes 1RM in der App",
           "paragraphs": [
-            "Bei einer Wiederholung wird das eingegebene Gewicht direkt verwendet. Für 2–12 Wiederholungen nutzt das geschätzte 1RM die Epley-Formel: Gewicht × (1 + Wiederholungen ÷ 30). Bei hohen Wiederholungszahlen steigt die Unsicherheit, daher gilt ein Maximum von 12.",
-            "Das Körpergewichts-Level wird linear zwischen den beiden benachbarten Tabellenzeilen interpoliert. Außerhalb des Bereichs gilt die nächste Zeile. Wiederholungsbasierte Übungen vergleichen die eingegebene Satzleistung direkt, ohne 1RM-Umrechnung.",
-            "Die Ergebnisse sind Richtwerte für vergleichbare Technik und Bewegungsamplitude, keine Wettkampf- oder medizinische Bewertung."
+            "Wähle Geschlecht und die Zeile für Körpergewicht oder Alter. Die Website zeigt nur die vorhandenen Werte.",
+            "Bei einer Wiederholung nutzt Shiba das gehobene Gewicht. Bei mehreren gilt Gewicht × (1 + Wiederholungen ÷ 30). Bei Wiederholungsübungen zählt ein Satz."
           ]
         },
         {
@@ -455,11 +503,11 @@
             {
               "type": "list",
               "items": [
-                "Basis: Orientierung beim Erlernen der Technik und Einstieg ins regelmäßige Training",
-                "Anfänger: Orientierung nach mindestens sechs Monaten Training",
-                "Mittelstufe: Orientierung bei mehr als zwei Jahren Erfahrung",
-                "Fortgeschritten: Orientierung bei mehrjährig geplantem Training",
-                "Pro: hoher Referenzwert bei Spezialisierung auf die Übung"
+                "Basis · Orientierung beim Erlernen der Technik und Einstieg ins regelmäßige Training",
+                "Anfänger · Orientierung nach mindestens sechs Monaten Training",
+                "Mittelstufe · Orientierung bei mehr als zwei Jahren Erfahrung",
+                "Fortgeschritten · Orientierung bei mehrjährig geplantem Training",
+                "Pro · hoher Referenzwert bei Spezialisierung auf die Übung"
               ]
             }
           ]
@@ -474,10 +522,18 @@
         },
         {
           "className": "content-card policy-section",
-          "heading": "Aktualisierung und Qualität",
+          "heading": "Quelle und Umrechnung",
           "paragraphs": [
-            "Beim Generieren prüfen Skripte Titel, Beschreibung, H1, canonical, hreflang, Sitemap, interne Links und fehlende Lokalisierungen.",
-            "Wenn du Fehler, defekte Links, ungewöhnliche Daten oder unnatürliche Übersetzungen findest, melde dich bitte über die Kontaktseite."
+            "Alle Sprachen nutzen die fünf Stufen der japanischen Shiba-Tabellen. Stichprobe, Personengruppe und Erhebungszeitraum sind unbekannt.",
+            "Rundung und Gewichtsgruppen können abweichen. In den lb-Tabellen für Frauen zum Reißen nach Alter und zu Klimmzügen im Untergriff nach Körpergewicht wurden nur Gewichte umgerechnet.",
+            "Tabellen geprüft am 18. Dezember 2026"
+          ],
+          "blocks": [
+            {
+              "type": "link",
+              "text": "NIST · 1 lb = 0.45359237 kg",
+              "href": "https://www.nist.gov/system/files/documents/2025/12/23/2026_HB130-IV_A_UPLR-20251215.pdf#page=42"
+            }
           ]
         }
       ]
@@ -487,7 +543,7 @@
       "description": "Penjelasan tentang berat rata-rata, repetisi rata-rata, standar kekuatan, informasi otot, dan perpindahan satuan kg/lb di Shiba Muscle.",
       "heading": "Cara Membaca Data",
       "intro": [
-        "Angka di Shiba Muscle adalah referensi untuk menyusun program latihan dan membandingkan gerakan. Jangan menilai progres hanya dari beban atau repetisi; perhatikan juga teknik, rentang gerak, pengalaman latihan, dan kondisi tubuh."
+        "Beban dan repetisi merupakan acuan yang dipengaruhi berat badan, teknik, dan pengalaman."
       ],
       "sections": [
         {
@@ -500,11 +556,10 @@
         },
         {
           "className": "content-card policy-section",
-          "heading": "Estimasi 1RM dan perhitungan level",
+          "heading": "Tabel dan estimasi 1RM di aplikasi",
           "paragraphs": [
-            "Untuk satu repetisi, kalkulator memakai beban yang dimasukkan. Untuk 2–12 repetisi, estimasi 1RM memakai rumus Epley: beban × (1 + repetisi ÷ 30). Estimasi repetisi tinggi kurang akurat, sehingga dibatasi sampai 12.",
-            "Level berdasarkan berat badan dihitung dengan interpolasi linear antara dua baris tabel terdekat. Di luar rentang tabel, baris terdekat digunakan. Latihan berbasis repetisi membandingkan jumlah satu set secara langsung tanpa konversi 1RM.",
-            "Hasil ini adalah acuan untuk teknik dan rentang gerak yang sebanding, bukan penilaian kompetisi atau medis."
+            "Pilih jenis kelamin dan baris berat badan atau usia. Situs menampilkan baris tanpa interpolasi.",
+            "Shiba menggunakan beban aktual untuk satu repetisi atau beban × (1 + repetisi ÷ 30) untuk beberapa repetisi. Latihan repetisi dibandingkan per set."
           ]
         },
         {
@@ -514,11 +569,11 @@
             {
               "type": "list",
               "items": [
-                "Dasar: patokan untuk orang yang sedang mempelajari teknik dan mulai latihan konsisten",
-                "Pemula: patokan setelah setidaknya enam bulan latihan rutin",
-                "Menengah: patokan untuk orang dengan pengalaman latihan lebih dari dua tahun",
-                "Mahir: patokan untuk orang yang berlatih terencana selama bertahun-tahun",
-                "Pro: patokan tinggi untuk orang yang menekuni latihan tersebut secara khusus"
+                "Dasar · patokan untuk orang yang sedang mempelajari teknik dan mulai latihan konsisten",
+                "Pemula · patokan setelah setidaknya enam bulan latihan rutin",
+                "Menengah · patokan untuk orang dengan pengalaman latihan lebih dari dua tahun",
+                "Mahir · patokan untuk orang yang berlatih terencana selama bertahun-tahun",
+                "Pro · patokan tinggi untuk orang yang menekuni latihan tersebut secara khusus"
               ]
             }
           ]
@@ -533,10 +588,18 @@
         },
         {
           "className": "content-card policy-section",
-          "heading": "Pembaruan dan kontrol kualitas",
+          "heading": "Sumber dan konversi",
           "paragraphs": [
-            "Saat situs dibuat, skrip memeriksa judul, deskripsi, H1, canonical, hreflang, sitemap, tautan internal, dan kelengkapan lokalisasi.",
-            "Jika menemukan salah ketik, tautan rusak, angka yang terasa janggal, atau terjemahan yang kurang natural, silakan hubungi kami melalui halaman kontak."
+            "Semua bahasa memakai tabel lima tingkat Shiba dalam bahasa Jepang. Ukuran sampel, populasi, dan periode pengumpulan tidak diketahui.",
+            "Pembulatan dan kelompok berat badan dapat berbeda. Tabel lb wanita untuk snatch menurut usia dan chin-up menurut berat badan hanya mengonversi beban dan berat dari kg.",
+            "Tabel diperiksa 18 Desember 2026"
+          ],
+          "blocks": [
+            {
+              "type": "link",
+              "text": "NIST · 1 lb = 0.45359237 kg",
+              "href": "https://www.nist.gov/system/files/documents/2025/12/23/2026_HB130-IV_A_UPLR-20251215.pdf#page=42"
+            }
           ]
         }
       ]
@@ -544,7 +607,66 @@
     "pt-br": {
       "title": "Como Ler os Dados | Shiba Muscle",
       "description": "Entenda cargas médias, repetições médias, padrões de força, músculos trabalhados e alternância de unidades kg/lb no Shiba Muscle.",
-      "heading": "Como Ler os Dados"
+      "heading": "Como Ler os Dados",
+      "sections": [
+        {
+          "className": "content-card policy-section",
+          "heading": "Carga e repetições médias",
+          "paragraphs": [
+            "Use as tabelas de carga para exercícios com peso e as de repetições para movimentos avaliados por série. Escolha kg ou lb para as cargas ou para o peso corporal."
+          ]
+        },
+        {
+          "className": "content-card policy-section",
+          "heading": "Tabelas e estimativa de 1RM no app",
+          "paragraphs": [
+            "Escolha o sexo e a linha do peso corporal ou da idade. O site exibe os valores da tabela sem interpolação.",
+            "O Shiba usa a carga levantada para uma repetição ou carga × (1 + repetições ÷ 30) para várias. Nos exercícios por repetições, compara-se uma série."
+          ]
+        },
+        {
+          "className": "content-card policy-section",
+          "heading": "Níveis da tabela",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Iniciante · aprendendo a técnica",
+                "Novato · seis meses de prática regular",
+                "Intermediário · dois anos de prática",
+                "Avançado · vários anos de treino planejado",
+                "Elite · alto grau de especialização"
+              ]
+            }
+          ]
+        },
+        {
+          "className": "content-card policy-section",
+          "heading": "Uso seguro dos dados",
+          "paragraphs": [
+            "Não aumente a carga à custa de dor ou de piora na execução. Priorize o aquecimento e os recursos de segurança adequados. As tabelas são apenas referências gerais."
+          ]
+        },
+        {
+          "className": "content-card policy-section",
+          "heading": "Fonte e conversão",
+          "paragraphs": [
+            "Todos os idiomas usam as tabelas japonesas de cinco níveis do Shiba. A amostra, a população e o período de coleta são desconhecidos.",
+            "O arredondamento e as faixas de peso podem variar. Nas tabelas femininas de arranco por idade e barra fixa supinada por peso em lb, apenas os pesos foram convertidos da tabela em kg.",
+            "Tabelas conferidas em 18 de dezembro de 2026"
+          ],
+          "blocks": [
+            {
+              "type": "link",
+              "text": "NIST · 1 lb = 0.45359237 kg",
+              "href": "https://www.nist.gov/system/files/documents/2025/12/23/2026_HB130-IV_A_UPLR-20251215.pdf#page=42"
+            }
+          ]
+        }
+      ],
+      "intro": [
+        "As cargas e repetições são referências e variam com peso corporal, técnica e experiência."
+      ]
     }
   }
 }

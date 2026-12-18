@@ -1,6 +1,8 @@
 import { join } from "node:path";
 
-import { ROOT, loadLocales } from "./source-data.mjs";
+import { ROOT, SRC_ROOT, loadLocales, readJson } from "./source-data.mjs";
+
+const exerciseNames = readJson(join(SRC_ROOT, "exercise-names.json"));
 
 const SITE_ORIGIN = "https://shibamuscle.com";
 const ACTIVE_LOCALE_CODES = ["ja", "ko", "zh-hant", "zh-hans", "es", "fr", "de", "id", "pt-br", "en"];
@@ -3853,6 +3855,8 @@ function getMeasurementCopy(kind = "weight", localeCode = "ja") {
 }
 
 function getExerciseName(exerciseOrCard, localeCode = "ja") {
+    const label = exerciseNames[localeCode]?.[exerciseOrCard.slug];
+    if (label) return label;
     if (localeCode === "zh-hant") {
         const slug = exerciseOrCard.slug || "";
         return exerciseOrCard.names?.["zh-hant"] || EXACT_EXERCISE_NAMES_ZH_HANT[slug] || inferTraditionalChineseExerciseName(slug);

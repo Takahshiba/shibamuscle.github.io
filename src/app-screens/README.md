@@ -1,12 +1,12 @@
 # ホームのアプリ画面を更新する
 
-日本語の画面は `src/app-screens/ja/` に置きます。たとえば、最初に見せるメニュー画面だけを入れ替える場合は `ja/today.png` の1枚で十分です。
+日本語の画面は `src/app-screens/ja/` に置きます。たとえば、最初に見せる分析画面だけを入れ替える場合は `ja/analytics.png` の1枚で十分です。
 
 | ホームでの表示 | ファイル名 | 見出しや説明を変える場合のキー |
 | --- | --- | --- |
-| メニュー | `today.png` | `today` |
-| セット記録 | `rest-timer.png` | `logging` |
 | 分析 | `analytics.png` | `analytics` |
+| セット記録 | `rest-timer.png` | `logging` |
+| メニュー | `today.png` | `today` |
 | ヒートマップ | `heatmap.png` | `heatmap` |
 | サマリー | `overview.png` | `overview` |
 | シェア | `share-summary.png` | `shareCard` |
@@ -21,6 +21,6 @@
 
 言語ごとに `ja`、`en`、`ko`、`zh-hant`、`zh-hans`、`es`、`fr`、`de`、`id`、`pt-br` のいずれかのフォルダを使います。ファイル名は各言語共通です。
 
-画面の内容が変わった場合は [ホームの原稿](../pages/home.json) の `screens` 内で `label` と `alt` も更新してください。日本語以外は `locales` 内にあります。
+画面の内容が変わった場合は [ホームの原稿](../pages/home.json) の `screens` 内で `label`、`caption`、`alt` も更新してください。日本語以外は `locales` 内にあります。
 
 このフォルダに置いた作業用の画像はGitの対象外です。公開用JPGにはビルドで反映されます。共有用のOG画像は英語のメニュー・記録・分析画面を使うため、これらが変わったときはChromeまたはChromiumのある環境で `SHIBA_REFRESH_SOCIAL=1 node scripts/build-site.mjs` を実行します。

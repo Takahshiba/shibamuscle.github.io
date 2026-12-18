@@ -1,0 +1,114 @@
+{
+  "equipmentFree": [
+    "push-up",
+    "bodyweight-squat",
+    "crunch",
+    "glute-bridge",
+    "lunge",
+    "mountain-climber",
+    "archer-push-up",
+    "bicycle-crunch",
+    "burpee-jump",
+    "close-grip-push-up",
+    "diamond-push-up",
+    "floor-hip-abduction",
+    "floor-hip-extension",
+    "flutter-kicks",
+    "glute-kickback",
+    "jumping-jack",
+    "lying-leg-raise",
+    "one-arm-push-up",
+    "pike-push-up",
+    "pistol-squat",
+    "reverse-crunch",
+    "reverse-lunge",
+    "russian-twist",
+    "scissor-kicks",
+    "side-crunch",
+    "side-leg-raise",
+    "side-lunge",
+    "single-leg-squat",
+    "sit-up",
+    "squat-jump",
+    "squat-thrust",
+    "superman"
+  ],
+  "equipmentFreeTerms": {
+    "ja": [
+      "器具なし",
+      "器具無し",
+      "道具なし",
+      "道具無し",
+      "器具不要",
+      "道具不要",
+      "器具いらず",
+      "道具いらず",
+      "器具を使わない"
+    ],
+    "en": [
+      "no equipment",
+      "without equipment",
+      "equipment free"
+    ],
+    "ko": [
+      "기구 없이",
+      "기구없음",
+      "도구없이",
+      "장비없이",
+      "무기구"
+    ],
+    "zh-hans": [
+      "无器械",
+      "无需器械",
+      "不用器材",
+      "无器材"
+    ],
+    "zh-hant": [
+      "無器材",
+      "免器材",
+      "無器械",
+      "不用器材"
+    ],
+    "pt-br": [
+      "sem equipamento",
+      "sem equipamentos",
+      "sem aparelho",
+      "sem aparelhos"
+    ],
+    "es": [
+      "sin equipo",
+      "sin material",
+      "sin equipamiento"
+    ],
+    "fr": [
+      "sans matériel",
+      "sans équipement"
+    ],
+    "de": [
+      "ohne Geräte",
+      "ohne Gerät",
+      "ohne Ausrüstung",
+      "ohne Equipment"
+    ],
+    "id": [
+      "tanpa alat",
+      "tanpa peralatan"
+    ]
+  },
+  "aliases": {
+    "bp": "bench press",
+    "sq": "squat",
+    "dl": "deadlift",
+    "けんすい": "懸垂",
+    "うでたて": "腕立て",
+    "うでたてふせ": "腕立て伏せ",
+    "あし": "脚",
+    "足": "脚",
+    "チンアップ": "チンニング",
+    "腹きん": "腹筋",
+    "胸トレ": "胸",
+    "プッシュアップ": "腕立て伏せ",
+    "プルアップ": "懸垂",
+    "フッキン": "腹筋"
+  }
+}

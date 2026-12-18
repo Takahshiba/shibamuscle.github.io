@@ -23,6 +23,7 @@ const steps = [
     ...(process.env.SHIBA_REFRESH_ICONS === "1" ? [["scripts/generate-site-icons.mjs", "Generating site icons"]] : []),
     ...(process.env.SHIBA_REFRESH_SOCIAL === "1" ? [["scripts/generate-app-social-card.mjs", "Generating the social card"]] : []),
     ...(process.env.SHIBA_APP_SCREENSHOT_SOURCE ? [["scripts/generate-app-screenshot-assets.mjs", "Generating App Store artwork"]] : []),
+    ["scripts/audit-standards.mjs", "Validating weights, repetitions, age and bodyweight tables"],
     ["scripts/sync-exercise-metadata.mjs", "Syncing exercise metadata into src/"],
     ["scripts/generate-og-images.mjs", "Generating dedicated OG image assets"],
     ["scripts/build-static-pages.mjs", "Generating shared static pages from src/pages/"],

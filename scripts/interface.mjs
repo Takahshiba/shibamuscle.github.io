@@ -11,6 +11,11 @@ export function interfaceCopy(locale) {
 }
 
 const glyphs = {
+    previous: '<path d="m14.5 5-7 7 7 7"/>',
+    next: '<path d="m9.5 5 7 7-7 7"/>',
+    pause: '<path d="M8 6v12m8-12v12" stroke-width="3"/>',
+    play: '<path fill="currentColor" d="m8.5 5 10 7-10 7Z"/>',
+    copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/>',
     globe: '<circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.25" ry="9.25"/><path d="M3 12h18"/>',
     down: '<path d="m6 9 6 6 6-6"/>',
     menu: '<path d="M3 8h18M3 16h18"/>',

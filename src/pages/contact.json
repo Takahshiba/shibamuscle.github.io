@@ -15,24 +15,9 @@
     "contact.css"
   ],
   "intro": [
-    "Shibaの利用中にお困りの場合は、メールでお問い合わせください。内容を確認して返信します。",
-    "サポートURL: https://shibamuscle.com/contact.html"
+    "アプリの不具合、購入のご相談、掲載データの修正はメールで受け付けています。"
   ],
   "sections": [
-    {
-      "className": "content-card contact-card",
-      "heading": "サポートへのお問い合わせ",
-      "paragraphs": [
-        "アプリの不具合、購入に関する質問、プライバシーに関する依頼、フィードバックは以下のメールアドレスまでお送りください。"
-      ],
-      "blocks": [
-        {
-          "type": "email",
-          "label": "Email",
-          "value": "info@shibamuscle.com"
-        }
-      ]
-    },
     {
       "className": "content-card support-note",
       "heading": "お問い合わせに含めるとよい情報",
@@ -58,8 +43,7 @@
       "blocks": [
         {
           "type": "link",
-          "label": "プライバシーポリシー",
-          "text": "Shibaプライバシーポリシーを読む",
+          "text": "アプリのプライバシー（英語）",
           "href": "shiba-privacy-policy.html"
         }
       ]
@@ -73,24 +57,9 @@
       "htmlLang": "en",
       "textLocale": "en",
       "intro": [
-        "Need help with Shiba? Email us and we will review your request.",
-        "Support URL: https://shibamuscle.com/contact.html"
+        "Email us about an app issue, a purchase or a correction to the exercise data."
       ],
       "sections": [
-        {
-          "className": "content-card contact-card",
-          "heading": "Contact support",
-          "paragraphs": [
-            "For app issues, purchase questions, privacy requests, or feedback, contact:"
-          ],
-          "blocks": [
-            {
-              "type": "email",
-              "label": "Email",
-              "value": "info@shibamuscle.com"
-            }
-          ]
-        },
         {
           "className": "content-card support-note",
           "heading": "What to include",
@@ -116,8 +85,7 @@
           "blocks": [
             {
               "type": "link",
-              "label": "Privacy Policy",
-              "text": "Read the Shiba Privacy Policy",
+              "text": "App privacy",
               "href": "shiba-privacy-policy.html"
             }
           ]
@@ -131,24 +99,9 @@
       "htmlLang": "ko",
       "textLocale": "ko",
       "intro": [
-        "Shiba 사용 중 도움이 필요하시면 이메일로 문의해 주세요. 내용을 확인한 뒤 답변드리겠습니다.",
-        "지원 URL: https://shibamuscle.com/contact.html"
+        "앱 오류, 구매 문의, 운동 데이터 수정은 이메일로 알려주세요."
       ],
       "sections": [
-        {
-          "className": "content-card contact-card",
-          "heading": "지원 문의",
-          "paragraphs": [
-            "앱 문제, 결제 문의, 개인정보 요청 또는 의견은 아래 주소로 보내 주세요."
-          ],
-          "blocks": [
-            {
-              "type": "email",
-              "label": "Email",
-              "value": "info@shibamuscle.com"
-            }
-          ]
-        },
         {
           "className": "content-card support-note",
           "heading": "포함하면 좋은 정보",
@@ -174,8 +127,7 @@
           "blocks": [
             {
               "type": "link",
-              "label": "개인정보 처리방침",
-              "text": "Shiba 개인정보 처리방침 보기",
+              "text": "앱 개인정보 처리방침(영어)",
               "href": "shiba-privacy-policy.html"
             }
           ]
@@ -189,24 +141,9 @@
       "htmlLang": "zh-Hant",
       "textLocale": "zh-hant",
       "intro": [
-        "使用 Shiba 時需要協助，請透過電子郵件與我們聯絡。我們會確認內容後回覆。",
-        "支援 URL：https://shibamuscle.com/contact.html"
+        "如需回報 App 問題、詢問購買事宜或更正動作資料，請來信聯絡。"
       ],
       "sections": [
-        {
-          "className": "content-card contact-card",
-          "heading": "聯絡支援",
-          "paragraphs": [
-            "App 問題、購買問題、隱私請求或意見回饋，請寄到下方地址。"
-          ],
-          "blocks": [
-            {
-              "type": "email",
-              "label": "Email",
-              "value": "info@shibamuscle.com"
-            }
-          ]
-        },
         {
           "className": "content-card support-note",
           "heading": "建議提供的資訊",
@@ -232,8 +169,7 @@
           "blocks": [
             {
               "type": "link",
-              "label": "隱私權政策",
-              "text": "閱讀 Shiba 隱私權政策",
+              "text": "App 隱私權（英文）",
               "href": "shiba-privacy-policy.html"
             }
           ]
@@ -247,24 +183,9 @@
       "htmlLang": "zh-Hans",
       "textLocale": "zh-hans",
       "intro": [
-        "使用 Shiba 时需要帮助，请通过电子邮件联系我们。我们会确认内容后回复。",
-        "支持 URL：https://shibamuscle.com/contact.html"
+        "如需反馈 App 问题、咨询购买事宜或更正动作数据，请发邮件联系我们。"
       ],
       "sections": [
-        {
-          "className": "content-card contact-card",
-          "heading": "联系支持",
-          "paragraphs": [
-            "App 问题、购买问题、隐私请求或反馈，请发送到下方地址。"
-          ],
-          "blocks": [
-            {
-              "type": "email",
-              "label": "Email",
-              "value": "info@shibamuscle.com"
-            }
-          ]
-        },
         {
           "className": "content-card support-note",
           "heading": "建议提供的信息",
@@ -290,8 +211,7 @@
           "blocks": [
             {
               "type": "link",
-              "label": "隐私政策",
-              "text": "阅读 Shiba 隐私政策",
+              "text": "App 隐私政策（英文）",
               "href": "shiba-privacy-policy.html"
             }
           ]
@@ -305,24 +225,9 @@
       "htmlLang": "es",
       "textLocale": "es",
       "intro": [
-        "Si necesitas ayuda con Shiba, envíanos un correo y revisaremos tu solicitud.",
-        "URL de soporte: https://shibamuscle.com/contact.html"
+        "Escríbenos para informar de un error, consultar una compra o corregir datos de ejercicios."
       ],
       "sections": [
-        {
-          "className": "content-card contact-card",
-          "heading": "Contactar con soporte",
-          "paragraphs": [
-            "Para problemas de la app, compras, solicitudes de privacidad o comentarios, escribe a:"
-          ],
-          "blocks": [
-            {
-              "type": "email",
-              "label": "Email",
-              "value": "info@shibamuscle.com"
-            }
-          ]
-        },
         {
           "className": "content-card support-note",
           "heading": "Qué incluir",
@@ -348,8 +253,7 @@
           "blocks": [
             {
               "type": "link",
-              "label": "Política de privacidad",
-              "text": "Leer la Política de privacidad de Shiba",
+              "text": "Privacidad de la app (inglés)",
               "href": "shiba-privacy-policy.html"
             }
           ]
@@ -363,24 +267,9 @@
       "htmlLang": "fr",
       "textLocale": "fr",
       "intro": [
-        "Besoin d'aide avec Shiba ? Envoyez-nous un e-mail et nous examinerons votre demande.",
-        "URL d'assistance : https://shibamuscle.com/contact.html"
+        "Écris-nous pour signaler un problème dans l’app, poser une question sur un achat ou corriger une donnée."
       ],
       "sections": [
-        {
-          "className": "content-card contact-card",
-          "heading": "Contacter l'assistance",
-          "paragraphs": [
-            "Pour un problème d'app, une question d'achat, une demande de confidentialité ou un retour, écrivez à :"
-          ],
-          "blocks": [
-            {
-              "type": "email",
-              "label": "Email",
-              "value": "info@shibamuscle.com"
-            }
-          ]
-        },
         {
           "className": "content-card support-note",
           "heading": "Informations à inclure",
@@ -406,8 +295,7 @@
           "blocks": [
             {
               "type": "link",
-              "label": "Politique de confidentialité",
-              "text": "Lire la Politique de confidentialité de Shiba",
+              "text": "Confidentialité de l’app (anglais)",
               "href": "shiba-privacy-policy.html"
             }
           ]
@@ -421,24 +309,9 @@
       "htmlLang": "de",
       "textLocale": "de",
       "intro": [
-        "Wenn du Hilfe mit Shiba brauchst, sende uns eine E-Mail. Wir prüfen deine Anfrage.",
-        "Support-URL: https://shibamuscle.com/contact.html"
+        "Schreib uns bei App-Problemen, Fragen zu Käufen oder Korrekturen an den Übungsdaten."
       ],
       "sections": [
-        {
-          "className": "content-card contact-card",
-          "heading": "Support kontaktieren",
-          "paragraphs": [
-            "Bei App-Problemen, Kaufanfragen, Datenschutzanfragen oder Feedback schreibe an:"
-          ],
-          "blocks": [
-            {
-              "type": "email",
-              "label": "Email",
-              "value": "info@shibamuscle.com"
-            }
-          ]
-        },
         {
           "className": "content-card support-note",
           "heading": "Was du angeben solltest",
@@ -464,8 +337,7 @@
           "blocks": [
             {
               "type": "link",
-              "label": "Datenschutzerklärung",
-              "text": "Shiba Datenschutzerklärung lesen",
+              "text": "App-Datenschutz (Englisch)",
               "href": "shiba-privacy-policy.html"
             }
           ]
@@ -479,24 +351,9 @@
       "htmlLang": "id",
       "textLocale": "id",
       "intro": [
-        "Butuh bantuan dengan Shiba? Kirim email kepada kami dan kami akan meninjau permintaanmu.",
-        "URL dukungan: https://shibamuscle.com/contact.html"
+        "Hubungi kami melalui email untuk masalah aplikasi, pertanyaan pembelian, atau koreksi data latihan."
       ],
       "sections": [
-        {
-          "className": "content-card contact-card",
-          "heading": "Hubungi dukungan",
-          "paragraphs": [
-            "Untuk masalah aplikasi, pertanyaan pembelian, permintaan privasi, atau masukan, hubungi:"
-          ],
-          "blocks": [
-            {
-              "type": "email",
-              "label": "Email",
-              "value": "info@shibamuscle.com"
-            }
-          ]
-        },
         {
           "className": "content-card support-note",
           "heading": "Yang sebaiknya disertakan",
@@ -522,8 +379,7 @@
           "blocks": [
             {
               "type": "link",
-              "label": "Kebijakan Privasi",
-              "text": "Baca Kebijakan Privasi Shiba",
+              "text": "Privasi aplikasi (Inggris)",
               "href": "shiba-privacy-policy.html"
             }
           ]
@@ -535,7 +391,43 @@
       "description": "Obtenha suporte para o app de treino de força Shiba. Entre em contato sobre problemas no app, compras, privacidade, exclusão de dados ou feedback.",
       "heading": "Suporte do Shiba",
       "htmlLang": "pt-BR",
-      "textLocale": "pt-br"
+      "textLocale": "pt-br",
+      "sections": [
+        {
+          "className": "content-card support-note",
+          "heading": "O que incluir na mensagem",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Modelo do dispositivo e versão do iOS.",
+                "Versão do Shiba, se souber.",
+                "O que aconteceu e como reproduzir o problema.",
+                "Uma captura de tela, se ajudar. Não envie senhas ou dados completos de pagamento."
+              ]
+            }
+          ]
+        },
+        {
+          "className": "content-card support-note",
+          "heading": "Resposta e privacidade",
+          "paragraphs": [
+            "Respondemos às solicitações por ordem de chegada. O prazo varia conforme o assunto.",
+            "Usamos as informações enviadas para responder à sua solicitação e acompanhar o atendimento."
+          ],
+          "blocks": [
+            {
+              "type": "link",
+              "text": "Privacidade do app (inglês)",
+              "href": "shiba-privacy-policy.html"
+            }
+          ]
+        }
+      ],
+      "intro": [
+        "Envie um e-mail para relatar um problema no app, tirar dúvidas sobre compras ou corrigir dados de exercícios."
+      ]
     }
-  }
+  },
+  "email": "info@shibamuscle.com"
 }

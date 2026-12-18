@@ -1,0 +1,31 @@
+{
+  "shared": [
+    [
+      "behind-the-back-barbell-shrug",
+      "hex-bar-shrug"
+    ],
+    [
+      "dumbbell-clean-and-press",
+      "dumbbell-thruster"
+    ],
+    [
+      "floor-hip-abduction",
+      "floor-hip-extension"
+    ]
+  ],
+  "converted": {
+    "chin-up": "Female-By bodyweight",
+    "snatch": "Female-By Age"
+  },
+  "unconfirmed": {
+    "wrist-curl": {
+      "unit": "kg",
+      "panel": "Female-By bodyweight",
+      "axis": 40,
+      "tiers": [
+        0,
+        1
+      ]
+    }
+  }
+}

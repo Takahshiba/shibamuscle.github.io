@@ -35,6 +35,8 @@ import {
     ASSETS_ROOT,
     CATALOG_PATH,
     PAGES_ROOT,
+    SRC_ROOT,
+    readJson,
     ensureDirectory,
     getSourceCreatedIso,
     getSourceLastmodIso,
@@ -43,15 +45,16 @@ import {
 } from "./source-data.mjs";
 
 const catalog = loadCatalog();
+const search = readJson(join(SRC_ROOT, "library-search.json"));
 const pages = loadPages();
 const staticPageByFile = new Map(pages.map((page) => [page.file, page]));
 const locales = getGeneratedLocales();
 const SITE_ORIGIN = "https://shibamuscle.com";
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/app/shiba-favicon.png`;
 const previews = [
-    { key: "today", id: "today", icon: "plan" },
-    { key: "logging", id: "lift", icon: "log" },
     { key: "analytics", id: "analytics", icon: "analytics" },
+    { key: "logging", id: "lift", icon: "log" },
+    { key: "today", id: "today", icon: "plan" },
     { key: "heatmap", id: "heatmap", icon: "heatmap" },
     { key: "overview", id: "summary", icon: "overview" },
     { key: "shareCard", id: "share", icon: "share" }
@@ -117,6 +120,11 @@ function englishOnlyPage(page) {
     return basePage;
 }
 
+function previewUrl(file, locale) {
+    const hash = createHash("sha256").update(readFileSync(join(ASSETS_ROOT, file))).digest("hex").slice(0, 10);
+    return `${assetHref(file, locale)}?v=${hash}`;
+}
+
 function renderHomePage(page, catalogData, locale, { resourceLocale = locale, robots = null } = {}) {
     const textLocale = locale === "ja" && page.textLocale ? page.textLocale : locale;
     const canonicalUrl = absoluteUrlForFile(page.file, locale);
@@ -150,7 +158,7 @@ ${renderStaticFooter(page.file, textLocale, resourceLocale)}
             includeAlternates: !robots,
             ...(robots ? { robots } : {}),
             webPageType: "CollectionPage",
-            preloadImages: [assetHref(appImages.lcp, resourceLocale)],
+            preloadImages: [previewUrl(appImages[previews[0].key], resourceLocale)],
             structuredData: buildHomeStructuredData({
                 page,
                 catalogData,
@@ -238,13 +246,13 @@ function renderAppLanding(page, catalogData, locale, textLocale, assetLocale) {
     const libraryAction = page.libraryAction.replace("{count}", String(exerciseCount));
     const asset = (name) => assetHref(name, assetLocale);
     const background = asset(page.appImages.lcp);
+    const [before, accent, after] = page.outcome;
     const qr = asset(`app/qr/${textLocale}.png`);
     const phoneScreens = previews.map(({ key, id }, index) => {
         const file = page.appImages[key];
-        const hash = createHash("sha256").update(readFileSync(join(ASSETS_ROOT, file))).digest("hex").slice(0, 10);
         const src = asset(file);
         const priority = index === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" fetchpriority="low"';
-        return `                            <img data-screen="${id}" src="${escapeAttribute(src)}?v=${hash}" alt="${escapeAttribute(page.screens[key].alt)}"${imageSizeAttributes(src)} ${priority} decoding="async"${index ? ' hidden' : ''}>`;
+        return `                            <img data-screen="${id}" src="${escapeAttribute(previewUrl(file, assetLocale))}" data-caption="${escapeAttribute(page.screens[key].caption)}" alt="${escapeAttribute(page.screens[key].alt)}"${imageSizeAttributes(src)} ${priority} decoding="async"${index ? ' hidden' : ''}>`;
     }).join("\n");
     const controls = previews.map(({ key, id, icon: glyph }, index) => {
         return `                        <button type="button" id="${id}" data-select="${id}" aria-pressed="${index === 0}" aria-controls="app-preview">${icon(glyph)}<span>${escapeHtml(page.screens[key].label)}</span></button>`;
@@ -258,12 +266,12 @@ function renderAppLanding(page, catalogData, locale, textLocale, assetLocale) {
 
     return `        <div class="app-home-shell" id="top">
             <section class="showcase" id="screenshots" aria-labelledby="app-title">
-                <img class="showcase-backdrop" src="${background}" alt="" aria-hidden="true" decoding="async" fetchpriority="high"${imageSizeAttributes(background)}>
+                <div class="showcase-backdrop" aria-hidden="true" style="--plates: url(${escapeAttribute(background)})"></div>
                 <div class="wrapper showcase-body">
                     <div class="showcase-copy">
                         <h1 id="app-title">
                             <span class="kicker" id="screenshots-heading"><span class="sr-only">Shiba </span>${escapeHtml(page.heading)}</span>
-                            <span class="headline" lang="en"><span>Lift.</span> <span>Track.</span> <span>Share.</span></span>
+                            <span class="headline">${escapeHtml(page.intro)}<br>${escapeHtml(before)}<em>${escapeHtml(accent)}</em>${escapeHtml(after)}</span>
                         </h1>
                         <p>${escapeHtml(page.lead)}</p>
                         <div class="store-actions" id="app-store">
@@ -272,6 +280,7 @@ function renderAppLanding(page, catalogData, locale, textLocale, assetLocale) {
                         </div>
                     </div>
                     <div class="phone-scene">
+                        <div class="plate-rings" aria-hidden="true"><i></i><b></b><span></span></div>
                         <button class="device" id="app-preview" type="button" aria-haspopup="dialog" aria-label="${escapeAttribute(copy.zoom)}" aria-describedby="screen-caption">
                             <span class="device-glass">
 ${phoneScreens}
@@ -279,10 +288,18 @@ ${phoneScreens}
                             <span class="device-side" aria-hidden="true"></span>
                         </button>
                         <button type="button" class="zoom-trigger" data-zoom aria-haspopup="dialog" aria-label="${escapeAttribute(copy.zoom)}" title="${escapeAttribute(copy.zoom)}">${icon("zoom")}</button>
-                        <span id="screen-caption" class="sr-only" role="status">${escapeHtml(page.screens.today.alt)}</span>
+                        <span id="screen-caption" class="sr-only" role="status">${escapeHtml(page.screens.analytics.alt)}</span>
                     </div>
                 </div>
                 <div class="screen-picker">
+                    <div class="screen-arrows" role="group" aria-label="${escapeAttribute(copy.screens)}">
+                        <button type="button" data-step="-1" aria-label="${escapeAttribute(copy.previous)}" aria-controls="app-preview">${icon("previous")}</button>
+                        <div class="feature-name" aria-hidden="true">
+                            <strong>${escapeHtml(page.screens.analytics.caption)}</strong>
+                            <span><b>1</b> / ${previews.length}</span>
+                        </div>
+                        <button type="button" data-step="1" aria-label="${escapeAttribute(copy.next)}" aria-controls="app-preview">${icon("next")}</button>
+                    </div>
                     <div class="wrapper screen-options" role="group" aria-label="${escapeAttribute(copy.screens)}">
 ${controls}
                     </div>
@@ -302,7 +319,7 @@ ${controls}
             <section class="featured-section" id="library" aria-labelledby="library-title">
                 <div class="wrapper">
                     <div class="section-head">
-                        <h2 id="library-title">${escapeHtml(getUiText(textLocale, "exerciseLibrary"))}</h2>
+                        <h2 id="library-title">${escapeHtml(page.browse)}</h2>
                         <a class="button library-link" href="${absoluteUrlForFile("exercises.html", textLocale)}">${icon("grid")}${escapeHtml(libraryAction)}</a>
                     </div>
                     <div class="featured-grid">
@@ -314,12 +331,12 @@ ${libraryCards}
                 <div class="wrapper install-inner">
                     <img class="install-icon" src="${iconAssetHref("icon-384x384.png", assetLocale)}" alt="" aria-hidden="true" width="384" height="384" loading="lazy" fetchpriority="low" decoding="async">
                     <div class="install-copy">
-                        <h2 id="install-title">Shiba</h2>
+                        <h2 id="install-title">${escapeHtml(page.install)}</h2>
                         <p>${escapeHtml(page.privacy)}</p>
                         ${renderAppStoreBadge(textLocale, "final_cta", assetLocale)}
                         <details id="premium">
                             <summary>Shiba Premium ${icon("plus")}</summary>
-                            <p>${escapeHtml(page.premium)}</p>
+                            <p><strong>${escapeHtml(copy.priceNote)}</strong><br>${escapeHtml(page.premium)}</p>
                         </details>
                     </div>
                 </div>
@@ -431,6 +448,12 @@ function englishCategoryLabel(sectionId) {
 
 function renderLibraryPage(page, catalogData, locale) {
     const records = buildUniqueLibraryRecords(catalogData);
+    const copy = interfaceCopy(locale);
+    const options = {
+        aliases: locale === "ja" ? search.aliases : { bp: "bench press", dl: "deadlift", sq: "squat" },
+        equipmentFree: search.equipmentFree,
+        terms: [...new Set([...search.equipmentFreeTerms[locale], ...search.equipmentFreeTerms.en])]
+    };
     const unit = page.unit || "kg";
     const canonicalUrl = absoluteUrlForFile(page.file, locale);
     const datePublished = getStaticPageDatePublished(page.file);
@@ -463,16 +486,16 @@ function renderLibraryPage(page, catalogData, locale) {
     const resultText = String(page.resultTemplate || "{count}").replace("{count}", String(records.length));
     const body = `${renderStaticHeader({ pageType: "library", locale, file: page.file })}
 
-    <main class="page-main" id="main" data-exercise-library data-result-template="${escapeAttribute(page.resultTemplate || "{count}")}">
+    <main class="page-main" id="main" data-exercise-library data-search-options="${escapeAttribute(JSON.stringify(options))}" data-result-template="${escapeAttribute(page.resultTemplate || "{count}")}">
 ${renderBreadcrumb(breadcrumbs, locale)}
         <div class="container exercise-library-hero">
-            <h1>${escapeHtml(page.heading)}</h1>
+            <div class="library-title"><h1>${escapeHtml(page.heading)}</h1><small>${escapeHtml(copy.total.replace("{count}", records.length))}</small></div>
             <div class="exercise-library-search-row">
                 <label class="exercise-library-search" for="exercise-library-search">
                     ${icon("search")}<span class="sr-only">${escapeHtml(page.searchLabel || "Search")}</span>
-                    <input id="exercise-library-search" type="search" data-library-search aria-controls="exercise-library-grid" autocomplete="off" placeholder="${escapeAttribute(page.searchPlaceholder || "")}">
+                    <input id="exercise-library-search" type="search" enterkeyhint="search" maxlength="150" data-library-search aria-controls="exercise-library-grid" autocomplete="off" placeholder="${escapeAttribute(page.searchPlaceholder || "")}">
                 </label>
-                <button type="button" class="filter-toggle" aria-controls="library-categories" aria-label="${escapeAttribute(page.categoryLabel)}" hidden>${icon("filters")}</button>
+                <button type="button" class="filter-toggle" aria-controls="library-categories" aria-label="${escapeAttribute(copy.area)} · ${escapeAttribute(page.categoryLabel)}" hidden>${icon("filters")}<span>${escapeHtml(copy.area)}</span></button>
             </div>
         </div>
         <section class="container exercise-library-index" aria-labelledby="exercise-library-title">
@@ -498,8 +521,9 @@ ${cards}
             </ul>
             <div class="exercise-library-empty" data-library-empty hidden>
                 <h3>${escapeHtml(page.emptyHeading || "No exercises found")}</h3>
-                <p>${escapeHtml(page.emptyText || "")}</p>
-                <button type="button" class="exercise-library-reset" data-library-reset>${escapeHtml(page.resetFilters || "Reset filters")}</button>
+                <p data-match-message="${escapeAttribute(copy.matches)}">${escapeHtml(page.emptyText)}</p>
+                <button type="button" class="try-category" hidden>${escapeHtml(copy.retryCategory)}</button>
+                <button type="button" class="exercise-library-reset" data-library-reset>${escapeHtml(copy.clearText)}</button>
             </div>
         </section>
 ${renderLibraryAppCta(locale)}
@@ -616,6 +640,44 @@ function buildLibraryStructuredData(records, unit, locale, canonicalUrl, page) {
     };
 }
 
+function renderContentActions(page, locale) {
+    const copy = interfaceCopy(locale);
+    const go = (href, label, className = "") => `<a${className ? ` class="${className}"` : ""} href="${absoluteUrlForFile(href, locale)}">${escapeHtml(label)}${icon("next")}</a>`;
+    if (page.file === "404.html") return go("exercises.html", copy.openLibrary, "button recovery");
+    if (page.file === "about.html") {
+        return `<div class="more-ways">${go("exercises.html", copy.find)}${go("methodology.html", copy.guide)}</div>`;
+    }
+    if (page.email) {
+        return `<a class="button recovery" href="mailto:${escapeAttribute(page.email)}">${escapeHtml(copy.write)}${icon("next")}</a>
+                <div class="support-mail">
+                    <span>${escapeHtml(page.email)}</span>
+                    <button type="button" class="copy-it" hidden data-copied="${escapeAttribute(copy.copied)}" data-selected="${escapeAttribute(copy.selected)}" aria-live="polite">${icon("copy")}<span>${escapeHtml(copy.copy)}</span></button>
+                </div>`;
+    }
+    if (page.file === "methodology.html") {
+        return `<dl class="data-gloss">
+                    <div><dt>1RM</dt><dd>${escapeHtml(copy.strength.replace(/\s*[（(]1RM[）)]/i, ""))}</dd></div>
+                    <div><dt>${escapeHtml(copy.repetitions)}</dt><dd>${escapeHtml(copy.perSet)}</dd></div>
+                </dl>`;
+    }
+    return "";
+}
+
+function renderContents(page, locale) {
+    const sections = page.sections || [];
+    if (sections.length < 4) return "";
+    const title = interfaceCopy(locale).toc;
+    const links = sections.map((section, i) => section.heading
+        ? `                        <a href="#section-${i + 1}">${escapeHtml(section.heading)}</a>`
+        : "").join("\n");
+    return `<details class="toc">
+                    <summary>${escapeHtml(title)}${icon("next")}</summary>
+                    <nav aria-label="${escapeAttribute(title)}">
+${links}
+                    </nav>
+                </details>`;
+}
+
 function renderContentPage(page, locale) {
     const appShell = page.appShell === true;
     const englishOnly = page.englishOnly === true;
@@ -635,9 +697,11 @@ function renderContentPage(page, locale) {
             <div class="content-intro">
                 <h1>${escapeHtml(page.heading)}</h1>
 ${(page.intro || []).map((paragraph) => `                <p>${escapeHtml(paragraph)}</p>`).join("\n")}
+                ${renderContentActions(page, textLocale)}
+                ${renderContents(page, textLocale)}
             </div>
 
-${(page.sections || []).map((section) => renderContentSection(section, locale)).join("\n\n")}
+${(page.sections || []).map((section, index) => renderContentSection(section, locale, index)).join("\n\n")}
         </section>`;
     const navFile = englishOnly || page.noindex ? "index.html" : page.file;
     const body = `${renderStaticHeader({ pageType: "content", file: navFile, locale, textLocale })}
@@ -772,14 +836,14 @@ function getStaticPageDatePublished(file) {
     return getSourceCreatedIso(join(PAGES_ROOT, sourceFile));
 }
 
-function renderContentSection(section, locale = "ja") {
+function renderContentSection(section, locale, index) {
     const blocks = [
         ...(section.paragraphs || []).map((text) => ({ type: "paragraph", text })),
         ...(section.blocks || [])
     ];
 
     return `            <section class="${escapeAttribute(section.className || "content-card")}">
-${section.heading ? `                <h2>${escapeHtml(section.heading)}</h2>\n` : ""}${blocks.map((block) => renderContentBlock(block, locale)).join("\n")}
+${section.heading ? `                <h2 id="section-${index + 1}" tabindex="-1">${escapeHtml(section.heading)}</h2>\n` : ""}${blocks.map((block) => renderContentBlock(block, locale)).join("\n")}
             </section>`;
 }
 
@@ -807,8 +871,10 @@ ${block.items.map((item) => `                    <li>${escapeHtml(item)}</li>`).
 
     if (block.type === "link") {
         const href = resolveContentHref(block.href, locale);
+        const external = /^https?:\/\//i.test(block.href) && !block.href.startsWith(`${SITE_ORIGIN}/`);
+        const attributes = external ? ' target="_blank" rel="noopener noreferrer"' : "";
         return `                <p class="${escapeAttribute(block.className || "content-link")}">
-                    ${block.label ? `<span>${escapeHtml(block.label)}:</span> ` : ""}<a href="${escapeAttribute(href)}">${escapeHtml(block.text || block.href)}</a>
+                    ${block.label ? `<span>${escapeHtml(block.label)}:</span> ` : ""}<a href="${escapeAttribute(href)}"${attributes}${block.href === "shiba-privacy-policy.html" ? ' hreflang="en"' : ""}>${escapeHtml(block.text || block.href)}</a>
                 </p>`;
     }
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, posix } from "node:path";
 
@@ -315,6 +316,7 @@ for (const entry of htmlEntries) {
             `${entry.relativePath}: missing keyboard-accessible standards filters`);
         auditExerciseCategoryLinks(entry, html);
         auditExerciseUnitDisplay(entry, html);
+        auditRenderedTables(entry, html);
         auditExerciseGrowthFeatures(entry, html, isIndexablePage);
         assert(!/<h1 class="section-title"/.test(html), `${entry.relativePath}: section heading is still h1`);
         assert(html.includes("/assets/og/exercises/"), `${entry.relativePath}: dedicated exercise OG image is missing`);
@@ -447,43 +449,56 @@ function auditExerciseGrowthFeatures(entry, html, isIndexablePage) {
         if (smartAppBanners[0]) {
             assert(extractHtmlAttribute(smartAppBanners[0], "content") === `app-id=${APP_STORE_ID}`, `${entry.relativePath}: Smart App Banner app id is incorrect`);
         }
-        auditExerciseBodyweightTierOrdering(entry, html);
+        const placements = [...html.matchAll(/data-ad-placement-key="([^"]+)"/g)];
+        assert(placements.map((match) => match[1]).join(",") === "after-muscles,after-details,before-footer",
+            `${entry.relativePath}: expected the original three placements`);
+        for (const [index, slot] of placements.entries()) {
+            const tag = html.slice(slot.index, html.indexOf(">", slot.index));
+            const label = getUiText(entry.locale, "ad");
+            assert(extractHtmlAttribute(tag, "aria-label") === `${label} ${index + 1} / 3` &&
+                extractHtmlAttribute(tag, "data-ad-label") === label, `${entry.relativePath}: missing ad position or label`);
+        }
+        const [upper, middle, last] = placements.map((slot) => slot.index);
+        const countCards = (from, to) => (html.slice(from, to).match(/<a class="card-link"/g) || []).length;
+        assert(upper > html.indexOf('id="Female-By Age"') && upper < html.indexOf('id="about-table"'),
+            `${entry.relativePath}: upper placement moved`);
+        assert(countCards(upper, middle) === 6 && countCards(middle, last) === 6 &&
+            middle > html.indexOf('id="other-workouts"') && last > html.indexOf('class="exercise-library-all"'),
+            `${entry.relativePath}: middle placement should be between cards 6 and 7 and last below the list`);
+        assert((html.match(/data-ad-slot="3763544828"/g) || []).length === 3 &&
+            (html.match(/class="adsbygoogle"/g) || []).length === 3, `${entry.relativePath}: ad unit mismatch`);
     } else {
         assert(smartAppBanners.length === 0, `${entry.relativePath}: noindex secondary-unit page should not have a Smart App Banner`);
     }
 }
 
-function auditExerciseBodyweightTierOrdering(entry, html) {
-    ["Male", "Female"].forEach((gender) => {
-        const panelStart = html.indexOf(`id="${gender}-By bodyweight"`);
-        const panelEnd = panelStart >= 0 ? html.indexOf(`id="${gender}-By Age"`, panelStart) : -1;
-
-        assert(panelStart >= 0 && panelEnd > panelStart, `${entry.relativePath}: ${gender} bodyweight standards panel is missing`);
-        if (panelStart < 0 || panelEnd <= panelStart) {
-            return;
+function auditRenderedTables(entry, html) {
+    const exercise = exerciseFileIndex.byFile.get(entry.file).exercise;
+    const unit = entry.file.startsWith("kg_") ? "kg" : "lb";
+    const variant = exercise.variants[unit];
+    const average = (text) => text.match(/<table class="average-section-table">([\s\S]*?)<\/table>/)?.[1] || "";
+    const cells = (text) => [...text.matchAll(/<td>([^<]*)<\/td>/g)].map((match) => match[1]).join("|");
+    assert(cells(average(html)) === cells(average(variant.averageBlock)), `${entry.relativePath}: average values changed`);
+    assert(average(html).includes('scope="row"') && average(html).includes('scope="col"'),
+        `${entry.relativePath}: missing average table headers`);
+    const body = (text, id) => text.split(`id="${id}"`)[1]?.match(/<tbody>([\s\S]*?)<\/tbody>/)?.[1] || "";
+    for (const gender of ["Male", "Female"]) {
+        for (const axis of ["bodyweight", "Age"]) {
+            const id = `${gender}-By ${axis}`;
+            const actual = body(html, id);
+            const expected = body(variant.standardsBlock, id);
+            // Source consistency, missing data and tier ordering are checked
+            // independently by audit-standards.mjs before any pages are built.
+            const raw = actual.replaceAll('<th scope="row">', "<td>").replaceAll("</th>", "</td>");
+            assert(expected && actual.includes('scope="row"') && cells(raw) === cells(expected),
+                `${entry.relativePath}: ${id} headers, rows or numbers changed during rendering`);
         }
-
-        const panel = html.slice(panelStart, panelEnd);
-        Array.from(panel.matchAll(/<tr>([\s\S]*?)<\/tr>/g)).forEach((rowMatch) => {
-            const values = Array.from(rowMatch[1].matchAll(/<td>([\s\S]*?)<\/td>/g), (cell) => parseAuditThreshold(cell[1]));
-            if (values.length < 3) {
-                return;
-            }
-
-            assert(values.every(Number.isFinite), `${entry.relativePath}: ${gender} bodyweight standards row is not numeric`);
-            for (let index = 2; index < values.length; index += 1) {
-                assert(values[index] >= values[index - 1], `${entry.relativePath}: ${gender} bodyweight standards tiers are not monotonic`);
-            }
-        });
-    });
-}
-
-function parseAuditThreshold(value) {
-    const text = decodeAuditHtml(htmlToText(String(value || ""))).trim();
-    if (/^</.test(text)) {
-        return 0;
     }
-    return Number.parseFloat(text.replace(/,/g, "").replace(/[^0-9.+-]/g, ""));
+    assert((html.match(/<small class="head-unit">/g) || []).length === 2, `${entry.relativePath}: missing bodyweight units`);
+    if (exercise.image.src.endsWith("-gif.webp")) {
+        assert(html.includes('media="(prefers-reduced-motion: reduce)" srcset=') && html.includes('class="motion-toggle"'),
+            `${entry.relativePath}: moving example needs a still option`);
+    }
 }
 
 function auditRecordImageLoading(entry, html) {
@@ -1051,13 +1066,9 @@ function getExpectedLcpImageHref(entry, { isHomePage, isExercisePage, sourceStat
         const localizedPage = sourceStaticPage
             ? localizeStaticPageForAudit(sourceStaticPage, entry.locale)
             : null;
-        return assetHref(
-            localizedPage?.appImages?.lcp ||
-                localizedPage?.appImages?.gymHero ||
-                localizedPage?.appImages?.today ||
-                "app/today-screen-current.png",
-            resourceLocale
-        );
+        const file = localizedPage.appImages.analytics;
+        const hash = createHash("sha256").update(readFileSync(join(ROOT, "assets", file))).digest("hex").slice(0, 10);
+        return `${assetHref(file, resourceLocale)}?v=${hash}`;
     }
 
     if (isExercisePage && entry.file.startsWith("kg_")) {
@@ -1184,6 +1195,11 @@ function auditAppHomeLocalizedImages(entry, html, sourceStaticPage) {
     const screens = Array.from(html.matchAll(/<img\b[^>]*\bdata-screen="([^"]+)"[^>]*>/g));
     const controls = Array.from(html.matchAll(/<button\b[^>]*\bdata-select="([^"]+)"[^>]*>/g));
     assert(screens.length === Object.keys(expected).length, `${entry.relativePath}: app preview should show each screen once`);
+    assert(screens.map(([, key]) => key).join(",") === "analytics,lift,today,heatmap,summary,share",
+        `${entry.relativePath}: unexpected preview sequence`);
+    assert(controls[0]?.[1] === "analytics" && controls[0][0].includes('aria-pressed="true"'),
+        `${entry.relativePath}: analytics must be the initial screen`);
+    assert(html.includes('data-step="-1"') && html.includes('data-step="1"'), `${entry.relativePath}: missing preview arrows`);
     assert(controls.length === screens.length, `${entry.relativePath}: preview controls do not match the screenshots`);
     assert(controls.filter(([tag]) => tag.includes('aria-pressed="true"')).length === 1, `${entry.relativePath}: there must be one active preview`);
 
@@ -2600,9 +2616,17 @@ function auditExerciseUnitDisplay(entry, html) {
     const exercise = exerciseFileIndex.byFile.get(entry.file)?.exercise;
     if (exercise?.sharedBlocks?.records) {
         const source = localizeExerciseHtml(exercise.sharedBlocks.records, { exercise, unit, locale: entry.locale, block: "records" });
-        const values = (content) => Array.from(content.matchAll(/<p class="record-weight">([^<]*)<\/p>/gi),
-            (match) => match[1].match(/[\d.,]+|\b(?:kg|lb|oz)\b/g)?.join(" ")).join("|");
-        assert(values(source) === values(html), `${entry.relativePath}: a record value or unit changed during presentation`);
+        const values = (content, locale) => {
+            // Only separators between digits belong to the figure. The period
+            // after a label such as "Wdh." is part of the label.
+            const parts = new Intl.NumberFormat(locale).formatToParts(12345.6);
+            const symbol = (type) => parts.find((item) => item.type === type).value;
+            const figure = (text) => text.replaceAll(symbol("group"), "").replace(symbol("decimal"), ".");
+            return Array.from(content.matchAll(/<p class="record-weight">([^<]*)<\/p>/gi), (match) =>
+                (match[1].match(/\d+(?:[.,\u00a0\u202f]\d+)*|\b(?:kg|lb|oz)\b/g) || []).map(figure).join(" ")).join("|");
+        };
+        assert(values(source, "en") === values(html, entry.locale),
+            `${entry.relativePath}: a record value or unit changed during presentation`);
     }
 
     [

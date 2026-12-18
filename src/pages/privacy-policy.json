@@ -778,7 +778,95 @@
     "pt-br": {
       "title": "Política de Privacidade | Shiba Muscle",
       "description": "Política de privacidade do Shiba Muscle sobre acesso ao site, cookies, analytics, anúncios, contato e tratamento de informações.",
-      "heading": "Política de Privacidade"
+      "heading": "Política de Privacidade",
+      "intro": [
+        "O Shiba Muscle trata as informações apenas na medida necessária para oferecer e melhorar o site e se empenha em proteger a sua privacidade. Esta página explica como as informações são tratadas neste site e quais são os termos de uso.",
+        "Última atualização em 27 de abril de 2026"
+      ],
+      "sections": [
+        {
+          "className": "content-card policy-section",
+          "heading": "Termos de uso",
+          "blocks": [
+            {
+              "type": "subheading",
+              "text": "Uso do conteúdo"
+            },
+            {
+              "type": "paragraph",
+              "text": "Você pode consultar ou citar as informações deste site dentro de limites razoáveis. É proibido republicá-las de forma enganosa, usá-las de má-fé ou prejudicar terceiros. Ao citar ou republicar conteúdo, indique claramente o nome do site como fonte."
+            },
+            {
+              "type": "subheading",
+              "text": "Condutas proibidas"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Alterar o conteúdo do site sem autorização e redistribuí-lo de forma enganosa",
+                "Causar transtornos, prejuízos ou danos a outros usuários ou a terceiros",
+                "Interferir no funcionamento do site, inclusive por meio de acessos não autorizados ou ataques aos servidores"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "Limitação de responsabilidade"
+            },
+            {
+              "type": "paragraph",
+              "text": "Procuramos manter as informações deste site corretas e atualizadas, mas não garantimos sua integridade nem sua exatidão. O Shiba Muscle não se responsabiliza por danos decorrentes do uso das informações publicadas."
+            },
+            {
+              "type": "subheading",
+              "text": "Mudanças nos serviços"
+            },
+            {
+              "type": "paragraph",
+              "text": "O conteúdo, a estrutura e os serviços do site podem ser alterados, suspensos ou encerrados sem aviso prévio. O Shiba Muscle não se responsabiliza por danos decorrentes dessas mudanças."
+            },
+            {
+              "type": "subheading",
+              "text": "Links externos"
+            },
+            {
+              "type": "paragraph",
+              "text": "O Shiba Muscle não se responsabiliza pelas informações, serviços ou demais conteúdos de sites externos acessados por meio de links ou banners deste site."
+            }
+          ]
+        },
+        {
+          "className": "content-card policy-section",
+          "heading": "Direitos autorais",
+          "paragraphs": [
+            "Os direitos autorais dos textos, imagens, dados e demais conteúdos deste site pertencem ao responsável pelo site ou aos respectivos titulares. Ao citar ou republicar o conteúdo, indique a fonte e respeite os limites de uso adequados."
+          ]
+        },
+        {
+          "className": "content-card policy-section",
+          "heading": "Política de cookies",
+          "paragraphs": [
+            "Este site pode usar cookies e tecnologias semelhantes para analisar o tráfego, exibir anúncios e facilitar a navegação. Assim, podemos entender o comportamento de navegação e as tendências de uso, melhorar o site e exibir anúncios mais relevantes.",
+            "Você pode desativar os cookies nas configurações do navegador. Também pode gerenciar a personalização de anúncios nas configurações de anúncios do Google."
+          ]
+        },
+        {
+          "className": "content-card policy-section",
+          "heading": "Análise de tráfego",
+          "paragraphs": [
+            "Este site pode usar o Google Analytics para melhorar o serviço. O Google Analytics usa cookies e tecnologias semelhantes para coletar informações como páginas visualizadas, ambiente de uso e origem das visitas.",
+            "Os dados coletados não identificam diretamente as pessoas. Eles ajudam a melhorar a qualidade do site, a velocidade das páginas e a navegação, além de permitir uma melhor compreensão das tendências de uso."
+          ]
+        },
+        {
+          "className": "content-card policy-section",
+          "heading": "Publicidade",
+          "paragraphs": [
+            "Este site utiliza o Google AdSense, um serviço de publicidade de terceiros. O Google e outros provedores podem exibir anúncios com base no histórico de navegação dos usuários.",
+            "O Google pode usar cookies de publicidade para exibir anúncios com base em visitas a este e a outros sites. Para gerenciar anúncios personalizados, acesse as configurações de anúncios do Google ou as do navegador.",
+            "Para saber mais sobre o conteúdo dos anúncios, como são exibidos e as opções de personalização, consulte as políticas do Google e de cada provedor."
+          ]
+        }
+      ]
     }
   }
 }

@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+import { inferEquipmentTags } from "./exercise-metadata.mjs";
+import { icon, interfaceCopy } from "./interface.mjs";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -50,6 +52,8 @@ import {
 
 const catalog = loadCatalog();
 const exercises = loadExercises();
+const standardNotes = readJson(join(SRC_ROOT, "standards-notes.json"));
+const stills = new Map(readJson(join(SRC_ROOT, "exercise-thumb-map.json")).map((entry) => [entry.slug, entry.output]));
 const recordLabels = readJson(join(SRC_ROOT, "record-labels.json"));
 const slugAliases = loadSlugAliases();
 const exerciseBySlug = new Map(exercises.map((exercise) => [exercise.slug, exercise]));
@@ -108,12 +112,12 @@ function assertExpectedLocales(locales) {
 
 function renderExercisePage(exercise, catalogData, unit, variant, locale) {
     const name = getExerciseName(exercise, locale);
+    const copy = interfaceCopy(locale);
     const currentFile = variant.file;
     const canonicalFile = `kg_${exercise.slug}.html`;
     const isIndexableUnit = unit === "kg";
     const currentCategory = catalogData.sections.find((section) => section.id === exercise.categoryId);
     const measurementKind = exercise.metadata?.measurementKind || "weight";
-    const measurementCopy = getMeasurementCopy(measurementKind, locale);
     const title = buildExerciseSeo(exercise, measurementKind, unit, locale).title;
     const categoryLabel = getCategoryLabel(currentCategory || exercise.categoryId, locale);
     const summary = buildExerciseSummary(exercise, currentCategory, measurementKind, locale);
@@ -130,9 +134,9 @@ function renderExercisePage(exercise, catalogData, unit, variant, locale) {
         { label: getUiText(locale, "exerciseLibrary"), href: `exercises.html#${exercise.categoryId || "whole-body-section"}` },
         { label: name }
     ];
-    const postMusclesAdSlotHtml = isIndexableUnit ? renderAdSlot("after-muscles") : "";
-    const postDetailsAdSlotHtml = isIndexableUnit ? renderAdSlot("after-details") : "";
-    const preFooterAdSlotHtml = isIndexableUnit ? renderAdSlot("before-footer") : "";
+    const postMusclesAdSlotHtml = isIndexableUnit ? renderAdSlot("after-muscles", locale) : "";
+    const postDetailsAdSlotHtml = isIndexableUnit ? renderAdSlot("after-details", locale) : "";
+    const preFooterAdSlotHtml = isIndexableUnit ? renderAdSlot("before-footer", locale) : "";
     const kgSwitchAttributes = unit === "kg" ? ' class="active" aria-current="page"' : "";
     const lbSwitchAttributes = unit === "lb" ? ' class="active" aria-current="page"' : ' rel="nofollow"';
     const unitSwitchHtml = `<div class="toggle-buttons">
@@ -145,11 +149,15 @@ function renderExercisePage(exercise, catalogData, unit, variant, locale) {
 
     <main class="page-main" id="main"
         data-exercise-slug="${escapeAttribute(exercise.slug)}"
+        data-return-results="${escapeAttribute(copy.returnResults)}"
+        data-return-library="${escapeAttribute(copy.returnLibrary)}"
         data-category-id="${escapeAttribute(exercise.categoryId)}"
         data-category-label="${escapeAttribute(categoryLabel)}"
         data-measurement-kind="${escapeAttribute(measurementKind)}"
-        data-average-label="${escapeAttribute(measurementCopy.averageLabel)}"
-        data-standards-label="${escapeAttribute(measurementCopy.standardsLabel)}"
+        data-average-label="${escapeAttribute(copy[measurementKind])}"
+        data-standards-label="${escapeAttribute(copy.standards)}"
+        data-unit="${unit}"
+        data-row-copy="${escapeAttribute(JSON.stringify({ all: copy.tableAll, years: copy.years, reps: copy.repetitions, choose: copy.choose }))}"
         data-summary="${escapeAttribute(summary)}"
         data-description="${escapeAttribute(description)}"
         data-primary-muscles="${escapeAttribute(primaryMuscles.join(" | "))}"
@@ -163,16 +171,17 @@ ${postMusclesAdSlotHtml}
 ${renderAppAnalysisCta(locale)}
 ${exercise.sharedBlocks.records ? renderLocalizedExerciseBlock(exercise.sharedBlocks.records, { exercise, unit, locale, block: "records" }) : ""}
 ${exercise.sharedBlocks.about ? renderLocalizedExerciseBlock(exercise.sharedBlocks.about, { exercise, unit, locale, block: "about" }) : ""}
-${postDetailsAdSlotHtml}
 ${renderExerciseLibrary(catalogData, {
         unit,
         locale,
         sectionIds: [exercise.categoryId],
         excludeSlugs: [exercise.slug],
         cardLimit: 12,
+        middleAd: postDetailsAdSlotHtml,
+        titleText: copy.related.replace("{part}", categoryLabel),
         currentSlug: exercise.slug,
         viewAllHref: `exercises.html#${exercise.categoryId || "whole-body-section"}`,
-        viewAllText: getUiText(locale, "exerciseLibrary")
+        viewAllText: copy.allRelated.replace("{part}", categoryLabel)
     })}
 ${preFooterAdSlotHtml}
     </main>
@@ -348,6 +357,7 @@ function getLegacyAliasCopy(locale, name) {
 }
 
 function buildExerciseStructuredData({ exercise, unit, locale, canonicalFile, title, datePublished, dateModified, description, seoDescription, summary, categoryLabel, measurementKind, relatedTags, primaryMuscles }) {
+    const weightUnit = measurementKind === "weight" ? ` (${unit})` : "";
     if (unit !== "kg") {
         return [];
     }
@@ -419,7 +429,7 @@ function buildExerciseStructuredData({ exercise, unit, locale, canonicalFile, ti
             "@type": "Dataset",
             "@id": datasetId,
             identifier: datasetId,
-            name: `${name} ${measurementCopy.averageLabel} / ${measurementCopy.standardsLabel} (${unit})`,
+            name: `${name} ${measurementCopy.averageLabel} / ${measurementCopy.standardsLabel}${weightUnit}`,
             description: seoDescription,
             url: canonicalUrl,
             inLanguage: getLocaleConfig(locale).hreflang,
@@ -435,8 +445,8 @@ function buildExerciseStructuredData({ exercise, unit, locale, canonicalFile, ti
             includedInDataCatalog: { "@id": dataCatalogId },
             isAccessibleForFree: true,
             variableMeasured: [
-                `${measurementCopy.averageLabel} (${unit})`,
-                `${measurementCopy.standardsLabel} (${unit})`,
+                `${measurementCopy.averageLabel}${weightUnit}`,
+                `${measurementCopy.standardsLabel}${weightUnit}`,
                 measurementCopy.detailLabel,
                 ...primaryMuscles
             ],
@@ -546,15 +556,47 @@ function absoluteAssetUrl(file) {
     return `${SITE_ORIGIN}/assets/${String(file || "").replace(/^\.?\/?assets\//, "")}`;
 }
 
+function addTableHeaders(html) {
+    return html
+        .replace(/<thead>([\s\S]*?)<\/thead>/g, (head) => head.replaceAll("<th>", '<th scope="col">'))
+        .replace(/<tbody>([\s\S]*?)<\/tbody>/g, (body) =>
+            body.replace(/(<tr>\s*)<t[hd]>([^<]*)<\/t[hd]>/g, '$1<th scope="row">$2</th>'));
+}
+
+function measurementInfo(exercise, locale) {
+    const copy = interfaceCopy(locale);
+    const tags = inferEquipmentTags(exercise);
+    const weight = exercise.metadata.measurementKind === "weight";
+    const dumbbell = weight && tags.includes("ダンベル");
+    const machine = weight && tags.some((tag) => ["マシン", "ケーブル", "スミスマシン"].includes(tag));
+    const extra = dumbbell ? `<b>${escapeHtml(copy.dumbbell)}</b> · ` : "";
+    return {
+        headline: extra + escapeHtml(weight ? copy.strength : copy.perSet),
+        note: escapeHtml(machine ? copy.machine : copy.estimate)
+    };
+}
+
 function renderLocalizedExerciseBlock(html, options) {
-    const { locale, block } = options;
+    const { locale, unit, exercise, block } = options;
+    const copy = interfaceCopy(locale);
+    const reps = exercise.metadata.measurementKind === "reps";
+    const { headline, note } = measurementInfo(exercise, locale);
+    const shared = standardNotes.shared.find((pair) => pair.includes(exercise.slug));
+    const sibling = shared?.find((slug) => slug !== exercise.slug);
     let content = localizeExerciseHtml(html, options);
     if (block === "average") {
-        content = content.replace(/<img class="gender-icon"[^>]*\/(male|female)-icon\.webp"[^>]*>/gi,
-            (_, gender) => escapeHtml(getUiText(locale, gender.toLowerCase())));
+        const sharedNote = sibling ? `<p class="data-source-note">${escapeHtml(copy.sharedValues.replace("{other}", getExerciseName(exerciseBySlug.get(sibling), locale)))}</p>` : "";
+        content = content
+            .replace('<div class="container">', '<div class="container summary-table">')
+            .replace(/<img class="gender-icon"[^>]*\/(male|female)-icon\.webp"[^>]*>/gi,
+                (_, gender) => escapeHtml(getUiText(locale, gender.toLowerCase())))
+            .replace("</h2>", `</h2>\n        <p class="headline-note">${headline}</p>`)
+            .replace(/<p class="average-section-note">[\s\S]*?<\/p>/, `<p class="avg-note">${note} <a href="methodology.html">${escapeHtml(copy.guide)}</a></p>${sharedNote}`);
     }
     if (block === "standards") {
-        // Source blocks keep the original table data and panel keys in every locale.
+        const missing = standardNotes.unconfirmed[exercise.slug];
+        // Retain the original cells. Replace the controls and add an explicit axis
+        // and unit, even when only the bodyweight column uses a weight unit.
         content = content
             .replace(/(<li\b[^>]*data-tab="([^"]+)"[^>]*>)\s*<a\b[^>]*>([\s\S]*?)<\/a>\s*<\/li>/gi,
                 (_, start, key, label) => {
@@ -562,13 +604,69 @@ function renderLocalizedExerciseBlock(html, options) {
                     const selected = start.includes("is-active");
                     return `${start}<button type="button" aria-pressed="${selected}">${text}</button></li>`;
                 })
-            .replace(/<(\/?)h4\b/g, "<$1h3");
+            .replace(/(<div class="tab[^"]*" id="((Male|Female)-By (bodyweight|Age))">[\s\S]*?)<h4 class="subtitle-standards">[\s\S]*?<\/h4>([\s\S]*?<thead>\s*<tr>\s*)<th>[^<]+<\/th>/g,
+                (_, start, id, gender, axis, beforeHeader) => {
+                    const mass = axis === "bodyweight";
+                    const axisLabel = escapeHtml(mass ? copy.bodyweight : copy.age);
+                    const sex = escapeHtml(getUiText(locale, gender.toLowerCase()));
+                    const qualifier = reps ? copy.perSet : `1RM (${unit})`;
+                    const warning = missing?.unit === unit && missing.panel === id ? copy.missingValues
+                        : unit === "lb" && standardNotes.converted[exercise.slug] === id ? copy.converted : "";
+                    const metric = locale === "ja" ? `${axisLabel}別の${reps ? "回数（1セット）" : "基準重量（" + unit + "）"}` : `${axisLabel} · ${escapeHtml(qualifier)}`;
+                    const caption = `<h3 class="subtitle-standards"><span class="sr-only">${sex} · </span>${metric}</h3>`;
+                    const text = warning ? `<p class="data-source-note">${escapeHtml(warning)}</p>` : "";
+                    const label = mass ? `${axisLabel}<small class="head-unit"> ${unit}</small>` : axisLabel;
+                    return `${start}${caption}${text}${beforeHeader}<th>${label}</th>`;
+                })
+            .replace(/<p class="average-section-note">[\s\S]*?<\/p>/, `<p class="average-section-note">${headline}</p>`);
     }
-    if (block === "records") content = localizeRecordDetails(content, locale);
-    return normalizeTargetBlankRel(normalizeContentImageLoading(content)).trim().replace(/[ \t]+$/gm, "");
+    if (block === "about") {
+        content = content.replace(/(<h2 class="section-title" id="about-table">)[\s\S]*?<\/h2>/, `$1${escapeHtml(copy.levels)}</h2>`);
+    }
+    if (block === "records") {
+        const title = exercise.slug === "dumbbell-bench-press" ? copy.inclineRecord : copy.records;
+        content = localizeRecordDetails(content, locale, exercise).replace(/<h2 class="section-title">.*?<\/h2>/, `<h2 class="section-title">${escapeHtml(title)}</h2>`);
+    }
+    return normalizeTargetBlankRel(normalizeContentImageLoading(addTableHeaders(content))).trim().replace(/[ \t]+$/gm, "");
 }
 
-function localizeRecordDetails(html, locale) {
+// Preserve the event's original title in the tooltip. On translated pages,
+// use the exercise name from the catalogue and the event's actual category.
+function recordTitle(title, exercise, locale) {
+    const labels = recordLabels[locale];
+    if (labels?.titles?.[title]) return labels.titles[title];
+    const f = labels?.fields;
+    const incline = title.includes("Incline Dumbbell Bench Press");
+    if (!f) return incline ? `${title} · ${interfaceCopy(locale).dumbbell}` : "";
+    const gender = /Women's|Female/.test(title) ? getUiText(locale, "female")
+        : /Men's|Male/.test(title) ? getUiText(locale, "male") : "";
+    const name = incline ? f.incline
+        : title.includes("Tricep Dip") ? f.dips
+        : title.includes("Single Leg") ? f.leg
+        : getExerciseName(exercise, locale);
+    const parts = [name, gender, title.match(/\((\+?\d+ kg)\)/)?.[1]];
+    if (incline) parts.push(interfaceCopy(locale).dumbbell);
+    if (title.includes("Powerlifting")) parts.push("Powerlifting");
+    if (title.includes("SS)")) parts.push("SS");
+    for (const [term, key] of [
+        ["Raw", "raw"], ["Sumo Deadlift", "sumo"], ["Unlimited", "unlimited"], ["Multi-ply", "multi"],
+        ["Strongman", "strong"], ["Strongwoman", "woman"], ["Video", "video"], ["Chest-to-Ground", "chest"],
+        ["Nose-to-Ground", "nose"], ["(One Arm)", "arm"], ["Own Bodyweight", "own"], ["Consecutive", "series"],
+        ["Weighted", "added"]
+    ]) {
+        if (title.includes(term)) parts.push(f[key]);
+    }
+    if (/Most Weight|Heaviest Deadlift in/.test(title)) parts.push(f.total);
+    const duration = title.match(/in (One|Three|12|24) (Minute|Hour)/);
+    if (duration) {
+        const amount = { One: 1, Three: 3 }[duration[1]] || duration[1];
+        const space = /^(ko|zh-)/.test(locale) ? "" : " ";
+        parts.push(`${amount}${space}${duration[2] === "Hour" ? f.hour : f.minute}`);
+    }
+    return parts.filter(Boolean).join(" · ");
+}
+
+function localizeRecordDetails(html, locale, exercise) {
     const countries = new Intl.DisplayNames([locale], { type: "region" });
     const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" });
     const labels = recordLabels[locale];
@@ -583,7 +681,7 @@ function localizeRecordDetails(html, locale) {
         })
         .replace(/<p class="record-title">([^<]+)<\/p>/g, (_, raw) => {
             const title = decodeHtml(raw);
-            const label = labels?.titles?.[title];
+            const label = recordTitle(title, exercise, locale);
             return label
                 ? `<p class="record-title" title="${escapeAttribute(title)}">${escapeHtml(label)}</p>`
                 : `<p class="record-title" lang="en">${raw}</p>`;
@@ -601,12 +699,26 @@ function localizeRecordDetails(html, locale) {
                 : `<p class="update-info" lang="en">${text}</p>`;
         });
 
-    if (locale === "ja") {
+    if (locale !== "en") {
+        const extra = locale === "ja" ? "加重" : labels.fields.added;
+        const repetitions = interfaceCopy(locale).repetitions;
+        const space = /^(ja|ko|zh-)/.test(locale) ? "" : " ";
         content = content.replace(/alt="Official Record"/g, 'alt="公式記録"')
-            .replace(/(<p class="record-weight">)([\d,.]+ (?:kg|lb)) added weight<\/p>/g, "$1加重 $2</p>")
-            .replace(/(<p class="record-weight">)([\d,.]+) (?:reps|burpees|chin-ups|dips|handstand push-ups|jump squats|jumping jacks|lunges|muscle-ups|pistol squats|pull-ups|push[ -]ups|ring dips|ring muscle-ups|squats|sumo squats)<\/p>/gi, "$1$2回</p>");
+            .replace(/(<p class="record-weight">)([\d,.]+ (?:kg|lb)) added weight<\/p>/g, `$1${extra} $2</p>`)
+            .replace(/(<p class="record-weight">)([\d,.]+) (?:reps|burpees|chin-ups|dips|handstand push-ups|jump squats|jumping jacks|lunges|muscle-ups|pistol squats|pull-ups|push[ -]ups|ring dips|ring muscle-ups|squats|sumo squats)<\/p>/gi,
+                `$1$2${space}${escapeHtml(repetitions)}</p>`);
     }
-    return content;
+    // Keep the precision in the source. In particular 1,280 reps in English
+    // means 1.280 in Brazilian Portuguese and 1 280 in French.
+    return content.replace(/<p class="record-weight">([^<]+)<\/p>/g, (_, value) => {
+        const formatted = value.replace(/[\d,]+(?:\.\d+)?/g, (number) => {
+            const precision = number.split(".")[1]?.length || 0;
+            return Number(number.replaceAll(",", "")).toLocaleString(locale, {
+                useGrouping: true, minimumFractionDigits: precision, maximumFractionDigits: precision
+            });
+        });
+        return `<p class="record-weight">${formatted}</p>`;
+    });
 }
 
 function normalizeContentImageLoading(html) {
@@ -669,19 +781,31 @@ function normalizeTargetBlankRel(html) {
 function renderHero(exercise, locale) {
     const name = getExerciseName(exercise, locale);
     const muscles = getLocalizedPrimaryMuscles(exercise, locale);
-    const appCta = getExerciseHeroCtaText(locale);
+    const copy = interfaceCopy(locale);
+    const appCta = copy.appAction;
+    const source = assetHref(exercise.image.src, locale);
+    const poster = stills.get(exercise.slug);
+    const animate = poster && exercise.image.src.endsWith("-gif.webp");
+    const image = `<img loading="eager" fetchpriority="high" decoding="async" src="${escapeAttribute(source)}" alt="${escapeAttribute(name)}" class="workout-main-image"${imageSizeAttributes(source)}>`;
 
     return `
     <section class="container exercise-hero">
         <div class="exercise-hero-copy">
             <h1>${escapeHtml(name)}</h1>
-            ${muscles.length ? `<p class="hero-description"><span>${escapeHtml(getUiText(locale, "musclesHeading"))}</span>${escapeHtml(muscles.join(" · "))}</p>` : ""}
+            ${muscles.length ? `<p class="hero-description"><span>${escapeHtml(getUiText(locale, "musclesHeading"))}</span>${muscles.map((name) => `<span class="muscle">${escapeHtml(name)}</span>`).join(" · ")}</p>` : ""}
             <div class="exercise-hero-actions">
                 <a href="${escapeAttribute(getAppStoreUrl(locale))}" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">${escapeHtml(appCta)}</a>
             </div>
         </div>
         <div class="exercise-hero-media">
-            <img loading="eager" fetchpriority="high" decoding="async" src="${escapeAttribute(assetHref(exercise.image.src, locale))}" alt="${escapeAttribute(name)}" class="workout-main-image"${imageSizeAttributes(assetHref(exercise.image.src, locale))}>
+            ${animate ? `<picture data-motion>
+                <source media="(prefers-reduced-motion: reduce)" srcset="${escapeAttribute(assetHref(poster, locale))}">
+                ${image}
+            </picture>
+            <button class="motion-toggle" hidden type="button">
+                <span data-play>${icon("play")}<span>${escapeHtml(copy.play)}</span></span>
+                <span data-pause>${icon("pause")}<span>${escapeHtml(copy.pause)}</span></span>
+            </button>` : image}
         </div>
     </section>
 `;
@@ -706,6 +830,7 @@ function renderAverageSummary(exercise, variant, measurementKind, locale) {
     <section class="container exercise-average-summary" aria-labelledby="average-summary-title">
         <div class="exercise-average-summary-copy">
             <h2 id="average-summary-title">${escapeHtml(copy.title)}</h2>
+            <p class="headline-note">${measurementInfo(exercise, locale).headline}</p>
         </div>
         <div class="exercise-average-summary-grid">
 ${statCards}
@@ -850,14 +975,15 @@ function renderAverageStatCard(label, value) {
 
 function renderAppAnalysisCta(locale) {
     const copy = getAppAnalysisCtaCopy(locale);
+    const ui = interfaceCopy(locale);
 
     return `
     <section class="container exercise-app-cta-band">
         <div>
-            <h2>${escapeHtml(copy.title)}</h2>
+            <h2>${escapeHtml(ui.recordWorkout)}</h2>
             <p>${escapeHtml(copy.description)}</p>
         </div>
-        <a href="${escapeAttribute(getAppStoreUrl(locale))}" class="exercise-app-cta-button" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_mid">${escapeHtml(getExerciseHeroCtaText(locale))}</a>
+        <a href="${escapeAttribute(getAppStoreUrl(locale))}" class="exercise-app-cta-button" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_mid">${escapeHtml(ui.appAction)}</a>
     </section>
 `;
 }

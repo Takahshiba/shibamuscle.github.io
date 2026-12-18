@@ -17,6 +17,8 @@ export {
     escapeAttribute,
     escapeHtml,
     extractAverageSnapshot,
+    extractTableRows,
+    extractStandardsTabTable,
     extractFeaturedMuscles,
     extractTableValue,
     findSectionTaxonomy,
@@ -73,11 +75,11 @@ function uniqueList(values) {
 }
 
 function inferMeasurementKind(exercise) {
-    const blocks = Object.values(exercise.variants || {}).flatMap((variant) => {
-        return [variant.averageBlock || "", variant.standardsBlock || ""];
-    }).join("\n");
-
-    return /レップ数/.test(blocks) ? "reps" : "weight";
+    // A translated heading can be stale. Use the canonical, unit-bearing data.
+    const cells = extractTableRows(exercise.variants.kg.averageBlock).flatMap((row) => row.slice(1));
+    if (cells.length === 10 && cells.every((cell) => /^\d+ kg$/.test(cell))) return "weight";
+    if (cells.length === 10 && cells.every((cell) => /^(?:\d+|< 1)$/.test(cell))) return "reps";
+    throw new Error(`${exercise.slug}: missing or mixed units in the canonical average table`);
 }
 
 function getMeasurementCopy(kind) {
@@ -200,7 +202,7 @@ function buildMetricNote(exercise, unit, measurementKind, equipmentTags) {
         return "注：マシンやケーブルの表示重量はメーカー差があります。同条件の器具での比較目安として使ってください。";
     }
 
-    return `注：ジムのバーベルは基本的に${unit === "lb" ? "44lb" : "20kg"}です。`;
+    return "注：表中の数値は1回に挙げられる最大重量（1RM）の目安です。";
 }
 
 function buildExerciseMetadata(exercise, taxonomy) {

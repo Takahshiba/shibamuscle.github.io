@@ -61,7 +61,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32x32.png?v=shiba-4892f51d">
     <link rel="manifest" href="../assets/manifest.json?v=shiba-4892f51d">
 
-    <link rel="stylesheet" href="../styles.css?v=6df11e24f7">
+    <link rel="stylesheet" href="../styles.css?v=e3f007d6df">
 
     <meta name="description" content="Hyperextension inversée : répétitions moyennes et standards (tableau en lb). Catégorie : dos. Muscles principaux : Érecteurs du rachis, Grand fessier.">
     <meta name="author" content="Shiba Muscle">
@@ -147,11 +147,15 @@
 
     <main class="page-main" id="main"
         data-exercise-slug="reverse-hyperextension"
+        data-return-results="Retour aux résultats"
+        data-return-library="Retour aux exercices"
         data-category-id="back-section"
         data-category-label="Dos"
         data-measurement-kind="reps"
-        data-average-label="Répétitions moyennes"
-        data-standards-label="Standards de répétitions"
+        data-average-label="Répétitions"
+        data-standards-label="Par poids de corps et âge"
+        data-unit="lb"
+        data-row-copy="{&quot;all&quot;:&quot;Voir le tableau complet&quot;,&quot;years&quot;:&quot;ans&quot;,&quot;reps&quot;:&quot;rép.&quot;,&quot;choose&quot;:&quot;Choisir une ligne&quot;}"
         data-summary="Hyperextension inversée est un exercice de dos axé sur Érecteurs du rachis, Grand fessier. Consulte les répétitions moyennes et les standards de répétitions sur une seule page."
         data-description="Hyperextension inversée est une option utile pour dos, surtout au poids du corps ou à faible charge. Compare les répétitions moyennes et les standards tout en vérifiant le travail sur Érecteurs du rachis, Grand fessier."
         data-primary-muscles="Érecteurs du rachis | Grand fessier"
@@ -168,13 +172,20 @@
     <section class="container exercise-hero">
         <div class="exercise-hero-copy">
             <h1>Hyperextension inversée</h1>
-            <p class="hero-description"><span>Muscles ciblés</span>Érecteurs du rachis · Grand fessier</p>
+            <p class="hero-description"><span>Muscles ciblés</span><span class="muscle">Érecteurs du rachis</span> · <span class="muscle">Grand fessier</span></p>
             <div class="exercise-hero-actions">
-                <a href="https://apps.apple.com/fr/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">Noter dans Shiba</a>
+                <a href="https://apps.apple.com/fr/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">Voir Shiba sur l’App Store</a>
             </div>
         </div>
         <div class="exercise-hero-media">
-            <img loading="eager" fetchpriority="high" decoding="async" src="../assets/reverse-hyperextension-gif.webp" alt="Hyperextension inversée" class="workout-main-image" width="1080" height="1080">
+            <picture data-motion>
+                <source media="(prefers-reduced-motion: reduce)" srcset="../assets/reverse-hyperextension.webp">
+                <img loading="eager" fetchpriority="high" decoding="async" src="../assets/reverse-hyperextension-gif.webp" alt="Hyperextension inversée" class="workout-main-image" width="1080" height="1080">
+            </picture>
+            <button class="motion-toggle" hidden type="button">
+                <span data-play><svg class="icon icon-play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="m8.5 5 10 7-10 7Z"/></svg><span>Lire</span></span>
+                <span data-pause><svg class="icon icon-pause" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6v12m8-12v12" stroke-width="3"/></svg><span>Pause</span></span>
+            </button>
         </div>
     </section>
 
@@ -182,6 +193,7 @@
     <section class="container exercise-average-summary" aria-labelledby="average-summary-title">
         <div class="exercise-average-summary-copy">
             <h2 id="average-summary-title">Répétitions moyennes : Intermédiaire</h2>
+            <p class="headline-note">Par série</p>
         </div>
         <div class="exercise-average-summary-grid">
             <div class="exercise-stat-card">
@@ -195,48 +207,48 @@
         </div>
     </section>
 
-<div class="container">
+<div class="container summary-table">
         <h2 class="section-title">
             Répétitions moyennes de Hyperextension inversée
         </h2>
+        <p class="headline-note">Par série</p>
         <table class="average-section-table">
             <thead>
                 <tr>
-                    <th>Niveau</th>
-                    <th>Hommes</th>
-                    <th>Femmes</th>
+                    <th scope="col">Niveau</th>
+                    <th scope="col">Hommes</th>
+                    <th scope="col">Femmes</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <th>Débutant</th>
+                    <th scope="row">Débutant</th>
                     <td>&lt; 1</td>
                     <td>&lt; 1</td>
                 </tr>
                 <tr>
-                    <th>Novice</th>
+                    <th scope="row">Novice</th>
                     <td>7</td>
                     <td>6</td>
                 </tr>
                 <tr>
-                    <th>Intermédiaire</th>
+                    <th scope="row">Intermédiaire</th>
                     <td>29</td>
                     <td>20</td>
                 </tr>
                 <tr>
-                    <th>Avancé</th>
+                    <th scope="row">Avancé</th>
                     <td>57</td>
                     <td>39</td>
                 </tr>
                 <tr>
-                    <th>Élite</th>
-                    <td>87</td>
+                    <th scope="row">Élite</th>
+                    <td>89</td>
                     <td>60</td>
                 </tr>
             </tbody>
         </table>
-        <p class="average-section-note">Note : ces valeurs sont des estimations des répétitions moyennes réalisables sur une série. Elles peuvent varier selon le poids de corps, l&#39;amplitude, le tempo et d&#39;autres facteurs personnels. Consulte les données détaillées dans le tableau ci-dessous.
-        </p>
+        <p class="avg-note">Ces repères varient selon le poids et l’expérience. <a href="methodology.html">Lire les données</a></p>
     </div>
 <div class="container">
         <h2 class="section-title">Standards de répétitions de Hyperextension inversée</h2>
@@ -256,43 +268,41 @@
                 </div>
                 <div class="tab is-active" id="Male-By bodyweight">
                     <div class="section-box">
-                        <h3 class="subtitle-standards">
-                            Hommes par poids de corps (lb) [Répétitions]
-                        </h3>
+                        <h3 class="subtitle-standards"><span class="sr-only">Hommes · </span>Poids de corps · Par série</h3>
                         <div class="table-container">
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
-                                        <th>Poids de corps</th>
-                                        <th>Débutant</th>
-                                        <th>Novice</th>
-                                        <th>Intermédiaire</th>
-                                        <th>Avancé</th>
-                                        <th>Élite</th>
+                                        <th scope="col">Poids de corps<small class="head-unit"> lb</small></th>
+                                        <th scope="col">Débutant</th>
+                                        <th scope="col">Novice</th>
+                                        <th scope="col">Intermédiaire</th>
+                                        <th scope="col">Avancé</th>
+                                        <th scope="col">Élite</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>110</td><td>&lt; 1</td><td>&lt; 1</td><td>20</td><td>50</td><td>85</td></tr>
-                                    <tr><td>120</td><td>&lt; 1</td><td>1</td><td>23</td><td>52</td><td>85</td></tr>
-                                    <tr><td>130</td><td>&lt; 1</td><td>4</td><td>25</td><td>53</td><td>85</td></tr>
-                                    <tr><td>140</td><td>&lt; 1</td><td>5</td><td>26</td><td>53</td><td>84</td></tr>
-                                    <tr><td>150</td><td>&lt; 1</td><td>7</td><td>27</td><td>53</td><td>83</td></tr>
-                                    <tr><td>160</td><td>&lt; 1</td><td>8</td><td>28</td><td>54</td><td>83</td></tr>
-                                    <tr><td>170</td><td>&lt; 1</td><td>9</td><td>29</td><td>54</td><td>82</td></tr>
-                                    <tr><td>180</td><td>&lt; 1</td><td>9</td><td>29</td><td>53</td><td>80</td></tr>
-                                    <tr><td>190</td><td>&lt; 1</td><td>10</td><td>29</td><td>53</td><td>79</td></tr>
-                                    <tr><td>200</td><td>&lt; 1</td><td>10</td><td>30</td><td>53</td><td>78</td></tr>
-                                    <tr><td>210</td><td>&lt; 1</td><td>11</td><td>30</td><td>52</td><td>77</td></tr>
-                                    <tr><td>220</td><td>&lt; 1</td><td>11</td><td>30</td><td>52</td><td>76</td></tr>
-                                    <tr><td>230</td><td>&lt; 1</td><td>12</td><td>30</td><td>51</td><td>75</td></tr>
-                                    <tr><td>240</td><td>&lt; 1</td><td>12</td><td>30</td><td>51</td><td>74</td></tr>
-                                    <tr><td>250</td><td>&lt; 1</td><td>12</td><td>30</td><td>50</td><td>72</td></tr>
-                                    <tr><td>260</td><td>&lt; 1</td><td>12</td><td>29</td><td>50</td><td>71</td></tr>
-                                    <tr><td>270</td><td>&lt; 1</td><td>13</td><td>29</td><td>49</td><td>70</td></tr>
-                                    <tr><td>280</td><td>&lt; 1</td><td>13</td><td>29</td><td>48</td><td>69</td></tr>
-                                    <tr><td>290</td><td>1</td><td>13</td><td>29</td><td>48</td><td>68</td></tr>
-                                    <tr><td>300</td><td>1</td><td>13</td><td>29</td><td>47</td><td>67</td></tr>
-                                    <tr><td>310</td><td>1</td><td>13</td><td>28</td><td>47</td><td>66</td></tr>
+                                    <tr><th scope="row">110</th><td>&lt; 1</td><td>&lt; 1</td><td>20</td><td>50</td><td>85</td></tr>
+                                    <tr><th scope="row">120</th><td>&lt; 1</td><td>1</td><td>23</td><td>52</td><td>85</td></tr>
+                                    <tr><th scope="row">130</th><td>&lt; 1</td><td>4</td><td>25</td><td>53</td><td>85</td></tr>
+                                    <tr><th scope="row">140</th><td>&lt; 1</td><td>5</td><td>26</td><td>53</td><td>84</td></tr>
+                                    <tr><th scope="row">150</th><td>&lt; 1</td><td>7</td><td>27</td><td>53</td><td>83</td></tr>
+                                    <tr><th scope="row">160</th><td>&lt; 1</td><td>8</td><td>28</td><td>54</td><td>83</td></tr>
+                                    <tr><th scope="row">170</th><td>&lt; 1</td><td>9</td><td>29</td><td>54</td><td>82</td></tr>
+                                    <tr><th scope="row">180</th><td>&lt; 1</td><td>9</td><td>29</td><td>53</td><td>80</td></tr>
+                                    <tr><th scope="row">190</th><td>&lt; 1</td><td>10</td><td>29</td><td>53</td><td>79</td></tr>
+                                    <tr><th scope="row">200</th><td>&lt; 1</td><td>10</td><td>30</td><td>53</td><td>78</td></tr>
+                                    <tr><th scope="row">210</th><td>&lt; 1</td><td>11</td><td>30</td><td>52</td><td>77</td></tr>
+                                    <tr><th scope="row">220</th><td>&lt; 1</td><td>11</td><td>30</td><td>52</td><td>76</td></tr>
+                                    <tr><th scope="row">230</th><td>&lt; 1</td><td>12</td><td>30</td><td>51</td><td>75</td></tr>
+                                    <tr><th scope="row">240</th><td>&lt; 1</td><td>12</td><td>30</td><td>51</td><td>74</td></tr>
+                                    <tr><th scope="row">250</th><td>&lt; 1</td><td>12</td><td>30</td><td>50</td><td>72</td></tr>
+                                    <tr><th scope="row">260</th><td>&lt; 1</td><td>12</td><td>29</td><td>50</td><td>71</td></tr>
+                                    <tr><th scope="row">270</th><td>&lt; 1</td><td>13</td><td>29</td><td>49</td><td>70</td></tr>
+                                    <tr><th scope="row">280</th><td>&lt; 1</td><td>13</td><td>29</td><td>48</td><td>69</td></tr>
+                                    <tr><th scope="row">290</th><td>1</td><td>13</td><td>29</td><td>48</td><td>68</td></tr>
+                                    <tr><th scope="row">300</th><td>1</td><td>13</td><td>29</td><td>47</td><td>67</td></tr>
+                                    <tr><th scope="row">310</th><td>1</td><td>13</td><td>28</td><td>47</td><td>66</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -300,38 +310,36 @@
                 </div>
                 <div class="tab" id="Male-By Age">
                     <div class="section-box">
-                        <h3 class="subtitle-standards">
-                            Hommes par âge [Répétitions]
-                        </h3>
+                        <h3 class="subtitle-standards"><span class="sr-only">Hommes · </span>Âge · Par série</h3>
                         <div class="table-container">
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
-                                        <th>Âge</th>
-                                        <th>Débutant</th>
-                                        <th>Novice</th>
-                                        <th>Intermédiaire</th>
-                                        <th>Avancé</th>
-                                        <th>Élite</th>
+                                        <th scope="col">Âge</th>
+                                        <th scope="col">Débutant</th>
+                                        <th scope="col">Novice</th>
+                                        <th scope="col">Intermédiaire</th>
+                                        <th scope="col">Avancé</th>
+                                        <th scope="col">Élite</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>15</td><td>&lt; 1</td><td>2</td><td>20</td><td>44</td><td>71</td></tr>
-                                    <tr><td>20</td><td>&lt; 1</td><td>6</td><td>27</td><td>55</td><td>86</td></tr>
-                                    <tr><td>25</td><td>&lt; 1</td><td>7</td><td>29</td><td>57</td><td>89</td></tr>
-                                    <tr><td>30</td><td>&lt; 1</td><td>7</td><td>29</td><td>57</td><td>89</td></tr>
-                                    <tr><td>35</td><td>&lt; 1</td><td>7</td><td>29</td><td>57</td><td>89</td></tr>
-                                    <tr><td>40</td><td>&lt; 1</td><td>7</td><td>29</td><td>57</td><td>89</td></tr>
-                                    <tr><td>45</td><td>&lt; 1</td><td>5</td><td>26</td><td>52</td><td>83</td></tr>
-                                    <tr><td>50</td><td>&lt; 1</td><td>3</td><td>22</td><td>47</td><td>76</td></tr>
-                                    <tr><td>55</td><td>&lt; 1</td><td>&lt; 1</td><td>18</td><td>42</td><td>68</td></tr>
-                                    <tr><td>60</td><td>&lt; 1</td><td>&lt; 1</td><td>14</td><td>35</td><td>60</td></tr>
-                                    <tr><td>65</td><td>&lt; 1</td><td>&lt; 1</td><td>10</td><td>29</td><td>51</td></tr>
-                                    <tr><td>70</td><td>&lt; 1</td><td>&lt; 1</td><td>7</td><td>23</td><td>43</td></tr>
-                                    <tr><td>75</td><td>&lt; 1</td><td>&lt; 1</td><td>3</td><td>18</td><td>35</td></tr>
-                                    <tr><td>80</td><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>13</td><td>28</td></tr>
-                                    <tr><td>85</td><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>9</td><td>22</td></tr>
-                                    <tr><td>90</td><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>6</td><td>17</td></tr>
+                                    <tr><th scope="row">15</th><td>&lt; 1</td><td>2</td><td>20</td><td>44</td><td>71</td></tr>
+                                    <tr><th scope="row">20</th><td>&lt; 1</td><td>6</td><td>27</td><td>55</td><td>86</td></tr>
+                                    <tr><th scope="row">25</th><td>&lt; 1</td><td>7</td><td>29</td><td>57</td><td>89</td></tr>
+                                    <tr><th scope="row">30</th><td>&lt; 1</td><td>7</td><td>29</td><td>57</td><td>89</td></tr>
+                                    <tr><th scope="row">35</th><td>&lt; 1</td><td>7</td><td>29</td><td>57</td><td>89</td></tr>
+                                    <tr><th scope="row">40</th><td>&lt; 1</td><td>7</td><td>29</td><td>57</td><td>89</td></tr>
+                                    <tr><th scope="row">45</th><td>&lt; 1</td><td>5</td><td>26</td><td>52</td><td>83</td></tr>
+                                    <tr><th scope="row">50</th><td>&lt; 1</td><td>3</td><td>22</td><td>47</td><td>76</td></tr>
+                                    <tr><th scope="row">55</th><td>&lt; 1</td><td>&lt; 1</td><td>18</td><td>42</td><td>68</td></tr>
+                                    <tr><th scope="row">60</th><td>&lt; 1</td><td>&lt; 1</td><td>14</td><td>35</td><td>60</td></tr>
+                                    <tr><th scope="row">65</th><td>&lt; 1</td><td>&lt; 1</td><td>10</td><td>29</td><td>51</td></tr>
+                                    <tr><th scope="row">70</th><td>&lt; 1</td><td>&lt; 1</td><td>7</td><td>23</td><td>43</td></tr>
+                                    <tr><th scope="row">75</th><td>&lt; 1</td><td>&lt; 1</td><td>3</td><td>18</td><td>35</td></tr>
+                                    <tr><th scope="row">80</th><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>13</td><td>28</td></tr>
+                                    <tr><th scope="row">85</th><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>9</td><td>22</td></tr>
+                                    <tr><th scope="row">90</th><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>6</td><td>17</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -339,40 +347,38 @@
                 </div>
                 <div class="tab" id="Female-By bodyweight">
                     <div class="section-box">
-                        <h3 class="subtitle-standards">
-                            Femmes par poids de corps (lb) [Répétitions]
-                        </h3>
+                        <h3 class="subtitle-standards"><span class="sr-only">Femmes · </span>Poids de corps · Par série</h3>
                         <div class="table-container">
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
-                                        <th>Poids de corps</th>
-                                        <th>Débutant</th>
-                                        <th>Novice</th>
-                                        <th>Intermédiaire</th>
-                                        <th>Avancé</th>
-                                        <th>Élite</th>
+                                        <th scope="col">Poids de corps<small class="head-unit"> lb</small></th>
+                                        <th scope="col">Débutant</th>
+                                        <th scope="col">Novice</th>
+                                        <th scope="col">Intermédiaire</th>
+                                        <th scope="col">Avancé</th>
+                                        <th scope="col">Élite</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>90</td><td>&lt; 1</td><td>5</td><td>22</td><td>43</td><td>67</td></tr>
-                                    <tr><td>100</td><td>&lt; 1</td><td>6</td><td>22</td><td>42</td><td>65</td></tr>
-                                    <tr><td>110</td><td>&lt; 1</td><td>7</td><td>22</td><td>41</td><td>63</td></tr>
-                                    <tr><td>120</td><td>&lt; 1</td><td>7</td><td>21</td><td>40</td><td>60</td></tr>
-                                    <tr><td>130</td><td>&lt; 1</td><td>7</td><td>21</td><td>39</td><td>58</td></tr>
-                                    <tr><td>140</td><td>&lt; 1</td><td>7</td><td>21</td><td>37</td><td>56</td></tr>
-                                    <tr><td>150</td><td>&lt; 1</td><td>7</td><td>20</td><td>36</td><td>54</td></tr>
-                                    <tr><td>160</td><td>&lt; 1</td><td>7</td><td>20</td><td>35</td><td>52</td></tr>
-                                    <tr><td>170</td><td>&lt; 1</td><td>7</td><td>19</td><td>34</td><td>50</td></tr>
-                                    <tr><td>180</td><td>&lt; 1</td><td>7</td><td>18</td><td>33</td><td>48</td></tr>
-                                    <tr><td>190</td><td>&lt; 1</td><td>7</td><td>18</td><td>32</td><td>47</td></tr>
-                                    <tr><td>200</td><td>&lt; 1</td><td>7</td><td>17</td><td>31</td><td>45</td></tr>
-                                    <tr><td>210</td><td>&lt; 1</td><td>6</td><td>17</td><td>30</td><td>43</td></tr>
-                                    <tr><td>220</td><td>&lt; 1</td><td>6</td><td>16</td><td>29</td><td>42</td></tr>
-                                    <tr><td>230</td><td>&lt; 1</td><td>6</td><td>15</td><td>28</td><td>41</td></tr>
-                                    <tr><td>240</td><td>&lt; 1</td><td>6</td><td>15</td><td>27</td><td>39</td></tr>
-                                    <tr><td>250</td><td>&lt; 1</td><td>5</td><td>14</td><td>26</td><td>38</td></tr>
-                                    <tr><td>260</td><td>&lt; 1</td><td>5</td><td>14</td><td>25</td><td>37</td></tr>
+                                    <tr><th scope="row">90</th><td>&lt; 1</td><td>5</td><td>22</td><td>43</td><td>67</td></tr>
+                                    <tr><th scope="row">100</th><td>&lt; 1</td><td>6</td><td>22</td><td>42</td><td>65</td></tr>
+                                    <tr><th scope="row">110</th><td>&lt; 1</td><td>7</td><td>22</td><td>41</td><td>63</td></tr>
+                                    <tr><th scope="row">120</th><td>&lt; 1</td><td>7</td><td>21</td><td>40</td><td>60</td></tr>
+                                    <tr><th scope="row">130</th><td>&lt; 1</td><td>7</td><td>21</td><td>39</td><td>58</td></tr>
+                                    <tr><th scope="row">140</th><td>&lt; 1</td><td>7</td><td>21</td><td>37</td><td>56</td></tr>
+                                    <tr><th scope="row">150</th><td>&lt; 1</td><td>7</td><td>20</td><td>36</td><td>54</td></tr>
+                                    <tr><th scope="row">160</th><td>&lt; 1</td><td>7</td><td>20</td><td>35</td><td>52</td></tr>
+                                    <tr><th scope="row">170</th><td>&lt; 1</td><td>7</td><td>19</td><td>34</td><td>50</td></tr>
+                                    <tr><th scope="row">180</th><td>&lt; 1</td><td>7</td><td>18</td><td>33</td><td>48</td></tr>
+                                    <tr><th scope="row">190</th><td>&lt; 1</td><td>7</td><td>18</td><td>32</td><td>47</td></tr>
+                                    <tr><th scope="row">200</th><td>&lt; 1</td><td>7</td><td>17</td><td>31</td><td>45</td></tr>
+                                    <tr><th scope="row">210</th><td>&lt; 1</td><td>6</td><td>17</td><td>30</td><td>43</td></tr>
+                                    <tr><th scope="row">220</th><td>&lt; 1</td><td>6</td><td>16</td><td>29</td><td>42</td></tr>
+                                    <tr><th scope="row">230</th><td>&lt; 1</td><td>6</td><td>15</td><td>28</td><td>41</td></tr>
+                                    <tr><th scope="row">240</th><td>&lt; 1</td><td>6</td><td>15</td><td>27</td><td>39</td></tr>
+                                    <tr><th scope="row">250</th><td>&lt; 1</td><td>5</td><td>14</td><td>26</td><td>38</td></tr>
+                                    <tr><th scope="row">260</th><td>&lt; 1</td><td>5</td><td>14</td><td>25</td><td>37</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -380,44 +386,42 @@
                 </div>
                 <div class="tab" id="Female-By Age">
                     <div class="section-box">
-                        <h3 class="subtitle-standards">
-                            Femmes par âge [Répétitions]
-                        </h3>
+                        <h3 class="subtitle-standards"><span class="sr-only">Femmes · </span>Âge · Par série</h3>
                         <div class="table-container">
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
-                                        <th>Âge</th>
-                                        <th>Débutant</th>
-                                        <th>Novice</th>
-                                        <th>Intermédiaire</th>
-                                        <th>Avancé</th>
-                                        <th>Élite</th>
+                                        <th scope="col">Âge</th>
+                                        <th scope="col">Débutant</th>
+                                        <th scope="col">Novice</th>
+                                        <th scope="col">Intermédiaire</th>
+                                        <th scope="col">Avancé</th>
+                                        <th scope="col">Élite</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>15</td><td>&lt; 1</td><td>&lt; 1</td><td>13</td><td>29</td><td>47</td></tr>
-                                    <tr><td>20</td><td>&lt; 1</td><td>5</td><td>19</td><td>38</td><td>58</td></tr>
-                                    <tr><td>25</td><td>&lt; 1</td><td>6</td><td>20</td><td>39</td><td>60</td></tr>
-                                    <tr><td>30</td><td>&lt; 1</td><td>6</td><td>20</td><td>39</td><td>60</td></tr>
-                                    <tr><td>35</td><td>&lt; 1</td><td>6</td><td>20</td><td>39</td><td>60</td></tr>
-                                    <tr><td>40</td><td>&lt; 1</td><td>6</td><td>20</td><td>39</td><td>60</td></tr>
-                                    <tr><td>45</td><td>&lt; 1</td><td>4</td><td>18</td><td>36</td><td>56</td></tr>
-                                    <tr><td>50</td><td>&lt; 1</td><td>2</td><td>15</td><td>32</td><td>50</td></tr>
-                                    <tr><td>55</td><td>&lt; 1</td><td>&lt; 1</td><td>12</td><td>27</td><td>44</td></tr>
-                                    <tr><td>60</td><td>&lt; 1</td><td>&lt; 1</td><td>9</td><td>22</td><td>38</td></tr>
-                                    <tr><td>65</td><td>&lt; 1</td><td>&lt; 1</td><td>6</td><td>17</td><td>31</td></tr>
-                                    <tr><td>70</td><td>&lt; 1</td><td>&lt; 1</td><td>2</td><td>12</td><td>25</td></tr>
-                                    <tr><td>75</td><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>9</td><td>19</td></tr>
-                                    <tr><td>80</td><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>5</td><td>14</td></tr>
-                                    <tr><td>85</td><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>2</td><td>10</td></tr>
-                                    <tr><td>90</td><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>7</td></tr>
+                                    <tr><th scope="row">15</th><td>&lt; 1</td><td>&lt; 1</td><td>13</td><td>29</td><td>47</td></tr>
+                                    <tr><th scope="row">20</th><td>&lt; 1</td><td>5</td><td>19</td><td>38</td><td>58</td></tr>
+                                    <tr><th scope="row">25</th><td>&lt; 1</td><td>6</td><td>20</td><td>39</td><td>60</td></tr>
+                                    <tr><th scope="row">30</th><td>&lt; 1</td><td>6</td><td>20</td><td>39</td><td>60</td></tr>
+                                    <tr><th scope="row">35</th><td>&lt; 1</td><td>6</td><td>20</td><td>39</td><td>60</td></tr>
+                                    <tr><th scope="row">40</th><td>&lt; 1</td><td>6</td><td>20</td><td>39</td><td>60</td></tr>
+                                    <tr><th scope="row">45</th><td>&lt; 1</td><td>4</td><td>18</td><td>36</td><td>56</td></tr>
+                                    <tr><th scope="row">50</th><td>&lt; 1</td><td>2</td><td>15</td><td>32</td><td>50</td></tr>
+                                    <tr><th scope="row">55</th><td>&lt; 1</td><td>&lt; 1</td><td>12</td><td>27</td><td>44</td></tr>
+                                    <tr><th scope="row">60</th><td>&lt; 1</td><td>&lt; 1</td><td>9</td><td>22</td><td>38</td></tr>
+                                    <tr><th scope="row">65</th><td>&lt; 1</td><td>&lt; 1</td><td>6</td><td>17</td><td>31</td></tr>
+                                    <tr><th scope="row">70</th><td>&lt; 1</td><td>&lt; 1</td><td>2</td><td>12</td><td>25</td></tr>
+                                    <tr><th scope="row">75</th><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>9</td><td>19</td></tr>
+                                    <tr><th scope="row">80</th><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>5</td><td>14</td></tr>
+                                    <tr><th scope="row">85</th><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>2</td><td>10</td></tr>
+                                    <tr><th scope="row">90</th><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>&lt; 1</td><td>7</td></tr>
                                 </tbody>
                             </table>
                         </div>
                     </div>
                 </div>
-                <p class="average-section-note">Note : les valeurs du tableau sont une référence des répétitions possibles sur une série. Utilise les données par poids de corps pour estimer la charge relative et les données par âge pour observer les tendances.</p>
+                <p class="average-section-note">Par série</p>
             </div>
         </div>
     </div>
@@ -425,46 +429,46 @@
 
     <section class="container exercise-app-cta-band">
         <div>
-            <h2>Suivi et analyse dans l&#39;app Shiba</h2>
+            <h2>Enregistrer une séance</h2>
             <p>Consultez poids, répétitions et progression au même endroit.</p>
         </div>
-        <a href="https://apps.apple.com/fr/app/id6785443075" class="exercise-app-cta-button" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_mid">Noter dans Shiba</a>
+        <a href="https://apps.apple.com/fr/app/id6785443075" class="exercise-app-cta-button" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_mid">Voir Shiba sur l’App Store</a>
     </section>
 
 
 <div class="container">
-        <h2 class="section-title" id="about-table">Comment lire le tableau</h2>
+        <h2 class="section-title" id="about-table">Guide des niveaux</h2>
         <table>
             <thead>
                 <tr>
-                    <th>Niveau</th>
-                    <th>Description</th>
-                    <th>Répartition</th>
+                    <th scope="col">Niveau</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Répartition</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <th>Débutant</th>
+                    <th scope="row">Débutant</th>
                     <td>Maîtrise la bonne technique et s'entraîne régulièrement depuis au moins 1 mois.</td>
                     <td>Bas 5%</td>
                 </tr>
                 <tr>
-                    <th>Novice</th>
+                    <th scope="row">Novice</th>
                     <td>S'entraîne régulièrement depuis au moins 6 mois.</td>
                     <td>Top 80%</td>
                 </tr>
                 <tr>
-                    <th>Intermédiaire</th>
+                    <th scope="row">Intermédiaire</th>
                     <td>S'entraîne régulièrement depuis au moins 2 ans.</td>
                     <td>Top 50%</td>
                 </tr>
                 <tr>
-                    <th>Avancé</th>
+                    <th scope="row">Avancé</th>
                     <td>S'entraîne régulièrement depuis plus de 5 ans.</td>
                     <td>Top 20%</td>
                 </tr>
                 <tr>
-                    <th>Élite</th>
+                    <th scope="row">Élite</th>
                     <td>S'entraîne spécifiquement sur cet exercice depuis plus de 5 ans.</td>
                     <td>Top 5%</td>
                 </tr>
@@ -472,12 +476,11 @@
         </table>
     </div>
 
-
     <div class="container">
-        <h2 class="section-title" id="other-workouts">Autres exercices</h2>
+        <h2 class="section-title" id="other-workouts">Exercices associés · Dos</h2>
 
-        <h2 id="back-section" class="section-title">Dos</h2>
-        <div class="exercise-cards-container">
+        <h2 id="back-section" class="section-title" hidden>Dos</h2>
+        <div class="exercise-cards-container" aria-labelledby="other-workouts">
             <a class="card-link" href="lb_deadlift.html">
                 <div class="exercise-card"
                     data-card-slug="deadlift"
@@ -683,7 +686,7 @@
                 </div>
             </a>
         </div>
-        <div class="exercise-library-all"><a href="exercises.html#back-section">Bibliothèque d’exercices</a></div>
+        <div class="exercise-library-all"><a href="exercises.html#back-section">Tous les exercices · Dos</a></div>
     </div>
 
     </main>
@@ -714,14 +717,14 @@
                 <nav aria-label="Support">
                     <a href="https://shibamuscle.com/fr/data-terms.html">Conditions des données</a>
                     <a href="https://shibamuscle.com/fr/privacy-policy.html">Politique de confidentialité</a>
-                    <a href="https://shibamuscle.com/shiba-privacy-policy.html" hreflang="en">Confidentialité de l’appli</a>
+                    <a href="https://shibamuscle.com/shiba-privacy-policy.html" hreflang="en">Confidentialité de l’app (anglais)</a>
                 </nav>
             </div>
 
         </div>
     </footer>
 
-    <script src="../app.js?v=4552ae89b9"></script>
+    <script src="../app.js?v=d323a289e0"></script>
 
 </body>
 
