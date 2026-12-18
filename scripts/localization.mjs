@@ -2765,7 +2765,7 @@ const STATIC_CONTENT_OG_IMAGE_ALT = {
         "strength-percentile.jpg": "ShibaのStrength Percentile分析画面プレビュー",
         "completion-heatmap.png": "Shibaの完了状況ヒートマップ画面プレビュー",
         "muscle-heatmap.png": "Shibaの筋肉ヒートマップ画面プレビュー",
-        "shiba-mascot.png": "Shibaのマスコットアイコン"
+        "shiba-favicon.png": "Shibaのケトルベルアイコン"
     },
     ko: {
         "shiba-social-card.png": "Shiba의 계획, 기록, 분석 화면을 모은 미리보기",
@@ -2773,7 +2773,7 @@ const STATIC_CONTENT_OG_IMAGE_ALT = {
         "strength-percentile.jpg": "Shiba의 Strength Percentile 분석 화면 미리보기",
         "completion-heatmap.png": "Shiba의 완료 현황 히트맵 화면 미리보기",
         "muscle-heatmap.png": "Shiba의 근육 히트맵 화면 미리보기",
-        "shiba-mascot.png": "Shiba 마스코트 아이콘"
+        "shiba-favicon.png": "Shiba 케틀벨 아이콘"
     },
     "zh-hant": {
         "shiba-social-card.png": "Shiba 計畫、記錄與分析畫面的預覽",
@@ -2781,7 +2781,7 @@ const STATIC_CONTENT_OG_IMAGE_ALT = {
         "strength-percentile.jpg": "Shiba Strength Percentile 分析畫面預覽",
         "completion-heatmap.png": "Shiba 完成狀況熱圖畫面預覽",
         "muscle-heatmap.png": "Shiba 肌肉熱圖畫面預覽",
-        "shiba-mascot.png": "Shiba 吉祥物圖示"
+        "shiba-favicon.png": "Shiba 壺鈴圖示"
     },
     "zh-hans": {
         "shiba-social-card.png": "Shiba 计划、记录与分析界面的预览",
@@ -2789,7 +2789,7 @@ const STATIC_CONTENT_OG_IMAGE_ALT = {
         "strength-percentile.jpg": "Shiba Strength Percentile 分析界面预览",
         "completion-heatmap.png": "Shiba 完成情况热图界面预览",
         "muscle-heatmap.png": "Shiba 肌肉热图界面预览",
-        "shiba-mascot.png": "Shiba 吉祥物图标"
+        "shiba-favicon.png": "Shiba 壶铃图标"
     },
     es: {
         "shiba-social-card.png": "Vista previa de las pantallas de planificación, registro y análisis de Shiba",
@@ -2797,7 +2797,7 @@ const STATIC_CONTENT_OG_IMAGE_ALT = {
         "strength-percentile.jpg": "Vista previa del análisis Strength Percentile de Shiba",
         "completion-heatmap.png": "Vista previa del mapa de calor de sesiones completadas en Shiba",
         "muscle-heatmap.png": "Vista previa del mapa muscular de Shiba",
-        "shiba-mascot.png": "Icono de la mascota de Shiba"
+        "shiba-favicon.png": "Icono de pesa rusa de Shiba"
     },
     fr: {
         "shiba-social-card.png": "Aperçu des écrans de planification, de suivi et d’analyse de Shiba",
@@ -2805,7 +2805,7 @@ const STATIC_CONTENT_OG_IMAGE_ALT = {
         "strength-percentile.jpg": "Aperçu de l’analyse Strength Percentile de Shiba",
         "completion-heatmap.png": "Aperçu de la carte de chaleur des séances terminées dans Shiba",
         "muscle-heatmap.png": "Aperçu de la carte musculaire de Shiba",
-        "shiba-mascot.png": "Icône de la mascotte Shiba"
+        "shiba-favicon.png": "Icône kettlebell de Shiba"
     },
     de: {
         "shiba-social-card.png": "Vorschau der Planungs-, Protokoll- und Analyseansichten von Shiba",
@@ -2813,7 +2813,7 @@ const STATIC_CONTENT_OG_IMAGE_ALT = {
         "strength-percentile.jpg": "Vorschau der Strength Percentile Analyse in Shiba",
         "completion-heatmap.png": "Vorschau der Abschluss-Heatmap in Shiba",
         "muscle-heatmap.png": "Vorschau der Muskel-Heatmap in Shiba",
-        "shiba-mascot.png": "Shiba Maskottchen-Icon"
+        "shiba-favicon.png": "Kettlebell-Symbol von Shiba"
     },
     id: {
         "shiba-social-card.png": "Pratinjau layar perencanaan, pencatatan, dan analitik Shiba",
@@ -2821,7 +2821,7 @@ const STATIC_CONTENT_OG_IMAGE_ALT = {
         "strength-percentile.jpg": "Pratinjau analisis Strength Percentile di Shiba",
         "completion-heatmap.png": "Pratinjau heatmap penyelesaian latihan di Shiba",
         "muscle-heatmap.png": "Pratinjau heatmap otot di Shiba",
-        "shiba-mascot.png": "Ikon maskot Shiba"
+        "shiba-favicon.png": "Ikon kettlebell Shiba"
     },
     en: {
         "shiba-social-card.png": "Preview of Shiba planning, logging, and analytics screens",
@@ -2829,7 +2829,7 @@ const STATIC_CONTENT_OG_IMAGE_ALT = {
         "strength-percentile.jpg": "Preview of Shiba Strength Percentile analytics",
         "completion-heatmap.png": "Preview of the Shiba workout completion heatmap",
         "muscle-heatmap.png": "Preview of the Shiba muscle heatmap",
-        "shiba-mascot.png": "Shiba mascot icon"
+        "shiba-favicon.png": "Shiba kettlebell icon"
     }
 };
 

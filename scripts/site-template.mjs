@@ -44,8 +44,8 @@ const APP_STORE_URL = `https://apps.apple.com/us/app/id${APP_STORE_ID}`;
 const APP_STORE_BADGE_ASSET = "app/download-on-the-app-store.svg";
 const SITE_STYLESHEET = versionedFile("styles.css");
 const SITE_SCRIPT = versionedFile("app.js");
-const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/app/shiba-mascot.png`;
-const ICON_ASSET_VERSION = "shiba-20260726";
+const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/app/shiba-favicon.png`;
+const ICON_ASSET_VERSION = "shiba-4892f51d";
 const ROOT = process.cwd();
 const INDEXABLE_ROBOTS = "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1";
 const imageMetadataCache = new Map();
@@ -315,8 +315,8 @@ function buildStructuredDataBlock({ canonicalUrl, title, description, locale, do
                 url: DEFAULT_OG_IMAGE,
                 contentUrl: DEFAULT_OG_IMAGE,
                 encodingFormat: "image/png",
-                width: 520,
-                height: 520
+                width: 1024,
+                height: 1024
             },
             contactPoint: {
                 "@type": "ContactPoint",
@@ -717,8 +717,8 @@ function serializeJsonLd(value) {
 }
 
 function renderBrand(locale, resourceLocale) {
-    const img = assetHref("app/mark.svg", resourceLocale);
-    return `<a href="${absoluteUrlForFile("index.html", locale)}" class="brand"><img src="${img}" width="48" height="44" alt="" aria-hidden="true"><span>Shiba</span></a>`;
+    const img = iconAssetHref("icon-192x192.png", resourceLocale);
+    return `<a href="${absoluteUrlForFile("index.html", locale)}" class="brand"><img src="${img}" width="192" height="192" alt="" aria-hidden="true"><span>Shiba</span></a>`;
 }
 
 function renderStaticHeader({ pageType = "content", file = "index.html", unitSwitchHtml = "", locale = "ja", textLocale = locale, resourceLocale = locale } = {}) {

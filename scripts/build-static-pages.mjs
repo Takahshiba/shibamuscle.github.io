@@ -47,7 +47,7 @@ const staticPageByFile = new Map(pages.map((page) => [page.file, page]));
 const locales = getGeneratedLocales();
 const APP_THEME_COLOR = "#0a0a0b";
 const SITE_ORIGIN = "https://shibamuscle.com";
-const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/app/shiba-mascot.png`;
+const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/app/shiba-favicon.png`;
 const previews = [
     { key: "today", id: "today", icon: "plan" },
     { key: "logging", id: "lift", icon: "log" },

@@ -36,7 +36,7 @@ const APP_STORE_STOREFRONT_BY_LOCALE = {
     "pt-br": "br",
     en: "us"
 };
-const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/app/shiba-mascot.png`;
+const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/app/shiba-favicon.png`;
 const MANIFEST_DESCRIPTION = "Shibaは筋トレの計画、セット記録、進捗分析、種目選びを一つの流れで管理できるiPhone向けワークアウトアプリです。";
 const THEME_COLOR = "#ff6a00";
 const BACKGROUND_COLOR = "#030303";
@@ -716,8 +716,8 @@ function readManifestJson(relativePath) {
 
 function auditHtmlAppIconMetadata(entry, html) {
     assert(html.includes(`<meta name="msapplication-TileColor" content="${THEME_COLOR}">`), `${entry.relativePath}: msapplication TileColor should match the app theme`);
-    assert(/<meta name="msapplication-config" content="[^"]*assets\/browserconfig\.xml\?v=shiba-20260726">/.test(html), `${entry.relativePath}: msapplication browserconfig reference is missing`);
-    assert(/<link rel="manifest" href="[^"]*assets\/manifest\.json\?v=shiba-20260726">/.test(html), `${entry.relativePath}: web app manifest reference is missing`);
+    assert(/<meta name="msapplication-config" content="[^"]*assets\/browserconfig\.xml\?v=shiba-4892f51d">/.test(html), `${entry.relativePath}: msapplication browserconfig reference is missing`);
+    assert(/<link rel="manifest" href="[^"]*assets\/manifest\.json\?v=shiba-4892f51d">/.test(html), `${entry.relativePath}: web app manifest reference is missing`);
 }
 
 function auditSitemapProtocolLimits() {
@@ -1862,11 +1862,11 @@ function auditStructuredData(entry, html, { canonicalUrl, isIndexable, isHomePag
         assert(organization.email === "info@shibamuscle.com", `${entry.relativePath}: Organization support email is missing`);
         assert(organization.publishingPrinciples === "https://shibamuscle.com/methodology.html", `${entry.relativePath}: Organization publishingPrinciples URL is incorrect`);
         assert(organization.logo?.["@type"] === "ImageObject", `${entry.relativePath}: Organization logo should be an ImageObject`);
-        assert(organization.logo?.url === "https://shibamuscle.com/assets/app/shiba-mascot.png", `${entry.relativePath}: Organization logo is incorrect`);
+        assert(organization.logo?.url === "https://shibamuscle.com/assets/app/shiba-favicon.png", `${entry.relativePath}: Organization logo is incorrect`);
         assert(organization.logo?.contentUrl === organization.logo?.url, `${entry.relativePath}: Organization logo contentUrl should match url`);
         assert(organization.logo?.encodingFormat === "image/png", `${entry.relativePath}: Organization logo encodingFormat is incorrect`);
-        assert(organization.logo?.width === 520, `${entry.relativePath}: Organization logo width is incorrect`);
-        assert(organization.logo?.height === 520, `${entry.relativePath}: Organization logo height is incorrect`);
+        assert(organization.logo?.width === 1024, `${entry.relativePath}: Organization logo width is incorrect`);
+        assert(organization.logo?.height === 1024, `${entry.relativePath}: Organization logo height is incorrect`);
         assert(organization.contactPoint?.["@type"] === "ContactPoint", `${entry.relativePath}: Organization contactPoint is missing`);
         assert(organization.contactPoint?.contactType === "customer support", `${entry.relativePath}: Organization contactPoint type is incorrect`);
         assert(organization.contactPoint?.email === "info@shibamuscle.com", `${entry.relativePath}: Organization contactPoint email is missing`);

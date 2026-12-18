@@ -110,7 +110,7 @@ summary::-webkit-details-marker { display: none; }
     gap: 2rem;
 }
 .brand { display: inline-flex; width: fit-content; align-items: center; gap: .6rem; }
-.brand img { width: 2.45rem; }
+.brand img { border-radius: 23%; width: 2.45rem; }
 .brand span {
     font: 850 2rem/1 Inter, sans-serif;
     letter-spacing: -.065em;

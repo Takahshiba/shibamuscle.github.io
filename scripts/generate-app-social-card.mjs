@@ -34,7 +34,7 @@ const markup = `<!doctype html><html lang="en">
         margin: 0; width: 1200px; height: 630px; overflow: hidden;
     }
     header { display: flex; align-items: center; gap: 13px; position: absolute; top: 56px; left: 78px; }
-    header img { width: 56px; }
+    header img { border-radius: 13px; width: 56px; }
     strong { font: 850 50px/1 Inter; letter-spacing: -.065em; transform: skewX(-8deg); }
     h1 { margin: 0; position: absolute; top: 144px; left: 82px; font: 400 139px/1.015 Anton; transform: skewX(-9deg) scaleX(1.09); }
     span { color: #ff6b19; }
@@ -49,7 +49,7 @@ const markup = `<!doctype html><html lang="en">
     .analytics { top: 47px; left: 681px; width: 239px; border-radius: 48px; }
     .analytics img { border-radius: 41px; }
 </style>
-<header><img src="${data("app/mark.svg", "image/svg+xml")}"><strong>Shiba</strong></header>
+<header><img src="${data("app/shiba-favicon.png", "image/png")}"><strong>Shiba</strong></header>
 <h1>LIFT.<br>TRACK.<br><span>SHARE.</span></h1>
 ${phone("today")}${phone("logging")}${phone("analytics")}
 </html>`;
