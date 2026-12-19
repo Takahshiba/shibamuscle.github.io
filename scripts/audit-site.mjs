@@ -669,6 +669,13 @@ function auditBrowserSecurity(entry, html, { isToolPage, ads, redirectTo }) {
 
     const expected = pageSecurity({ ads, redirectTo, file: entry.file, nested: entry.relativePath.includes("/") });
     check(policy === expected.policy, "browser policy differs from the page template");
+    if (!ads) {
+        const collector = "https://stats.g.doubleclick.net/g/collect";
+        const connections = policy.split("; ").find(rule => rule.startsWith("connect-src "))?.split(" ") || [];
+        check(connections.includes(collector) && !connections.includes("https:") &&
+            policy.split(/[;\s]+/).filter(value => value.includes("doubleclick.net")).join(" ") === collector,
+            "allow only the Google measurement endpoint via connect-src on non-ad pages");
+    }
     const scriptSources = policy.split("; ").find(rule => rule.startsWith("script-src "))?.split(" ") || [];
     check(scriptSources.includes("'strict-dynamic'") && !scriptSources.some(value => value.startsWith("'unsafe-")),
         "script policy must enforce trusted scripts");

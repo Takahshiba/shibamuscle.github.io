@@ -77,7 +77,8 @@ export function pageSecurity({ ads, redirectTo, file, nested }) {
             "frame-src 'none'",
             "worker-src 'none'",
             `img-src 'self' ${tagManager} https://*.google-analytics.com`,
-            `connect-src 'self' ${tagManager} https://*.google-analytics.com https://*.analytics.google.com https://*.google.com`
+            // The Google tag sends a separate measurement request here even on pages without ads.
+            `connect-src 'self' ${tagManager} https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://stats.g.doubleclick.net/g/collect`
         ])
     ].join("; ");
     return { policy, appLoader, bootstrap, redirect };
