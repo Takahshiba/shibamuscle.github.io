@@ -1,0 +1,11 @@
+# Only the generated site needs to be served from the production origin.
+# The source files remain public in GitHub.
+exclude:
+  - src
+  - scripts
+  - AGENTS.md
+  - assets/index.html.3
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor

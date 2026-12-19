@@ -18,6 +18,7 @@ import {
     stripIntentionalLanguageSwitchText
 } from "./localization.mjs";
 import { buildExerciseFileIndex, getBaseSlugFromFile, loadCatalog, loadExercises, loadPages, loadSlugAliases } from "./source-data.mjs";
+import { adSlotScript, pageSecurity, scriptHash } from "./site-security.mjs";
 
 const ROOT = process.cwd();
 const ANALYTICS_ID = "G-D9K58THBFM";
@@ -150,7 +151,12 @@ for (const entry of htmlEntries) {
     assert(!/https:\/\/(?:ko|zh-hant|zh-hans|es|fr|de|id|pt-br|en)\.shibamuscle\.com/i.test(html), `${entry.relativePath}: old locale subdomain link remains`);
     assert(!html.includes("precaonnect"), `${entry.relativePath}: precaonnect typo is still present`);
     assert(!html.includes("G-ZPM6B2KLSV"), `${entry.relativePath}: legacy GA id is still present`);
-    assert(html.includes(`gtag/js?id=${ANALYTICS_ID}`), `${entry.relativePath}: current GA script is missing`);
+    auditBrowserSecurity(entry, html, {
+        isToolPage,
+        ads: isExercisePage && !isSecondaryUnitPage,
+        redirectTo: isJapaneseHomeAlias ? "/" : isLegacyAliasPage
+            ? `${isSecondaryUnitPage ? "lb" : "kg"}_${legacyCanonicalSlug}.html` : null
+    });
     assert(html.includes(`<html lang="${expectedHtmlLang}"`), `${entry.relativePath}: html lang is incorrect`);
     assert(html.includes(`<html lang="${expectedHtmlLang}" dir="${expectedHtmlDir}">`), `${entry.relativePath}: html dir is incorrect`);
     auditFontLoadingHints(entry, html, expectedHtmlLang, isToolPage);
@@ -590,6 +596,38 @@ function auditAdsTxt() {
 
     assert(sellerLines.length === 1, "ads.txt: expected exactly one authorized seller line");
     assert(sellerLines[0] === ADS_TXT_LINE, "ads.txt: AdSense seller line should match the site client id");
+}
+
+function auditBrowserSecurity(entry, html, { isToolPage, ads, redirectTo }) {
+    const check = (condition, message) => assert(condition, `${entry.relativePath}: ${message}`);
+    const policy = extractFirstGroup(html, /<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
+    const referrer = isToolPage ? "no-referrer" : "strict-origin-when-cross-origin";
+    check(/<head>\s*<meta charset="UTF-8">\s*<meta http-equiv="Content-Security-Policy"/.test(html) &&
+        count(html, /<meta\b[^>]*content-security-policy/gi) === 1, "CSP must follow the charset before all resources");
+    check(html.includes(`<meta name="referrer" content="${referrer}">`) &&
+        count(html, /<meta\b[^>]*name=["']referrer["']/gi) === 1, "unexpected referrer policy");
+    check(!/<[a-z][^>]*\son[a-z]+\s*=/i.test(html), "inline event handler");
+    check(!/\s(?:href|src|action)\s*=\s*["']?\s*(?:javascript:|data:|http:|\/\/)/i.test(html), "unexpected resource or link scheme");
+    if (isToolPage) {
+        check(!/<(?:script|input|form|iframe)\b/i.test(html), "inactive PDF page must not accept data or run scripts");
+        check(["default-src 'none'", "script-src 'none'", "form-action 'none'", "base-uri 'none'"]
+            .every(rule => policy.split("; ").includes(rule)), "inactive PDF page policy is incomplete");
+        return;
+    }
+
+    const expected = pageSecurity({ ads, redirectTo, file: entry.file, nested: entry.relativePath.includes("/") });
+    check(policy === expected.policy, "browser policy differs from the page template");
+    const scriptSources = policy.split("; ").find(rule => rule.startsWith("script-src "))?.split(" ") || [];
+    check(scriptSources.includes("'strict-dynamic'") && !scriptSources.some(value => value.startsWith("'unsafe-")),
+        "script policy must enforce trusted scripts");
+    check(html.includes(`gtag/js?id=${ANALYTICS_ID}`), "current GA script is missing");
+    const expectedScripts = [expected.redirect || expected.appLoader, expected.bootstrap];
+    if (ads) expectedScripts.push(adSlotScript, adSlotScript, adSlotScript);
+    const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+        .filter(([, attrs]) => attrs !== ' type="application/ld+json"');
+    check(scripts.length === expectedScripts.length && scripts.every(([, attrs, code], index) =>
+        !attrs && code === expectedScripts[index] && scriptSources.includes(scriptHash(code))),
+        "unexpected, missing or unapproved script");
 }
 
 function auditAdsenseMetadata(entry, html, isIndexablePage) {

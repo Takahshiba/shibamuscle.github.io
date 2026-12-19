@@ -2,7 +2,14 @@
 
 const compactView = window.matchMedia("(max-width: 720px)");
 
-document.addEventListener("DOMContentLoaded", () => {
+// The trusted page loader can finish on either side of DOMContentLoaded.
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPage, { once: true });
+} else {
+    initPage();
+}
+
+function initPage() {
     const { body } = document;
     const pageType = body.classList.contains("home-page") ? "home"
         : body.classList.contains("exercise-library-page") ? "library"
@@ -19,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (pageType === "library") enhanceLibraryPage(document.querySelector("main"));
     if (pageType === "exercise") initExercise();
     if (pageType === "content") initContent();
-});
+}
 
 function initNavigation() {
     const menus = document.querySelectorAll("[data-dropdown]");
@@ -552,16 +559,44 @@ function passToNextPage(pathname, state) {
     } catch { /* Private browsing can block sessionStorage. History still works. */ }
 }
 
+// Keep only fields this page understands, even when restoring an old history entry.
+function navigationState(state) {
+    const restored = {};
+    if (state?.library) {
+        const { path, query, category, y } = state.library;
+        if (path === new URL("exercises.html", location.href).pathname &&
+            typeof query === "string" && query.length <= 150 &&
+            typeof category === "string" && /^(?:all|[a-z-]{1,48}-section)$/.test(category) &&
+            Number.isFinite(y)) {
+            restored.library = { path, query, category, y };
+        }
+    }
+    if (state?.standards) {
+        const { exercise, open, gender, axis } = state.standards;
+        if (typeof exercise === "string" && typeof open === "boolean" &&
+            typeof gender === "string" && typeof axis === "string") {
+            restored.standards = { exercise, open, gender, axis };
+        }
+    }
+    return restored;
+}
+
 function readNavigation() {
     let next;
     try {
-        next = JSON.parse(sessionStorage.getItem("shiba-next"));
+        const raw = sessionStorage.getItem("shiba-next");
         sessionStorage.removeItem("shiba-next");
+        if (raw && raw.length <= 4096) next = JSON.parse(raw);
     } catch { /* Nothing to restore. */ }
-    if (next?.pathname === location.pathname && Date.now() - next.time < 60000) {
-        history.replaceState({ ...history.state, shiba: next.state }, "");
+    if (next?.pathname === location.pathname && Number.isFinite(next.time)) {
+        const age = Date.now() - next.time;
+        const shiba = navigationState(next.state);
+        if (age >= 0 && age < 60000 && (shiba.library || shiba.standards)) {
+            history.replaceState({ ...history.state, shiba }, "");
+            return shiba;
+        }
     }
-    return history.state?.shiba || {};
+    return navigationState(history.state?.shiba);
 }
 
 function sameTab(event) {
@@ -783,8 +818,8 @@ function enhanceLibraryPage(root) {
 
 function initLibraryReturn(main, library) {
     const link = main.querySelector('.breadcrumb a[href*="exercises.html"]');
-    if (!link || !library || library.path !== new URL("exercises.html", location.href).pathname) return;
-    link.href = library.path + (library.category === "all" ? "" : `#${library.category}`);
+    if (!link || !library || link.origin !== location.origin || link.pathname !== library.path) return;
+    link.hash = library.category === "all" ? "" : library.category;
     link.textContent = library.query || library.category !== "all" ? main.dataset.returnResults : main.dataset.returnLibrary;
     link.addEventListener("click", (event) => {
         if (sameTab(event)) passToNextPage(library.path, { library });
