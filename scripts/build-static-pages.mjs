@@ -175,7 +175,8 @@ function buildHomeStructuredData({ page, catalogData, locale, textLocale, canoni
             downloadUrl: getAppStoreUrl(textLocale),
             applicationCategory: "HealthApplication",
             operatingSystem: "iOS",
-            inLanguage: getGeneratedLocaleHreflang(locale),
+            // The webpage and its list have a locale. The app's supported UI
+            // languages are managed independently in the App Store.
             image: absoluteStructuredDataAssetUrl(page.ogImage || DEFAULT_OG_IMAGE),
             featureList: previews.map(({ key }) => page.screens[key].alt),
             screenshot: previews.map(({ key }) => absoluteStructuredDataAssetUrl(`assets/${page.appImages[key]}`)),
