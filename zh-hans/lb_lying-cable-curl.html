@@ -4,14 +4,14 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests; script-src 'sha256-ivywIcvWmxyvZ2tvMlSUmNOcKu9HbSZ6E9H3h9rj4iY=' 'strict-dynamic' 'self' https://www.googletagmanager.com/gtag/js 'sha256-KMSR2j8hFdP8ajo2ifjxGRprVBkwHhsYQ2CyVESYx2M='; script-src-attr 'none'; manifest-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com; frame-src 'none'; worker-src 'none'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests; script-src 'sha256-ivywIcvWmxyvZ2tvMlSUmNOcKu9HbSZ6E9H3h9rj4iY=' 'strict-dynamic' 'self' https://www.googletagmanager.com/gtag/js 'sha256-MvIqg7YVWVu6VWL3JWyWE8z7Glkbcvnm/OM2dhntyls='; script-src-attr 'none'; manifest-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com; frame-src 'none'; worker-src 'none'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>仰卧绳索弯举的力量标准 | Shiba Muscle</title>
     <script>
       (() => {
         const script = document.createElement("script");
-        script.src = "../app.js?v=c28bc340cf";
+        script.src = "../app.js?v=61279f41d0";
         document.head.append(script);
       })();
     </script>
@@ -35,7 +35,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@100..900&display=swap" rel="stylesheet">
+    <link id="locale-font" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@100..900&display=swap" rel="stylesheet" media="print">
 
 
     <!-- Favicon -->
@@ -85,7 +85,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32x32.png?v=shiba-4892f51d">
     <link rel="manifest" href="../assets/manifest.json?v=shiba-4892f51d">
 
-    <link rel="stylesheet" href="../styles.css?v=d6f54e678d">
+    <link rel="stylesheet" href="../styles.css?v=cca6527a88">
 
     <meta name="description" content="可通过lb 表查看仰卧绳索弯举的平均重量与力量标准。 这是手臂的训练参考页。 主要肌群为肱二头肌。 包含按体重和年龄的标准表。">
     <meta name="author" content="Shiba Muscle">
@@ -125,9 +125,11 @@
             <nav class="desktop-links" aria-label="Shiba">
                 <a href="https://shibamuscle.com/zh-hans/">App</a>
                 <a href="https://shibamuscle.com/zh-hans/exercises.html" aria-current="page">动作库</a>
+                <a href="https://shibamuscle.com/zh-hans/methodology.html#estimate">1RM 计算器</a>
                 <a href="https://shibamuscle.com/zh-hans/about.html">关于 Shiba</a>
             </nav>
             <div class="header-actions">
+                <a class="search-trigger" data-open-search href="https://shibamuscle.com/zh-hans/exercises.html" title="查找动作"><svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索动作</span></a>
                 <details class="language-picker" name="header" data-dropdown>
                     <summary aria-label="语言 · 简体中文"><svg class="icon icon-globe" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.25" ry="9.25"/><path d="M3 12h18"/></svg><span>简体中文</span><svg class="icon icon-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
                     <div class="dropdown">
@@ -143,21 +145,36 @@
                     <a href="https://shibamuscle.com/en/lb_lying-cable-curl.html" data-lang="en" lang="en">English</a>
                     </div>
                 </details>
-                <div class="toggle-buttons">
-                <a href="kg_lying-cable-curl.html">kg</a>
-                <a href="lb_lying-cable-curl.html" class="active" aria-current="page">lb</a>
-            </div>
+
                 <details class="mobile-menu" name="header" data-dropdown>
                     <summary aria-label="菜单"><svg class="icon icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></summary>
                     <nav class="dropdown" aria-label="Shiba">
                         <a href="https://shibamuscle.com/zh-hans/">App</a>
                 <a href="https://shibamuscle.com/zh-hans/exercises.html" aria-current="page">动作库</a>
+                <a href="https://shibamuscle.com/zh-hans/methodology.html#estimate">1RM 计算器</a>
                 <a href="https://shibamuscle.com/zh-hans/about.html">关于 Shiba</a>
                     </nav>
                 </details>
             </div>
         </div>
     </header>
+    <dialog class="quick-search" id="quick-search" aria-labelledby="find-title" data-source="../assets/search/zh-hans.json?v=285d0d1375"
+        data-picks="推荐动作" data-count="共 {count} 个动作"
+        data-loading="搜索中…" data-error="无法加载推荐动作，请到动作库继续搜索。"
+        data-results="查看全部 {count} 条结果">
+        <div class="quick-head">
+            <h2 id="find-title">查找动作</h2>
+            <form method="dialog"><button class="close-dialog" aria-label="关闭"><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <label class="exercise-library-search">
+            <svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="sr-only">搜索动作</span>
+            <input type="search" enterkeyhint="search" autocomplete="off" maxlength="150" aria-controls="quick-results" placeholder="动作或肌群" autofocus>
+        </label>
+        <p class="quick-status" role="status" aria-atomic="true"></p>
+        <ul id="quick-results"></ul>
+        <p class="quick-empty" hidden>请调整搜索词或部位筛选。</p>
+        <a class="quick-library" href="https://shibamuscle.com/zh-hans/exercises.html">打开动作库<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </dialog>
 
     <hr class="top-divider">
 
@@ -168,10 +185,8 @@
         data-category-id="arm-section"
         data-category-label="手臂"
         data-measurement-kind="weight"
-        data-average-label="平均重量"
-        data-standards-label="体重与年龄标准"
         data-unit="lb"
-        data-row-copy="{&quot;all&quot;:&quot;查看完整表格&quot;,&quot;years&quot;:&quot;岁&quot;,&quot;reps&quot;:&quot;次&quot;,&quot;choose&quot;:&quot;请选择&quot;}"
+        data-row-copy="{&quot;years&quot;:&quot;岁&quot;,&quot;reps&quot;:&quot;次&quot;,&quot;missing&quot;:&quot;— 表示没有可确认的参考值。&quot;,&quot;closest&quot;:&quot;已显示表中最接近 {from} 的体重。&quot;}"
         data-summary="你可以查看仰卧绳索弯举作为手臂代表动作的平均重量与力量标准。主要肌群为肱二头肌。"
         data-description="仰卧绳索弯举是手臂的代表训练动作，主要使用肱二头肌，可同时比较平均重量、力量标准与相关动作。"
         data-primary-muscles="肱二头肌"
@@ -184,14 +199,15 @@
             <span>仰卧绳索弯举</span>
         </nav>
     </div>
+    <div class="container exercise-overview">
 
-    <section class="container exercise-hero">
+    <section class="exercise-hero">
         <div class="exercise-hero-copy">
-            <h1>仰卧绳索弯举</h1>
+            <div class="exercise-title"><h1>仰卧绳索弯举</h1><button class="bookmark" type="button" aria-pressed="false" hidden
+                data-save="收藏到此浏览器" data-saved="已收藏"
+                data-added="已收藏到此浏览器" data-removed="已取消收藏"
+                data-error="此浏览器无法保存收藏。"><svg class="icon icon-bookmark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/></svg></button></div>
             <p class="hero-description"><span>目标肌群</span><span class="muscle">肱二头肌</span></p>
-            <div class="exercise-hero-actions">
-                <a href="https://apps.apple.com/cn/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">在 App Store 查看 Shiba</a>
-            </div>
         </div>
         <div class="exercise-hero-media">
             <picture data-motion>
@@ -203,31 +219,36 @@
                 <span data-pause><svg class="icon icon-pause" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6v12m8-12v12" stroke-width="3"/></svg><span>暂停</span></span>
             </button>
         </div>
+        <div class="exercise-hero-actions">
+            <a href="https://apps.apple.com/cn/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">在 App Store 查看 Shiba<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        </div>
     </section>
 
-
-    <section class="container exercise-average-summary" aria-labelledby="average-summary-title">
-        <div class="exercise-average-summary-copy">
-            <h2 id="average-summary-title">中级平均重量</h2>
+<div class="summary-table">
+        <div class="reading-title">
+            <h2 class="section-title" id="compare-title">重量参考</h2>
+            <div class="toggle-buttons">
+                <a href="kg_lying-cable-curl.html">kg</a>
+                <a href="lb_lying-cable-curl.html" class="active" aria-current="page">lb</a>
+            </div>
+        </div>
+        <div class="reading-note">
             <p class="headline-note">单次最大重量（1RM）</p>
+            <a class="estimate-trigger" href="methodology.html#estimate"><svg class="icon icon-calculator" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.1m3.9 0h.1m3.9 0h.1M8 16.5h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.2"/></svg>1RM 计算器</a>
         </div>
-        <div class="exercise-average-summary-grid">
-            <div class="exercise-stat-card">
-                <span class="exercise-stat-label">男性</span>
-                <strong class="exercise-stat-value">119 lb</strong>
-            </div>
-            <div class="exercise-stat-card">
-                <span class="exercise-stat-label">女性</span>
-                <strong class="exercise-stat-value">66 lb</strong>
+        <div class="compare-tabs" role="group" aria-labelledby="compare-title" hidden>
+            <button type="button" data-view="average" aria-pressed="true">平均</button>
+            <button type="button" data-view="By bodyweight" aria-pressed="false">体重</button>
+            <button type="button" data-view="By Age" aria-pressed="false">年龄</button>
+        </div>
+        <div class="compare-picker" hidden>
+            <label for="compare-row"></label>
+            <div class="stepper">
+                <button type="button" data-offset="-1" aria-label="上一个值"><svg class="icon icon-previous" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+                <select id="compare-row"></select>
+                <button type="button" data-offset="1" aria-label="下一个值"><svg class="icon icon-next" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
             </div>
         </div>
-    </section>
-
-<div class="container summary-table">
-        <h2 class="section-title">
-            仰卧绳索弯举平均重量 [1RM]
-        </h2>
-        <p class="headline-note">单次最大重量（1RM）</p>
         <table class="average-section-table">
             <thead>
                 <tr>
@@ -266,8 +287,35 @@
         </table>
         <p class="avg-note">不同机型的标示重量可能有差异。 <a href="methodology.html">标准说明</a></p>
     </div>
-<div class="container">
-        <h2 class="section-title">仰卧绳索弯举力量标准(lb)</h2>
+    </div>
+    <dialog class="estimate-dialog" aria-labelledby="estimate-title"><div class="estimate" id="estimate" hidden>
+                <div class="estimate-head">
+                    <h2 id="estimate-title">1RM 计算器</h2>
+                    <form method="dialog"><button class="close-dialog" aria-label="关闭"><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+                </div>
+                <div class="estimate-pair">
+                    <label>训练重量
+                        <span><input type="text" id="lift-load" inputmode="decimal" enterkeyhint="next" autocomplete="off" maxlength="12"
+                            placeholder="60" aria-describedby="load-warning"><b data-calc-unit>lb</b></span>
+                    </label>
+                    <span class="times" aria-hidden="true">×</span>
+                    <label>次数
+                        <span><input type="text" id="lift-count" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="4"
+                            placeholder="5" aria-describedby="count-warning"><b>1–12</b></span>
+                    </label>
+                </div>
+                <p id="load-warning" class="calc-warning" role="alert" hidden>请输入大于 0 的重量。</p>
+                <p id="count-warning" class="calc-warning" role="alert" hidden>请输入 1 到 12 之间的整数。</p>
+                <div class="calc-result">
+                    <label for="estimate-value">估算 1RM</label>
+                    <output id="estimate-value" for="lift-load lift-count" aria-live="polite" aria-atomic="true">—</output>
+                </div>
+                <p class="calc-note">只有 1 次时显示实际重量。估算值仅供比较。 <a href="methodology.html#estimate">标准说明</a></p>
+                <button type="button" class="button use-estimate" disabled>与标准表对比<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+            </div></dialog>
+<div class="container reference-section">
+        <details class="exercise-disclosure" id="reference-standards">
+            <summary><h2 class="section-title">体重与年龄标准</h2></summary>
         <div class="tabs-container block" data-tab-group="Standards Exercise">
             <div class="tabs image-group is-toggle">
                 <ul>
@@ -440,6 +488,7 @@
                 <p class="average-section-note">单次最大重量（1RM）</p>
             </div>
         </div>
+        </details>
     </div>
 
 
@@ -452,8 +501,9 @@
     </section>
 
 
-<div class="container">
-        <h2 class="section-title" id="about-table">等级说明</h2>
+<div class="container reference-section">
+        <details class="exercise-disclosure" id="reference-about">
+            <summary><h2 class="section-title" id="about-table">等级说明</h2></summary>
         <table>
             <thead>
                 <tr>
@@ -490,13 +540,14 @@
                 </tr>
             </tbody>
         </table>
+        </details>
     </div>
 
     <div class="container">
         <h2 class="section-title" id="other-workouts">手臂相关动作</h2>
 
         <h2 id="arm-section" class="section-title" hidden>手臂</h2>
-        <div class="exercise-cards-container" aria-labelledby="other-workouts">
+        <div class="exercise-cards-container" role="group" aria-labelledby="other-workouts">
             <a class="card-link" href="lb_dips.html">
                 <div class="exercise-card"
                     data-card-slug="dips"
@@ -507,7 +558,7 @@
                     data-primary-muscles="肱三头肌 | 肱二头肌 | 下胸"
                     data-tags="手臂 | 手臂训练 | 二头肌 | 三头肌 | 肱三头肌 | 肱二头肌 | 下胸 | 自重 | 弯举 | 次数"
                     data-aliases="手臂训练 | 二头肌 | 三头肌">
-                    <img src="../assets/dips.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/dips.webp" srcset="../assets/cards/dips-8afb615f7a-144.webp 144w, ../assets/cards/dips-8afb615f7a-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">臂屈伸</div>
                         <div class="category">手臂 / 自重</div>
@@ -524,7 +575,7 @@
                     data-primary-muscles="肱三头肌 | 肱二头肌"
                     data-tags="手臂 | 手臂训练 | 二头肌 | 三头肌 | 肱三头肌 | 肱二头肌 | 弯举 | 重量"
                     data-aliases="手臂训练 | 二头肌 | 三头肌">
-                    <img src="../assets/tricep-pushdown.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/tricep-pushdown.webp" srcset="../assets/cards/tricep-pushdown-e9265ebcd6-144.webp 144w, ../assets/cards/tricep-pushdown-e9265ebcd6-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">三头肌下压</div>
                         <div class="category">手臂</div>
@@ -541,7 +592,7 @@
                     data-primary-muscles="肱三头肌 | 肱二头肌"
                     data-tags="手臂 | 手臂训练 | 二头肌 | 三头肌 | 肱三头肌 | 肱二头肌 | 弯举 | 重量"
                     data-aliases="手臂训练 | 二头肌 | 三头肌">
-                    <img src="../assets/lying-tricep-extension.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/lying-tricep-extension.webp" srcset="../assets/cards/lying-tricep-extension-4d9f8c1c4b-144.webp 144w, ../assets/cards/lying-tricep-extension-4d9f8c1c4b-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">仰卧臂屈伸</div>
                         <div class="category">手臂</div>
@@ -558,7 +609,7 @@
                     data-primary-muscles="肱三头肌 | 肱二头肌"
                     data-tags="手臂 | 手臂训练 | 二头肌 | 三头肌 | 肱三头肌 | 肱二头肌 | 弯举 | 重量"
                     data-aliases="手臂训练 | 二头肌 | 三头肌">
-                    <img src="../assets/tricep-rope-pushdown.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/tricep-rope-pushdown.webp" srcset="../assets/cards/tricep-rope-pushdown-3d439d27bd-144.webp 144w, ../assets/cards/tricep-rope-pushdown-3d439d27bd-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">绳索三头下压</div>
                         <div class="category">手臂</div>
@@ -575,7 +626,7 @@
                     data-primary-muscles="背阔肌 | 肱三头肌 | 肱二头肌"
                     data-tags="手臂 | 手臂训练 | 二头肌 | 三头肌 | 背阔肌 | 肱三头肌 | 肱二头肌 | 弯举 | 重量"
                     data-aliases="手臂训练 | 二头肌 | 三头肌">
-                    <img src="../assets/one-arm-pulldown.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/one-arm-pulldown.webp" srcset="../assets/cards/one-arm-pulldown-a586be9da1-144.webp 144w, ../assets/cards/one-arm-pulldown-a586be9da1-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">单臂下拉</div>
                         <div class="category">手臂</div>
@@ -592,7 +643,7 @@
                     data-primary-muscles="肱三头肌"
                     data-tags="手臂 | 手臂训练 | 二头肌 | 三头肌 | 肱三头肌 | 哑铃 | 弯举 | 重量"
                     data-aliases="手臂训练 | 二头肌 | 三头肌">
-                    <img src="../assets/dumbbell-tricep-extension.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/dumbbell-tricep-extension.webp" srcset="../assets/cards/dumbbell-tricep-extension-d035f3e6ef-144.webp 144w, ../assets/cards/dumbbell-tricep-extension-d035f3e6ef-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">哑铃三头臂屈伸</div>
                         <div class="category">手臂 / 哑铃</div>
@@ -609,7 +660,7 @@
                     data-primary-muscles="肱三头肌 | 肱二头肌"
                     data-tags="手臂 | 手臂训练 | 二头肌 | 三头肌 | 肱三头肌 | 肱二头肌 | 杠铃 | 弯举 | 重量"
                     data-aliases="手臂训练 | 二头肌 | 三头肌">
-                    <img src="../assets/tricep-extension.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/tricep-extension.webp" srcset="../assets/cards/tricep-extension-4b7b469094-144.webp 144w, ../assets/cards/tricep-extension-4b7b469094-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">三头肌伸展</div>
                         <div class="category">手臂 / 杠铃</div>
@@ -626,7 +677,7 @@
                     data-primary-muscles="肱三头肌 | 肱二头肌"
                     data-tags="手臂 | 手臂训练 | 二头肌 | 三头肌 | 肱三头肌 | 肱二头肌 | 哑铃 | 弯举 | 重量"
                     data-aliases="手臂训练 | 二头肌 | 三头肌">
-                    <img src="../assets/lying-dumbbell-tricep-extension.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/lying-dumbbell-tricep-extension.webp" srcset="../assets/cards/lying-dumbbell-tricep-extension-cd7eb05860-144.webp 144w, ../assets/cards/lying-dumbbell-tricep-extension-cd7eb05860-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">仰卧哑铃三头臂屈伸</div>
                         <div class="category">手臂 / 哑铃</div>
@@ -643,7 +694,7 @@
                     data-primary-muscles="肱三头肌 | 肱二头肌"
                     data-tags="手臂 | 手臂训练 | 二头肌 | 三头肌 | 肱三头肌 | 肱二头肌 | 器械 | 自重 | 弯举 | 重量"
                     data-aliases="手臂训练 | 二头肌 | 三头肌">
-                    <img src="../assets/seated-dips-machine.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/seated-dips-machine.webp" srcset="../assets/cards/seated-dips-machine-1c7d1debe0-144.webp 144w, ../assets/cards/seated-dips-machine-1c7d1debe0-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">坐姿撑体器械</div>
                         <div class="category">手臂 / 器械</div>
@@ -660,7 +711,7 @@
                     data-primary-muscles="肱三头肌"
                     data-tags="手臂 | 手臂训练 | 二头肌 | 三头肌 | 肱三头肌 | 哑铃 | 弯举 | 重量"
                     data-aliases="手臂训练 | 二头肌 | 三头肌">
-                    <img src="../assets/dumbbell-tricep-kickback.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/dumbbell-tricep-kickback.webp" srcset="../assets/cards/dumbbell-tricep-kickback-4789503848-144.webp 144w, ../assets/cards/dumbbell-tricep-kickback-4789503848-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">哑铃后踢</div>
                         <div class="category">手臂 / 哑铃</div>
@@ -677,7 +728,7 @@
                     data-primary-muscles="肱三头肌 | 肱二头肌"
                     data-tags="手臂 | 手臂训练 | 二头肌 | 三头肌 | 肱三头肌 | 肱二头肌 | 绳索 | 弯举 | 重量"
                     data-aliases="手臂训练 | 二头肌 | 三头肌">
-                    <img src="../assets/cable-overhead-tricep-extension.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/cable-overhead-tricep-extension.webp" srcset="../assets/cards/cable-overhead-tricep-extension-b5cb2e26c1-144.webp 144w, ../assets/cards/cable-overhead-tricep-extension-b5cb2e26c1-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">绳索过顶伸展</div>
                         <div class="category">手臂 / 绳索</div>
@@ -694,7 +745,7 @@
                     data-primary-muscles="肱三头肌 | 肱二头肌"
                     data-tags="手臂 | 手臂训练 | 二头肌 | 三头肌 | 肱三头肌 | 肱二头肌 | 器械 | 弯举 | 重量"
                     data-aliases="手臂训练 | 二头肌 | 三头肌">
-                    <img src="../assets/machine-tricep-extension.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/machine-tricep-extension.webp" srcset="../assets/cards/machine-tricep-extension-d861f89ebb-144.webp 144w, ../assets/cards/machine-tricep-extension-d861f89ebb-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">器械三头臂屈伸</div>
                         <div class="category">手臂 / 器械</div>

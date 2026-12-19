@@ -30,7 +30,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet">
+    <link id="locale-font" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet" media="print">
 
 
     <!-- Favicon -->
@@ -80,7 +80,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32x32.png?v=shiba-4892f51d">
     <link rel="manifest" href="../assets/manifest.json?v=shiba-4892f51d">
 
-    <link rel="stylesheet" href="../styles.css?v=d6f54e678d">
+    <link rel="stylesheet" href="../styles.css?v=cca6527a88">
 
     <meta name="description" content="스컬 크러셔 상세 페이지는 새 URL에서 제공됩니다. 자동으로 이동합니다.">
     <meta name="author" content="Shiba Muscle">
@@ -120,9 +120,11 @@
             <nav class="desktop-links" aria-label="Shiba">
                 <a href="https://shibamuscle.com/ko/">앱</a>
                 <a href="https://shibamuscle.com/ko/exercises.html">운동 라이브러리</a>
+                <a href="https://shibamuscle.com/ko/methodology.html#estimate">1RM 계산기</a>
                 <a href="https://shibamuscle.com/ko/about.html">Shiba 소개</a>
             </nav>
             <div class="header-actions">
+                <a class="search-trigger" data-open-search href="https://shibamuscle.com/ko/exercises.html" title="운동 찾기"><svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>운동 검색</span></a>
                 <details class="language-picker" name="header" data-dropdown>
                     <summary aria-label="언어 · 한국어"><svg class="icon icon-globe" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.25" ry="9.25"/><path d="M3 12h18"/></svg><span>한국어</span><svg class="icon icon-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
                     <div class="dropdown">
@@ -144,12 +146,30 @@
                     <nav class="dropdown" aria-label="Shiba">
                         <a href="https://shibamuscle.com/ko/">앱</a>
                 <a href="https://shibamuscle.com/ko/exercises.html">운동 라이브러리</a>
+                <a href="https://shibamuscle.com/ko/methodology.html#estimate">1RM 계산기</a>
                 <a href="https://shibamuscle.com/ko/about.html">Shiba 소개</a>
                     </nav>
                 </details>
             </div>
         </div>
     </header>
+    <dialog class="quick-search" id="quick-search" aria-labelledby="find-title" data-source="../assets/search/ko.json?v=d03aa1c841"
+        data-picks="추천 운동" data-count="전체 {count}개"
+        data-loading="검색 중…" data-error="추천 운동을 불러오지 못했어요. 운동 라이브러리에서 계속 검색할 수 있어요."
+        data-results="검색 결과 {count}개 모두 보기">
+        <div class="quick-head">
+            <h2 id="find-title">운동 찾기</h2>
+            <form method="dialog"><button class="close-dialog" aria-label="닫기"><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <label class="exercise-library-search">
+            <svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="sr-only">운동 검색</span>
+            <input type="search" enterkeyhint="search" autocomplete="off" maxlength="150" aria-controls="quick-results" placeholder="운동명·근육명" autofocus>
+        </label>
+        <p class="quick-status" role="status" aria-atomic="true"></p>
+        <ul id="quick-results"></ul>
+        <p class="quick-empty" hidden>검색어나 부위 필터를 변경해 보세요.</p>
+        <a class="quick-library" href="https://shibamuscle.com/ko/exercises.html">운동 라이브러리 열기<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </dialog>
 
     <hr class="top-divider">
     <main class="page-main" id="main" data-legacy-exercise-slug="lying-tricep-extension" data-canonical-exercise-slug="skull-crusher">

@@ -4,14 +4,14 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests; script-src 'sha256-ivywIcvWmxyvZ2tvMlSUmNOcKu9HbSZ6E9H3h9rj4iY=' 'strict-dynamic' 'self' https://www.googletagmanager.com/gtag/js 'sha256-KMSR2j8hFdP8ajo2ifjxGRprVBkwHhsYQ2CyVESYx2M='; script-src-attr 'none'; manifest-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com; frame-src 'none'; worker-src 'none'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests; script-src 'sha256-ivywIcvWmxyvZ2tvMlSUmNOcKu9HbSZ6E9H3h9rj4iY=' 'strict-dynamic' 'self' https://www.googletagmanager.com/gtag/js 'sha256-MvIqg7YVWVu6VWL3JWyWE8z7Glkbcvnm/OM2dhntyls='; script-src-attr 'none'; manifest-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com; frame-src 'none'; worker-src 'none'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mergulho no banco: Repetições | Shiba Muscle</title>
     <script>
       (() => {
         const script = document.createElement("script");
-        script.src = "../app.js?v=c28bc340cf";
+        script.src = "../app.js?v=61279f41d0";
         document.head.append(script);
       })();
     </script>
@@ -35,7 +35,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link id="locale-font" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@100..900&display=swap" rel="stylesheet" media="print">
 
 
     <!-- Favicon -->
@@ -85,7 +85,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32x32.png?v=shiba-4892f51d">
     <link rel="manifest" href="../assets/manifest.json?v=shiba-4892f51d">
 
-    <link rel="stylesheet" href="../styles.css?v=d6f54e678d">
+    <link rel="stylesheet" href="../styles.css?v=cca6527a88">
 
     <meta name="description" content="Mergulho no banco: repetições médias e padrões (tabela em lb). Categoria: braços. Músculos principais: Tríceps braquial, Peitoral inferior.">
     <meta name="author" content="Shiba Muscle">
@@ -125,9 +125,11 @@
             <nav class="desktop-links" aria-label="Shiba">
                 <a href="https://shibamuscle.com/pt-br/">App</a>
                 <a href="https://shibamuscle.com/pt-br/exercises.html" aria-current="page">Exercícios</a>
+                <a href="https://shibamuscle.com/pt-br/methodology.html#estimate">Calculadora de 1RM</a>
                 <a href="https://shibamuscle.com/pt-br/about.html">Sobre o Shiba</a>
             </nav>
             <div class="header-actions">
+                <a class="search-trigger" data-open-search href="https://shibamuscle.com/pt-br/exercises.html" title="Buscar exercícios"><svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>Buscar</span></a>
                 <details class="language-picker" name="header" data-dropdown>
                     <summary aria-label="Idioma · PT"><svg class="icon icon-globe" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.25" ry="9.25"/><path d="M3 12h18"/></svg><span>PT</span><svg class="icon icon-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
                     <div class="dropdown">
@@ -143,21 +145,36 @@
                     <a href="https://shibamuscle.com/en/lb_bench-dips.html" data-lang="en" lang="en">English</a>
                     </div>
                 </details>
-                <div class="toggle-buttons">
-                <a href="kg_bench-dips.html">kg</a>
-                <a href="lb_bench-dips.html" class="active" aria-current="page">lb</a>
-            </div>
+
                 <details class="mobile-menu" name="header" data-dropdown>
                     <summary aria-label="Menu"><svg class="icon icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></summary>
                     <nav class="dropdown" aria-label="Shiba">
                         <a href="https://shibamuscle.com/pt-br/">App</a>
                 <a href="https://shibamuscle.com/pt-br/exercises.html" aria-current="page">Exercícios</a>
+                <a href="https://shibamuscle.com/pt-br/methodology.html#estimate">Calculadora de 1RM</a>
                 <a href="https://shibamuscle.com/pt-br/about.html">Sobre o Shiba</a>
                     </nav>
                 </details>
             </div>
         </div>
     </header>
+    <dialog class="quick-search" id="quick-search" aria-labelledby="find-title" data-source="../assets/search/pt-br.json?v=87b59a0c44"
+        data-picks="Exercícios sugeridos" data-count="{count} exercícios"
+        data-loading="Buscando…" data-error="Não foi possível carregar as sugestões. Continue a busca na biblioteca de exercícios."
+        data-results="Ver os {count} resultados">
+        <div class="quick-head">
+            <h2 id="find-title">Buscar exercícios</h2>
+            <form method="dialog"><button class="close-dialog" aria-label="Fechar"><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <label class="exercise-library-search">
+            <svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="sr-only">Buscar exercícios</span>
+            <input type="search" enterkeyhint="search" autocomplete="off" maxlength="150" aria-controls="quick-results" placeholder="Exercício ou músculo" autofocus>
+        </label>
+        <p class="quick-status" role="status" aria-atomic="true"></p>
+        <ul id="quick-results"></ul>
+        <p class="quick-empty" hidden>Tente outra busca ou mude o filtro de região.</p>
+        <a class="quick-library" href="https://shibamuscle.com/pt-br/exercises.html">Abrir a biblioteca de exercícios<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </dialog>
 
     <hr class="top-divider">
 
@@ -168,10 +185,8 @@
         data-category-id="arm-section"
         data-category-label="Braços"
         data-measurement-kind="reps"
-        data-average-label="Repetições"
-        data-standards-label="Por peso corporal e idade"
         data-unit="lb"
-        data-row-copy="{&quot;all&quot;:&quot;Ver tabela completa&quot;,&quot;years&quot;:&quot;anos&quot;,&quot;reps&quot;:&quot;rep.&quot;,&quot;choose&quot;:&quot;Selecione uma linha&quot;}"
+        data-row-copy="{&quot;years&quot;:&quot;anos&quot;,&quot;reps&quot;:&quot;rep.&quot;,&quot;missing&quot;:&quot;Um traço indica que não há um valor confirmado.&quot;,&quot;closest&quot;:&quot;Você está vendo o peso corporal da tabela mais próximo de {from}.&quot;}"
         data-summary="Mergulho no banco é um exercício de braços focado em Tríceps braquial, Peitoral inferior. Você pode revisar repetições médias e padrões de repetições em uma página."
         data-description="Mergulho no banco é útil em braços, especialmente para treino com peso corporal ou baixa carga. Compare repetições médias e padrões enquanto confere o estímulo em Tríceps braquial, Peitoral inferior."
         data-primary-muscles="Tríceps braquial | Peitoral inferior"
@@ -184,14 +199,15 @@
             <span>Mergulho no banco</span>
         </nav>
     </div>
+    <div class="container exercise-overview">
 
-    <section class="container exercise-hero">
+    <section class="exercise-hero">
         <div class="exercise-hero-copy">
-            <h1>Mergulho no banco</h1>
-            <p class="hero-description"><span>Músculos trabalhados</span><span class="muscle">Tríceps braquial</span> · <span class="muscle">Peitoral inferior</span></p>
-            <div class="exercise-hero-actions">
-                <a href="https://apps.apple.com/br/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">Ver o Shiba na App Store</a>
-            </div>
+            <div class="exercise-title"><h1>Mergulho no banco</h1><button class="bookmark" type="button" aria-pressed="false" hidden
+                data-save="Salvar neste navegador" data-saved="Salvos"
+                data-added="Salvo neste navegador" data-removed="Removido dos salvos"
+                data-error="Não é possível salvar exercícios neste navegador."><svg class="icon icon-bookmark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/></svg></button></div>
+            <p class="hero-description"><span>Músculos trabalhados</span><span class="muscle">Tríceps braquial</span><span class="muscle">Peitoral inferior</span></p>
         </div>
         <div class="exercise-hero-media">
             <picture data-motion>
@@ -203,31 +219,36 @@
                 <span data-pause><svg class="icon icon-pause" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6v12m8-12v12" stroke-width="3"/></svg><span>Pausar</span></span>
             </button>
         </div>
+        <div class="exercise-hero-actions">
+            <a href="https://apps.apple.com/br/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">Ver o Shiba na App Store<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        </div>
     </section>
 
-
-    <section class="container exercise-average-summary" aria-labelledby="average-summary-title">
-        <div class="exercise-average-summary-copy">
-            <h2 id="average-summary-title">Repetições médias: Intermediário</h2>
+<div class="summary-table">
+        <div class="reading-title">
+            <h2 class="section-title" id="compare-title">Repetições de referência</h2>
+            <div class="toggle-buttons">
+                <a href="kg_bench-dips.html">kg</a>
+                <a href="lb_bench-dips.html" class="active" aria-current="page">lb</a>
+            </div>
+        </div>
+        <div class="reading-note">
             <p class="headline-note">Por série</p>
-        </div>
-        <div class="exercise-average-summary-grid">
-            <div class="exercise-stat-card">
-                <span class="exercise-stat-label">Homens</span>
-                <strong class="exercise-stat-value">32</strong>
-            </div>
-            <div class="exercise-stat-card">
-                <span class="exercise-stat-label">Mulheres</span>
-                <strong class="exercise-stat-value">19</strong>
-            </div>
-        </div>
-    </section>
 
-<div class="container summary-table">
-        <h2 class="section-title">
-            Repetições médias de Mergulho no banco
-        </h2>
-        <p class="headline-note">Por série</p>
+        </div>
+        <div class="compare-tabs" role="group" aria-labelledby="compare-title" hidden>
+            <button type="button" data-view="average" aria-pressed="true">Média</button>
+            <button type="button" data-view="By bodyweight" aria-pressed="false">Peso corporal</button>
+            <button type="button" data-view="By Age" aria-pressed="false">Idade</button>
+        </div>
+        <div class="compare-picker" hidden>
+            <label for="compare-row"></label>
+            <div class="stepper">
+                <button type="button" data-offset="-1" aria-label="Valor anterior"><svg class="icon icon-previous" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+                <select id="compare-row"></select>
+                <button type="button" data-offset="1" aria-label="Próximo valor"><svg class="icon icon-next" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+            </div>
+        </div>
         <table class="average-section-table">
             <thead>
                 <tr>
@@ -266,8 +287,11 @@
         </table>
         <p class="avg-note">Os valores variam com o peso corporal e a experiência. <a href="methodology.html">Entenda os dados</a></p>
     </div>
-<div class="container">
-        <h2 class="section-title">Padrões de repetições de Mergulho no banco</h2>
+    </div>
+
+<div class="container reference-section">
+        <details class="exercise-disclosure" id="reference-standards">
+            <summary><h2 class="section-title">Por peso corporal e idade</h2></summary>
         <div class="tabs-container block" data-tab-group="Standards Exercise">
             <div class="tabs image-group is-toggle">
                 <ul>
@@ -440,6 +464,7 @@
                 <p class="average-section-note">Por série</p>
             </div>
         </div>
+        </details>
     </div>
 
 
@@ -451,8 +476,9 @@
         <a href="https://apps.apple.com/br/app/id6785443075" class="exercise-app-cta-button" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_mid">Ver o Shiba na App Store</a>
     </section>
 
-<div class="container">
-        <h2 class="section-title">Marcas de competição e referência</h2>
+<div class="container reference-section">
+        <details class="exercise-disclosure" id="reference-records">
+            <summary><h2 class="section-title">Marcas de competição e referência</h2></summary>
 
         <p class="update-info">Atualizado: 1 de julho de 2026</p>
 
@@ -475,9 +501,11 @@
                 </div>
             </div>
         </div>
+        </details>
     </div>
-<div class="container">
-        <h2 class="section-title" id="about-table">Guia dos níveis</h2>
+<div class="container reference-section">
+        <details class="exercise-disclosure" id="reference-about">
+            <summary><h2 class="section-title" id="about-table">Guia dos níveis</h2></summary>
         <table>
             <thead>
                 <tr>
@@ -514,13 +542,14 @@
                 </tr>
             </tbody>
         </table>
+        </details>
     </div>
 
     <div class="container">
         <h2 class="section-title" id="other-workouts">Exercícios relacionados · Braços</h2>
 
         <h2 id="arm-section" class="section-title" hidden>Braços</h2>
-        <div class="exercise-cards-container" aria-labelledby="other-workouts">
+        <div class="exercise-cards-container" role="group" aria-labelledby="other-workouts">
             <a class="card-link" href="lb_wrist-curl.html">
                 <div class="exercise-card"
                     data-card-slug="wrist-curl"
@@ -531,7 +560,7 @@
                     data-primary-muscles="Flexores do antebraço"
                     data-tags="Braços | Exercícios de braços | Bíceps | Tríceps | Flexores do antebraço | Rosca | Carga"
                     data-aliases="Exercícios de braços | Bíceps | Tríceps">
-                    <img src="../assets/wrist-curl.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/wrist-curl.webp" srcset="../assets/cards/wrist-curl-88e2f5a905-144.webp 144w, ../assets/cards/wrist-curl-88e2f5a905-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Rosca punho</div>
                         <div class="category">Braços</div>
@@ -548,7 +577,7 @@
                     data-primary-muscles="Bíceps braquial"
                     data-tags="Braços | Exercícios de braços | Bíceps | Tríceps | Bíceps braquial | Barra | Rosca | Carga"
                     data-aliases="Exercícios de braços | Bíceps | Tríceps">
-                    <img src="../assets/reverse-barbell-curl.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/reverse-barbell-curl.webp" srcset="../assets/cards/reverse-barbell-curl-0b0dd18dd3-144.webp 144w, ../assets/cards/reverse-barbell-curl-0b0dd18dd3-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Rosca inversa com barra</div>
                         <div class="category">Braços / Barra</div>
@@ -565,7 +594,7 @@
                     data-primary-muscles="Extensores do antebraço"
                     data-tags="Braços | Exercícios de braços | Bíceps | Tríceps | Extensores do antebraço | Rosca | Carga"
                     data-aliases="Exercícios de braços | Bíceps | Tríceps">
-                    <img src="../assets/reverse-wrist-curl.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/reverse-wrist-curl.webp" srcset="../assets/cards/reverse-wrist-curl-8b7547c99b-144.webp 144w, ../assets/cards/reverse-wrist-curl-8b7547c99b-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Rosca punho inversa</div>
                         <div class="category">Braços</div>
@@ -582,7 +611,7 @@
                     data-primary-muscles="Flexores do antebraço"
                     data-tags="Braços | Exercícios de braços | Bíceps | Tríceps | Flexores do antebraço | Halteres | Rosca | Carga"
                     data-aliases="Exercícios de braços | Bíceps | Tríceps">
-                    <img src="../assets/dumbbell-wrist-curl.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/dumbbell-wrist-curl.webp" srcset="../assets/cards/dumbbell-wrist-curl-c8d44d71a4-144.webp 144w, ../assets/cards/dumbbell-wrist-curl-c8d44d71a4-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Rosca punho com halteres</div>
                         <div class="category">Braços / Halteres</div>
@@ -599,7 +628,7 @@
                     data-primary-muscles="Extensores do antebraço"
                     data-tags="Braços | Exercícios de braços | Bíceps | Tríceps | Extensores do antebraço | Halteres | Rosca | Carga"
                     data-aliases="Exercícios de braços | Bíceps | Tríceps">
-                    <img src="../assets/dumbbell-reverse-wrist-curl.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/dumbbell-reverse-wrist-curl.webp" srcset="../assets/cards/dumbbell-reverse-wrist-curl-40f05771f7-144.webp 144w, ../assets/cards/dumbbell-reverse-wrist-curl-40f05771f7-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Rosca punho inversa com halteres</div>
                         <div class="category">Braços / Halteres</div>
@@ -616,7 +645,7 @@
                     data-primary-muscles="Bíceps braquial"
                     data-tags="Braços | Exercícios de braços | Bíceps | Tríceps | Bíceps braquial | Halteres | Rosca | Carga"
                     data-aliases="Exercícios de braços | Bíceps | Tríceps">
-                    <img src="../assets/dumbbell-reverse-curl.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/dumbbell-reverse-curl.webp" srcset="../assets/cards/dumbbell-reverse-curl-4598642ec5-144.webp 144w, ../assets/cards/dumbbell-reverse-curl-4598642ec5-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Rosca inversa com halteres</div>
                         <div class="category">Braços / Halteres</div>
@@ -633,7 +662,7 @@
                     data-primary-muscles="Bíceps braquial"
                     data-tags="Braços | Exercícios de braços | Bíceps | Tríceps | Bíceps braquial | Halteres | Rosca | Carga"
                     data-aliases="Exercícios de braços | Bíceps | Tríceps">
-                    <img src="../assets/dumbbell-curl.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/dumbbell-curl.webp" srcset="../assets/cards/dumbbell-curl-d75ab08b7f-144.webp 144w, ../assets/cards/dumbbell-curl-d75ab08b7f-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Rosca com halteres</div>
                         <div class="category">Braços / Halteres</div>
@@ -650,7 +679,7 @@
                     data-primary-muscles="Bíceps braquial"
                     data-tags="Braços | Exercícios de braços | Bíceps | Tríceps | Bíceps braquial | Barra | Rosca | Carga"
                     data-aliases="Exercícios de braços | Bíceps | Tríceps">
-                    <img src="../assets/barbell-curl.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/barbell-curl.webp" srcset="../assets/cards/barbell-curl-ff9c14743c-144.webp 144w, ../assets/cards/barbell-curl-ff9c14743c-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Rosca direta com barra</div>
                         <div class="category">Braços / Barra</div>
@@ -667,7 +696,7 @@
                     data-primary-muscles="Bíceps braquial"
                     data-tags="Braços | Exercícios de braços | Bíceps | Tríceps | Bíceps braquial | Rosca | Carga"
                     data-aliases="Exercícios de braços | Bíceps | Tríceps">
-                    <img src="../assets/hammer-curl.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/hammer-curl.webp" srcset="../assets/cards/hammer-curl-2aab4c62ea-144.webp 144w, ../assets/cards/hammer-curl-2aab4c62ea-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Rosca martelo</div>
                         <div class="category">Braços</div>
@@ -684,7 +713,7 @@
                     data-primary-muscles="Bíceps braquial"
                     data-tags="Braços | Exercícios de braços | Bíceps | Tríceps | Bíceps braquial | Rosca | Carga"
                     data-aliases="Exercícios de braços | Bíceps | Tríceps">
-                    <img src="../assets/ez-bar-curl.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/ez-bar-curl.webp" srcset="../assets/cards/ez-bar-curl-5e8a694698-144.webp 144w, ../assets/cards/ez-bar-curl-5e8a694698-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Rosca direta com barra EZ</div>
                         <div class="category">Braços</div>
@@ -701,7 +730,7 @@
                     data-primary-muscles="Bíceps braquial"
                     data-tags="Braços | Exercícios de braços | Bíceps | Tríceps | Bíceps braquial | Rosca | Carga"
                     data-aliases="Exercícios de braços | Bíceps | Tríceps">
-                    <img src="../assets/preacher-curl.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/preacher-curl.webp" srcset="../assets/cards/preacher-curl-de23ebc14b-144.webp 144w, ../assets/cards/preacher-curl-de23ebc14b-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Rosca Scott</div>
                         <div class="category">Braços</div>
@@ -718,7 +747,7 @@
                     data-primary-muscles="Bíceps braquial"
                     data-tags="Braços | Exercícios de braços | Bíceps | Tríceps | Bíceps braquial | Cabo | Rosca | Carga"
                     data-aliases="Exercícios de braços | Bíceps | Tríceps">
-                    <img src="../assets/cable-bicep-curl.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/cable-bicep-curl.webp" srcset="../assets/cards/cable-bicep-curl-8daa4c809d-144.webp 144w, ../assets/cards/cable-bicep-curl-8daa4c809d-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Rosca bíceps no cabo</div>
                         <div class="category">Braços / Cabo</div>

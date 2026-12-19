@@ -4,14 +4,14 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests; script-src 'sha256-9+4k8AA5HpaC92GrWhB6cQ+eGScLjXJU9zzsQcCAbAI=' 'strict-dynamic' 'self' https://www.googletagmanager.com/gtag/js 'sha256-KMSR2j8hFdP8ajo2ifjxGRprVBkwHhsYQ2CyVESYx2M=' 'sha256-m6kBe9gKeGZZccsZ/QHlDPynhPNFiEk3JELzp7x9XqA=' https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js; script-src-attr 'none'; manifest-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; frame-src https:; img-src 'self' https: data: blob:; connect-src 'self' https:; worker-src 'self' blob:">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests; script-src 'sha256-9+4k8AA5HpaC92GrWhB6cQ+eGScLjXJU9zzsQcCAbAI=' 'strict-dynamic' 'self' https://www.googletagmanager.com/gtag/js 'sha256-MvIqg7YVWVu6VWL3JWyWE8z7Glkbcvnm/OM2dhntyls=' 'sha256-m6kBe9gKeGZZccsZ/QHlDPynhPNFiEk3JELzp7x9XqA=' https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js; script-src-attr 'none'; manifest-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; frame-src https:; img-src 'self' https: data: blob:; connect-src 'self' https:; worker-src 'self' blob:">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>시저 킥 반복 기준 | Shiba Muscle</title>
     <script>
       (() => {
         const script = document.createElement("script");
-        script.src = "../app.js?v=c28bc340cf";
+        script.src = "../app.js?v=61279f41d0";
         document.head.append(script);
       })();
     </script>
@@ -36,7 +36,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet">
+    <link id="locale-font" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet" media="print">
 
 
     <!-- Favicon -->
@@ -86,7 +86,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32x32.png?v=shiba-4892f51d">
     <link rel="manifest" href="../assets/manifest.json?v=shiba-4892f51d">
 
-    <link rel="stylesheet" href="../styles.css?v=d6f54e678d">
+    <link rel="stylesheet" href="../styles.css?v=cca6527a88">
 
     <meta name="description" content="시저 킥의 평균 반복 횟수와 기준 반복 횟수를 kg 기준표로 확인할 수 있습니다. 코어 대표 운동 기준입니다. 주동근은 복직근입니다. 관련 운동도 확인할 수 있습니다.">
     <meta name="author" content="Shiba Muscle">
@@ -153,9 +153,11 @@
             <nav class="desktop-links" aria-label="Shiba">
                 <a href="https://shibamuscle.com/ko/">앱</a>
                 <a href="https://shibamuscle.com/ko/exercises.html" aria-current="page" data-google-vignette="false">운동 라이브러리</a>
-                <a href="https://shibamuscle.com/ko/about.html">Shiba 소개</a>
+                <a href="https://shibamuscle.com/ko/methodology.html#estimate" data-google-vignette="false">1RM 계산기</a>
+                <a href="https://shibamuscle.com/ko/about.html" data-google-vignette="false">Shiba 소개</a>
             </nav>
             <div class="header-actions">
+                <a class="search-trigger" data-open-search href="https://shibamuscle.com/ko/exercises.html" title="운동 찾기" data-google-vignette="false"><svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>운동 검색</span></a>
                 <details class="language-picker" name="header" data-dropdown>
                     <summary aria-label="언어 · 한국어"><svg class="icon icon-globe" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.25" ry="9.25"/><path d="M3 12h18"/></svg><span>한국어</span><svg class="icon icon-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
                     <div class="dropdown">
@@ -171,21 +173,36 @@
                     <a href="https://shibamuscle.com/en/kg_scissor-kicks.html" data-lang="en" lang="en" data-google-vignette="false">English</a>
                     </div>
                 </details>
-                <div class="toggle-buttons">
-                <a href="kg_scissor-kicks.html" class="active" aria-current="page" data-google-vignette="false">kg</a>
-                <a href="lb_scissor-kicks.html" rel="nofollow" data-google-vignette="false">lb</a>
-            </div>
+
                 <details class="mobile-menu" name="header" data-dropdown>
                     <summary aria-label="메뉴"><svg class="icon icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></summary>
                     <nav class="dropdown" aria-label="Shiba">
                         <a href="https://shibamuscle.com/ko/">앱</a>
                 <a href="https://shibamuscle.com/ko/exercises.html" aria-current="page" data-google-vignette="false">운동 라이브러리</a>
-                <a href="https://shibamuscle.com/ko/about.html">Shiba 소개</a>
+                <a href="https://shibamuscle.com/ko/methodology.html#estimate" data-google-vignette="false">1RM 계산기</a>
+                <a href="https://shibamuscle.com/ko/about.html" data-google-vignette="false">Shiba 소개</a>
                     </nav>
                 </details>
             </div>
         </div>
     </header>
+    <dialog class="quick-search" id="quick-search" aria-labelledby="find-title" data-source="../assets/search/ko.json?v=d03aa1c841"
+        data-picks="추천 운동" data-count="전체 {count}개"
+        data-loading="검색 중…" data-error="추천 운동을 불러오지 못했어요. 운동 라이브러리에서 계속 검색할 수 있어요."
+        data-results="검색 결과 {count}개 모두 보기">
+        <div class="quick-head">
+            <h2 id="find-title">운동 찾기</h2>
+            <form method="dialog"><button class="close-dialog" aria-label="닫기"><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <label class="exercise-library-search">
+            <svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="sr-only">운동 검색</span>
+            <input type="search" enterkeyhint="search" autocomplete="off" maxlength="150" aria-controls="quick-results" placeholder="운동명·근육명" autofocus>
+        </label>
+        <p class="quick-status" role="status" aria-atomic="true"></p>
+        <ul id="quick-results"></ul>
+        <p class="quick-empty" hidden>검색어나 부위 필터를 변경해 보세요.</p>
+        <a class="quick-library" href="https://shibamuscle.com/ko/exercises.html" data-google-vignette="false">운동 라이브러리 열기<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </dialog>
 
     <hr class="top-divider">
 
@@ -196,10 +213,8 @@
         data-category-id="core-section"
         data-category-label="코어"
         data-measurement-kind="reps"
-        data-average-label="평균 횟수"
-        data-standards-label="체중·나이별 기준"
         data-unit="kg"
-        data-row-copy="{&quot;all&quot;:&quot;전체 표 보기&quot;,&quot;years&quot;:&quot;세&quot;,&quot;reps&quot;:&quot;회&quot;,&quot;choose&quot;:&quot;선택하세요&quot;}"
+        data-row-copy="{&quot;years&quot;:&quot;세&quot;,&quot;reps&quot;:&quot;회&quot;,&quot;missing&quot;:&quot;— 표시는 확인된 기준값이 없다는 뜻입니다.&quot;,&quot;closest&quot;:&quot;표에서 {from}에 가장 가까운 체중을 표시합니다.&quot;}"
         data-summary="시저 킥은 코어 운동 중에서도 복직근을 중심으로 단련하는 운동입니다. 평균 반복 횟수와 기준 반복 횟수를 한 페이지에서 확인할 수 있습니다."
         data-description="시저 킥은 코어에서 활용하기 좋은 맨몸 또는 저부하 계열 운동입니다. 복직근을 중심으로 자극하면서 평균 반복 횟수와 기준 반복 횟수를 비교할 수 있습니다."
         data-primary-muscles="복직근"
@@ -212,14 +227,15 @@
             <span>시저 킥</span>
         </nav>
     </div>
+    <div class="container exercise-overview">
 
-    <section class="container exercise-hero">
+    <section class="exercise-hero">
         <div class="exercise-hero-copy">
-            <h1>시저 킥</h1>
+            <div class="exercise-title"><h1>시저 킥</h1><button class="bookmark" type="button" aria-pressed="false" hidden
+                data-save="이 브라우저에 저장" data-saved="저장한 운동"
+                data-added="이 브라우저에 저장했어요" data-removed="저장을 취소했어요"
+                data-error="이 브라우저에서는 저장할 수 없습니다."><svg class="icon icon-bookmark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/></svg></button></div>
             <p class="hero-description"><span>자극되는 근육</span><span class="muscle">복직근</span></p>
-            <div class="exercise-hero-actions">
-                <a href="https://apps.apple.com/kr/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">App Store에서 Shiba 보기</a>
-            </div>
         </div>
         <div class="exercise-hero-media">
             <picture data-motion>
@@ -231,31 +247,36 @@
                 <span data-pause><svg class="icon icon-pause" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6v12m8-12v12" stroke-width="3"/></svg><span>정지</span></span>
             </button>
         </div>
+        <div class="exercise-hero-actions">
+            <a href="https://apps.apple.com/kr/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">App Store에서 Shiba 보기<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        </div>
     </section>
 
-
-    <section class="container exercise-average-summary" aria-labelledby="average-summary-title">
-        <div class="exercise-average-summary-copy">
-            <h2 id="average-summary-title">중급 평균 반복 횟수</h2>
+<div class="summary-table">
+        <div class="reading-title">
+            <h2 class="section-title" id="compare-title">횟수 기준</h2>
+            <div class="toggle-buttons">
+                <a href="kg_scissor-kicks.html" class="active" aria-current="page" data-google-vignette="false">kg</a>
+                <a href="lb_scissor-kicks.html" rel="nofollow" data-google-vignette="false">lb</a>
+            </div>
+        </div>
+        <div class="reading-note">
             <p class="headline-note">한 세트 기준</p>
-        </div>
-        <div class="exercise-average-summary-grid">
-            <div class="exercise-stat-card">
-                <span class="exercise-stat-label">남성</span>
-                <strong class="exercise-stat-value">35</strong>
-            </div>
-            <div class="exercise-stat-card">
-                <span class="exercise-stat-label">여성</span>
-                <strong class="exercise-stat-value">27</strong>
-            </div>
-        </div>
-    </section>
 
-<div class="container summary-table">
-        <h2 class="section-title">
-            시저 킥 평균 반복 횟수
-        </h2>
-        <p class="headline-note">한 세트 기준</p>
+        </div>
+        <div class="compare-tabs" role="group" aria-labelledby="compare-title" hidden>
+            <button type="button" data-view="average" aria-pressed="true">평균</button>
+            <button type="button" data-view="By bodyweight" aria-pressed="false">체중</button>
+            <button type="button" data-view="By Age" aria-pressed="false">나이</button>
+        </div>
+        <div class="compare-picker" hidden>
+            <label for="compare-row"></label>
+            <div class="stepper">
+                <button type="button" data-offset="-1" aria-label="이전 값"><svg class="icon icon-previous" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+                <select id="compare-row"></select>
+                <button type="button" data-offset="1" aria-label="다음 값"><svg class="icon icon-next" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+            </div>
+        </div>
         <table class="average-section-table">
             <thead>
                 <tr>
@@ -292,10 +313,13 @@
                 </tr>
             </tbody>
         </table>
-        <p class="avg-note">체중 70kg 기준 중급자의 세트당 반복 횟수는 남성 35회, 여성 27회입니다. 체중과 운동 경력에 따라 달라집니다. <a href="methodology.html">기준 안내</a></p>
+        <p class="avg-note"><span class="example">체중 70kg 기준 중급자의 세트당 반복 횟수는 남성 35회, 여성 27회입니다. </span>체중과 운동 경력에 따라 달라집니다. <a href="methodology.html">기준 안내</a></p>
     </div>
-<div class="container">
-        <h2 class="section-title">시저 킥 기준 반복 횟수</h2>
+    </div>
+
+<div class="container reference-section">
+        <details class="exercise-disclosure" id="reference-standards">
+            <summary><h2 class="section-title">체중·나이별 기준</h2></summary>
         <div class="tabs-container block" data-tab-group="Standards Exercise">
             <div class="tabs image-group is-toggle">
                 <ul>
@@ -465,6 +489,7 @@
                 <p class="average-section-note">한 세트 기준</p>
             </div>
         </div>
+        </details>
     </div>
 
     <div class="container ad-slot-container" data-ad-placement-key="after-muscles" role="complementary" data-ad-label="광고" aria-label="광고 1 / 3">
@@ -488,8 +513,9 @@
     </section>
 
 
-<div class="container">
-        <h2 class="section-title" id="about-table">단계별 안내</h2>
+<div class="container reference-section">
+        <details class="exercise-disclosure" id="reference-about">
+            <summary><h2 class="section-title" id="about-table">단계별 안내</h2></summary>
         <table>
             <thead>
                 <tr>
@@ -526,13 +552,14 @@
                 </tr>
             </tbody>
         </table>
+        </details>
     </div>
 
     <div class="container">
         <h2 class="section-title" id="other-workouts">코어 관련 운동</h2>
 
         <h2 id="core-section" class="section-title" hidden>코어</h2>
-        <div class="exercise-cards-container" aria-labelledby="other-workouts">
+        <div class="exercise-cards-container" role="group" aria-labelledby="other-workouts">
             <a class="card-link" href="kg_sit-up.html" data-google-vignette="false">
                 <div class="exercise-card"
                     data-card-slug="sit-up"
@@ -543,7 +570,7 @@
                     data-primary-muscles="복직근"
                     data-tags="코어 | 코어 운동 | 복근 | 복직근 | 맨몸 | 반복 횟수"
                     data-aliases="코어 운동 | 복근">
-                    <img src="../assets/sit-ups.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/sit-ups.webp" srcset="../assets/cards/sit-ups-f2f52b1110-144.webp 144w, ../assets/cards/sit-ups-f2f52b1110-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">싯업</div>
                         <div class="category">코어 / 맨몸</div>
@@ -560,7 +587,7 @@
                     data-primary-muscles="복직근"
                     data-tags="코어 | 코어 운동 | 복근 | 복직근 | 케이블 | 맨몸 | 중량"
                     data-aliases="코어 운동 | 복근">
-                    <img src="../assets/cable-crunches.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/cable-crunches.webp" srcset="../assets/cards/cable-crunches-89eeb8ca8a-144.webp 144w, ../assets/cards/cable-crunches-89eeb8ca8a-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">케이블 크런치</div>
                         <div class="category">코어 / 케이블</div>
@@ -577,7 +604,7 @@
                     data-primary-muscles="복직근"
                     data-tags="코어 | 코어 운동 | 복근 | 복직근 | 머신 | 맨몸 | 중량"
                     data-aliases="코어 운동 | 복근">
-                    <img src="../assets/machine-seated-crunches.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/machine-seated-crunches.webp" srcset="../assets/cards/machine-seated-crunches-88bfac9d5f-144.webp 144w, ../assets/cards/machine-seated-crunches-88bfac9d5f-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">머신 시티드 크런치</div>
                         <div class="category">코어 / 머신</div>
@@ -594,7 +621,7 @@
                     data-primary-muscles="복직근"
                     data-tags="코어 | 코어 운동 | 복근 | 복직근 | 맨몸 | 반복 횟수"
                     data-aliases="코어 운동 | 복근">
-                    <img src="../assets/crunches.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/crunches.webp" srcset="../assets/cards/crunches-83719365f8-144.webp 144w, ../assets/cards/crunches-83719365f8-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">크런치</div>
                         <div class="category">코어 / 맨몸</div>
@@ -611,7 +638,7 @@
                     data-primary-muscles="외복사근"
                     data-tags="코어 | 코어 운동 | 복근 | 외복사근 | 덤벨 | 중량"
                     data-aliases="코어 운동 | 복근">
-                    <img src="../assets/dumbbell-side-bend.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/dumbbell-side-bend.webp" srcset="../assets/cards/dumbbell-side-bend-d7dd4bde96-144.webp 144w, ../assets/cards/dumbbell-side-bend-d7dd4bde96-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">덤벨 사이드 밴드</div>
                         <div class="category">코어 / 덤벨</div>
@@ -628,7 +655,7 @@
                     data-primary-muscles="외복사근 | 복직근"
                     data-tags="코어 | 코어 운동 | 복근 | 외복사근 | 복직근 | 케이블 | 중량"
                     data-aliases="코어 운동 | 복근">
-                    <img src="../assets/cable-woodchopper.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/cable-woodchopper.webp" srcset="../assets/cards/cable-woodchopper-0e435b80d9-144.webp 144w, ../assets/cards/cable-woodchopper-0e435b80d9-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">케이블 우드초퍼</div>
                         <div class="category">코어 / 케이블</div>
@@ -657,7 +684,7 @@
                     data-primary-muscles="복직근"
                     data-tags="코어 | 코어 운동 | 복근 | 복직근 | 맨몸 | 반복 횟수"
                     data-aliases="코어 운동 | 복근">
-                    <img src="../assets/hanging-leg-raise.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/hanging-leg-raise.webp" srcset="../assets/cards/hanging-leg-raise-b72e8b5882-144.webp 144w, ../assets/cards/hanging-leg-raise-b72e8b5882-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">행잉 레그 레이즈</div>
                         <div class="category">코어 / 맨몸</div>
@@ -674,7 +701,7 @@
                     data-primary-muscles="외복사근 | 복직근 | 외복사근"
                     data-tags="코어 | 코어 운동 | 복근 | 외복사근 | 복직근 | 맨몸 | 반복 횟수"
                     data-aliases="코어 운동 | 복근">
-                    <img src="../assets/russian-twist.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/russian-twist.webp" srcset="../assets/cards/russian-twist-35fee93c7c-144.webp 144w, ../assets/cards/russian-twist-35fee93c7c-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">러시안 트위스트</div>
                         <div class="category">코어 / 맨몸</div>
@@ -691,7 +718,7 @@
                     data-primary-muscles="복직근"
                     data-tags="코어 | 코어 운동 | 복근 | 복직근 | 맨몸 | 반복 횟수"
                     data-aliases="코어 운동 | 복근">
-                    <img src="../assets/lying-leg-raise.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/lying-leg-raise.webp" srcset="../assets/cards/lying-leg-raise-a3f222eeef-144.webp 144w, ../assets/cards/lying-leg-raise-a3f222eeef-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">라잉 레그 레이즈</div>
                         <div class="category">코어 / 맨몸</div>
@@ -708,7 +735,7 @@
                     data-primary-muscles="복직근"
                     data-tags="코어 | 코어 운동 | 복근 | 복직근 | 맨몸 | 반복 횟수"
                     data-aliases="코어 운동 | 복근">
-                    <img src="../assets/decline-sit-ups.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/decline-sit-ups.webp" srcset="../assets/cards/decline-sit-ups-f2c7e7aec9-144.webp 144w, ../assets/cards/decline-sit-ups-f2c7e7aec9-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">디클라인 싯업</div>
                         <div class="category">코어 / 맨몸</div>
@@ -725,7 +752,7 @@
                     data-primary-muscles="복직근"
                     data-tags="코어 | 코어 운동 | 복근 | 복직근 | 맨몸 | 반복 횟수"
                     data-aliases="코어 운동 | 복근">
-                    <img src="../assets/hanging-knee-raise.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/hanging-knee-raise.webp" srcset="../assets/cards/hanging-knee-raise-d679c55204-144.webp 144w, ../assets/cards/hanging-knee-raise-d679c55204-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">행잉 니 레이즈</div>
                         <div class="category">코어 / 맨몸</div>
@@ -742,7 +769,7 @@
                     data-primary-muscles="복직근"
                     data-tags="코어 | 코어 운동 | 복근 | 복직근 | 반복 횟수"
                     data-aliases="코어 운동 | 복근">
-                    <img src="../assets/ab-wheel-roller.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/ab-wheel-roller.webp" srcset="../assets/cards/ab-wheel-roller-cf2a74fc3b-144.webp 144w, ../assets/cards/ab-wheel-roller-cf2a74fc3b-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">AB 휠 롤아웃</div>
                         <div class="category">코어</div>

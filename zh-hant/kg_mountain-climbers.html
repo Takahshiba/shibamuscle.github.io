@@ -30,7 +30,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap" rel="stylesheet">
+    <link id="locale-font" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap" rel="stylesheet" media="print">
 
 
     <!-- Favicon -->
@@ -80,7 +80,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32x32.png?v=shiba-4892f51d">
     <link rel="manifest" href="../assets/manifest.json?v=shiba-4892f51d">
 
-    <link rel="stylesheet" href="../styles.css?v=d6f54e678d">
+    <link rel="stylesheet" href="../styles.css?v=cca6527a88">
 
     <meta name="description" content="登山者的詳細頁面已移至新網址，系統將自動前往。">
     <meta name="author" content="Shiba Muscle">
@@ -120,9 +120,11 @@
             <nav class="desktop-links" aria-label="Shiba">
                 <a href="https://shibamuscle.com/zh-hant/">App</a>
                 <a href="https://shibamuscle.com/zh-hant/exercises.html">動作資料庫</a>
+                <a href="https://shibamuscle.com/zh-hant/methodology.html#estimate">1RM 計算機</a>
                 <a href="https://shibamuscle.com/zh-hant/about.html">關於 Shiba</a>
             </nav>
             <div class="header-actions">
+                <a class="search-trigger" data-open-search href="https://shibamuscle.com/zh-hant/exercises.html" title="尋找動作"><svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜尋動作</span></a>
                 <details class="language-picker" name="header" data-dropdown>
                     <summary aria-label="語言 · 繁體中文"><svg class="icon icon-globe" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.25" ry="9.25"/><path d="M3 12h18"/></svg><span>繁體中文</span><svg class="icon icon-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
                     <div class="dropdown">
@@ -144,12 +146,30 @@
                     <nav class="dropdown" aria-label="Shiba">
                         <a href="https://shibamuscle.com/zh-hant/">App</a>
                 <a href="https://shibamuscle.com/zh-hant/exercises.html">動作資料庫</a>
+                <a href="https://shibamuscle.com/zh-hant/methodology.html#estimate">1RM 計算機</a>
                 <a href="https://shibamuscle.com/zh-hant/about.html">關於 Shiba</a>
                     </nav>
                 </details>
             </div>
         </div>
     </header>
+    <dialog class="quick-search" id="quick-search" aria-labelledby="find-title" data-source="../assets/search/zh-hant.json?v=1b4bbdf9ab"
+        data-picks="推薦動作" data-count="共 {count} 個動作"
+        data-loading="搜尋中…" data-error="無法載入建議動作，請到動作資料庫繼續搜尋。"
+        data-results="查看全部 {count} 筆結果">
+        <div class="quick-head">
+            <h2 id="find-title">尋找動作</h2>
+            <form method="dialog"><button class="close-dialog" aria-label="關閉"><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <label class="exercise-library-search">
+            <svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="sr-only">搜尋動作</span>
+            <input type="search" enterkeyhint="search" autocomplete="off" maxlength="150" aria-controls="quick-results" placeholder="動作或肌群" autofocus>
+        </label>
+        <p class="quick-status" role="status" aria-atomic="true"></p>
+        <ul id="quick-results"></ul>
+        <p class="quick-empty" hidden>請調整搜尋字詞或部位篩選。</p>
+        <a class="quick-library" href="https://shibamuscle.com/zh-hant/exercises.html">開啟動作資料庫<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </dialog>
 
     <hr class="top-divider">
     <main class="page-main" id="main" data-legacy-exercise-slug="mountain-climbers" data-canonical-exercise-slug="mountain-climber">

@@ -4,14 +4,14 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests; script-src 'sha256-ivywIcvWmxyvZ2tvMlSUmNOcKu9HbSZ6E9H3h9rj4iY=' 'strict-dynamic' 'self' https://www.googletagmanager.com/gtag/js 'sha256-KMSR2j8hFdP8ajo2ifjxGRprVBkwHhsYQ2CyVESYx2M='; script-src-attr 'none'; manifest-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com; frame-src 'none'; worker-src 'none'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests; script-src 'sha256-ivywIcvWmxyvZ2tvMlSUmNOcKu9HbSZ6E9H3h9rj4iY=' 'strict-dynamic' 'self' https://www.googletagmanager.com/gtag/js 'sha256-MvIqg7YVWVu6VWL3JWyWE8z7Glkbcvnm/OM2dhntyls='; script-src-attr 'none'; manifest-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com; frame-src 'none'; worker-src 'none'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tractions : Répétitions | Shiba Muscle</title>
     <script>
       (() => {
         const script = document.createElement("script");
-        script.src = "../app.js?v=c28bc340cf";
+        script.src = "../app.js?v=61279f41d0";
         document.head.append(script);
       })();
     </script>
@@ -35,7 +35,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link id="locale-font" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@100..900&display=swap" rel="stylesheet" media="print">
 
 
     <!-- Favicon -->
@@ -85,7 +85,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32x32.png?v=shiba-4892f51d">
     <link rel="manifest" href="../assets/manifest.json?v=shiba-4892f51d">
 
-    <link rel="stylesheet" href="../styles.css?v=d6f54e678d">
+    <link rel="stylesheet" href="../styles.css?v=cca6527a88">
 
     <meta name="description" content="Tractions : répétitions moyennes et standards (tableau en lb). Catégorie : dos. Muscles principaux : Grand dorsal, Biceps brachial. Exercices liés inclus.">
     <meta name="author" content="Shiba Muscle">
@@ -125,9 +125,11 @@
             <nav class="desktop-links" aria-label="Shiba">
                 <a href="https://shibamuscle.com/fr/">Appli</a>
                 <a href="https://shibamuscle.com/fr/exercises.html" aria-current="page">Exercices</a>
+                <a href="https://shibamuscle.com/fr/methodology.html#estimate">Calcul du 1RM</a>
                 <a href="https://shibamuscle.com/fr/about.html">À propos de Shiba</a>
             </nav>
             <div class="header-actions">
+                <a class="search-trigger" data-open-search href="https://shibamuscle.com/fr/exercises.html" title="Trouver un exercice"><svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>Rechercher</span></a>
                 <details class="language-picker" name="header" data-dropdown>
                     <summary aria-label="Langue · FR"><svg class="icon icon-globe" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.25" ry="9.25"/><path d="M3 12h18"/></svg><span>FR</span><svg class="icon icon-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
                     <div class="dropdown">
@@ -143,21 +145,36 @@
                     <a href="https://shibamuscle.com/en/lb_pull-up.html" data-lang="en" lang="en">English</a>
                     </div>
                 </details>
-                <div class="toggle-buttons">
-                <a href="kg_pull-up.html">kg</a>
-                <a href="lb_pull-up.html" class="active" aria-current="page">lb</a>
-            </div>
+
                 <details class="mobile-menu" name="header" data-dropdown>
                     <summary aria-label="Menu"><svg class="icon icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></summary>
                     <nav class="dropdown" aria-label="Shiba">
                         <a href="https://shibamuscle.com/fr/">Appli</a>
                 <a href="https://shibamuscle.com/fr/exercises.html" aria-current="page">Exercices</a>
+                <a href="https://shibamuscle.com/fr/methodology.html#estimate">Calcul du 1RM</a>
                 <a href="https://shibamuscle.com/fr/about.html">À propos de Shiba</a>
                     </nav>
                 </details>
             </div>
         </div>
     </header>
+    <dialog class="quick-search" id="quick-search" aria-labelledby="find-title" data-source="../assets/search/fr.json?v=ad194996bb"
+        data-picks="Exercices suggérés" data-count="{count} exercices"
+        data-loading="Recherche…" data-error="Impossible de charger les suggestions. Poursuivez la recherche dans la bibliothèque."
+        data-results="Voir les {count} résultats">
+        <div class="quick-head">
+            <h2 id="find-title">Trouver un exercice</h2>
+            <form method="dialog"><button class="close-dialog" aria-label="Fermer"><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <label class="exercise-library-search">
+            <svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="sr-only">Rechercher un exercice</span>
+            <input type="search" enterkeyhint="search" autocomplete="off" maxlength="150" aria-controls="quick-results" placeholder="Exercice ou muscle" autofocus>
+        </label>
+        <p class="quick-status" role="status" aria-atomic="true"></p>
+        <ul id="quick-results"></ul>
+        <p class="quick-empty" hidden>Modifie la recherche ou le filtre de zone.</p>
+        <a class="quick-library" href="https://shibamuscle.com/fr/exercises.html">Ouvrir la bibliothèque<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </dialog>
 
     <hr class="top-divider">
 
@@ -168,10 +185,8 @@
         data-category-id="back-section"
         data-category-label="Dos"
         data-measurement-kind="reps"
-        data-average-label="Répétitions"
-        data-standards-label="Par poids de corps et âge"
         data-unit="lb"
-        data-row-copy="{&quot;all&quot;:&quot;Voir le tableau complet&quot;,&quot;years&quot;:&quot;ans&quot;,&quot;reps&quot;:&quot;rép.&quot;,&quot;choose&quot;:&quot;Choisir une ligne&quot;}"
+        data-row-copy="{&quot;years&quot;:&quot;ans&quot;,&quot;reps&quot;:&quot;rép.&quot;,&quot;missing&quot;:&quot;Un tiret indique que la valeur n’est pas disponible.&quot;,&quot;closest&quot;:&quot;Le poids affiché est le plus proche de {from} dans le tableau.&quot;}"
         data-summary="Tractions est un exercice de dos axé sur Grand dorsal, Biceps brachial, Trapèzes. Consulte les répétitions moyennes et les standards de répétitions sur une seule page."
         data-description="Tractions est une option utile pour dos, surtout au poids du corps ou à faible charge. Compare les répétitions moyennes et les standards tout en vérifiant le travail sur Grand dorsal, Biceps brachial, Trapèzes."
         data-primary-muscles="Grand dorsal | Biceps brachial | Trapèzes"
@@ -184,14 +199,15 @@
             <span>Tractions</span>
         </nav>
     </div>
+    <div class="container exercise-overview">
 
-    <section class="container exercise-hero">
+    <section class="exercise-hero">
         <div class="exercise-hero-copy">
-            <h1>Tractions</h1>
-            <p class="hero-description"><span>Muscles ciblés</span><span class="muscle">Grand dorsal</span> · <span class="muscle">Biceps brachial</span> · <span class="muscle">Trapèzes</span></p>
-            <div class="exercise-hero-actions">
-                <a href="https://apps.apple.com/fr/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">Voir Shiba sur l’App Store</a>
-            </div>
+            <div class="exercise-title"><h1>Tractions</h1><button class="bookmark" type="button" aria-pressed="false" hidden
+                data-save="Enregistrer dans ce navigateur" data-saved="Favoris"
+                data-added="Enregistré dans ce navigateur" data-removed="Retiré des favoris"
+                data-error="Impossible d’enregistrer les favoris dans ce navigateur."><svg class="icon icon-bookmark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/></svg></button></div>
+            <p class="hero-description"><span>Muscles ciblés</span><span class="muscle">Grand dorsal</span><span class="muscle">Biceps brachial</span><span class="muscle">Trapèzes</span></p>
         </div>
         <div class="exercise-hero-media">
             <picture data-motion>
@@ -203,31 +219,36 @@
                 <span data-pause><svg class="icon icon-pause" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6v12m8-12v12" stroke-width="3"/></svg><span>Pause</span></span>
             </button>
         </div>
+        <div class="exercise-hero-actions">
+            <a href="https://apps.apple.com/fr/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">Voir Shiba sur l’App Store<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        </div>
     </section>
 
-
-    <section class="container exercise-average-summary" aria-labelledby="average-summary-title">
-        <div class="exercise-average-summary-copy">
-            <h2 id="average-summary-title">Répétitions moyennes : Intermédiaire</h2>
+<div class="summary-table">
+        <div class="reading-title">
+            <h2 class="section-title" id="compare-title">Répétitions de référence</h2>
+            <div class="toggle-buttons">
+                <a href="kg_pull-up.html">kg</a>
+                <a href="lb_pull-up.html" class="active" aria-current="page">lb</a>
+            </div>
+        </div>
+        <div class="reading-note">
             <p class="headline-note">Par série</p>
-        </div>
-        <div class="exercise-average-summary-grid">
-            <div class="exercise-stat-card">
-                <span class="exercise-stat-label">Hommes</span>
-                <strong class="exercise-stat-value">14</strong>
-            </div>
-            <div class="exercise-stat-card">
-                <span class="exercise-stat-label">Femmes</span>
-                <strong class="exercise-stat-value">6</strong>
-            </div>
-        </div>
-    </section>
 
-<div class="container summary-table">
-        <h2 class="section-title">
-            Répétitions moyennes de Tractions
-        </h2>
-        <p class="headline-note">Par série</p>
+        </div>
+        <div class="compare-tabs" role="group" aria-labelledby="compare-title" hidden>
+            <button type="button" data-view="average" aria-pressed="true">Moyenne</button>
+            <button type="button" data-view="By bodyweight" aria-pressed="false">Poids de corps</button>
+            <button type="button" data-view="By Age" aria-pressed="false">Âge</button>
+        </div>
+        <div class="compare-picker" hidden>
+            <label for="compare-row"></label>
+            <div class="stepper">
+                <button type="button" data-offset="-1" aria-label="Valeur précédente"><svg class="icon icon-previous" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+                <select id="compare-row"></select>
+                <button type="button" data-offset="1" aria-label="Valeur suivante"><svg class="icon icon-next" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+            </div>
+        </div>
         <table class="average-section-table">
             <thead>
                 <tr>
@@ -266,8 +287,11 @@
         </table>
         <p class="avg-note">Ces repères varient selon le poids et l’expérience. <a href="methodology.html">Lire les données</a></p>
     </div>
-<div class="container">
-        <h2 class="section-title">Standards de répétitions de Tractions</h2>
+    </div>
+
+<div class="container reference-section">
+        <details class="exercise-disclosure" id="reference-standards">
+            <summary><h2 class="section-title">Par poids de corps et âge</h2></summary>
         <div class="tabs-container block" data-tab-group="Standards Exercise">
             <div class="tabs image-group is-toggle">
                 <ul>
@@ -440,6 +464,7 @@
                 <p class="average-section-note">Par série</p>
             </div>
         </div>
+        </details>
     </div>
 
 
@@ -451,8 +476,9 @@
         <a href="https://apps.apple.com/fr/app/id6785443075" class="exercise-app-cta-button" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_mid">Voir Shiba sur l’App Store</a>
     </section>
 
-<div class="container">
-        <h2 class="section-title">Résultats et performances de référence</h2>
+<div class="container reference-section">
+        <details class="exercise-disclosure" id="reference-records">
+            <summary><h2 class="section-title">Résultats et performances de référence</h2></summary>
 
         <p class="update-info">Mis à jour : 18 décembre 2026</p>
 
@@ -594,9 +620,11 @@
                 </div>
             </div>
         </div>
+        </details>
     </div>
-<div class="container">
-        <h2 class="section-title" id="about-table">Guide des niveaux</h2>
+<div class="container reference-section">
+        <details class="exercise-disclosure" id="reference-about">
+            <summary><h2 class="section-title" id="about-table">Guide des niveaux</h2></summary>
         <table>
             <thead>
                 <tr>
@@ -633,13 +661,14 @@
                 </tr>
             </tbody>
         </table>
+        </details>
     </div>
 
     <div class="container">
         <h2 class="section-title" id="other-workouts">Exercices associés · Dos</h2>
 
         <h2 id="back-section" class="section-title" hidden>Dos</h2>
-        <div class="exercise-cards-container" aria-labelledby="other-workouts">
+        <div class="exercise-cards-container" role="group" aria-labelledby="other-workouts">
             <a class="card-link" href="lb_bent-over-row.html">
                 <div class="exercise-card"
                     data-card-slug="bent-over-row"
@@ -650,7 +679,7 @@
                     data-primary-muscles="Grand dorsal | Trapèzes"
                     data-tags="Dos | Exercices dos | Grand dorsal | Trapèzes | Tirage | Poids"
                     data-aliases="Exercices dos | Grand dorsal">
-                    <img src="../assets/bent-over-row.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/bent-over-row.webp" srcset="../assets/cards/bent-over-row-dfb0bd9bb9-144.webp 144w, ../assets/cards/bent-over-row-dfb0bd9bb9-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Rowing buste penché</div>
                         <div class="category">Dos</div>
@@ -667,7 +696,7 @@
                     data-primary-muscles="Grand dorsal | Grand rond"
                     data-tags="Dos | Exercices dos | Grand dorsal | Grand rond | Tirage | Poids"
                     data-aliases="Exercices dos | Grand dorsal">
-                    <img src="../assets/lat-pulldown.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/lat-pulldown.webp" srcset="../assets/cards/lat-pulldown-4432c6e0ee-144.webp 144w, ../assets/cards/lat-pulldown-4432c6e0ee-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Tirage vertical</div>
                         <div class="category">Dos</div>
@@ -684,7 +713,7 @@
                     data-primary-muscles="Grand dorsal | Biceps brachial"
                     data-tags="Dos | Exercices dos | Grand dorsal | Biceps brachial | Poids du corps | Tirage | Répétitions"
                     data-aliases="Exercices dos | Grand dorsal">
-                    <img src="../assets/chin-ups.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/chin-ups.webp" srcset="../assets/cards/chin-ups-84d63c2bc2-144.webp 144w, ../assets/cards/chin-ups-84d63c2bc2-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Tractions supination</div>
                         <div class="category">Dos / Poids du corps</div>
@@ -701,7 +730,7 @@
                     data-primary-muscles="Grand dorsal | Trapèzes"
                     data-tags="Dos | Exercices dos | Grand dorsal | Trapèzes | Haltères | Tirage | Poids"
                     data-aliases="Exercices dos | Grand dorsal">
-                    <img src="../assets/dumbbell-row.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/dumbbell-row.webp" srcset="../assets/cards/dumbbell-row-f06e83bf1e-144.webp 144w, ../assets/cards/dumbbell-row-f06e83bf1e-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Rowing aux haltères</div>
                         <div class="category">Dos / Haltères</div>
@@ -718,7 +747,7 @@
                     data-primary-muscles="Grand dorsal | Trapèzes"
                     data-tags="Dos | Exercices dos | Grand dorsal | Trapèzes | Poulie | Tirage | Poids"
                     data-aliases="Exercices dos | Grand dorsal">
-                    <img src="../assets/seated-cable-row.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/seated-cable-row.webp" srcset="../assets/cards/seated-cable-row-d8fa0d23e1-144.webp 144w, ../assets/cards/seated-cable-row-d8fa0d23e1-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Rowing assis à la poulie</div>
                         <div class="category">Dos / Poulie</div>
@@ -735,7 +764,7 @@
                     data-primary-muscles="Trapèzes"
                     data-tags="Dos | Exercices dos | Grand dorsal | Trapèzes | Barre | Tirage | Poids"
                     data-aliases="Exercices dos | Grand dorsal">
-                    <img src="../assets/barbell-shrug.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/barbell-shrug.webp" srcset="../assets/cards/barbell-shrug-8ba98173cb-144.webp 144w, ../assets/cards/barbell-shrug-8ba98173cb-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Shrug à la barre</div>
                         <div class="category">Dos / Barre</div>
@@ -752,7 +781,7 @@
                     data-primary-muscles="Grand dorsal | Trapèzes"
                     data-tags="Dos | Exercices dos | Grand dorsal | Trapèzes | Tirage | Poids"
                     data-aliases="Exercices dos | Grand dorsal">
-                    <img src="../assets/t-bar-row.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/t-bar-row.webp" srcset="../assets/cards/t-bar-row-4e6c74c49b-144.webp 144w, ../assets/cards/t-bar-row-4e6c74c49b-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Rowing T-bar</div>
                         <div class="category">Dos</div>
@@ -769,7 +798,7 @@
                     data-primary-muscles="Trapèzes"
                     data-tags="Dos | Exercices dos | Grand dorsal | Trapèzes | Haltères | Tirage | Poids"
                     data-aliases="Exercices dos | Grand dorsal">
-                    <img src="../assets/dumbbell-shrug.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/dumbbell-shrug.webp" srcset="../assets/cards/dumbbell-shrug-f3171e1031-144.webp 144w, ../assets/cards/dumbbell-shrug-f3171e1031-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Shrug aux haltères</div>
                         <div class="category">Dos / Haltères</div>
@@ -786,7 +815,7 @@
                     data-primary-muscles="Grand dorsal | Trapèzes"
                     data-tags="Dos | Exercices dos | Grand dorsal | Trapèzes | Tirage | Poids"
                     data-aliases="Exercices dos | Grand dorsal">
-                    <img src="../assets/pendlay-row.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/pendlay-row.webp" srcset="../assets/cards/pendlay-row-024622dd7a-144.webp 144w, ../assets/cards/pendlay-row-024622dd7a-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Rowing Pendlay</div>
                         <div class="category">Dos</div>
@@ -803,7 +832,7 @@
                     data-primary-muscles="Grand dorsal | Trapèzes"
                     data-tags="Dos | Exercices dos | Grand dorsal | Trapèzes | Machine | Tirage | Poids"
                     data-aliases="Exercices dos | Grand dorsal">
-                    <img src="../assets/machine-row.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/machine-row.webp" srcset="../assets/cards/machine-row-b2b799efc2-144.webp 144w, ../assets/cards/machine-row-b2b799efc2-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Rowing à la machine</div>
                         <div class="category">Dos / Machine</div>
@@ -820,7 +849,7 @@
                     data-primary-muscles="Grand dorsal | Grand pectoral"
                     data-tags="Dos | Exercices dos | Grand dorsal | Grand pectoral | Haltères | Tirage | Poids"
                     data-aliases="Exercices dos | Grand dorsal">
-                    <img src="../assets/dumbbell-pullover.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/dumbbell-pullover.webp" srcset="../assets/cards/dumbbell-pullover-313837ad2d-144.webp 144w, ../assets/cards/dumbbell-pullover-313837ad2d-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Pull-over aux haltères</div>
                         <div class="category">Dos / Haltères</div>
@@ -837,7 +866,7 @@
                     data-primary-muscles="Deltoïdes | Trapèzes"
                     data-tags="Dos | Exercices dos | Grand dorsal | Deltoïdes | Trapèzes | Haltères | Tirage | Poids"
                     data-aliases="Exercices dos | Grand dorsal">
-                    <img src="../assets/dumbbell-reverse-fly.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/dumbbell-reverse-fly.webp" srcset="../assets/cards/dumbbell-reverse-fly-a29dad332a-144.webp 144w, ../assets/cards/dumbbell-reverse-fly-a29dad332a-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Écarté inversé aux haltères</div>
                         <div class="category">Dos / Haltères</div>

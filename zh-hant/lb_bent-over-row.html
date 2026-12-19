@@ -4,14 +4,14 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests; script-src 'sha256-ivywIcvWmxyvZ2tvMlSUmNOcKu9HbSZ6E9H3h9rj4iY=' 'strict-dynamic' 'self' https://www.googletagmanager.com/gtag/js 'sha256-KMSR2j8hFdP8ajo2ifjxGRprVBkwHhsYQ2CyVESYx2M='; script-src-attr 'none'; manifest-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com; frame-src 'none'; worker-src 'none'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests; script-src 'sha256-ivywIcvWmxyvZ2tvMlSUmNOcKu9HbSZ6E9H3h9rj4iY=' 'strict-dynamic' 'self' https://www.googletagmanager.com/gtag/js 'sha256-MvIqg7YVWVu6VWL3JWyWE8z7Glkbcvnm/OM2dhntyls='; script-src-attr 'none'; manifest-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com; frame-src 'none'; worker-src 'none'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>俯身划船的力量標準 | Shiba Muscle</title>
     <script>
       (() => {
         const script = document.createElement("script");
-        script.src = "../app.js?v=c28bc340cf";
+        script.src = "../app.js?v=61279f41d0";
         document.head.append(script);
       })();
     </script>
@@ -35,7 +35,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap" rel="stylesheet">
+    <link id="locale-font" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap" rel="stylesheet" media="print">
 
 
     <!-- Favicon -->
@@ -85,7 +85,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32x32.png?v=shiba-4892f51d">
     <link rel="manifest" href="../assets/manifest.json?v=shiba-4892f51d">
 
-    <link rel="stylesheet" href="../styles.css?v=d6f54e678d">
+    <link rel="stylesheet" href="../styles.css?v=cca6527a88">
 
     <meta name="description" content="俯身划船的平均重量與力量標準可透過lb 表查看。 這是背部的訓練參考頁。 主要肌群為闊背肌、斜方肌。 包含體重別與年齡別標準表。">
     <meta name="author" content="Shiba Muscle">
@@ -125,9 +125,11 @@
             <nav class="desktop-links" aria-label="Shiba">
                 <a href="https://shibamuscle.com/zh-hant/">App</a>
                 <a href="https://shibamuscle.com/zh-hant/exercises.html" aria-current="page">動作資料庫</a>
+                <a href="https://shibamuscle.com/zh-hant/methodology.html#estimate">1RM 計算機</a>
                 <a href="https://shibamuscle.com/zh-hant/about.html">關於 Shiba</a>
             </nav>
             <div class="header-actions">
+                <a class="search-trigger" data-open-search href="https://shibamuscle.com/zh-hant/exercises.html" title="尋找動作"><svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜尋動作</span></a>
                 <details class="language-picker" name="header" data-dropdown>
                     <summary aria-label="語言 · 繁體中文"><svg class="icon icon-globe" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.25" ry="9.25"/><path d="M3 12h18"/></svg><span>繁體中文</span><svg class="icon icon-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
                     <div class="dropdown">
@@ -143,21 +145,36 @@
                     <a href="https://shibamuscle.com/en/lb_bent-over-row.html" data-lang="en" lang="en">English</a>
                     </div>
                 </details>
-                <div class="toggle-buttons">
-                <a href="kg_bent-over-row.html">kg</a>
-                <a href="lb_bent-over-row.html" class="active" aria-current="page">lb</a>
-            </div>
+
                 <details class="mobile-menu" name="header" data-dropdown>
                     <summary aria-label="選單"><svg class="icon icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></summary>
                     <nav class="dropdown" aria-label="Shiba">
                         <a href="https://shibamuscle.com/zh-hant/">App</a>
                 <a href="https://shibamuscle.com/zh-hant/exercises.html" aria-current="page">動作資料庫</a>
+                <a href="https://shibamuscle.com/zh-hant/methodology.html#estimate">1RM 計算機</a>
                 <a href="https://shibamuscle.com/zh-hant/about.html">關於 Shiba</a>
                     </nav>
                 </details>
             </div>
         </div>
     </header>
+    <dialog class="quick-search" id="quick-search" aria-labelledby="find-title" data-source="../assets/search/zh-hant.json?v=1b4bbdf9ab"
+        data-picks="推薦動作" data-count="共 {count} 個動作"
+        data-loading="搜尋中…" data-error="無法載入建議動作，請到動作資料庫繼續搜尋。"
+        data-results="查看全部 {count} 筆結果">
+        <div class="quick-head">
+            <h2 id="find-title">尋找動作</h2>
+            <form method="dialog"><button class="close-dialog" aria-label="關閉"><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <label class="exercise-library-search">
+            <svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="sr-only">搜尋動作</span>
+            <input type="search" enterkeyhint="search" autocomplete="off" maxlength="150" aria-controls="quick-results" placeholder="動作或肌群" autofocus>
+        </label>
+        <p class="quick-status" role="status" aria-atomic="true"></p>
+        <ul id="quick-results"></ul>
+        <p class="quick-empty" hidden>請調整搜尋字詞或部位篩選。</p>
+        <a class="quick-library" href="https://shibamuscle.com/zh-hant/exercises.html">開啟動作資料庫<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </dialog>
 
     <hr class="top-divider">
 
@@ -168,10 +185,8 @@
         data-category-id="back-section"
         data-category-label="背部"
         data-measurement-kind="weight"
-        data-average-label="平均重量"
-        data-standards-label="體重與年齡基準"
         data-unit="lb"
-        data-row-copy="{&quot;all&quot;:&quot;查看完整表格&quot;,&quot;years&quot;:&quot;歲&quot;,&quot;reps&quot;:&quot;次&quot;,&quot;choose&quot;:&quot;請選擇&quot;}"
+        data-row-copy="{&quot;years&quot;:&quot;歲&quot;,&quot;reps&quot;:&quot;次&quot;,&quot;missing&quot;:&quot;— 表示沒有可確認的參考值。&quot;,&quot;closest&quot;:&quot;顯示表中最接近 {from} 的體重。&quot;}"
         data-summary="你可以查看俯身划船作為背部代表動作的平均重量與力量標準。主要肌群為闊背肌、斜方肌。"
         data-description="俯身划船是背部的代表訓練動作，主要使用闊背肌、斜方肌，可同時比較平均重量、力量標準與相關動作。"
         data-primary-muscles="闊背肌 | 斜方肌"
@@ -184,14 +199,15 @@
             <span>俯身划船</span>
         </nav>
     </div>
+    <div class="container exercise-overview">
 
-    <section class="container exercise-hero">
+    <section class="exercise-hero">
         <div class="exercise-hero-copy">
-            <h1>俯身划船</h1>
-            <p class="hero-description"><span>目標肌群</span><span class="muscle">闊背肌</span> · <span class="muscle">斜方肌</span></p>
-            <div class="exercise-hero-actions">
-                <a href="https://apps.apple.com/tw/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">在 App Store 查看 Shiba</a>
-            </div>
+            <div class="exercise-title"><h1>俯身划船</h1><button class="bookmark" type="button" aria-pressed="false" hidden
+                data-save="收藏到此瀏覽器" data-saved="已收藏"
+                data-added="已收藏到此瀏覽器" data-removed="已取消收藏"
+                data-error="此瀏覽器無法儲存收藏。"><svg class="icon icon-bookmark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/></svg></button></div>
+            <p class="hero-description"><span>目標肌群</span><span class="muscle">闊背肌</span><span class="muscle">斜方肌</span></p>
         </div>
         <div class="exercise-hero-media">
             <picture data-motion>
@@ -203,31 +219,36 @@
                 <span data-pause><svg class="icon icon-pause" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6v12m8-12v12" stroke-width="3"/></svg><span>暫停</span></span>
             </button>
         </div>
+        <div class="exercise-hero-actions">
+            <a href="https://apps.apple.com/tw/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">在 App Store 查看 Shiba<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        </div>
     </section>
 
-
-    <section class="container exercise-average-summary" aria-labelledby="average-summary-title">
-        <div class="exercise-average-summary-copy">
-            <h2 id="average-summary-title">中級平均重量</h2>
+<div class="summary-table">
+        <div class="reading-title">
+            <h2 class="section-title" id="compare-title">重量參考</h2>
+            <div class="toggle-buttons">
+                <a href="kg_bent-over-row.html">kg</a>
+                <a href="lb_bent-over-row.html" class="active" aria-current="page">lb</a>
+            </div>
+        </div>
+        <div class="reading-note">
             <p class="headline-note">單次最大重量（1RM）</p>
+            <a class="estimate-trigger" href="methodology.html#estimate"><svg class="icon icon-calculator" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.1m3.9 0h.1m3.9 0h.1M8 16.5h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.2"/></svg>1RM 計算機</a>
         </div>
-        <div class="exercise-average-summary-grid">
-            <div class="exercise-stat-card">
-                <span class="exercise-stat-label">男性</span>
-                <strong class="exercise-stat-value">188 lb</strong>
-            </div>
-            <div class="exercise-stat-card">
-                <span class="exercise-stat-label">女性</span>
-                <strong class="exercise-stat-value">91 lb</strong>
+        <div class="compare-tabs" role="group" aria-labelledby="compare-title" hidden>
+            <button type="button" data-view="average" aria-pressed="true">平均</button>
+            <button type="button" data-view="By bodyweight" aria-pressed="false">體重</button>
+            <button type="button" data-view="By Age" aria-pressed="false">年齡</button>
+        </div>
+        <div class="compare-picker" hidden>
+            <label for="compare-row"></label>
+            <div class="stepper">
+                <button type="button" data-offset="-1" aria-label="前一個值"><svg class="icon icon-previous" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+                <select id="compare-row"></select>
+                <button type="button" data-offset="1" aria-label="下一個值"><svg class="icon icon-next" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
             </div>
         </div>
-    </section>
-
-<div class="container summary-table">
-        <h2 class="section-title">
-            俯身划船平均重量 [1RM]
-        </h2>
-        <p class="headline-note">單次最大重量（1RM）</p>
         <table class="average-section-table">
             <thead>
                 <tr>
@@ -266,8 +287,35 @@
         </table>
         <p class="avg-note">數值因體重和訓練經驗而異。 <a href="methodology.html">基準說明</a></p>
     </div>
-<div class="container">
-        <h2 class="section-title">俯身划船力量標準(lb)</h2>
+    </div>
+    <dialog class="estimate-dialog" aria-labelledby="estimate-title"><div class="estimate" id="estimate" hidden>
+                <div class="estimate-head">
+                    <h2 id="estimate-title">1RM 計算機</h2>
+                    <form method="dialog"><button class="close-dialog" aria-label="關閉"><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+                </div>
+                <div class="estimate-pair">
+                    <label>訓練重量
+                        <span><input type="text" id="lift-load" inputmode="decimal" enterkeyhint="next" autocomplete="off" maxlength="12"
+                            placeholder="60" aria-describedby="load-warning"><b data-calc-unit>lb</b></span>
+                    </label>
+                    <span class="times" aria-hidden="true">×</span>
+                    <label>次數
+                        <span><input type="text" id="lift-count" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="4"
+                            placeholder="5" aria-describedby="count-warning"><b>1–12</b></span>
+                    </label>
+                </div>
+                <p id="load-warning" class="calc-warning" role="alert" hidden>請輸入大於 0 的重量。</p>
+                <p id="count-warning" class="calc-warning" role="alert" hidden>請輸入 1 到 12 之間的整數。</p>
+                <div class="calc-result">
+                    <label for="estimate-value">估算 1RM</label>
+                    <output id="estimate-value" for="lift-load lift-count" aria-live="polite" aria-atomic="true">—</output>
+                </div>
+                <p class="calc-note">只有 1 次時顯示實際重量。估算值僅供比較。 <a href="methodology.html#estimate">基準說明</a></p>
+                <button type="button" class="button use-estimate" disabled>與基準表比較<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+            </div></dialog>
+<div class="container reference-section">
+        <details class="exercise-disclosure" id="reference-standards">
+            <summary><h2 class="section-title">體重與年齡基準</h2></summary>
         <div class="tabs-container block" data-tab-group="Standards Exercise">
             <div class="tabs image-group is-toggle">
                 <ul>
@@ -440,6 +488,7 @@
                 <p class="average-section-note">單次最大重量（1RM）</p>
             </div>
         </div>
+        </details>
     </div>
 
 
@@ -451,8 +500,9 @@
         <a href="https://apps.apple.com/tw/app/id6785443075" class="exercise-app-cta-button" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_mid">在 App Store 查看 Shiba</a>
     </section>
 
-<div class="container">
-        <h2 class="section-title">比賽與參考紀錄</h2>
+<div class="container reference-section">
+        <details class="exercise-disclosure" id="reference-records">
+            <summary><h2 class="section-title">比賽與參考紀錄</h2></summary>
 
         <p class="update-info">更新： 2026年7月2日</p>
 
@@ -492,9 +542,11 @@
                 </div>
             </div>
         </div>
+        </details>
     </div>
-<div class="container">
-        <h2 class="section-title" id="about-table">等級說明</h2>
+<div class="container reference-section">
+        <details class="exercise-disclosure" id="reference-about">
+            <summary><h2 class="section-title" id="about-table">等級說明</h2></summary>
         <table>
             <thead>
                 <tr>
@@ -531,13 +583,14 @@
                 </tr>
             </tbody>
         </table>
+        </details>
     </div>
 
     <div class="container">
         <h2 class="section-title" id="other-workouts">背部相關動作</h2>
 
         <h2 id="back-section" class="section-title" hidden>背部</h2>
-        <div class="exercise-cards-container" aria-labelledby="other-workouts">
+        <div class="exercise-cards-container" role="group" aria-labelledby="other-workouts">
             <a class="card-link" href="lb_lat-pulldown.html">
                 <div class="exercise-card"
                     data-card-slug="lat-pulldown"
@@ -548,7 +601,7 @@
                     data-primary-muscles="闊背肌 | 大圓肌"
                     data-tags="背部 | 背部訓練 | 闊背肌 | 大圓肌 | 拉 | 重量"
                     data-aliases="背部訓練 | 闊背肌">
-                    <img src="../assets/lat-pulldown.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/lat-pulldown.webp" srcset="../assets/cards/lat-pulldown-4432c6e0ee-144.webp 144w, ../assets/cards/lat-pulldown-4432c6e0ee-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">滑輪下拉</div>
                         <div class="category">背部</div>
@@ -565,7 +618,7 @@
                     data-primary-muscles="闊背肌 | 肱二頭肌"
                     data-tags="背部 | 背部訓練 | 闊背肌 | 肱二頭肌 | 自體重 | 拉 | 次數"
                     data-aliases="背部訓練 | 闊背肌">
-                    <img src="../assets/chin-ups.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/chin-ups.webp" srcset="../assets/cards/chin-ups-84d63c2bc2-144.webp 144w, ../assets/cards/chin-ups-84d63c2bc2-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">反握引體向上</div>
                         <div class="category">背部 / 自體重</div>
@@ -582,7 +635,7 @@
                     data-primary-muscles="闊背肌 | 斜方肌"
                     data-tags="背部 | 背部訓練 | 闊背肌 | 斜方肌 | 啞鈴 | 拉 | 重量"
                     data-aliases="背部訓練 | 闊背肌">
-                    <img src="../assets/dumbbell-row.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/dumbbell-row.webp" srcset="../assets/cards/dumbbell-row-f06e83bf1e-144.webp 144w, ../assets/cards/dumbbell-row-f06e83bf1e-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">啞鈴划船</div>
                         <div class="category">背部 / 啞鈴</div>
@@ -599,7 +652,7 @@
                     data-primary-muscles="闊背肌 | 斜方肌"
                     data-tags="背部 | 背部訓練 | 闊背肌 | 斜方肌 | 纜繩 | 拉 | 重量"
                     data-aliases="背部訓練 | 闊背肌">
-                    <img src="../assets/seated-cable-row.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/seated-cable-row.webp" srcset="../assets/cards/seated-cable-row-d8fa0d23e1-144.webp 144w, ../assets/cards/seated-cable-row-d8fa0d23e1-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">坐姿纜繩划船</div>
                         <div class="category">背部 / 纜繩</div>
@@ -616,7 +669,7 @@
                     data-primary-muscles="斜方肌"
                     data-tags="背部 | 背部訓練 | 闊背肌 | 斜方肌 | 槓鈴 | 拉 | 重量"
                     data-aliases="背部訓練 | 闊背肌">
-                    <img src="../assets/barbell-shrug.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/barbell-shrug.webp" srcset="../assets/cards/barbell-shrug-8ba98173cb-144.webp 144w, ../assets/cards/barbell-shrug-8ba98173cb-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">槓鈴聳肩</div>
                         <div class="category">背部 / 槓鈴</div>
@@ -633,7 +686,7 @@
                     data-primary-muscles="闊背肌 | 斜方肌"
                     data-tags="背部 | 背部訓練 | 闊背肌 | 斜方肌 | 拉 | 重量"
                     data-aliases="背部訓練 | 闊背肌">
-                    <img src="../assets/t-bar-row.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/t-bar-row.webp" srcset="../assets/cards/t-bar-row-4e6c74c49b-144.webp 144w, ../assets/cards/t-bar-row-4e6c74c49b-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">T槓划船</div>
                         <div class="category">背部</div>
@@ -650,7 +703,7 @@
                     data-primary-muscles="斜方肌"
                     data-tags="背部 | 背部訓練 | 闊背肌 | 斜方肌 | 啞鈴 | 拉 | 重量"
                     data-aliases="背部訓練 | 闊背肌">
-                    <img src="../assets/dumbbell-shrug.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/dumbbell-shrug.webp" srcset="../assets/cards/dumbbell-shrug-f3171e1031-144.webp 144w, ../assets/cards/dumbbell-shrug-f3171e1031-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">啞鈴聳肩</div>
                         <div class="category">背部 / 啞鈴</div>
@@ -667,7 +720,7 @@
                     data-primary-muscles="闊背肌 | 斜方肌"
                     data-tags="背部 | 背部訓練 | 闊背肌 | 斜方肌 | 拉 | 重量"
                     data-aliases="背部訓練 | 闊背肌">
-                    <img src="../assets/pendlay-row.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/pendlay-row.webp" srcset="../assets/cards/pendlay-row-024622dd7a-144.webp 144w, ../assets/cards/pendlay-row-024622dd7a-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Pendlay 划船</div>
                         <div class="category">背部</div>
@@ -684,7 +737,7 @@
                     data-primary-muscles="闊背肌 | 斜方肌"
                     data-tags="背部 | 背部訓練 | 闊背肌 | 斜方肌 | 機械 | 拉 | 重量"
                     data-aliases="背部訓練 | 闊背肌">
-                    <img src="../assets/machine-row.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/machine-row.webp" srcset="../assets/cards/machine-row-b2b799efc2-144.webp 144w, ../assets/cards/machine-row-b2b799efc2-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">機械划船</div>
                         <div class="category">背部 / 機械</div>
@@ -701,7 +754,7 @@
                     data-primary-muscles="闊背肌 | 胸大肌"
                     data-tags="背部 | 背部訓練 | 闊背肌 | 胸大肌 | 啞鈴 | 拉 | 重量"
                     data-aliases="背部訓練 | 闊背肌">
-                    <img src="../assets/dumbbell-pullover.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/dumbbell-pullover.webp" srcset="../assets/cards/dumbbell-pullover-313837ad2d-144.webp 144w, ../assets/cards/dumbbell-pullover-313837ad2d-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">啞鈴過頭拉</div>
                         <div class="category">背部 / 啞鈴</div>
@@ -718,7 +771,7 @@
                     data-primary-muscles="三角肌 | 斜方肌"
                     data-tags="背部 | 背部訓練 | 闊背肌 | 三角肌 | 斜方肌 | 啞鈴 | 拉 | 重量"
                     data-aliases="背部訓練 | 闊背肌">
-                    <img src="../assets/dumbbell-reverse-fly.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/dumbbell-reverse-fly.webp" srcset="../assets/cards/dumbbell-reverse-fly-a29dad332a-144.webp 144w, ../assets/cards/dumbbell-reverse-fly-a29dad332a-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">啞鈴反向飛鳥</div>
                         <div class="category">背部 / 啞鈴</div>
@@ -735,7 +788,7 @@
                     data-primary-muscles="闊背肌"
                     data-tags="背部 | 背部訓練 | 闊背肌 | 啞鈴 | 拉 | 重量"
                     data-aliases="背部訓練 | 闊背肌">
-                    <img src="../assets/chest-supported-dumbbell-row.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/chest-supported-dumbbell-row.webp" srcset="../assets/cards/chest-supported-dumbbell-row-26a57a203c-144.webp 144w, ../assets/cards/chest-supported-dumbbell-row-26a57a203c-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">胸托啞鈴划船</div>
                         <div class="category">背部 / 啞鈴</div>

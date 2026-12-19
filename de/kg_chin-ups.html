@@ -30,7 +30,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link id="locale-font" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@100..900&display=swap" rel="stylesheet" media="print">
 
 
     <!-- Favicon -->
@@ -80,7 +80,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32x32.png?v=shiba-4892f51d">
     <link rel="manifest" href="../assets/manifest.json?v=shiba-4892f51d">
 
-    <link rel="stylesheet" href="../styles.css?v=d6f54e678d">
+    <link rel="stylesheet" href="../styles.css?v=cca6527a88">
 
     <meta name="description" content="Die Detailseite für Klimmzüge im Untergriff ist unter einer neuen URL verfügbar. Du wirst automatisch weitergeleitet.">
     <meta name="author" content="Shiba Muscle">
@@ -120,9 +120,11 @@
             <nav class="desktop-links" aria-label="Shiba">
                 <a href="https://shibamuscle.com/de/">App</a>
                 <a href="https://shibamuscle.com/de/exercises.html">Übungen</a>
+                <a href="https://shibamuscle.com/de/methodology.html#estimate">1RM-Rechner</a>
                 <a href="https://shibamuscle.com/de/about.html">Über Shiba</a>
             </nav>
             <div class="header-actions">
+                <a class="search-trigger" data-open-search href="https://shibamuscle.com/de/exercises.html" title="Übungen suchen"><svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>Suche</span></a>
                 <details class="language-picker" name="header" data-dropdown>
                     <summary aria-label="Sprache · DE"><svg class="icon icon-globe" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.25" ry="9.25"/><path d="M3 12h18"/></svg><span>DE</span><svg class="icon icon-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
                     <div class="dropdown">
@@ -144,12 +146,30 @@
                     <nav class="dropdown" aria-label="Shiba">
                         <a href="https://shibamuscle.com/de/">App</a>
                 <a href="https://shibamuscle.com/de/exercises.html">Übungen</a>
+                <a href="https://shibamuscle.com/de/methodology.html#estimate">1RM-Rechner</a>
                 <a href="https://shibamuscle.com/de/about.html">Über Shiba</a>
                     </nav>
                 </details>
             </div>
         </div>
     </header>
+    <dialog class="quick-search" id="quick-search" aria-labelledby="find-title" data-source="../assets/search/de.json?v=dff543d2f0"
+        data-picks="Übungsvorschläge" data-count="{count} Übungen"
+        data-loading="Suche läuft…" data-error="Die Vorschläge konnten nicht geladen werden. Suche in der Übungsbibliothek weiter."
+        data-results="Alle {count} Ergebnisse anzeigen">
+        <div class="quick-head">
+            <h2 id="find-title">Übungen suchen</h2>
+            <form method="dialog"><button class="close-dialog" aria-label="Schließen"><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <label class="exercise-library-search">
+            <svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="sr-only">Übungen suchen</span>
+            <input type="search" enterkeyhint="search" autocomplete="off" maxlength="150" aria-controls="quick-results" placeholder="Übung oder Muskel" autofocus>
+        </label>
+        <p class="quick-status" role="status" aria-atomic="true"></p>
+        <ul id="quick-results"></ul>
+        <p class="quick-empty" hidden>Ändere den Suchbegriff oder den Körperbereich.</p>
+        <a class="quick-library" href="https://shibamuscle.com/de/exercises.html">Zur Übungsbibliothek<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </dialog>
 
     <hr class="top-divider">
     <main class="page-main" id="main" data-legacy-exercise-slug="chin-ups" data-canonical-exercise-slug="chin-up">

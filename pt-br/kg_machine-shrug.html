@@ -4,14 +4,14 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests; script-src 'sha256-9+4k8AA5HpaC92GrWhB6cQ+eGScLjXJU9zzsQcCAbAI=' 'strict-dynamic' 'self' https://www.googletagmanager.com/gtag/js 'sha256-KMSR2j8hFdP8ajo2ifjxGRprVBkwHhsYQ2CyVESYx2M=' 'sha256-m6kBe9gKeGZZccsZ/QHlDPynhPNFiEk3JELzp7x9XqA=' https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js; script-src-attr 'none'; manifest-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; frame-src https:; img-src 'self' https: data: blob:; connect-src 'self' https:; worker-src 'self' blob:">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests; script-src 'sha256-9+4k8AA5HpaC92GrWhB6cQ+eGScLjXJU9zzsQcCAbAI=' 'strict-dynamic' 'self' https://www.googletagmanager.com/gtag/js 'sha256-MvIqg7YVWVu6VWL3JWyWE8z7Glkbcvnm/OM2dhntyls=' 'sha256-m6kBe9gKeGZZccsZ/QHlDPynhPNFiEk3JELzp7x9XqA=' https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js; script-src-attr 'none'; manifest-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; frame-src https:; img-src 'self' https: data: blob:; connect-src 'self' https:; worker-src 'self' blob:">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Encolhimento na máquina: Padrões de força | Shiba Muscle</title>
     <script>
       (() => {
         const script = document.createElement("script");
-        script.src = "../app.js?v=c28bc340cf";
+        script.src = "../app.js?v=61279f41d0";
         document.head.append(script);
       })();
     </script>
@@ -36,7 +36,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link id="locale-font" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@100..900&display=swap" rel="stylesheet" media="print">
 
 
     <!-- Favicon -->
@@ -86,7 +86,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32x32.png?v=shiba-4892f51d">
     <link rel="manifest" href="../assets/manifest.json?v=shiba-4892f51d">
 
-    <link rel="stylesheet" href="../styles.css?v=d6f54e678d">
+    <link rel="stylesheet" href="../styles.css?v=cca6527a88">
 
     <meta name="description" content="Encolhimento na máquina: carga média e padrões de força (tabela em kg). Categoria: costas. Músculos principais: Trapézio. Tabelas por peso corporal e idade incluídas.">
     <meta name="author" content="Shiba Muscle">
@@ -154,9 +154,11 @@
             <nav class="desktop-links" aria-label="Shiba">
                 <a href="https://shibamuscle.com/pt-br/">App</a>
                 <a href="https://shibamuscle.com/pt-br/exercises.html" aria-current="page" data-google-vignette="false">Exercícios</a>
-                <a href="https://shibamuscle.com/pt-br/about.html">Sobre o Shiba</a>
+                <a href="https://shibamuscle.com/pt-br/methodology.html#estimate" data-google-vignette="false">Calculadora de 1RM</a>
+                <a href="https://shibamuscle.com/pt-br/about.html" data-google-vignette="false">Sobre o Shiba</a>
             </nav>
             <div class="header-actions">
+                <a class="search-trigger" data-open-search href="https://shibamuscle.com/pt-br/exercises.html" title="Buscar exercícios" data-google-vignette="false"><svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>Buscar</span></a>
                 <details class="language-picker" name="header" data-dropdown>
                     <summary aria-label="Idioma · PT"><svg class="icon icon-globe" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.25" ry="9.25"/><path d="M3 12h18"/></svg><span>PT</span><svg class="icon icon-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
                     <div class="dropdown">
@@ -172,21 +174,36 @@
                     <a href="https://shibamuscle.com/en/kg_machine-shrug.html" data-lang="en" lang="en" data-google-vignette="false">English</a>
                     </div>
                 </details>
-                <div class="toggle-buttons">
-                <a href="kg_machine-shrug.html" class="active" aria-current="page" data-google-vignette="false">kg</a>
-                <a href="lb_machine-shrug.html" rel="nofollow" data-google-vignette="false">lb</a>
-            </div>
+
                 <details class="mobile-menu" name="header" data-dropdown>
                     <summary aria-label="Menu"><svg class="icon icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></summary>
                     <nav class="dropdown" aria-label="Shiba">
                         <a href="https://shibamuscle.com/pt-br/">App</a>
                 <a href="https://shibamuscle.com/pt-br/exercises.html" aria-current="page" data-google-vignette="false">Exercícios</a>
-                <a href="https://shibamuscle.com/pt-br/about.html">Sobre o Shiba</a>
+                <a href="https://shibamuscle.com/pt-br/methodology.html#estimate" data-google-vignette="false">Calculadora de 1RM</a>
+                <a href="https://shibamuscle.com/pt-br/about.html" data-google-vignette="false">Sobre o Shiba</a>
                     </nav>
                 </details>
             </div>
         </div>
     </header>
+    <dialog class="quick-search" id="quick-search" aria-labelledby="find-title" data-source="../assets/search/pt-br.json?v=87b59a0c44"
+        data-picks="Exercícios sugeridos" data-count="{count} exercícios"
+        data-loading="Buscando…" data-error="Não foi possível carregar as sugestões. Continue a busca na biblioteca de exercícios."
+        data-results="Ver os {count} resultados">
+        <div class="quick-head">
+            <h2 id="find-title">Buscar exercícios</h2>
+            <form method="dialog"><button class="close-dialog" aria-label="Fechar"><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <label class="exercise-library-search">
+            <svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="sr-only">Buscar exercícios</span>
+            <input type="search" enterkeyhint="search" autocomplete="off" maxlength="150" aria-controls="quick-results" placeholder="Exercício ou músculo" autofocus>
+        </label>
+        <p class="quick-status" role="status" aria-atomic="true"></p>
+        <ul id="quick-results"></ul>
+        <p class="quick-empty" hidden>Tente outra busca ou mude o filtro de região.</p>
+        <a class="quick-library" href="https://shibamuscle.com/pt-br/exercises.html" data-google-vignette="false">Abrir a biblioteca de exercícios<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </dialog>
 
     <hr class="top-divider">
 
@@ -197,10 +214,8 @@
         data-category-id="back-section"
         data-category-label="Costas"
         data-measurement-kind="weight"
-        data-average-label="Carga média"
-        data-standards-label="Por peso corporal e idade"
         data-unit="kg"
-        data-row-copy="{&quot;all&quot;:&quot;Ver tabela completa&quot;,&quot;years&quot;:&quot;anos&quot;,&quot;reps&quot;:&quot;rep.&quot;,&quot;choose&quot;:&quot;Selecione uma linha&quot;}"
+        data-row-copy="{&quot;years&quot;:&quot;anos&quot;,&quot;reps&quot;:&quot;rep.&quot;,&quot;missing&quot;:&quot;Um traço indica que não há um valor confirmado.&quot;,&quot;closest&quot;:&quot;Você está vendo o peso corporal da tabela mais próximo de {from}.&quot;}"
         data-summary="Encolhimento na máquina mostra carga média e padrões de força como referência para costas. Músculos principais: Trapézio."
         data-description="Encolhimento na máquina é um exercício representativo de costas. Ele usa principalmente Trapézio e ajuda a comparar carga média, padrões de força e exercícios relacionados."
         data-primary-muscles="Trapézio"
@@ -213,14 +228,15 @@
             <span>Encolhimento na máquina</span>
         </nav>
     </div>
+    <div class="container exercise-overview">
 
-    <section class="container exercise-hero">
+    <section class="exercise-hero">
         <div class="exercise-hero-copy">
-            <h1>Encolhimento na máquina</h1>
+            <div class="exercise-title"><h1>Encolhimento na máquina</h1><button class="bookmark" type="button" aria-pressed="false" hidden
+                data-save="Salvar neste navegador" data-saved="Salvos"
+                data-added="Salvo neste navegador" data-removed="Removido dos salvos"
+                data-error="Não é possível salvar exercícios neste navegador."><svg class="icon icon-bookmark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/></svg></button></div>
             <p class="hero-description"><span>Músculos trabalhados</span><span class="muscle">Trapézio</span></p>
-            <div class="exercise-hero-actions">
-                <a href="https://apps.apple.com/br/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">Ver o Shiba na App Store</a>
-            </div>
         </div>
         <div class="exercise-hero-media">
             <picture data-motion>
@@ -232,31 +248,36 @@
                 <span data-pause><svg class="icon icon-pause" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6v12m8-12v12" stroke-width="3"/></svg><span>Pausar</span></span>
             </button>
         </div>
+        <div class="exercise-hero-actions">
+            <a href="https://apps.apple.com/br/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">Ver o Shiba na App Store<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        </div>
     </section>
 
-
-    <section class="container exercise-average-summary" aria-labelledby="average-summary-title">
-        <div class="exercise-average-summary-copy">
-            <h2 id="average-summary-title">Carga média: Intermediário</h2>
+<div class="summary-table">
+        <div class="reading-title">
+            <h2 class="section-title" id="compare-title">Cargas de referência</h2>
+            <div class="toggle-buttons">
+                <a href="kg_machine-shrug.html" class="active" aria-current="page" data-google-vignette="false">kg</a>
+                <a href="lb_machine-shrug.html" rel="nofollow" data-google-vignette="false">lb</a>
+            </div>
+        </div>
+        <div class="reading-note">
             <p class="headline-note">Carga máxima para uma repetição (1RM)</p>
+            <a class="estimate-trigger" href="methodology.html#estimate" data-google-vignette="false"><svg class="icon icon-calculator" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.1m3.9 0h.1m3.9 0h.1M8 16.5h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.2"/></svg>Calculadora de 1RM</a>
         </div>
-        <div class="exercise-average-summary-grid">
-            <div class="exercise-stat-card">
-                <span class="exercise-stat-label">Homens</span>
-                <strong class="exercise-stat-value">92 kg</strong>
-            </div>
-            <div class="exercise-stat-card">
-                <span class="exercise-stat-label">Mulheres</span>
-                <strong class="exercise-stat-value">42 kg</strong>
+        <div class="compare-tabs" role="group" aria-labelledby="compare-title" hidden>
+            <button type="button" data-view="average" aria-pressed="true">Média</button>
+            <button type="button" data-view="By bodyweight" aria-pressed="false">Peso corporal</button>
+            <button type="button" data-view="By Age" aria-pressed="false">Idade</button>
+        </div>
+        <div class="compare-picker" hidden>
+            <label for="compare-row"></label>
+            <div class="stepper">
+                <button type="button" data-offset="-1" aria-label="Valor anterior"><svg class="icon icon-previous" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+                <select id="compare-row"></select>
+                <button type="button" data-offset="1" aria-label="Próximo valor"><svg class="icon icon-next" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
             </div>
         </div>
-    </section>
-
-<div class="container summary-table">
-        <h2 class="section-title">
-            Carga média de Encolhimento na máquina [1RM]
-        </h2>
-        <p class="headline-note">Carga máxima para uma repetição (1RM)</p>
         <table class="average-section-table">
             <thead>
                 <tr>
@@ -293,10 +314,37 @@
                 </tr>
             </tbody>
         </table>
-        <p class="avg-note">Para quem pesa 70 kg, a referência de 1RM no nível intermediário é de 79 kg para homens e 44 kg para mulheres. A carga indicada varia conforme o aparelho. <a href="methodology.html">Entenda os dados</a></p>
+        <p class="avg-note"><span class="example">Para quem pesa 70 kg, a referência de 1RM no nível intermediário é de 79 kg para homens e 44 kg para mulheres. </span>A carga indicada varia conforme o aparelho. <a href="methodology.html">Entenda os dados</a></p>
     </div>
-<div class="container">
-        <h2 class="section-title">Padrões de força de Encolhimento na máquina (kg)</h2>
+    </div>
+    <dialog class="estimate-dialog" aria-labelledby="estimate-title"><div class="estimate" id="estimate" hidden>
+                <div class="estimate-head">
+                    <h2 id="estimate-title">Calculadora de 1RM</h2>
+                    <form method="dialog"><button class="close-dialog" aria-label="Fechar"><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+                </div>
+                <div class="estimate-pair">
+                    <label>Carga levantada
+                        <span><input type="text" id="lift-load" inputmode="decimal" enterkeyhint="next" autocomplete="off" maxlength="12"
+                            placeholder="60" aria-describedby="load-warning"><b data-calc-unit>kg</b></span>
+                    </label>
+                    <span class="times" aria-hidden="true">×</span>
+                    <label>Repetições
+                        <span><input type="text" id="lift-count" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="4"
+                            placeholder="5" aria-describedby="count-warning"><b>1–12</b></span>
+                    </label>
+                </div>
+                <p id="load-warning" class="calc-warning" role="alert" hidden>Digite uma carga maior que zero.</p>
+                <p id="count-warning" class="calc-warning" role="alert" hidden>Digite um número inteiro de 1 a 12.</p>
+                <div class="calc-result">
+                    <label for="estimate-value">1RM estimado</label>
+                    <output id="estimate-value" for="lift-load lift-count" aria-live="polite" aria-atomic="true">—</output>
+                </div>
+                <p class="calc-note">Para uma repetição, usamos a carga levantada. A estimativa serve apenas para comparação. <a href="methodology.html#estimate">Entenda os dados</a></p>
+                <button type="button" class="button use-estimate" disabled>Comparar com a tabela<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+            </div></dialog>
+<div class="container reference-section">
+        <details class="exercise-disclosure" id="reference-standards">
+            <summary><h2 class="section-title">Por peso corporal e idade</h2></summary>
         <div class="tabs-container block" data-tab-group="Standards Exercise">
             <div class="tabs image-group is-toggle">
                 <ul>
@@ -466,6 +514,7 @@
                 <p class="average-section-note">Carga máxima para uma repetição (1RM)</p>
             </div>
         </div>
+        </details>
     </div>
 
     <div class="container ad-slot-container" data-ad-placement-key="after-muscles" role="complementary" data-ad-label="Anúncio" aria-label="Anúncio 1 / 3">
@@ -489,8 +538,9 @@
     </section>
 
 
-<div class="container">
-        <h2 class="section-title" id="about-table">Guia dos níveis</h2>
+<div class="container reference-section">
+        <details class="exercise-disclosure" id="reference-about">
+            <summary><h2 class="section-title" id="about-table">Guia dos níveis</h2></summary>
         <table>
             <thead>
                 <tr>
@@ -527,13 +577,14 @@
                 </tr>
             </tbody>
         </table>
+        </details>
     </div>
 
     <div class="container">
         <h2 class="section-title" id="other-workouts">Exercícios relacionados · Costas</h2>
 
         <h2 id="back-section" class="section-title" hidden>Costas</h2>
-        <div class="exercise-cards-container" aria-labelledby="other-workouts">
+        <div class="exercise-cards-container" role="group" aria-labelledby="other-workouts">
             <a class="card-link" href="kg_hex-bar-shrug.html" data-google-vignette="false">
                 <div class="exercise-card"
                     data-card-slug="hex-bar-shrug"
@@ -544,7 +595,7 @@
                     data-primary-muscles="Trapézio"
                     data-tags="Costas | Exercícios de costas | Latíssimo do dorso | Trapézio | Puxada | Carga"
                     data-aliases="Exercícios de costas | Latíssimo do dorso">
-                    <img src="../assets/hex-bar-shrug.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/hex-bar-shrug.webp" srcset="../assets/cards/hex-bar-shrug-554185e946-144.webp 144w, ../assets/cards/hex-bar-shrug-554185e946-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Encolhimento com barra hexagonal</div>
                         <div class="category">Costas</div>
@@ -561,7 +612,7 @@
                     data-primary-muscles="Trapézio"
                     data-tags="Costas | Exercícios de costas | Latíssimo do dorso | Trapézio | Máquina | Smith machine | Puxada | Carga"
                     data-aliases="Exercícios de costas | Latíssimo do dorso">
-                    <img src="../assets/smith-machine-shrug.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/smith-machine-shrug.webp" srcset="../assets/cards/smith-machine-shrug-65f73d376f-144.webp 144w, ../assets/cards/smith-machine-shrug-65f73d376f-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Encolhimento no Smith</div>
                         <div class="category">Costas / Máquina</div>
@@ -578,7 +629,7 @@
                     data-primary-muscles="Deltoides | Trapézio"
                     data-tags="Costas | Exercícios de costas | Latíssimo do dorso | Deltoides | Trapézio | Halteres | Puxada | Carga"
                     data-aliases="Exercícios de costas | Latíssimo do dorso">
-                    <img src="../assets/dumbbell-incline-y-raise.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/dumbbell-incline-y-raise.webp" srcset="../assets/cards/dumbbell-incline-y-raise-ce924609a1-144.webp 144w, ../assets/cards/dumbbell-incline-y-raise-ce924609a1-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Elevação em Y inclinada com halteres</div>
                         <div class="category">Costas / Halteres</div>
@@ -595,7 +646,7 @@
                     data-primary-muscles="Trapézio"
                     data-tags="Costas | Exercícios de costas | Latíssimo do dorso | Trapézio | Cabo | Puxada | Carga"
                     data-aliases="Exercícios de costas | Latíssimo do dorso">
-                    <img src="../assets/cable-shrug.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/cable-shrug.webp" srcset="../assets/cards/cable-shrug-f92c907c70-144.webp 144w, ../assets/cards/cable-shrug-f92c907c70-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Encolhimento no cabo</div>
                         <div class="category">Costas / Cabo</div>
@@ -612,7 +663,7 @@
                     data-primary-muscles="Latíssimo do dorso | Peitoral maior"
                     data-tags="Costas | Exercícios de costas | Latíssimo do dorso | Peitoral maior | Barra | Puxada | Carga"
                     data-aliases="Exercícios de costas | Latíssimo do dorso">
-                    <img src="../assets/bent-arm-barbell-pullover.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/bent-arm-barbell-pullover.webp" srcset="../assets/cards/bent-arm-barbell-pullover-0b07af49df-144.webp 144w, ../assets/cards/bent-arm-barbell-pullover-0b07af49df-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Pullover com barra de braços flexionados</div>
                         <div class="category">Costas / Barra</div>
@@ -629,7 +680,7 @@
                     data-primary-muscles="Trapézio"
                     data-tags="Costas | Exercícios de costas | Latíssimo do dorso | Trapézio | Barra | Puxada | Carga"
                     data-aliases="Exercícios de costas | Latíssimo do dorso">
-                    <img src="../assets/barbell-power-shrug.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/barbell-power-shrug.webp" srcset="../assets/cards/barbell-power-shrug-c59cb96c28-144.webp 144w, ../assets/cards/barbell-power-shrug-c59cb96c28-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Encolhimento explosivo com barra</div>
                         <div class="category">Costas / Barra</div>
@@ -658,7 +709,7 @@
                     data-primary-muscles="Latíssimo do dorso"
                     data-tags="Costas | Exercícios de costas | Latíssimo do dorso | Puxada | Carga"
                     data-aliases="Exercícios de costas | Latíssimo do dorso">
-                    <img src="../assets/meadows-row.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/meadows-row.webp" srcset="../assets/cards/meadows-row-af4bded011-144.webp 144w, ../assets/cards/meadows-row-af4bded011-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Remada Meadows</div>
                         <div class="category">Costas</div>
@@ -675,7 +726,7 @@
                     data-primary-muscles="Trapézio"
                     data-tags="Costas | Exercícios de costas | Latíssimo do dorso | Trapézio | Barra | Puxada | Carga"
                     data-aliases="Exercícios de costas | Latíssimo do dorso">
-                    <img src="../assets/behind-the-back-barbell-shrug.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/behind-the-back-barbell-shrug.webp" srcset="../assets/cards/behind-the-back-barbell-shrug-66dedba832-144.webp 144w, ../assets/cards/behind-the-back-barbell-shrug-66dedba832-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Encolhimento atrás do corpo com barra</div>
                         <div class="category">Costas / Barra</div>
@@ -692,7 +743,7 @@
                     data-primary-muscles="Eretores da espinha | Glúteo máximo"
                     data-tags="Costas | Exercícios de costas | Latíssimo do dorso | Eretores da espinha | Glúteo máximo | Puxada | Repetições"
                     data-aliases="Exercícios de costas | Latíssimo do dorso">
-                    <img src="../assets/reverse-hyperextension.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/reverse-hyperextension.webp" srcset="../assets/cards/reverse-hyperextension-f51f3e13e9-144.webp 144w, ../assets/cards/reverse-hyperextension-f51f3e13e9-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Hiperextensão reversa</div>
                         <div class="category">Costas</div>
@@ -709,7 +760,7 @@
                     data-primary-muscles="Eretores da espinha | Glúteo máximo | Posteriores de coxa"
                     data-tags="Costas | Exercícios de costas | Latíssimo do dorso | Eretores da espinha | Glúteo máximo | Posteriores de coxa | BIG3 | Puxada | Carga"
                     data-aliases="Exercícios de costas | Latíssimo do dorso">
-                    <img src="../assets/deadlift.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/deadlift.webp" srcset="../assets/cards/deadlift-2ef918244f-144.webp 144w, ../assets/cards/deadlift-2ef918244f-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Levantamento terra</div>
                         <div class="category">Costas / BIG3</div>
@@ -726,7 +777,7 @@
                     data-primary-muscles="Latíssimo do dorso | Bíceps braquial | Trapézio"
                     data-tags="Costas | Exercícios de costas | Latíssimo do dorso | Bíceps braquial | Trapézio | Peso corporal | Puxada | Repetições"
                     data-aliases="Exercícios de costas | Latíssimo do dorso">
-                    <img src="../assets/pull-ups.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/pull-ups.webp" srcset="../assets/cards/pull-ups-0602c8509e-144.webp 144w, ../assets/cards/pull-ups-0602c8509e-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Barra fixa</div>
                         <div class="category">Costas / Peso corporal</div>
@@ -743,7 +794,7 @@
                     data-primary-muscles="Latíssimo do dorso | Trapézio"
                     data-tags="Costas | Exercícios de costas | Latíssimo do dorso | Trapézio | Puxada | Carga"
                     data-aliases="Exercícios de costas | Latíssimo do dorso">
-                    <img src="../assets/bent-over-row.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/bent-over-row.webp" srcset="../assets/cards/bent-over-row-dfb0bd9bb9-144.webp 144w, ../assets/cards/bent-over-row-dfb0bd9bb9-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Remada curvada</div>
                         <div class="category">Costas</div>

@@ -30,7 +30,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+    <link id="locale-font" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet" media="print">
 
 
     <!-- Favicon -->
@@ -80,7 +80,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/icon-32x32.png?v=shiba-4892f51d">
     <link rel="manifest" href="./assets/manifest.json?v=shiba-4892f51d">
 
-    <link rel="stylesheet" href="styles.css?v=d6f54e678d">
+    <link rel="stylesheet" href="styles.css?v=cca6527a88">
 
     <meta name="description" content="腕立て伏せの詳細ページは新しいURLで公開しています。自動的に移動します。">
     <meta name="author" content="Shiba Muscle">
@@ -120,9 +120,11 @@
             <nav class="desktop-links" aria-label="Shiba">
                 <a href="https://shibamuscle.com/">アプリ</a>
                 <a href="https://shibamuscle.com/exercises.html">種目ライブラリ</a>
+                <a href="https://shibamuscle.com/methodology.html#estimate">1RM計算</a>
                 <a href="https://shibamuscle.com/about.html">Shibaについて</a>
             </nav>
             <div class="header-actions">
+                <a class="search-trigger" data-open-search href="https://shibamuscle.com/exercises.html" title="種目を探す"><svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>種目検索</span></a>
                 <details class="language-picker" name="header" data-dropdown>
                     <summary aria-label="言語 · 日本語"><svg class="icon icon-globe" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.25" ry="9.25"/><path d="M3 12h18"/></svg><span>日本語</span><svg class="icon icon-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
                     <div class="dropdown">
@@ -144,12 +146,30 @@
                     <nav class="dropdown" aria-label="Shiba">
                         <a href="https://shibamuscle.com/">アプリ</a>
                 <a href="https://shibamuscle.com/exercises.html">種目ライブラリ</a>
+                <a href="https://shibamuscle.com/methodology.html#estimate">1RM計算</a>
                 <a href="https://shibamuscle.com/about.html">Shibaについて</a>
                     </nav>
                 </details>
             </div>
         </div>
     </header>
+    <dialog class="quick-search" id="quick-search" aria-labelledby="find-title" data-source="./assets/search/ja.json?v=17ae29b7b6"
+        data-picks="おすすめの種目" data-count="{count}種目"
+        data-loading="検索しています…" data-error="候補を読み込めませんでした。種目ライブラリで検索を続けられます。"
+        data-results="全{count}件の検索結果を見る">
+        <div class="quick-head">
+            <h2 id="find-title">種目を探す</h2>
+            <form method="dialog"><button class="close-dialog" aria-label="閉じる"><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <label class="exercise-library-search">
+            <svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="sr-only">種目を検索</span>
+            <input type="search" enterkeyhint="search" autocomplete="off" maxlength="150" aria-controls="quick-results" placeholder="種目名・筋肉名で検索" autofocus>
+        </label>
+        <p class="quick-status" role="status" aria-atomic="true"></p>
+        <ul id="quick-results"></ul>
+        <p class="quick-empty" hidden>種目名の一部や筋肉名でお試しください。</p>
+        <a class="quick-library" href="https://shibamuscle.com/exercises.html">種目ライブラリを開く<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </dialog>
 
     <hr class="top-divider">
     <main class="page-main" id="main" data-legacy-exercise-slug="push-ups" data-canonical-exercise-slug="push-up">

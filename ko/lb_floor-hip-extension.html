@@ -4,14 +4,14 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests; script-src 'sha256-ivywIcvWmxyvZ2tvMlSUmNOcKu9HbSZ6E9H3h9rj4iY=' 'strict-dynamic' 'self' https://www.googletagmanager.com/gtag/js 'sha256-KMSR2j8hFdP8ajo2ifjxGRprVBkwHhsYQ2CyVESYx2M='; script-src-attr 'none'; manifest-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com; frame-src 'none'; worker-src 'none'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests; script-src 'sha256-ivywIcvWmxyvZ2tvMlSUmNOcKu9HbSZ6E9H3h9rj4iY=' 'strict-dynamic' 'self' https://www.googletagmanager.com/gtag/js 'sha256-MvIqg7YVWVu6VWL3JWyWE8z7Glkbcvnm/OM2dhntyls='; script-src-attr 'none'; manifest-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com; frame-src 'none'; worker-src 'none'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>플로어 힙 익스텐션 반복 기준 | Shiba Muscle</title>
     <script>
       (() => {
         const script = document.createElement("script");
-        script.src = "../app.js?v=c28bc340cf";
+        script.src = "../app.js?v=61279f41d0";
         document.head.append(script);
       })();
     </script>
@@ -35,7 +35,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet">
+    <link id="locale-font" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet" media="print">
 
 
     <!-- Favicon -->
@@ -85,7 +85,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32x32.png?v=shiba-4892f51d">
     <link rel="manifest" href="../assets/manifest.json?v=shiba-4892f51d">
 
-    <link rel="stylesheet" href="../styles.css?v=d6f54e678d">
+    <link rel="stylesheet" href="../styles.css?v=cca6527a88">
 
     <meta name="description" content="플로어 힙 익스텐션의 평균 반복 횟수와 기준 반복 횟수를 lb 기준표로 확인할 수 있습니다. 하체 대표 운동 기준입니다. 주동근은 대둔근, 햄스트링입니다. 관련 운동도 확인할 수 있습니다.">
     <meta name="author" content="Shiba Muscle">
@@ -125,9 +125,11 @@
             <nav class="desktop-links" aria-label="Shiba">
                 <a href="https://shibamuscle.com/ko/">앱</a>
                 <a href="https://shibamuscle.com/ko/exercises.html" aria-current="page">운동 라이브러리</a>
+                <a href="https://shibamuscle.com/ko/methodology.html#estimate">1RM 계산기</a>
                 <a href="https://shibamuscle.com/ko/about.html">Shiba 소개</a>
             </nav>
             <div class="header-actions">
+                <a class="search-trigger" data-open-search href="https://shibamuscle.com/ko/exercises.html" title="운동 찾기"><svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>운동 검색</span></a>
                 <details class="language-picker" name="header" data-dropdown>
                     <summary aria-label="언어 · 한국어"><svg class="icon icon-globe" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.25" ry="9.25"/><path d="M3 12h18"/></svg><span>한국어</span><svg class="icon icon-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
                     <div class="dropdown">
@@ -143,21 +145,36 @@
                     <a href="https://shibamuscle.com/en/lb_floor-hip-extension.html" data-lang="en" lang="en">English</a>
                     </div>
                 </details>
-                <div class="toggle-buttons">
-                <a href="kg_floor-hip-extension.html">kg</a>
-                <a href="lb_floor-hip-extension.html" class="active" aria-current="page">lb</a>
-            </div>
+
                 <details class="mobile-menu" name="header" data-dropdown>
                     <summary aria-label="메뉴"><svg class="icon icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></summary>
                     <nav class="dropdown" aria-label="Shiba">
                         <a href="https://shibamuscle.com/ko/">앱</a>
                 <a href="https://shibamuscle.com/ko/exercises.html" aria-current="page">운동 라이브러리</a>
+                <a href="https://shibamuscle.com/ko/methodology.html#estimate">1RM 계산기</a>
                 <a href="https://shibamuscle.com/ko/about.html">Shiba 소개</a>
                     </nav>
                 </details>
             </div>
         </div>
     </header>
+    <dialog class="quick-search" id="quick-search" aria-labelledby="find-title" data-source="../assets/search/ko.json?v=d03aa1c841"
+        data-picks="추천 운동" data-count="전체 {count}개"
+        data-loading="검색 중…" data-error="추천 운동을 불러오지 못했어요. 운동 라이브러리에서 계속 검색할 수 있어요."
+        data-results="검색 결과 {count}개 모두 보기">
+        <div class="quick-head">
+            <h2 id="find-title">운동 찾기</h2>
+            <form method="dialog"><button class="close-dialog" aria-label="닫기"><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <label class="exercise-library-search">
+            <svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="sr-only">운동 검색</span>
+            <input type="search" enterkeyhint="search" autocomplete="off" maxlength="150" aria-controls="quick-results" placeholder="운동명·근육명" autofocus>
+        </label>
+        <p class="quick-status" role="status" aria-atomic="true"></p>
+        <ul id="quick-results"></ul>
+        <p class="quick-empty" hidden>검색어나 부위 필터를 변경해 보세요.</p>
+        <a class="quick-library" href="https://shibamuscle.com/ko/exercises.html">운동 라이브러리 열기<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </dialog>
 
     <hr class="top-divider">
 
@@ -168,10 +185,8 @@
         data-category-id="leg-section"
         data-category-label="하체"
         data-measurement-kind="reps"
-        data-average-label="평균 횟수"
-        data-standards-label="체중·나이별 기준"
         data-unit="lb"
-        data-row-copy="{&quot;all&quot;:&quot;전체 표 보기&quot;,&quot;years&quot;:&quot;세&quot;,&quot;reps&quot;:&quot;회&quot;,&quot;choose&quot;:&quot;선택하세요&quot;}"
+        data-row-copy="{&quot;years&quot;:&quot;세&quot;,&quot;reps&quot;:&quot;회&quot;,&quot;missing&quot;:&quot;— 표시는 확인된 기준값이 없다는 뜻입니다.&quot;,&quot;closest&quot;:&quot;표에서 {from}에 가장 가까운 체중을 표시합니다.&quot;}"
         data-summary="플로어 힙 익스텐션은 하체 운동 중에서도 대둔근, 햄스트링을 중심으로 단련하는 운동입니다. 평균 반복 횟수와 기준 반복 횟수를 한 페이지에서 확인할 수 있습니다."
         data-description="플로어 힙 익스텐션은 하체에서 활용하기 좋은 맨몸 또는 저부하 계열 운동입니다. 대둔근, 햄스트링을 중심으로 자극하면서 평균 반복 횟수와 기준 반복 횟수를 비교할 수 있습니다."
         data-primary-muscles="대둔근 | 햄스트링"
@@ -184,14 +199,15 @@
             <span>플로어 힙 익스텐션</span>
         </nav>
     </div>
+    <div class="container exercise-overview">
 
-    <section class="container exercise-hero">
+    <section class="exercise-hero">
         <div class="exercise-hero-copy">
-            <h1>플로어 힙 익스텐션</h1>
-            <p class="hero-description"><span>자극되는 근육</span><span class="muscle">대둔근</span> · <span class="muscle">햄스트링</span></p>
-            <div class="exercise-hero-actions">
-                <a href="https://apps.apple.com/kr/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">App Store에서 Shiba 보기</a>
-            </div>
+            <div class="exercise-title"><h1>플로어 힙 익스텐션</h1><button class="bookmark" type="button" aria-pressed="false" hidden
+                data-save="이 브라우저에 저장" data-saved="저장한 운동"
+                data-added="이 브라우저에 저장했어요" data-removed="저장을 취소했어요"
+                data-error="이 브라우저에서는 저장할 수 없습니다."><svg class="icon icon-bookmark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/></svg></button></div>
+            <p class="hero-description"><span>자극되는 근육</span><span class="muscle">대둔근</span><span class="muscle">햄스트링</span></p>
         </div>
         <div class="exercise-hero-media">
             <picture data-motion>
@@ -203,31 +219,36 @@
                 <span data-pause><svg class="icon icon-pause" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6v12m8-12v12" stroke-width="3"/></svg><span>정지</span></span>
             </button>
         </div>
+        <div class="exercise-hero-actions">
+            <a href="https://apps.apple.com/kr/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">App Store에서 Shiba 보기<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        </div>
     </section>
 
-
-    <section class="container exercise-average-summary" aria-labelledby="average-summary-title">
-        <div class="exercise-average-summary-copy">
-            <h2 id="average-summary-title">중급 평균 반복 횟수</h2>
+<div class="summary-table">
+        <div class="reading-title">
+            <h2 class="section-title" id="compare-title">횟수 기준</h2>
+            <div class="toggle-buttons">
+                <a href="kg_floor-hip-extension.html">kg</a>
+                <a href="lb_floor-hip-extension.html" class="active" aria-current="page">lb</a>
+            </div>
+        </div>
+        <div class="reading-note">
             <p class="headline-note">한 세트 기준</p>
-        </div>
-        <div class="exercise-average-summary-grid">
-            <div class="exercise-stat-card">
-                <span class="exercise-stat-label">남성</span>
-                <strong class="exercise-stat-value">19</strong>
-            </div>
-            <div class="exercise-stat-card">
-                <span class="exercise-stat-label">여성</span>
-                <strong class="exercise-stat-value">10</strong>
-            </div>
-        </div>
-    </section>
 
-<div class="container summary-table">
-        <h2 class="section-title">
-            플로어 힙 익스텐션 평균 반복 횟수
-        </h2>
-        <p class="headline-note">한 세트 기준</p>
+        </div>
+        <div class="compare-tabs" role="group" aria-labelledby="compare-title" hidden>
+            <button type="button" data-view="average" aria-pressed="true">평균</button>
+            <button type="button" data-view="By bodyweight" aria-pressed="false">체중</button>
+            <button type="button" data-view="By Age" aria-pressed="false">나이</button>
+        </div>
+        <div class="compare-picker" hidden>
+            <label for="compare-row"></label>
+            <div class="stepper">
+                <button type="button" data-offset="-1" aria-label="이전 값"><svg class="icon icon-previous" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+                <select id="compare-row"></select>
+                <button type="button" data-offset="1" aria-label="다음 값"><svg class="icon icon-next" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+            </div>
+        </div>
         <table class="average-section-table">
             <thead>
                 <tr>
@@ -266,8 +287,11 @@
         </table>
         <p class="avg-note">체중과 운동 경력에 따라 달라집니다. <a href="methodology.html">기준 안내</a></p><p class="data-source-note">플로어 힙 어브덕션 운동과 같은 참고값입니다. 종목별 차이는 확인되지 않았습니다.</p>
     </div>
-<div class="container">
-        <h2 class="section-title">플로어 힙 익스텐션 기준 반복 횟수</h2>
+    </div>
+
+<div class="container reference-section">
+        <details class="exercise-disclosure" id="reference-standards">
+            <summary><h2 class="section-title">체중·나이별 기준</h2></summary>
         <div class="tabs-container block" data-tab-group="Standards Exercise">
             <div class="tabs image-group is-toggle">
                 <ul>
@@ -440,6 +464,7 @@
                 <p class="average-section-note">한 세트 기준</p>
             </div>
         </div>
+        </details>
     </div>
 
 
@@ -452,8 +477,9 @@
     </section>
 
 
-<div class="container">
-        <h2 class="section-title" id="about-table">단계별 안내</h2>
+<div class="container reference-section">
+        <details class="exercise-disclosure" id="reference-about">
+            <summary><h2 class="section-title" id="about-table">단계별 안내</h2></summary>
         <table>
             <thead>
                 <tr>
@@ -490,13 +516,14 @@
                 </tr>
             </tbody>
         </table>
+        </details>
     </div>
 
     <div class="container">
         <h2 class="section-title" id="other-workouts">하체 관련 운동</h2>
 
         <h2 id="leg-section" class="section-title" hidden>하체</h2>
-        <div class="exercise-cards-container" aria-labelledby="other-workouts">
+        <div class="exercise-cards-container" role="group" aria-labelledby="other-workouts">
             <a class="card-link" href="lb_squat.html">
                 <div class="exercise-card"
                     data-card-slug="squat"
@@ -507,7 +534,7 @@
                     data-primary-muscles="대퇴사두근 | 대둔근 | 햄스트링"
                     data-tags="하체 | 하체 운동 | 다리 | 대퇴사두근 | 대둔근 | 햄스트링 | BIG3 | 스쿼트 | 중량"
                     data-aliases="하체 운동 | 다리">
-                    <img src="../assets/squat.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/squat.webp" srcset="../assets/cards/squat-df07b26783-144.webp 144w, ../assets/cards/squat-df07b26783-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">스쿼트</div>
                         <div class="category">하체 / BIG3</div>
@@ -524,7 +551,7 @@
                     data-primary-muscles="대퇴사두근 | 대둔근 | 햄스트링"
                     data-tags="하체 | 하체 운동 | 다리 | 대퇴사두근 | 대둔근 | 햄스트링 | 스쿼트 | 중량"
                     data-aliases="하체 운동 | 다리">
-                    <img src="../assets/sled-leg-press.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/sled-leg-press.webp" srcset="../assets/cards/sled-leg-press-589fbb78ab-144.webp 144w, ../assets/cards/sled-leg-press-589fbb78ab-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">슬레드 레그프레스</div>
                         <div class="category">하체</div>
@@ -541,7 +568,7 @@
                     data-primary-muscles="대퇴사두근 | 대둔근"
                     data-tags="하체 | 하체 운동 | 다리 | 대퇴사두근 | 대둔근 | 스쿼트 | 중량"
                     data-aliases="하체 운동 | 다리">
-                    <img src="../assets/front-squat.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/front-squat.webp" srcset="../assets/cards/front-squat-6dd004641c-144.webp 144w, ../assets/cards/front-squat-6dd004641c-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">프론트 스쿼트</div>
                         <div class="category">하체</div>
@@ -558,7 +585,7 @@
                     data-primary-muscles="대둔근"
                     data-tags="하체 | 하체 운동 | 다리 | 대둔근 | 스쿼트 | 중량"
                     data-aliases="하체 운동 | 다리">
-                    <img src="../assets/hip-thrust.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/hip-thrust.webp" srcset="../assets/cards/hip-thrust-e7522e2168-144.webp 144w, ../assets/cards/hip-thrust-e7522e2168-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">힙 쓰러스트</div>
                         <div class="category">하체</div>
@@ -575,7 +602,7 @@
                     data-primary-muscles="대퇴사두근"
                     data-tags="하체 | 하체 운동 | 다리 | 대퇴사두근 | 스쿼트 | 중량"
                     data-aliases="하체 운동 | 다리">
-                    <img src="../assets/leg-extension.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/leg-extension.webp" srcset="../assets/cards/leg-extension-ec5c104ecb-144.webp 144w, ../assets/cards/leg-extension-ec5c104ecb-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">레그 익스텐션</div>
                         <div class="category">하체</div>
@@ -592,7 +619,7 @@
                     data-primary-muscles="대퇴사두근 | 대둔근"
                     data-tags="하체 | 하체 운동 | 다리 | 대퇴사두근 | 대둔근 | 스쿼트 | 중량"
                     data-aliases="하체 운동 | 다리">
-                    <img src="../assets/horizontal-leg-press.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/horizontal-leg-press.webp" srcset="../assets/cards/horizontal-leg-press-7a116730ad-144.webp 144w, ../assets/cards/horizontal-leg-press-7a116730ad-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">수평 레그프레스</div>
                         <div class="category">하체</div>
@@ -609,7 +636,7 @@
                     data-primary-muscles="대퇴사두근 | 대둔근"
                     data-tags="하체 | 하체 운동 | 다리 | 대퇴사두근 | 대둔근 | 스쿼트 | 중량"
                     data-aliases="하체 운동 | 다리">
-                    <img src="../assets/hack-squat.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/hack-squat.webp" srcset="../assets/cards/hack-squat-1493df5f61-144.webp 144w, ../assets/cards/hack-squat-1493df5f61-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">핵 스쿼트</div>
                         <div class="category">하체</div>
@@ -626,7 +653,7 @@
                     data-primary-muscles="햄스트링"
                     data-tags="하체 | 하체 운동 | 다리 | 햄스트링 | 스쿼트 | 중량"
                     data-aliases="하체 운동 | 다리">
-                    <img src="../assets/seated-leg-curl.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/seated-leg-curl.webp" srcset="../assets/cards/seated-leg-curl-f2111e029f-144.webp 144w, ../assets/cards/seated-leg-curl-f2111e029f-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">시티드 레그 컬</div>
                         <div class="category">하체</div>
@@ -643,7 +670,7 @@
                     data-primary-muscles="대퇴사두근 | 대둔근"
                     data-tags="하체 | 하체 운동 | 다리 | 대퇴사두근 | 대둔근 | 덤벨 | 스쿼트 | 중량"
                     data-aliases="하체 운동 | 다리">
-                    <img src="../assets/dumbbell-bulgarian-split-squat.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/dumbbell-bulgarian-split-squat.webp" srcset="../assets/cards/dumbbell-bulgarian-split-squat-dad4c7c1d1-144.webp 144w, ../assets/cards/dumbbell-bulgarian-split-squat-dad4c7c1d1-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">덤벨 불가리안 스플릿 스쿼트</div>
                         <div class="category">하체 / 덤벨</div>
@@ -660,7 +687,7 @@
                     data-primary-muscles="대퇴사두근 | 대둔근"
                     data-tags="하체 | 하체 운동 | 다리 | 대퇴사두근 | 대둔근 | 스쿼트 | 중량"
                     data-aliases="하체 운동 | 다리">
-                    <img src="../assets/goblet-squat.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/goblet-squat.webp" srcset="../assets/cards/goblet-squat-94b9b0c542-144.webp 144w, ../assets/cards/goblet-squat-94b9b0c542-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">고블릿 스쿼트</div>
                         <div class="category">하체</div>
@@ -677,7 +704,7 @@
                     data-primary-muscles="햄스트링"
                     data-tags="하체 | 하체 운동 | 다리 | 햄스트링 | 스쿼트 | 중량"
                     data-aliases="하체 운동 | 다리">
-                    <img src="../assets/lying-leg-curl.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/lying-leg-curl.webp" srcset="../assets/cards/lying-leg-curl-12067f28e9-144.webp 144w, ../assets/cards/lying-leg-curl-12067f28e9-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">라잉 레그 컬</div>
                         <div class="category">하체</div>
@@ -694,7 +721,7 @@
                     data-primary-muscles="종아리근"
                     data-tags="하체 | 하체 운동 | 다리 | 종아리근 | 머신 | 스쿼트 | 중량"
                     data-aliases="하체 운동 | 다리">
-                    <img src="../assets/machine-calf-raise.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="../assets/machine-calf-raise.webp" srcset="../assets/cards/machine-calf-raise-1d0d3dce53-144.webp 144w, ../assets/cards/machine-calf-raise-1d0d3dce53-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">머신 카프 레이즈</div>
                         <div class="category">하체 / 머신</div>

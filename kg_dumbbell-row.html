@@ -4,14 +4,14 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests; script-src 'sha256-9+4k8AA5HpaC92GrWhB6cQ+eGScLjXJU9zzsQcCAbAI=' 'strict-dynamic' 'self' https://www.googletagmanager.com/gtag/js 'sha256-tP3p1q5FC6PUuJn7395DjEhtk6VbuhcGIIjDMvZxhj4=' 'sha256-m6kBe9gKeGZZccsZ/QHlDPynhPNFiEk3JELzp7x9XqA=' https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js; script-src-attr 'none'; manifest-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; frame-src https:; img-src 'self' https: data: blob:; connect-src 'self' https:; worker-src 'self' blob:">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests; script-src 'sha256-9+4k8AA5HpaC92GrWhB6cQ+eGScLjXJU9zzsQcCAbAI=' 'strict-dynamic' 'self' https://www.googletagmanager.com/gtag/js 'sha256-aU2L8c0xa0PW/qbvc7ndO1cCGn9+DwJ7zPfujx8Ecow=' 'sha256-m6kBe9gKeGZZccsZ/QHlDPynhPNFiEk3JELzp7x9XqA=' https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js; script-src-attr 'none'; manifest-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; frame-src https:; img-src 'self' https: data: blob:; connect-src 'self' https:; worker-src 'self' blob:">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ダンベルロウの平均・基準重量 | Shiba Muscle</title>
     <script>
       (() => {
         const script = document.createElement("script");
-        script.src = "app.js?v=c28bc340cf";
+        script.src = "app.js?v=61279f41d0";
         document.head.append(script);
       })();
     </script>
@@ -36,7 +36,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+    <link id="locale-font" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet" media="print">
 
 
     <!-- Favicon -->
@@ -86,7 +86,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/icon-32x32.png?v=shiba-4892f51d">
     <link rel="manifest" href="./assets/manifest.json?v=shiba-4892f51d">
 
-    <link rel="stylesheet" href="styles.css?v=d6f54e678d">
+    <link rel="stylesheet" href="styles.css?v=cca6527a88">
 
     <meta name="description" content="ダンベルロウの平均重量・筋力基準をkg表で確認できます。 体重70kgの場合、中級の1RMの目安はダンベル1個あたり男性38kg、女性22kgです。 主働筋は広背筋・僧帽筋。 体重別・年齢別の基準表も確認できます。">
     <meta name="author" content="Shiba Muscle">
@@ -155,9 +155,11 @@
             <nav class="desktop-links" aria-label="Shiba">
                 <a href="https://shibamuscle.com/">アプリ</a>
                 <a href="https://shibamuscle.com/exercises.html" aria-current="page" data-google-vignette="false">種目ライブラリ</a>
-                <a href="https://shibamuscle.com/about.html">Shibaについて</a>
+                <a href="https://shibamuscle.com/methodology.html#estimate" data-google-vignette="false">1RM計算</a>
+                <a href="https://shibamuscle.com/about.html" data-google-vignette="false">Shibaについて</a>
             </nav>
             <div class="header-actions">
+                <a class="search-trigger" data-open-search href="https://shibamuscle.com/exercises.html" title="種目を探す" data-google-vignette="false"><svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>種目検索</span></a>
                 <details class="language-picker" name="header" data-dropdown>
                     <summary aria-label="言語 · 日本語"><svg class="icon icon-globe" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.25" ry="9.25"/><path d="M3 12h18"/></svg><span>日本語</span><svg class="icon icon-down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
                     <div class="dropdown">
@@ -173,21 +175,36 @@
                     <a href="https://shibamuscle.com/en/kg_dumbbell-row.html" data-lang="en" lang="en" data-google-vignette="false">English</a>
                     </div>
                 </details>
-                <div class="toggle-buttons">
-                <a href="kg_dumbbell-row.html" class="active" aria-current="page" data-google-vignette="false">kg</a>
-                <a href="lb_dumbbell-row.html" rel="nofollow" data-google-vignette="false">lb</a>
-            </div>
+
                 <details class="mobile-menu" name="header" data-dropdown>
                     <summary aria-label="メニュー"><svg class="icon icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></summary>
                     <nav class="dropdown" aria-label="Shiba">
                         <a href="https://shibamuscle.com/">アプリ</a>
                 <a href="https://shibamuscle.com/exercises.html" aria-current="page" data-google-vignette="false">種目ライブラリ</a>
-                <a href="https://shibamuscle.com/about.html">Shibaについて</a>
+                <a href="https://shibamuscle.com/methodology.html#estimate" data-google-vignette="false">1RM計算</a>
+                <a href="https://shibamuscle.com/about.html" data-google-vignette="false">Shibaについて</a>
                     </nav>
                 </details>
             </div>
         </div>
     </header>
+    <dialog class="quick-search" id="quick-search" aria-labelledby="find-title" data-source="./assets/search/ja.json?v=17ae29b7b6"
+        data-picks="おすすめの種目" data-count="{count}種目"
+        data-loading="検索しています…" data-error="候補を読み込めませんでした。種目ライブラリで検索を続けられます。"
+        data-results="全{count}件の検索結果を見る">
+        <div class="quick-head">
+            <h2 id="find-title">種目を探す</h2>
+            <form method="dialog"><button class="close-dialog" aria-label="閉じる"><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <label class="exercise-library-search">
+            <svg class="icon icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="sr-only">種目を検索</span>
+            <input type="search" enterkeyhint="search" autocomplete="off" maxlength="150" aria-controls="quick-results" placeholder="種目名・筋肉名で検索" autofocus>
+        </label>
+        <p class="quick-status" role="status" aria-atomic="true"></p>
+        <ul id="quick-results"></ul>
+        <p class="quick-empty" hidden>種目名の一部や筋肉名でお試しください。</p>
+        <a class="quick-library" href="https://shibamuscle.com/exercises.html" data-google-vignette="false">種目ライブラリを開く<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </dialog>
 
     <hr class="top-divider">
 
@@ -198,10 +215,8 @@
         data-category-id="back-section"
         data-category-label="背中"
         data-measurement-kind="weight"
-        data-average-label="平均重量"
-        data-standards-label="体重・年齢別の基準"
         data-unit="kg"
-        data-row-copy="{&quot;all&quot;:&quot;一覧表を開く&quot;,&quot;years&quot;:&quot;歳&quot;,&quot;reps&quot;:&quot;回&quot;,&quot;choose&quot;:&quot;選択してください&quot;}"
+        data-row-copy="{&quot;years&quot;:&quot;歳&quot;,&quot;reps&quot;:&quot;回&quot;,&quot;missing&quot;:&quot;— は該当する基準値がありません。&quot;,&quot;closest&quot;:&quot;{from}に最も近い体重の行を表示しています。&quot;}"
         data-summary="ダンベルロウの平均重量と基準重量を、背中の代表種目として確認できます。主働筋は広背筋・僧帽筋です。"
         data-description="ダンベルロウは背中の代表種目です。広背筋・僧帽筋を主働筋として使い、平均重量、基準重量、関連種目を横断して確認できます。"
         data-primary-muscles="広背筋 | 僧帽筋"
@@ -214,14 +229,15 @@
             <span>ダンベルロウ</span>
         </nav>
     </div>
+    <div class="container exercise-overview">
 
-    <section class="container exercise-hero">
+    <section class="exercise-hero">
         <div class="exercise-hero-copy">
-            <h1>ダンベルロウ</h1>
-            <p class="hero-description"><span>鍛えられる筋肉</span><span class="muscle">広背筋</span> · <span class="muscle">僧帽筋</span></p>
-            <div class="exercise-hero-actions">
-                <a href="https://apps.apple.com/jp/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">ShibaをApp Storeで見る</a>
-            </div>
+            <div class="exercise-title"><h1>ダンベルロウ</h1><button class="bookmark" type="button" aria-pressed="false" hidden
+                data-save="このブラウザに保存" data-saved="保存済み"
+                data-added="このブラウザに保存しました" data-removed="保存を解除しました"
+                data-error="このブラウザでは保存できません。"><svg class="icon icon-bookmark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/></svg></button></div>
+            <p class="hero-description"><span>鍛えられる筋肉</span><span class="muscle">広背筋</span><span class="muscle">僧帽筋</span></p>
         </div>
         <div class="exercise-hero-media">
             <picture data-motion>
@@ -233,31 +249,36 @@
                 <span data-pause><svg class="icon icon-pause" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6v12m8-12v12" stroke-width="3"/></svg><span>停止</span></span>
             </button>
         </div>
+        <div class="exercise-hero-actions">
+            <a href="https://apps.apple.com/jp/app/id6785443075" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">ShibaをApp Storeで見る<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        </div>
     </section>
 
-
-    <section class="container exercise-average-summary" aria-labelledby="average-summary-title">
-        <div class="exercise-average-summary-copy">
-            <h2 id="average-summary-title">中級の平均重量</h2>
+<div class="summary-table">
+        <div class="reading-title">
+            <h2 class="section-title" id="compare-title">重量の目安</h2>
+            <div class="toggle-buttons">
+                <a href="kg_dumbbell-row.html" class="active" aria-current="page" data-google-vignette="false">kg</a>
+                <a href="lb_dumbbell-row.html" rel="nofollow" data-google-vignette="false">lb</a>
+            </div>
+        </div>
+        <div class="reading-note">
             <p class="headline-note"><b>ダンベル1個あたり</b> · 1回の最大重量（1RM）</p>
+            <a class="estimate-trigger" href="methodology.html#estimate" data-google-vignette="false"><svg class="icon icon-calculator" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.1m3.9 0h.1m3.9 0h.1M8 16.5h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.2"/></svg>1RM計算</a>
         </div>
-        <div class="exercise-average-summary-grid">
-            <div class="exercise-stat-card">
-                <span class="exercise-stat-label">男性</span>
-                <strong class="exercise-stat-value">43 kg</strong>
-            </div>
-            <div class="exercise-stat-card">
-                <span class="exercise-stat-label">女性</span>
-                <strong class="exercise-stat-value">21 kg</strong>
+        <div class="compare-tabs" role="group" aria-labelledby="compare-title" hidden>
+            <button type="button" data-view="average" aria-pressed="true">平均</button>
+            <button type="button" data-view="By bodyweight" aria-pressed="false">体重</button>
+            <button type="button" data-view="By Age" aria-pressed="false">年齢</button>
+        </div>
+        <div class="compare-picker" hidden>
+            <label for="compare-row"></label>
+            <div class="stepper">
+                <button type="button" data-offset="-1" aria-label="前の値"><svg class="icon icon-previous" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+                <select id="compare-row"></select>
+                <button type="button" data-offset="1" aria-label="次の値"><svg class="icon icon-next" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
             </div>
         </div>
-    </section>
-
-<div class="container summary-table">
-        <h2 class="section-title">
-            ダンベルロウ 平均重量 [1RM]
-        </h2>
-        <p class="headline-note"><b>ダンベル1個あたり</b> · 1回の最大重量（1RM）</p>
         <table class="average-section-table">
             <thead>
                 <tr>
@@ -294,10 +315,37 @@
                 </tr>
             </tbody>
         </table>
-        <p class="avg-note">体重70kgの場合、中級の1RMの目安はダンベル1個あたり男性38kg、女性22kgです。 体重や経験で変わる目安です。 <a href="methodology.html">基準の見方</a></p>
+        <p class="avg-note"><span class="example">体重70kgの場合、中級の1RMの目安はダンベル1個あたり男性38kg、女性22kgです。 </span>体重や経験で変わる目安です。 <a href="methodology.html">基準の見方</a></p>
     </div>
-<div class="container">
-        <h2 class="section-title">ダンベルロウ 基準重量(kg)</h2>
+    </div>
+    <dialog class="estimate-dialog" aria-labelledby="estimate-title"><div class="estimate" id="estimate" hidden>
+                <div class="estimate-head">
+                    <h2 id="estimate-title">1RM計算</h2>
+                    <form method="dialog"><button class="close-dialog" aria-label="閉じる"><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+                </div>
+                <div class="estimate-pair">
+                    <label>挙げた重量
+                        <span><input type="text" id="lift-load" inputmode="decimal" enterkeyhint="next" autocomplete="off" maxlength="12"
+                            placeholder="60" aria-describedby="load-warning"><b data-calc-unit>kg</b></span>
+                    </label>
+                    <span class="times" aria-hidden="true">×</span>
+                    <label>回数
+                        <span><input type="text" id="lift-count" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="4"
+                            placeholder="5" aria-describedby="count-warning"><b>1–12</b></span>
+                    </label>
+                </div>
+                <p id="load-warning" class="calc-warning" role="alert" hidden>0より大きい重量を入力してください。</p>
+                <p id="count-warning" class="calc-warning" role="alert" hidden>回数は1〜12の整数で入力してください。</p>
+                <div class="calc-result">
+                    <label for="estimate-value">推定1RM</label>
+                    <output id="estimate-value" for="lift-load lift-count" aria-live="polite" aria-atomic="true">—</output>
+                </div>
+                <p class="calc-note">1回なら挙げた重量をそのまま表示します。推定値は比較の目安です。 <a href="methodology.html#estimate">基準の見方</a></p>
+                <button type="button" class="button use-estimate" disabled>基準表と見比べる<svg class="icon icon-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+            </div></dialog>
+<div class="container reference-section">
+        <details class="exercise-disclosure" id="reference-standards">
+            <summary><h2 class="section-title">体重・年齢別の基準</h2></summary>
         <div class="tabs-container block" data-tab-group="Standards Exercise">
             <div class="tabs image-group is-toggle">
                 <ul>
@@ -467,6 +515,7 @@
                 <p class="average-section-note"><b>ダンベル1個あたり</b> · 1回の最大重量（1RM）</p>
             </div>
         </div>
+        </details>
     </div>
 
     <div class="container ad-slot-container" data-ad-placement-key="after-muscles" role="complementary" data-ad-label="広告" aria-label="広告 1 / 3">
@@ -489,8 +538,9 @@
         <a href="https://apps.apple.com/jp/app/id6785443075" class="exercise-app-cta-button" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_mid">ShibaをApp Storeで見る</a>
     </section>
 
-<div class="container">
-        <h2 class="section-title">競技記録・参考記録</h2>
+<div class="container reference-section">
+        <details class="exercise-disclosure" id="reference-records">
+            <summary><h2 class="section-title">競技記録・参考記録</h2></summary>
 
         <p class="update-info">最終更新　2026年7月2日</p>
 
@@ -530,9 +580,11 @@
                 </div>
             </div>
         </div>
+        </details>
     </div>
-<div class="container">
-        <h2 class="section-title" id="about-table">レベルの見方</h2>
+<div class="container reference-section">
+        <details class="exercise-disclosure" id="reference-about">
+            <summary><h2 class="section-title" id="about-table">レベルの見方</h2></summary>
         <table>
             <thead>
                 <tr>
@@ -569,13 +621,14 @@
                 </tr>
             </tbody>
         </table>
+        </details>
     </div>
 
     <div class="container">
         <h2 class="section-title" id="other-workouts">背中の関連種目</h2>
 
         <h2 id="back-section" class="section-title" hidden>背中</h2>
-        <div class="exercise-cards-container" aria-labelledby="other-workouts">
+        <div class="exercise-cards-container" role="group" aria-labelledby="other-workouts">
             <a class="card-link" href="kg_seated-cable-row.html" data-google-vignette="false">
                 <div class="exercise-card"
                     data-card-slug="seated-cable-row"
@@ -586,7 +639,7 @@
                     data-primary-muscles="広背筋 | 僧帽筋"
                     data-tags="背中 | 背中トレ | 背中トレーニング | 広背筋 | 僧帽筋 | ケーブル | プル | 重量"
                     data-aliases="背中トレ | 背中トレーニング | 広背筋 | 背中">
-                    <img src="./assets/seated-cable-row.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="./assets/seated-cable-row.webp" srcset="./assets/cards/seated-cable-row-d8fa0d23e1-144.webp 144w, ./assets/cards/seated-cable-row-d8fa0d23e1-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">シーテッドケーブルロウ</div>
                         <div class="category">背中 / ケーブル</div>
@@ -603,7 +656,7 @@
                     data-primary-muscles="僧帽筋"
                     data-tags="背中 | 背中トレ | 背中トレーニング | 広背筋 | 僧帽筋 | バーベル | プル | 重量"
                     data-aliases="背中トレ | 背中トレーニング | 広背筋 | 背中">
-                    <img src="./assets/barbell-shrug.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="./assets/barbell-shrug.webp" srcset="./assets/cards/barbell-shrug-8ba98173cb-144.webp 144w, ./assets/cards/barbell-shrug-8ba98173cb-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">バーベルシュラッグ</div>
                         <div class="category">背中 / バーベル</div>
@@ -620,7 +673,7 @@
                     data-primary-muscles="広背筋 | 僧帽筋"
                     data-tags="背中 | 背中トレ | 背中トレーニング | 広背筋 | 僧帽筋 | プル | 重量"
                     data-aliases="背中トレ | 背中トレーニング | 広背筋 | 背中">
-                    <img src="./assets/t-bar-row.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="./assets/t-bar-row.webp" srcset="./assets/cards/t-bar-row-4e6c74c49b-144.webp 144w, ./assets/cards/t-bar-row-4e6c74c49b-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">Tバーロウ</div>
                         <div class="category">背中</div>
@@ -637,7 +690,7 @@
                     data-primary-muscles="僧帽筋"
                     data-tags="背中 | 背中トレ | 背中トレーニング | 広背筋 | 僧帽筋 | ダンベル | プル | 重量"
                     data-aliases="背中トレ | 背中トレーニング | 広背筋 | 背中">
-                    <img src="./assets/dumbbell-shrug.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="./assets/dumbbell-shrug.webp" srcset="./assets/cards/dumbbell-shrug-f3171e1031-144.webp 144w, ./assets/cards/dumbbell-shrug-f3171e1031-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">ダンベルシュラッグ</div>
                         <div class="category">背中 / ダンベル</div>
@@ -654,7 +707,7 @@
                     data-primary-muscles="広背筋 | 僧帽筋"
                     data-tags="背中 | 背中トレ | 背中トレーニング | 広背筋 | 僧帽筋 | プル | 重量"
                     data-aliases="背中トレ | 背中トレーニング | 広背筋 | 背中">
-                    <img src="./assets/pendlay-row.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="./assets/pendlay-row.webp" srcset="./assets/cards/pendlay-row-024622dd7a-144.webp 144w, ./assets/cards/pendlay-row-024622dd7a-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">ペンドレイロウ</div>
                         <div class="category">背中</div>
@@ -671,7 +724,7 @@
                     data-primary-muscles="広背筋 | 僧帽筋"
                     data-tags="背中 | 背中トレ | 背中トレーニング | 広背筋 | 僧帽筋 | マシン | プル | 重量"
                     data-aliases="背中トレ | 背中トレーニング | 広背筋 | 背中">
-                    <img src="./assets/machine-row.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="./assets/machine-row.webp" srcset="./assets/cards/machine-row-b2b799efc2-144.webp 144w, ./assets/cards/machine-row-b2b799efc2-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">マシーンロウ</div>
                         <div class="category">背中 / マシン</div>
@@ -700,7 +753,7 @@
                     data-primary-muscles="広背筋 | 大胸筋"
                     data-tags="背中 | 背中トレ | 背中トレーニング | 広背筋 | 大胸筋 | ダンベル | プル | 重量"
                     data-aliases="背中トレ | 背中トレーニング | 広背筋 | 背中">
-                    <img src="./assets/dumbbell-pullover.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="./assets/dumbbell-pullover.webp" srcset="./assets/cards/dumbbell-pullover-313837ad2d-144.webp 144w, ./assets/cards/dumbbell-pullover-313837ad2d-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">ダンベルプルオーバー</div>
                         <div class="category">背中 / ダンベル</div>
@@ -717,7 +770,7 @@
                     data-primary-muscles="三角筋 | 僧帽筋"
                     data-tags="背中 | 背中トレ | 背中トレーニング | 広背筋 | 三角筋 | 僧帽筋 | ダンベル | プル | 重量"
                     data-aliases="背中トレ | 背中トレーニング | 広背筋 | 背中">
-                    <img src="./assets/dumbbell-reverse-fly.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="./assets/dumbbell-reverse-fly.webp" srcset="./assets/cards/dumbbell-reverse-fly-a29dad332a-144.webp 144w, ./assets/cards/dumbbell-reverse-fly-a29dad332a-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">ダンベルリバースフライ</div>
                         <div class="category">背中 / ダンベル</div>
@@ -734,7 +787,7 @@
                     data-primary-muscles="広背筋"
                     data-tags="背中 | 背中トレ | 背中トレーニング | 広背筋 | ダンベル | プル | 重量"
                     data-aliases="背中トレ | 背中トレーニング | 広背筋 | 背中">
-                    <img src="./assets/chest-supported-dumbbell-row.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="./assets/chest-supported-dumbbell-row.webp" srcset="./assets/cards/chest-supported-dumbbell-row-26a57a203c-144.webp 144w, ./assets/cards/chest-supported-dumbbell-row-26a57a203c-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">チェストサポートダンベルロウ</div>
                         <div class="category">背中 / ダンベル</div>
@@ -751,7 +804,7 @@
                     data-primary-muscles="広背筋 | 大円筋"
                     data-tags="背中 | 背中トレ | 背中トレーニング | 広背筋 | 大円筋 | プル | 重量"
                     data-aliases="背中トレ | 背中トレーニング | 広背筋 | 背中">
-                    <img src="./assets/close-grip-lat-pulldown.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="./assets/close-grip-lat-pulldown.webp" srcset="./assets/cards/close-grip-lat-pulldown-196924c50e-144.webp 144w, ./assets/cards/close-grip-lat-pulldown-196924c50e-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">クロースグリップラットプルダウン</div>
                         <div class="category">背中</div>
@@ -768,7 +821,7 @@
                     data-primary-muscles="三角筋 | 僧帽筋"
                     data-tags="背中 | 背中トレ | 背中トレーニング | 広背筋 | 三角筋 | 僧帽筋 | マシン | プル | 重量"
                     data-aliases="背中トレ | 背中トレーニング | 広背筋 | 背中">
-                    <img src="./assets/machine-reverse-fly.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="./assets/machine-reverse-fly.webp" srcset="./assets/cards/machine-reverse-fly-07e36f49a3-144.webp 144w, ./assets/cards/machine-reverse-fly-07e36f49a3-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">マシーンリバースフライ</div>
                         <div class="category">背中 / マシン</div>
@@ -785,7 +838,7 @@
                     data-primary-muscles="広背筋 | 上腕二頭筋"
                     data-tags="背中 | 背中トレ | 背中トレーニング | 広背筋 | 上腕二頭筋 | プル | 重量"
                     data-aliases="背中トレ | 背中トレーニング | 広背筋 | 背中">
-                    <img src="./assets/reverse-grip-lat-pulldown.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
+                    <img src="./assets/reverse-grip-lat-pulldown.webp" srcset="./assets/cards/reverse-grip-lat-pulldown-8edb360bb7-144.webp 144w, ./assets/cards/reverse-grip-lat-pulldown-8edb360bb7-512.webp 512w" sizes="auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low" width="512" height="512">
                     <div class="exercise-details">
                         <div class="name">リバースグリップラットプルダウン</div>
                         <div class="category">背中</div>
