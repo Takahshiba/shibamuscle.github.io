@@ -4,9 +4,33 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests; script-src 'sha256-ivywIcvWmxyvZ2tvMlSUmNOcKu9HbSZ6E9H3h9rj4iY=' 'strict-dynamic' 'self' https://www.googletagmanager.com/gtag/js 'sha256-KMSR2j8hFdP8ajo2ifjxGRprVBkwHhsYQ2CyVESYx2M='; script-src-attr 'none'; manifest-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; frame-src 'none'; worker-src 'none'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shiba | 진지한 근력 운동 기록·분석 앱</title>
-
+    <script>
+      (() => {
+        const script = document.createElement("script");
+        script.src = "../app.js?v=c28bc340cf";
+        document.head.append(script);
+      })();
+    </script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-D9K58THBFM');
+      (() => {
+        function load(src, anonymous = false) {
+          const script = document.createElement("script");
+          script.async = true;
+          if (anonymous) script.crossOrigin = "anonymous";
+          script.src = src;
+          document.head.append(script);
+        }
+        load("https://www.googletagmanager.com/gtag/js?id=G-D9K58THBFM");
+      })();
+    </script>
     <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -110,14 +134,6 @@
     <meta name="twitter:image" content="https://shibamuscle.com/assets/app/shiba-social-card.png">
     <meta name="twitter:image:alt" content="Shiba의 계획, 기록, 분석 화면을 모은 미리보기">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://shibamuscle.com/#organization","name":"Shiba Muscle","alternateName":"Shiba","description":"Shiba Muscle provides localized strength training standards and the Shiba workout planning and logging app.","url":"https://shibamuscle.com","email":"info@shibamuscle.com","publishingPrinciples":"https://shibamuscle.com/methodology.html","logo":{"@type":"ImageObject","url":"https://shibamuscle.com/assets/app/shiba-favicon.png","contentUrl":"https://shibamuscle.com/assets/app/shiba-favicon.png","encodingFormat":"image/png","width":1024,"height":1024},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"info@shibamuscle.com","url":"https://shibamuscle.com/contact.html","availableLanguage":["ja","en","ko","zh-Hant","zh-Hans","es","fr","de","id"]}},{"@type":"WebSite","@id":"https://shibamuscle.com/#website","url":"https://shibamuscle.com/","name":"Shiba Muscle","inLanguage":"ko","hasPart":[{"@type":"SiteNavigationElement","name":"홈","url":"https://shibamuscle.com/ko/"},{"@type":"SiteNavigationElement","name":"운동 라이브러리","url":"https://shibamuscle.com/ko/exercises.html"},{"@type":"SiteNavigationElement","name":"Shiba Muscle 소개","url":"https://shibamuscle.com/ko/about.html"},{"@type":"SiteNavigationElement","name":"데이터 읽는 법","url":"https://shibamuscle.com/ko/methodology.html"},{"@type":"SiteNavigationElement","name":"데이터 이용 조건","url":"https://shibamuscle.com/ko/data-terms.html"},{"@type":"SiteNavigationElement","name":"문의하기","url":"https://shibamuscle.com/ko/contact.html"},{"@type":"SiteNavigationElement","name":"개인정보 처리방침","url":"https://shibamuscle.com/ko/privacy-policy.html"}],"publisher":{"@id":"https://shibamuscle.com/#organization"}},{"@type":"ImageObject","@id":"https://shibamuscle.com/ko/#primaryimage","url":"https://shibamuscle.com/assets/app/shiba-social-card.png","contentUrl":"https://shibamuscle.com/assets/app/shiba-social-card.png","encodingFormat":"image/png","width":1200,"height":630,"caption":"Shiba의 계획, 기록, 분석 화면을 모은 미리보기","representativeOfPage":true},{"@type":["WebPage","CollectionPage"],"@id":"https://shibamuscle.com/ko/#webpage","url":"https://shibamuscle.com/ko/","name":"Shiba | 진지한 근력 운동 기록·분석 앱","description":"Shiba는 진지하게 훈련하는 리프터가 근력 운동 계획, 세트 기록, 진행 분석, 운동 선택을 한 흐름에서 판단하도록 돕는 기록·분석 앱입니다.","inLanguage":"ko","datePublished":"2026-04-21T15:52:15.000Z","dateModified":"2026-12-18T23:22:07.000Z","isPartOf":{"@id":"https://shibamuscle.com/#website"},"publisher":{"@id":"https://shibamuscle.com/#organization"},"primaryImageOfPage":{"@id":"https://shibamuscle.com/ko/#primaryimage"},"image":{"@id":"https://shibamuscle.com/ko/#primaryimage"},"mainEntity":{"@id":"https://shibamuscle.com/ko/#exercise-preview-list"}},{"@type":"SoftwareApplication","@id":"https://shibamuscle.com/ko/#application","name":"Shiba","description":"Shiba는 진지하게 훈련하는 리프터가 근력 운동 계획, 세트 기록, 진행 분석, 운동 선택을 한 흐름에서 판단하도록 돕는 기록·분석 앱입니다.","url":"https://shibamuscle.com/ko/","downloadUrl":"https://apps.apple.com/kr/app/id6785443075","applicationCategory":"HealthApplication","operatingSystem":"iOS","inLanguage":"ko","image":"https://shibamuscle.com/assets/app/shiba-social-card.png","featureList":["총 운동량과 추정 1RM 추이(kg)","중량, 반복 횟수 입력과 휴식 타이머","오늘의 운동 루틴과 세트 수","운동한 부위를 보여 주는 근육 히트맵","총 운동량, 시간, 종목 수","근력 백분위가 표시된 공유 카드"],"screenshot":["https://shibamuscle.com/assets/app/website/ko/analytics.jpg","https://shibamuscle.com/assets/app/website/ko/rest-timer.jpg","https://shibamuscle.com/assets/app/website/ko/today.jpg","https://shibamuscle.com/assets/app/website/ko/heatmap.jpg","https://shibamuscle.com/assets/app/website/ko/overview.jpg","https://shibamuscle.com/assets/app/website/ko/share-summary.jpg"],"publisher":{"@id":"https://shibamuscle.com/#organization"}},{"@type":"ItemList","@id":"https://shibamuscle.com/ko/#exercise-preview-list","name":"운동 라이브러리","description":"운동 287개 모두 보기","url":"https://shibamuscle.com/ko/#library","inLanguage":"ko","numberOfItems":4,"itemListOrder":"https://schema.org/ItemListOrderAscending","publisher":{"@id":"https://shibamuscle.com/#organization"},"publishingPrinciples":"https://shibamuscle.com/ko/methodology.html","itemListElement":[{"@type":"ListItem","position":1,"url":"https://shibamuscle.com/ko/kg_bench-press.html","item":{"@type":"WebPage","@id":"https://shibamuscle.com/ko/kg_bench-press.html#webpage","url":"https://shibamuscle.com/ko/kg_bench-press.html","name":"벤치프레스","image":"https://shibamuscle.com/assets/bench-press.webp"}},{"@type":"ListItem","position":2,"url":"https://shibamuscle.com/ko/kg_squat.html","item":{"@type":"WebPage","@id":"https://shibamuscle.com/ko/kg_squat.html#webpage","url":"https://shibamuscle.com/ko/kg_squat.html","name":"스쿼트","image":"https://shibamuscle.com/assets/squat.webp"}},{"@type":"ListItem","position":3,"url":"https://shibamuscle.com/ko/kg_deadlift.html","item":{"@type":"WebPage","@id":"https://shibamuscle.com/ko/kg_deadlift.html#webpage","url":"https://shibamuscle.com/ko/kg_deadlift.html","name":"데드리프트","image":"https://shibamuscle.com/assets/deadlift.webp"}},{"@type":"ListItem","position":4,"url":"https://shibamuscle.com/ko/kg_lat-pulldown.html","item":{"@type":"WebPage","@id":"https://shibamuscle.com/ko/kg_lat-pulldown.html#webpage","url":"https://shibamuscle.com/ko/kg_lat-pulldown.html","name":"랫풀다운","image":"https://shibamuscle.com/assets/lat-pulldown.webp"}}]}]}</script>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D9K58THBFM"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-D9K58THBFM');
-    </script>
 
 </head>
 <body class="home-page">
@@ -292,8 +308,6 @@
             <small lang="en">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</small>
         </div>
     </footer>
-
-    <script src="../app.js?v=d323a289e0"></script>
 
 </body>
 
