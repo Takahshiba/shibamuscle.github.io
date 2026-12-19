@@ -229,10 +229,10 @@
     "previous": "Előző képernyő",
     "next": "Következő képernyő",
     "priceNote": "Az alapfunkciók ingyenesek. A Premium fizetős csomag.",
-    "area": "Izom",
+    "area": "Testrész",
     "total": "{count} gyakorlat",
-    "retryCategory": "Keresés az összes izomcsoportban",
-    "matches": "Találatok az összes izomcsoportban · {count}",
+    "retryCategory": "Találatok megjelenítése",
+    "matches": "Találatok más testrészekre · {count}",
     "clearText": "Keresés törlése",
     "returnResults": "Vissza a találatokhoz",
     "returnLibrary": "Vissza a gyakorlatokhoz",
@@ -328,7 +328,7 @@
     "less": "Egy ismétlésnél kevesebb",
     "review": "Súlyok, ismétlésszámok és fejlődés egy helyen.",
     "weightDescription": "{name} · Vesd össze az átlagos súlyokat és az 1RM irányértékeit testsúly és életkor szerint. Nézd meg, mely izmok dolgoznak.",
-    "repsDescription": "{name} · Hasonlítsd össze az átlagos és a sorozatonkénti ismétlésszámokat testsúly és életkor szerint. Nézd meg, mely izmok dolgoznak."
+    "repsDescription": "{name} · Hasonlítsd össze egy sorozat átlagos és irányadó ismétlésszámát testsúly és életkor szerint. Nézd meg, mely izmok dolgoznak."
   },
   "examples": {
     "weight": "70 kg-os testsúlynál a középhaladó szintű egyismétléses maximum férfiaknál {male} kg, nőknél {female} kg.",

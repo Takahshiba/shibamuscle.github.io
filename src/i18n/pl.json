@@ -30,7 +30,7 @@
     "outcome.1": "Śledź postępy.",
     "outcome.2": "",
     "browse": "Przeglądaj ćwiczenia",
-    "install": "Zacznij zapisywać treningi w Shiba"
+    "install": "Zapisuj treningi w aplikacji Shiba"
   },
   "exercises": {
     "title": "Biblioteka ćwiczeń siłowych | Shiba Muscle",
@@ -229,10 +229,10 @@
     "previous": "Poprzedni ekran",
     "next": "Następny ekran",
     "priceNote": "Podstawowe funkcje są bezpłatne. Plan Premium jest płatny.",
-    "area": "Mięsień",
+    "area": "Partia ciała",
     "total": "Liczba ćwiczeń: {count}",
-    "retryCategory": "Szukaj wśród wszystkich mięśni",
-    "matches": "Wyniki dla wszystkich mięśni · {count}",
+    "retryCategory": "Pokaż znalezione ćwiczenia",
+    "matches": "Ćwiczenia na inne partie ciała · {count}",
     "clearText": "Wyczyść wyszukiwanie",
     "returnResults": "Wróć do wyników",
     "returnLibrary": "Wróć do ćwiczeń",
@@ -331,9 +331,9 @@
     "repsDescription": "{name} · Porównaj średnią liczbę powtórzeń i normy dla jednej serii według masy ciała i wieku. Sprawdź, które mięśnie pracują."
   },
   "examples": {
-    "weight": "Przy masie ciała 70 kg norma na jedno powtórzenie dla poziomu średniego wynosi {male} kg u mężczyzn i {female} kg u kobiet.",
-    "dumbbell": "Przy masie ciała 70 kg norma na jedno powtórzenie dla poziomu średniego wynosi {male} kg u mężczyzn i {female} kg u kobiet. To ciężar jednego hantla.",
-    "reps": "Przy masie ciała 70 kg orientacyjna liczba powtórzeń w jednej serii dla poziomu średniego to {male} u mężczyzn i {female} u kobiet."
+    "weight": "Przy masie ciała 70 kg norma na jedno powtórzenie dla osób średnio zaawansowanych wynosi {male} kg u mężczyzn i {female} kg u kobiet.",
+    "dumbbell": "Przy masie ciała 70 kg norma na jedno powtórzenie dla osób średnio zaawansowanych wynosi {male} kg u mężczyzn i {female} kg u kobiet. To ciężar jednego hantla.",
+    "reps": "Przy masie ciała 70 kg norma powtórzeń w jednej serii dla osób średnio zaawansowanych wynosi {male} u mężczyzn i {female} u kobiet."
   },
   "muscles": {
     "none": "Brak",

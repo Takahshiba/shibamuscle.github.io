@@ -1,9 +1,9 @@
 {
   "home": {
     "title": "Shiba | Træningslog til styrketræning på iPhone",
-    "description": "Planlæg din styrketræning, vælg øvelser og log dine sæt på iPhone. Følg din træningsvolumen og estimerede 1RM, se, hvilke muskler du træner, og del dine resultater med Shiba.",
+    "description": "Planlæg dine træningspas på iPhone og log dine sæt i Shiba. Følg din træningsvolumen og dit estimerede maksløft (1RM), se, hvilke muskler du træner, og del dine resultater.",
     "heading": "Træningslog til iPhone",
-    "lead": "Log vægt og gentagelser, og følg din styrke uge for uge.",
+    "lead": "Notér vægt og gentagelser i Shiba, og se, hvordan din styrke udvikler sig uge for uge.",
     "libraryAction": "Se alle {count} øvelser",
     "privacy": "Ingen tilmelding. Dine træningspas bliver på din iPhone.",
     "premium": "Få adgang til hele din historik, se din udvikling over længere tid, og opret flere træningsprogrammer. Se prisen i App Store.",
@@ -229,10 +229,10 @@
     "previous": "Forrige skærmbillede",
     "next": "Næste skærmbillede",
     "priceNote": "Grundfunktionerne er gratis. Premium kræver betaling.",
-    "area": "Muskel",
+    "area": "Kropsdel",
     "total": "{count} øvelser",
-    "retryCategory": "Søg på tværs af alle muskler",
-    "matches": "Resultater for alle muskler · {count}",
+    "retryCategory": "Vis øvelserne",
+    "matches": "Øvelser for andre kropsdele · {count}",
     "clearText": "Ryd søgning",
     "returnResults": "Tilbage til resultaterne",
     "returnLibrary": "Tilbage til øvelserne",
@@ -328,7 +328,7 @@
     "less": "Under én gentagelse",
     "review": "Se vægte, gentagelser og fremgang samlet ét sted.",
     "weightDescription": "{name} · Sammenlign gennemsnitsvægte og 1RM-standarder efter kropsvægt og alder. Se, hvilke muskler du træner.",
-    "repsDescription": "{name} · Sammenlign gennemsnittet og antallet af gentagelser pr. sæt efter kropsvægt og alder. Se, hvilke muskler du træner."
+    "repsDescription": "{name} · Se snittet og sammenlign dine gentagelser pr. sæt med standarderne efter kropsvægt eller alder. Se, hvilke muskler du træner."
   },
   "examples": {
     "weight": "Ved en kropsvægt på 70 kg er 1RM for øvede {male} kg for mænd og {female} kg for kvinder.",
@@ -377,7 +377,7 @@
     "total": "Samlet vægt",
     "series": "I træk",
     "added": "Ekstra vægt",
-    "incline": "Skrå bænkpres med håndvægte",
+    "incline": "Skråt bænkpres med håndvægte",
     "dips": "Dips for triceps",
     "raw": "Uden støttende udstyr",
     "multi": "Flerlagsudstyr",

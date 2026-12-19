@@ -229,10 +229,10 @@
     "previous": "Předchozí obrazovka",
     "next": "Další obrazovka",
     "priceNote": "Základní funkce jsou zdarma. Tarif Premium je placený.",
-    "area": "Sval",
+    "area": "Partie",
     "total": "Počet cviků · {count}",
-    "retryCategory": "Hledat ve všech svalových skupinách",
-    "matches": "Výsledky pro všechny svalové skupiny · {count}",
+    "retryCategory": "Zobrazit nalezené cviky",
+    "matches": "Cviky na jiné partie · {count}",
     "clearText": "Vymazat hledání",
     "returnResults": "Zpět na výsledky",
     "returnLibrary": "Zpět na cviky",
@@ -328,12 +328,12 @@
     "less": "Méně než jedno opakování",
     "review": "Sleduj zátěž, počty opakování i svůj pokrok na jednom místě.",
     "weightDescription": "{name} · Porovnej průměrné zátěže a standardy pro 1RM podle tělesné hmotnosti a věku. Zjisti, které svaly zapojuješ.",
-    "repsDescription": "{name} · Porovnej průměrné počty opakování a opakování v jedné sérii podle tělesné hmotnosti a věku. Zjisti, které svaly zapojuješ."
+    "repsDescription": "{name} · Porovnej průměry a normy pro počet opakování v sérii podle tělesné hmotnosti a věku. Zjisti, které svaly zapojuješ."
   },
   "examples": {
     "weight": "Při tělesné hmotnosti 70 kg je maximum na jedno opakování na středně pokročilé úrovni {male} kg u mužů a {female} kg u žen.",
     "dumbbell": "Při tělesné hmotnosti 70 kg je maximum na jedno opakování na středně pokročilé úrovni {male} kg u mužů a {female} kg u žen. Jde o váhu jedné jednoručky.",
-    "reps": "Při tělesné hmotnosti 70 kg je standardem pro středně pokročilé {male} opakování v jedné sérii u mužů a {female} u žen."
+    "reps": "Při tělesné hmotnosti 70 kg je orientační počet opakování v sérii pro středně pokročilé muže {male} a pro ženy {female}."
   },
   "muscles": {
     "none": "Žádné",

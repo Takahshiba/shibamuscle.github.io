@@ -5,7 +5,7 @@
     "heading": "Tréningový denník pre iPhone",
     "lead": "Zapisuj si záťaž a počet opakovaní. Uvidíš, ako sa tvoja sila mení z týždňa na týždeň.",
     "libraryAction": "Zobraziť všetky cviky ({count})",
-    "privacy": "Bez registrácie. Tvoje tréningy zostanú v iPhone.",
+    "privacy": "Bez registrácie. Záznamy o tréningoch zostávajú v tvojom iPhone.",
     "premium": "Získaj prístup k celej histórii, sleduj dlhodobý vývoj a vytvor si viac tréningových plánov. Cenu pre svoj región nájdeš v App Store.",
     "screens.today.label": "Plán",
     "screens.today.alt": "Dnešný tréning s cvikmi a sériami",
@@ -229,10 +229,10 @@
     "previous": "Predchádzajúca obrazovka",
     "next": "Ďalšia obrazovka",
     "priceNote": "Základné funkcie sú zadarmo. Za Premium sa platí.",
-    "area": "Sval",
+    "area": "Časť tela",
     "total": "Počet cvikov · {count}",
-    "retryCategory": "Hľadať vo všetkých svalových skupinách",
-    "matches": "Výsledky pre všetky svaly · {count}",
+    "retryCategory": "Zobraziť nájdené cviky",
+    "matches": "Cviky na iné časti tela · {count}",
     "clearText": "Vymazať vyhľadávanie",
     "returnResults": "Späť na výsledky",
     "returnLibrary": "Späť na cviky",
@@ -328,11 +328,11 @@
     "less": "Menej ako jedno opakovanie",
     "review": "Záťaže, opakovania aj pokrok máš na jednom mieste.",
     "weightDescription": "{name} · Porovnaj priemerné záťaže a štandardy 1RM podľa telesnej hmotnosti a veku. Zisti, ktoré svaly zapájaš.",
-    "repsDescription": "{name} · Porovnaj priemerný počet opakovaní a opakovania v jednej sérii podľa telesnej hmotnosti a veku. Zisti, ktoré svaly zapájaš."
+    "repsDescription": "{name} · Porovnaj priemery a normy pre počet opakovaní v sérii podľa telesnej hmotnosti a veku. Zisti, ktoré svaly zapájaš."
   },
   "examples": {
     "weight": "Pri telesnej hmotnosti 70 kg je maximum na jedno opakovanie pre stredne pokročilých mužov {male} kg a pre ženy {female} kg.",
-    "dumbbell": "Pri telesnej hmotnosti 70 kg je maximum na jedno opakovanie s jednou jednoručkou pre stredne pokročilých mužov {male} kg a pre ženy {female} kg.",
+    "dumbbell": "Pri telesnej hmotnosti 70 kg je maximum na jedno opakovanie pre stredne pokročilých mužov {male} kg a pre ženy {female} kg. Ide o hmotnosť jednej činky.",
     "reps": "Pri telesnej hmotnosti 70 kg je orientačný počet opakovaní v jednej sérii pre stredne pokročilých mužov {male} a pre ženy {female}."
   },
   "muscles": {

@@ -229,10 +229,10 @@
     "previous": "Vorig scherm",
     "next": "Volgend scherm",
     "priceNote": "De basisfuncties zijn gratis. Voor Premium betaal je.",
-    "area": "Spier",
+    "area": "Lichaamsdeel",
     "total": "{count} oefeningen",
-    "retryCategory": "Zoek in alle spiergroepen",
-    "matches": "Resultaten voor alle spiergroepen · {count}",
+    "retryCategory": "Toon deze oefeningen",
+    "matches": "Resultaten voor andere lichaamsdelen · {count}",
     "clearText": "Zoekopdracht wissen",
     "returnResults": "Terug naar de resultaten",
     "returnLibrary": "Terug naar de oefeningen",
@@ -328,7 +328,7 @@
     "less": "Minder dan één herhaling",
     "review": "Bekijk gewichten, herhalingen en je voortgang op één plek.",
     "weightDescription": "{name} · Vergelijk gemiddelde gewichten en 1RM-normen per lichaamsgewicht en leeftijd. Bekijk welke spieren je traint.",
-    "repsDescription": "{name} · Vergelijk je herhalingen per set met het gemiddelde voor je lichaamsgewicht en leeftijd. Bekijk welke spieren je traint."
+    "repsDescription": "{name} · Vergelijk je herhalingen per set met het gemiddelde en de normen voor je gewicht of leeftijd. Ontdek welke spieren je traint."
   },
   "examples": {
     "weight": "Bij een lichaamsgewicht van 70 kg is de 1RM op gemiddeld niveau {male} kg voor mannen en {female} kg voor vrouwen.",

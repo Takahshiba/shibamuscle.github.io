@@ -3,7 +3,7 @@
     "title": "Shiba | Voimaharjoittelun treenipäiväkirja iPhonelle",
     "description": "Suunnittele treenit, valitse liikkeet ja kirjaa sarjat iPhonella. Seuraa treenivolyymia ja 1RM-arviota, katso lihaskarttaa ja jaa tuloksesi Shiballa.",
     "heading": "Treenipäiväkirja iPhonelle",
-    "lead": "Kirjaa painot ja toistot, niin näet, miten voimasi kehittyvät viikosta toiseen.",
+    "lead": "Kun merkitset painot ja toistot Shibaan, näet, miten voimasi kehittyvät viikosta toiseen.",
     "libraryAction": "Katso kaikki {count} liikettä",
     "privacy": "Ei rekisteröitymistä. Treenitietosi pysyvät iPhonessasi.",
     "premium": "Saat käyttöösi koko treenihistorian, pitkän aikavälin kehitystiedot ja lisää treeniohjelmia. Tarkista alueesi hinta App Storesta.",
@@ -23,7 +23,7 @@
     "screens.overview.alt": "Treenin volyymi, kesto ja liikkeet",
     "screens.overview.caption": "Treenin yhteenveto",
     "screens.shareCard.label": "Jakaminen",
-    "screens.shareCard.alt": "Jaettava kortti, joka näyttää voimatasosi prosenttipisteenä",
+    "screens.shareCard.alt": "Jaettava kortti, joka näyttää voimatasosi suhteessa muihin treenaajiin",
     "screens.shareCard.caption": "Jaa tuloksesi",
     "intro": "Kirjaa nostot.",
     "outcome.0": "",
@@ -229,10 +229,10 @@
     "previous": "Edellinen näyttökuva",
     "next": "Seuraava näyttökuva",
     "priceNote": "Perustoiminnot ovat ilmaisia. Premium on maksullinen.",
-    "area": "Lihas",
+    "area": "Kehonosa",
     "total": "{count} liikettä",
-    "retryCategory": "Hae kaikista lihasryhmistä",
-    "matches": "Tulokset kaikista lihasryhmistä · {count}",
+    "retryCategory": "Näytä liikkeet",
+    "matches": "Liikkeitä muille kehonosille · {count}",
     "clearText": "Tyhjennä haku",
     "returnResults": "Takaisin tuloksiin",
     "returnLibrary": "Takaisin liikkeisiin",
@@ -328,7 +328,7 @@
     "less": "Alle yksi toisto",
     "review": "Näe painot, toistot ja kehityksesi yhdellä silmäyksellä.",
     "weightDescription": "{name} · Vertaa keskipainoja ja 1RM-viitearvoja kehonpainon ja iän mukaan. Katso, mitä lihaksia liike harjoittaa.",
-    "repsDescription": "{name} · Vertaa keskimääräisiä ja sarjakohtaisia toistomääriä kehonpainon ja iän mukaan. Katso, mitä lihaksia liike harjoittaa."
+    "repsDescription": "{name} · Vertaa sarjasi toistomäärää keskiarvoon ja painosi tai ikäsi mukaisiin viitearvoihin. Katso, mitä lihaksia liike harjoittaa."
   },
   "examples": {
     "weight": "Kun kehonpaino on 70 kg, keskitason ykkösmaksimi on miehillä {male} kg ja naisilla {female} kg.",
@@ -402,7 +402,7 @@
     "screens.analytics.benefit": "Seuraa treenivolyymin ja arvioidun ykkösmaksimin kehitystä viikoittain.",
     "screens.heatmap.benefit": "Katso, mitä lihaksia treenasit, ja päätä, mihin keskityt seuraavaksi.",
     "screens.overview.benefit": "Näe liikkeiden määrä, kokonaispaino ja treeniaika yhdellä silmäyksellä.",
-    "screens.shareCard.benefit": "Tee voimatasosi sijoituksesta kortti ja jaa se treenikavereillesi.",
+    "screens.shareCard.benefit": "Jaa treenikavereillesi kortti, josta näkyy, miten voimatasosi vertautuu muiden tuloksiin.",
     "free": "Aloita ilmaiseksi · Ei rekisteröitymistä",
     "preview": "Sovelluksen ominaisuudet"
   },
@@ -434,7 +434,7 @@
     "caution": "Yhdellä toistolla käytämme nostamaasi painoa. Arviot on tarkoitettu vain vertailuun.",
     "searchError": "Ehdotuksia ei voitu ladata. Jatka hakua liikepankissa.",
     "seeResults": "Näytä kaikki tulokset ({count})",
-    "closestWeight": "Näytetään taulukon lähin kehonpaino ilmoittamallesi painolle ({from}).",
+    "closestWeight": "Näytämme taulukosta painon, joka on lähimpänä antamaasi kehonpainoa ({from}).",
     "compareResult": "Vertaa viitearvoihin",
     "loading": "Haetaan…"
   }

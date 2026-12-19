@@ -229,10 +229,10 @@
     "previous": "Prejšnji zaslon",
     "next": "Naslednji zaslon",
     "priceNote": "Osnovne funkcije so brezplačne. Paket Premium je plačljiv.",
-    "area": "Mišica",
+    "area": "Del telesa",
     "total": "Število vaj · {count}",
-    "retryCategory": "Išči po vseh mišičnih skupinah",
-    "matches": "Rezultati za vse mišice · {count}",
+    "retryCategory": "Pokaži najdene vaje",
+    "matches": "Vaje za druge dele telesa · {count}",
     "clearText": "Počisti iskanje",
     "returnResults": "Nazaj na rezultate",
     "returnLibrary": "Nazaj na vaje",
@@ -328,7 +328,7 @@
     "less": "Manj kot ena ponovitev",
     "review": "Oglej si teže, ponovitve in napredek na enem mestu.",
     "weightDescription": "{name} · Primerjaj povprečne teže in merila za 1RM glede na telesno maso in starost. Oglej si vključene mišice.",
-    "repsDescription": "{name} · Primerjaj povprečje in število ponovitev v seriji glede na telesno maso in starost. Oglej si vključene mišice."
+    "repsDescription": "{name} · Primerjaj povprečja in merila za število ponovitev v seriji glede na težo in starost. Preveri, katere mišice delajo."
   },
   "examples": {
     "weight": "Pri telesni masi 70 kg je največja teža za eno ponovitev na srednji ravni {male} kg za moške in {female} kg za ženske.",

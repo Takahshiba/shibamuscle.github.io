@@ -1,11 +1,11 @@
 {
   "home": {
     "title": "Shiba | Ứng dụng theo dõi luyện tập sức mạnh trên iPhone",
-    "description": "Dùng Shiba trên iPhone để chọn bài, lên lịch tập, ghi từng hiệp và xem tiến độ. Theo dõi khối lượng tập, 1RM ước tính, xem bản đồ nhiệt cơ và chia sẻ kết quả.",
+    "description": "Chọn bài, lên lịch và ghi từng hiệp với Shiba trên iPhone. Theo dõi tiến độ, khối lượng tập và 1RM ước tính. Xem bản đồ nhiệt các nhóm cơ và chia sẻ kết quả.",
     "heading": "Theo dõi buổi tập trên iPhone",
     "lead": "Ghi mức tạ và số lần lặp để xem sức mạnh của bạn thay đổi thế nào qua từng tuần.",
     "libraryAction": "Xem tất cả {count} bài tập",
-    "privacy": "Không cần đăng ký. Dữ liệu tập luyện chỉ lưu trên iPhone của bạn.",
+    "privacy": "Không cần đăng ký. Dữ liệu tập luyện chỉ được lưu trên iPhone của bạn.",
     "premium": "Xem toàn bộ lịch sử tập luyện, theo dõi xu hướng dài hạn và tạo thêm lịch tập. Xem giá tại khu vực của bạn trên App Store.",
     "screens.today.label": "Lên kế hoạch",
     "screens.today.alt": "Các bài tập và số hiệp trong buổi tập hôm nay",
@@ -30,7 +30,7 @@
     "outcome.1": "Thấy rõ tiến bộ.",
     "outcome.2": "",
     "browse": "Khám phá bài tập",
-    "install": "Bắt đầu ghi buổi tập với Shiba"
+    "install": "Bắt đầu ghi lại buổi tập với Shiba"
   },
   "exercises": {
     "title": "Thư viện bài tập sức mạnh | Shiba Muscle",
@@ -229,10 +229,10 @@
     "previous": "Màn hình trước",
     "next": "Màn hình tiếp theo",
     "priceNote": "Các tính năng cơ bản miễn phí. Gói Premium có tính phí.",
-    "area": "Nhóm cơ",
+    "area": "Vùng cơ thể",
     "total": "{count} bài tập",
-    "retryCategory": "Tìm trong tất cả nhóm cơ",
-    "matches": "Kết quả từ mọi nhóm cơ · {count}",
+    "retryCategory": "Xem các bài tập này",
+    "matches": "Có {count} bài tập phù hợp ở các vùng cơ thể khác.",
     "clearText": "Xóa nội dung tìm kiếm",
     "returnResults": "Về kết quả tìm kiếm",
     "returnLibrary": "Về danh sách bài tập",
@@ -328,7 +328,7 @@
     "less": "Chưa được một lần",
     "review": "Xem mức tạ, số lần lặp và tiến độ ở cùng một nơi.",
     "weightDescription": "{name} · So sánh mức tạ trung bình và chuẩn 1RM theo cân nặng và độ tuổi. Xem bài tập tác động đến nhóm cơ nào.",
-    "repsDescription": "{name} · So sánh số lần lặp trung bình và số lần lặp mỗi hiệp theo cân nặng và độ tuổi. Xem bài tập tác động đến nhóm cơ nào."
+    "repsDescription": "{name} · So sánh số lần lặp trung bình và mức chuẩn mỗi hiệp theo cân nặng và độ tuổi. Xem các nhóm cơ tham gia."
   },
   "examples": {
     "weight": "Với cân nặng 70 kg, mức tạ tối đa cho một lần nâng ở trình độ trung cấp là {male} kg đối với nam và {female} kg đối với nữ.",

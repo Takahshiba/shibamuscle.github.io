@@ -229,10 +229,10 @@
     "previous": "Prethodni zaslon",
     "next": "Sljedeći zaslon",
     "priceNote": "Osnovne značajke su besplatne. Paket Premium se plaća.",
-    "area": "Mišić",
+    "area": "Dio tijela",
     "total": "Broj vježbi · {count}",
-    "retryCategory": "Pretraži sve mišićne skupine",
-    "matches": "Rezultati za sve mišićne skupine · {count}",
+    "retryCategory": "Prikaži pronađene vježbe",
+    "matches": "Vježbe za druge dijelove tijela · {count}",
     "clearText": "Izbriši pretragu",
     "returnResults": "Natrag na rezultate",
     "returnLibrary": "Natrag na vježbe",
@@ -328,7 +328,7 @@
     "less": "Manje od jednog ponavljanja",
     "review": "Prati težine, ponavljanja i svoj napredak na jednom mjestu.",
     "weightDescription": "{name} · Usporedi prosječne težine i standarde za 1RM prema tjelesnoj masi i dobi. Provjeri koji mišići rade.",
-    "repsDescription": "{name} · Usporedi prosječan broj ponavljanja i broj ponavljanja po seriji prema tjelesnoj masi i dobi. Provjeri koji mišići rade."
+    "repsDescription": "{name} · Usporedi prosjeke i norme za broj ponavljanja po seriji prema tjelesnoj masi i dobi. Provjeri koji mišići rade."
   },
   "examples": {
     "weight": "Za tjelesnu masu od 70 kg maksimalna težina za jedno ponavljanje na srednjoj razini iznosi {male} kg za muškarce i {female} kg za žene.",
@@ -415,7 +415,7 @@
     "added": "Spremljeno u ovom pregledniku",
     "removed": "Uklonjeno iz spremljenih vježbi",
     "saveError": "U ovom pregledniku nije moguće spremati vježbe.",
-    "savedEmpty": "Dodirni ikonu oznake na vježbi za spremanje u ovaj preglednik.",
+    "savedEmpty": "Dodirni ikonu oznake uz vježbu da je spremiš u ovom pregledniku.",
     "resetFilters": "Ukloni filtre",
     "more": "Prikaži još ({count})",
     "showAll": "Prikaži sve",

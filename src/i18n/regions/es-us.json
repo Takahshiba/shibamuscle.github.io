@@ -14,7 +14,7 @@
     "screens.today.benefit": "Antes de ir al gimnasio, elige los ejercicios del día y cuántas series vas a hacer.",
     "screens.logging.benefit": "Registra el peso y las repeticiones y usa el temporizador para medir el descanso entre series.",
     "screens.heatmap.benefit": "Mira qué músculos trabajaste y decide cuáles entrenar en tu próxima sesión.",
-    "screens.shareCard.benefit": "Crea una tarjeta con tu posición en la clasificación de fuerza y compártela con las personas con las que entrenas.",
+    "screens.shareCard.benefit": "Crea una tarjeta con tu percentil de fuerza y compártela con quienes entrenan contigo.",
     "install": "Lleva tu diario de entrenamiento con Shiba"
   },
   "exercises": {
@@ -84,9 +84,9 @@
     "repGuide": "Repeticiones de referencia",
     "dumbbell": "Por mancuerna",
     "recordWorkout": "Registra tu entrenamiento",
-    "matches": "Resultados de todos los grupos musculares · {count}",
+    "matches": "Resultados en otros grupos musculares · {count}",
     "area": "Grupo muscular",
-    "retryCategory": "Buscar en todos los grupos musculares",
+    "retryCategory": "Mostrar los ejercicios encontrados",
     "clearText": "Borrar búsqueda",
     "total": "Ejercicios · {count}",
     "priceNote": "Las funciones básicas son gratis. El plan Premium tiene costo.",
