@@ -53,7 +53,15 @@ node scripts/extract-exercise-source.mjs
 
 The generated root HTML files and locale HTML files under `/ko/`, `/zh-hant/`, `/zh-hans/`, `/es/`, `/fr/`, `/de/`, `/id/`, `/pt-br/`, and `/en/` are build outputs. Edit `src/` instead of editing the generated exercise pages directly.
 
-Today this covers the homepage, the 287-exercise library at `exercises.html`, contact page, privacy policy, and all exercise pages. `Shift2ics.html` is still hand-maintained because it is a standalone PDF tool with its own inline runtime.
+Today this covers the homepage, the 287-exercise library at `exercises.html`, contact page, privacy policy, and all exercise pages. `Shift2ics.html` is a hand-maintained notice at the former converter URL. Keep it free of scripts, trackers and file or name inputs. The normalizer still supplies its icons and page metadata.
+
+### Browser security
+
+GitHub Pages serves static HTML. `scripts/site-security.mjs` hashes the exact trusted loader, redirect and ad initialization code before rendering. Keep executable code in these templates. Never derive the list of trusted scripts from page content. Run `node scripts/build-site.mjs` after changes to the templates or `app.js`. The site audit checks the policy, scripts and referrer settings on every generated page.
+
+The site loads its own UI separately from Google Analytics and AdSense. Only primary kg exercise pages load ads. Test navigation with third-party requests blocked and with simulated tags as described in [verification.md](verification.md). Static hashes differ from the per-response nonce in [Google's AdSense guidance](https://support.google.com/adsense/answer/16283098?hl=en). Check delivery and consent behavior after deployment without interacting with live ads.
+
+Keep [Enforce HTTPS](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https) enabled for the custom domain. The [`frame-ancestors` directive](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors) requires an HTTP response header. Configure it at the hosting layer if embedding needs to be blocked. Jekyll exclusions reduce what is served on the site origin. All committed files remain public in GitHub.
 
 Localization notes:
 

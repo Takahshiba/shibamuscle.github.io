@@ -19,12 +19,11 @@ import {
     stylesheetHref
 } from "./localization.mjs";
 
-const ADSENSE_CLIENT_ID = "ca-pub-2819086765117537";
-const ADSENSE_SCRIPT_SRC = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`;
+import { ADSENSE_CLIENT_ID, adSlotScript, pageSecurity } from "./site-security.mjs";
+
 // Opt specific workout links out of interstitials. Do not force anchor ads
 // through data-overlays, which can override a disabled site setting.
 const NO_VIGNETTE = ' data-google-vignette="false"';
-const ANALYTICS_ID = "G-D9K58THBFM";
 const SITE_ORIGIN = "https://shibamuscle.com";
 const SITE_NAME = "Shiba Muscle";
 const SITE_DESCRIPTION = "Shiba Muscle provides localized strength training standards and the Shiba workout planning and logging app.";
@@ -46,7 +45,6 @@ const APP_STORE_STOREFRONTS = {
 const APP_STORE_URL = `https://apps.apple.com/us/app/id${APP_STORE_ID}`;
 const APP_STORE_BADGE_ASSET = "app/download-on-the-app-store.svg";
 const SITE_STYLESHEET = versionedFile("styles.css");
-const SITE_SCRIPT = versionedFile("app.js");
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/app/shiba-favicon.png`;
 const ICON_ASSET_VERSION = "shiba-4892f51d";
 const ROOT = process.cwd();
@@ -135,7 +133,6 @@ export {
     NO_VIGNETTE,
     APP_STORE_BADGE_ASSET,
     APP_STORE_URL,
-    SITE_SCRIPT,
     cleanSectionLabel,
     escapeAttribute,
     escapeHtml,
@@ -161,24 +158,26 @@ function renderDocument({ title, stylesheets = ["styles.css"], body, generatedCo
     const stylesheetLinks = stylesheets.map((href) => `    <link rel="stylesheet" href="${escapeAttribute(stylesheetHref(resolveStylesheetHref(href), resourceLocale))}">`).join("\n");
     const documentLang = htmlLang || localeConfig.hreflang;
     const seoBlock = seo ? buildSeoBlock({ ...seo, title, locale, documentLang }) : "";
-    // Keep deep links intact in browsers, with a static redirect for crawlers and non-JS clients.
-    const redirect = seo?.redirectTo ? `
-    <script>window.location.replace(${JSON.stringify(seo.redirectTo).replace(/</g, "\\u003c")} + window.location.search + window.location.hash);</script>
-    <meta http-equiv="refresh" content="0; url=${escapeAttribute(seo.redirectTo)}">` : "";
-    const adsenseScript = enableAds ? `
-    <script async src="${ADSENSE_SCRIPT_SRC}"
-     crossorigin="anonymous"></script>
-` : "";
+    const { policy, appLoader, bootstrap, redirect } = pageSecurity({
+        ads: enableAds, redirectTo: seo?.redirectTo, file: seo?.file, nested: Boolean(getLocaleConfig(resourceLocale).outputDir)
+    });
+    // Preserve deep links, with a static fallback for crawlers and non-JS clients.
+    const navigationScript = redirect ? `
+    <script>${redirect}</script>
+    <meta http-equiv="refresh" content="0; url=${escapeAttribute(seo.redirectTo)}">` : `
+    <script>${appLoader}</script>`;
     const bodyClassAttribute = bodyClass ? ` class="${escapeAttribute(bodyClass)}"` : "";
 
     return `<!DOCTYPE html>
 ${comment}<html lang="${escapeAttribute(documentLang)}" dir="${escapeAttribute(localeConfig.dir || "ltr")}">
 
 <head>
-    <meta charset="UTF-8">${seo?.file === "404.html" ? `\n    <base href="${absoluteUrlForFile("index.html", locale)}">` : ""}
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="${policy}">
+    <meta name="referrer" content="strict-origin-when-cross-origin">${seo?.file === "404.html" ? `\n    <base href="${localeConfig.routePrefix}">` : ""}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${escapeHtml(title)}</title>${redirect}
-${adsenseScript}
+    <title>${escapeHtml(title)}</title>${navigationScript}
+    <script>${bootstrap}</script>
     <link rel="preload" href="${assetHref("fonts/inter.woff2", resourceLocale)}" as="font" type="font/woff2" crossorigin>
 ${buildFontBlock(fontLocale || locale)}
 ${buildFaviconBlock(resourceLocale)}
@@ -275,14 +274,6 @@ ${ogImageMetadataBlock}
     <meta name="twitter:image" content="${escapeAttribute(resolvedOgImage)}">
     <meta name="twitter:image:alt" content="${escapeAttribute(resolvedOgImageAlt)}">
 ${structuredDataBlock}
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_ID}"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', '${ANALYTICS_ID}');
-    </script>
 `;
 }
 
@@ -978,9 +969,7 @@ function renderAdSlot(placement = "", locale = "ja") {
              data-ad-slot="3763544828"
              data-ad-format="${format}"
              data-full-width-responsive="true"></ins>
-        <script>
-            (window.adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
+        <script>${adSlotScript}</script>
     </div>`;
 }
 

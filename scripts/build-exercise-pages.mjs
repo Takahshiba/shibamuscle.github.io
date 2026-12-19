@@ -11,7 +11,6 @@ import {
     escapeHtml,
     getAppStoreUrl,
     NO_VIGNETTE,
-    SITE_SCRIPT,
     imageSizeAttributes,
     renderAdSlot,
     renderBreadcrumb,
@@ -36,8 +35,7 @@ import {
     getMeasurementCopy,
     getRelatedTags,
     getUiText,
-    localizeExerciseHtml,
-    stylesheetHref
+    localizeExerciseHtml
 } from "./localization.mjs";
 import {
     EXERCISE_SRC_ROOT,
@@ -189,8 +187,6 @@ ${preFooterAdSlotHtml}
     </main>
 
 ${renderStaticFooter(currentFile, locale)}
-
-    <script src="${stylesheetHref(SITE_SCRIPT, locale)}"></script>
 `;
 
     return renderDocument({

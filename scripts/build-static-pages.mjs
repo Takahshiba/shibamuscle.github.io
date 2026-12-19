@@ -11,7 +11,6 @@ import {
     escapeHtml,
     getAppStoreUrl,
     iconAssetHref,
-    SITE_SCRIPT,
     imageSizeAttributes,
     renderBreadcrumb,
     renderCard,
@@ -28,8 +27,7 @@ import {
     getCategoryLabel,
     getStaticContentOgImageAlt,
     getUiText,
-    localizeStaticPage,
-    stylesheetHref
+    localizeStaticPage
 } from "./localization.mjs";
 import {
     ASSETS_ROOT,
@@ -139,8 +137,6 @@ ${renderAppLanding(page, catalogData, locale, textLocale, resourceLocale)}
     </main>
 
 ${renderStaticFooter(page.file, textLocale, resourceLocale)}
-
-    <script src="${stylesheetHref(SITE_SCRIPT, resourceLocale)}"></script>
 `;
 
     return renderDocument({
@@ -535,8 +531,6 @@ ${renderLibraryAppCta(locale)}
     </main>
 
 ${renderStaticFooter(page.file, locale)}
-
-    <script src="${stylesheetHref(SITE_SCRIPT, locale)}"></script>
 `;
 
     return renderDocument({
@@ -717,7 +711,6 @@ ${content}
     </main>
 
 ${renderStaticFooter(page.file, textLocale, locale)}
-    <script src="${stylesheetHref(SITE_SCRIPT, locale)}"></script>
 `;
 
     return renderDocument({

@@ -4,9 +4,33 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests; script-src 'sha256-ivywIcvWmxyvZ2tvMlSUmNOcKu9HbSZ6E9H3h9rj4iY=' 'strict-dynamic' 'self' https://www.googletagmanager.com/gtag/js 'sha256-tP3p1q5FC6PUuJn7395DjEhtk6VbuhcGIIjDMvZxhj4='; script-src-attr 'none'; manifest-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com; frame-src 'none'; worker-src 'none'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>推定1RMの計算方法と筋力基準表の見方 | Shiba Muscle</title>
-
+    <script>
+      (() => {
+        const script = document.createElement("script");
+        script.src = "app.js?v=c28bc340cf";
+        document.head.append(script);
+      })();
+    </script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-D9K58THBFM');
+      (() => {
+        function load(src, anonymous = false) {
+          const script = document.createElement("script");
+          script.async = true;
+          if (anonymous) script.crossOrigin = "anonymous";
+          script.src = src;
+          document.head.append(script);
+        }
+        load("https://www.googletagmanager.com/gtag/js?id=G-D9K58THBFM");
+      })();
+    </script>
     <link rel="preload" href="./assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,14 +135,6 @@
     <meta name="twitter:image" content="https://shibamuscle.com/assets/app/strength-percentile.jpg">
     <meta name="twitter:image:alt" content="ShibaのStrength Percentile分析画面プレビュー">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://shibamuscle.com/#organization","name":"Shiba Muscle","alternateName":"Shiba","description":"Shiba Muscle provides localized strength training standards and the Shiba workout planning and logging app.","url":"https://shibamuscle.com","email":"info@shibamuscle.com","publishingPrinciples":"https://shibamuscle.com/methodology.html","logo":{"@type":"ImageObject","url":"https://shibamuscle.com/assets/app/shiba-favicon.png","contentUrl":"https://shibamuscle.com/assets/app/shiba-favicon.png","encodingFormat":"image/png","width":1024,"height":1024},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"info@shibamuscle.com","url":"https://shibamuscle.com/contact.html","availableLanguage":["ja","en","ko","zh-Hant","zh-Hans","es","fr","de","id"]}},{"@type":"WebSite","@id":"https://shibamuscle.com/#website","url":"https://shibamuscle.com/","name":"Shiba Muscle","inLanguage":"ja","hasPart":[{"@type":"SiteNavigationElement","name":"ホーム","url":"https://shibamuscle.com/"},{"@type":"SiteNavigationElement","name":"種目ライブラリ","url":"https://shibamuscle.com/exercises.html"},{"@type":"SiteNavigationElement","name":"Shiba Muscleについて","url":"https://shibamuscle.com/about.html"},{"@type":"SiteNavigationElement","name":"データの見方","url":"https://shibamuscle.com/methodology.html"},{"@type":"SiteNavigationElement","name":"データ利用条件","url":"https://shibamuscle.com/data-terms.html"},{"@type":"SiteNavigationElement","name":"お問い合わせ","url":"https://shibamuscle.com/contact.html"},{"@type":"SiteNavigationElement","name":"プライバシーポリシー","url":"https://shibamuscle.com/privacy-policy.html"}],"publisher":{"@id":"https://shibamuscle.com/#organization"}},{"@type":"ImageObject","@id":"https://shibamuscle.com/methodology.html#primaryimage","url":"https://shibamuscle.com/assets/app/strength-percentile.jpg","contentUrl":"https://shibamuscle.com/assets/app/strength-percentile.jpg","encodingFormat":"image/jpeg","width":414,"height":900,"caption":"ShibaのStrength Percentile分析画面プレビュー","representativeOfPage":true},{"@type":["WebPage"],"@id":"https://shibamuscle.com/methodology.html#webpage","url":"https://shibamuscle.com/methodology.html","name":"推定1RMの計算方法と筋力基準表の見方 | Shiba Muscle","description":"ベンチプレスで60kgを5回挙げたら、推定1RMは何kg？ 重量と回数から計算するEpley式と、計算結果を体重別の筋力基準表で比較する手順を具体例で解説します。","inLanguage":"ja","datePublished":"2026-04-27T05:42:06.000Z","dateModified":"2026-12-19T04:15:43.000Z","isPartOf":{"@id":"https://shibamuscle.com/#website"},"publisher":{"@id":"https://shibamuscle.com/#organization"},"primaryImageOfPage":{"@id":"https://shibamuscle.com/methodology.html#primaryimage"},"image":{"@id":"https://shibamuscle.com/methodology.html#primaryimage"},"breadcrumb":{"@id":"https://shibamuscle.com/methodology.html#breadcrumb"},"mainEntity":{"@id":"https://shibamuscle.com/methodology.html#article"}},{"@type":"BreadcrumbList","@id":"https://shibamuscle.com/methodology.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://shibamuscle.com/"},{"@type":"ListItem","position":2,"name":"推定1RMの計算方法と筋力基準表の見方","item":"https://shibamuscle.com/methodology.html"}]},{"@type":"Article","@id":"https://shibamuscle.com/methodology.html#article","headline":"推定1RMの計算方法と筋力基準表の見方","name":"推定1RMの計算方法と筋力基準表の見方","description":"ベンチプレスで60kgを5回挙げたら、推定1RMは何kg？ 重量と回数から計算するEpley式と、計算結果を体重別の筋力基準表で比較する手順を具体例で解説します。","url":"https://shibamuscle.com/methodology.html","inLanguage":"ja","datePublished":"2026-04-27T05:42:06.000Z","dateModified":"2026-12-19T04:15:43.000Z","image":["https://shibamuscle.com/assets/app/strength-percentile.jpg"],"mainEntityOfPage":{"@id":"https://shibamuscle.com/methodology.html#webpage"},"articleSection":"推定1RMの計算方法と筋力基準表の見方","keywords":"推定1RMの計算方法と筋力基準表の見方, 平均重量と平均レップ数, 推定1RMの計算例｜ベンチプレス60kgを5回, 体重別の筋力基準表でレベルを確認する方法, 安全に使うために, データの出典と換算","author":{"@id":"https://shibamuscle.com/#organization"},"publisher":{"@id":"https://shibamuscle.com/#organization"},"publishingPrinciples":"https://shibamuscle.com/methodology.html","isAccessibleForFree":true}]}</script>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D9K58THBFM"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-D9K58THBFM');
-    </script>
 
 </head>
 <body class="content-page app-content-page">
@@ -256,7 +272,6 @@
 
         </div>
     </footer>
-    <script src="app.js?v=d323a289e0"></script>
 
 </body>
 

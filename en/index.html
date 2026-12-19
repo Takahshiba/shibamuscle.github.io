@@ -4,9 +4,33 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests; script-src 'sha256-ivywIcvWmxyvZ2tvMlSUmNOcKu9HbSZ6E9H3h9rj4iY=' 'strict-dynamic' 'self' https://www.googletagmanager.com/gtag/js 'sha256-KMSR2j8hFdP8ajo2ifjxGRprVBkwHhsYQ2CyVESYx2M='; script-src-attr 'none'; manifest-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; frame-src 'none'; worker-src 'none'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shiba | Strength training tracker for iPhone</title>
-
+    <script>
+      (() => {
+        const script = document.createElement("script");
+        script.src = "../app.js?v=c28bc340cf";
+        document.head.append(script);
+      })();
+    </script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-D9K58THBFM');
+      (() => {
+        function load(src, anonymous = false) {
+          const script = document.createElement("script");
+          script.async = true;
+          if (anonymous) script.crossOrigin = "anonymous";
+          script.src = src;
+          document.head.append(script);
+        }
+        load("https://www.googletagmanager.com/gtag/js?id=G-D9K58THBFM");
+      })();
+    </script>
     <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -110,14 +134,6 @@
     <meta name="twitter:image" content="https://shibamuscle.com/assets/app/shiba-social-card.png">
     <meta name="twitter:image:alt" content="Preview of Shiba planning, logging, and analytics screens">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://shibamuscle.com/#organization","name":"Shiba Muscle","alternateName":"Shiba","description":"Shiba Muscle provides localized strength training standards and the Shiba workout planning and logging app.","url":"https://shibamuscle.com","email":"info@shibamuscle.com","publishingPrinciples":"https://shibamuscle.com/methodology.html","logo":{"@type":"ImageObject","url":"https://shibamuscle.com/assets/app/shiba-favicon.png","contentUrl":"https://shibamuscle.com/assets/app/shiba-favicon.png","encodingFormat":"image/png","width":1024,"height":1024},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"info@shibamuscle.com","url":"https://shibamuscle.com/contact.html","availableLanguage":["ja","en","ko","zh-Hant","zh-Hans","es","fr","de","id"]}},{"@type":"WebSite","@id":"https://shibamuscle.com/#website","url":"https://shibamuscle.com/","name":"Shiba Muscle","inLanguage":"en","hasPart":[{"@type":"SiteNavigationElement","name":"Home","url":"https://shibamuscle.com/en/"},{"@type":"SiteNavigationElement","name":"Exercise Library","url":"https://shibamuscle.com/en/exercises.html"},{"@type":"SiteNavigationElement","name":"About Shiba Muscle","url":"https://shibamuscle.com/en/about.html"},{"@type":"SiteNavigationElement","name":"How to read the data","url":"https://shibamuscle.com/en/methodology.html"},{"@type":"SiteNavigationElement","name":"Data Usage Terms","url":"https://shibamuscle.com/en/data-terms.html"},{"@type":"SiteNavigationElement","name":"Contact","url":"https://shibamuscle.com/en/contact.html"},{"@type":"SiteNavigationElement","name":"Privacy Policy","url":"https://shibamuscle.com/en/privacy-policy.html"}],"publisher":{"@id":"https://shibamuscle.com/#organization"}},{"@type":"ImageObject","@id":"https://shibamuscle.com/en/#primaryimage","url":"https://shibamuscle.com/assets/app/shiba-social-card.png","contentUrl":"https://shibamuscle.com/assets/app/shiba-social-card.png","encodingFormat":"image/png","width":1200,"height":630,"caption":"Preview of Shiba planning, logging, and analytics screens","representativeOfPage":true},{"@type":["WebPage","CollectionPage"],"@id":"https://shibamuscle.com/en/#webpage","url":"https://shibamuscle.com/en/","name":"Shiba | Strength training tracker for iPhone","description":"Plan strength workouts, log sets, review progress and choose exercises on iPhone. Track volume and estimated 1RM, explore muscle heatmaps and share your results with Shiba.","inLanguage":"en","datePublished":"2026-04-21T15:52:15.000Z","dateModified":"2026-12-18T23:22:07.000Z","isPartOf":{"@id":"https://shibamuscle.com/#website"},"publisher":{"@id":"https://shibamuscle.com/#organization"},"primaryImageOfPage":{"@id":"https://shibamuscle.com/en/#primaryimage"},"image":{"@id":"https://shibamuscle.com/en/#primaryimage"},"mainEntity":{"@id":"https://shibamuscle.com/en/#exercise-preview-list"}},{"@type":"SoftwareApplication","@id":"https://shibamuscle.com/en/#application","name":"Shiba","description":"Plan strength workouts, log sets, review progress and choose exercises on iPhone. Track volume and estimated 1RM, explore muscle heatmaps and share your results with Shiba.","url":"https://shibamuscle.com/en/","downloadUrl":"https://apps.apple.com/us/app/id6785443075","applicationCategory":"HealthApplication","operatingSystem":"iOS","inLanguage":"en","image":"https://shibamuscle.com/assets/app/shiba-social-card.png","featureList":["Training volume and estimated 1RM trends in lb","Weight, reps and rest timer","Today’s workout with exercises and sets","Muscle heatmap showing the areas trained","Workout volume, duration and exercises","Shareable strength percentile card"],"screenshot":["https://shibamuscle.com/assets/app/website/analytics.jpg","https://shibamuscle.com/assets/app/website/rest-timer.jpg","https://shibamuscle.com/assets/app/website/today.jpg","https://shibamuscle.com/assets/app/website/heatmap.jpg","https://shibamuscle.com/assets/app/website/overview.jpg","https://shibamuscle.com/assets/app/website/share-summary.jpg"],"publisher":{"@id":"https://shibamuscle.com/#organization"}},{"@type":"ItemList","@id":"https://shibamuscle.com/en/#exercise-preview-list","name":"Exercise Library","description":"See all 287 exercises","url":"https://shibamuscle.com/en/#library","inLanguage":"en","numberOfItems":4,"itemListOrder":"https://schema.org/ItemListOrderAscending","publisher":{"@id":"https://shibamuscle.com/#organization"},"publishingPrinciples":"https://shibamuscle.com/en/methodology.html","itemListElement":[{"@type":"ListItem","position":1,"url":"https://shibamuscle.com/en/kg_bench-press.html","item":{"@type":"WebPage","@id":"https://shibamuscle.com/en/kg_bench-press.html#webpage","url":"https://shibamuscle.com/en/kg_bench-press.html","name":"Bench Press","image":"https://shibamuscle.com/assets/bench-press.webp"}},{"@type":"ListItem","position":2,"url":"https://shibamuscle.com/en/kg_squat.html","item":{"@type":"WebPage","@id":"https://shibamuscle.com/en/kg_squat.html#webpage","url":"https://shibamuscle.com/en/kg_squat.html","name":"Squat","image":"https://shibamuscle.com/assets/squat.webp"}},{"@type":"ListItem","position":3,"url":"https://shibamuscle.com/en/kg_deadlift.html","item":{"@type":"WebPage","@id":"https://shibamuscle.com/en/kg_deadlift.html#webpage","url":"https://shibamuscle.com/en/kg_deadlift.html","name":"Deadlift","image":"https://shibamuscle.com/assets/deadlift.webp"}},{"@type":"ListItem","position":4,"url":"https://shibamuscle.com/en/kg_lat-pulldown.html","item":{"@type":"WebPage","@id":"https://shibamuscle.com/en/kg_lat-pulldown.html#webpage","url":"https://shibamuscle.com/en/kg_lat-pulldown.html","name":"Lat Pulldown","image":"https://shibamuscle.com/assets/lat-pulldown.webp"}}]}]}</script>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D9K58THBFM"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-D9K58THBFM');
-    </script>
 
 </head>
 <body class="home-page">
@@ -292,8 +308,6 @@
             <small lang="en">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</small>
         </div>
     </footer>
-
-    <script src="../app.js?v=d323a289e0"></script>
 
 </body>
 

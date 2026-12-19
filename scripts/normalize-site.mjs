@@ -41,7 +41,6 @@ import {
 const ROOT = process.cwd();
 const SITE_ORIGIN = "https://shibamuscle.com";
 const SITE_NAME = "Shiba Muscle";
-const ANALYTICS_ID = "G-D9K58THBFM";
 const SITE_THEME_COLOR = "#ffffff";
 const APP_THEME_COLOR = "#ff6a00";
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/app/shiba-favicon.png`;
@@ -51,16 +50,6 @@ const MANIFEST_DESCRIPTION = "Shibaは筋トレの計画、セット記録、進
 const WEB_APP_BACKGROUND_COLOR = "#030303";
 const ANDROID_ICON_SIZES = [36, 48, 72, 96, 128, 144, 152, 192, 256, 384, 512];
 const imageMetadataCache = new Map();
-const ANALYTICS_BLOCK = `
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_ID}"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', '${ANALYTICS_ID}');
-    </script>
-`;
 
 const taxonomy = loadTaxonomy();
 const exercises = loadExercises();
@@ -170,7 +159,7 @@ function normalizeHtml(entry, html) {
         next = ensureStandaloneIconMetadata(next, entry.locale);
     }
 
-    next = next.replace("</head>", `${buildSeoBlock(context)}${ANALYTICS_BLOCK}\n</head>`);
+    next = next.replace("</head>", `${buildSeoBlock(context)}\n</head>`);
     next = removeBodyAdsenseScripts(next);
 
     if (context.isExercisePage) {
@@ -239,10 +228,10 @@ function buildPageContext(entry, html) {
 
     if (file === "Shift2ics.html") {
         return {
-            title: "シフト表PDFをICSに変換 | Shiba Muscle",
-            pageLabel: "シフト表PDFをICSに変換",
+            title: "シフト表PDF変換ツールのご案内 | Shiba Muscle",
+            pageLabel: "シフト表PDF変換ツールのご案内",
             homeLabel,
-            description: "シフト表のPDFから勤務日を抽出し、iPhoneカレンダーで使えるICSファイルを生成できるツールです。",
+            description: "シフト表PDFの変換は現在ご利用いただけません。このページではファイルや氏名を受け付けていません。",
             canonicalUrl,
             ogImage: DEFAULT_OG_IMAGE,
             type: "website",
