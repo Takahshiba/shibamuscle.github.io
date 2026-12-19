@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 
+import { baseLanguage, dictionary, labels as localeLabels, languageTag } from "./i18n.mjs";
 import { comparisonTip, exerciseContentSources, standardExample } from "./standards-examples.mjs";
 import { inferEquipmentTags } from "./exercise-metadata.mjs";
-import { icon, interfaceCopy } from "./interface.mjs";
+import { icon, interfaceCopy, rowCopy } from "./interface.mjs";
 import { renderBookmark, renderEstimate } from "./training-tools.mjs";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -55,12 +56,23 @@ const exercises = loadExercises();
 const standardNotes = readJson(join(SRC_ROOT, "standards-notes.json"));
 const stills = new Map(readJson(join(SRC_ROOT, "exercise-thumb-map.json")).map((entry) => [entry.slug, entry.output]));
 const recordLabels = readJson(join(SRC_ROOT, "record-labels.json"));
+for (const { code } of getGeneratedLocales()) {
+    const fields = dictionary(code)?.records;
+    if (fields) {
+        const keys = ["powerlifting", "iwf", "strongman", "guinness"];
+        recordLabels[code] = { fields, info: Object.fromEntries(
+            Object.keys(recordLabels.de.info).map((text, i) => [text, fields[keys[i]]])
+        ) };
+    } else if (baseLanguage(code) !== code) {
+        recordLabels[code] = recordLabels[baseLanguage(code)];
+    }
+}
 const slugAliases = loadSlugAliases();
 const exerciseBySlug = new Map(exercises.map((exercise) => [exercise.slug, exercise]));
 const locales = getGeneratedLocales();
 const SITE_ORIGIN = "https://shibamuscle.com";
 const INDEXABLE_ROBOTS = "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1";
-assertExpectedLocales(locales);
+if (!locales.length) throw new Error("No matching locales");
 
 let generatedPages = 0;
 
@@ -99,16 +111,6 @@ for (const locale of locales) {
 }
 
 console.log(`Generated ${generatedPages} localized exercise pages from src/.`);
-
-function assertExpectedLocales(locales) {
-    const localeCodes = locales.map((locale) => locale.code);
-    const requiredLocales = ["ja", "ko", "zh-hant", "zh-hans", "es", "fr", "de", "id", "pt-br", "en"];
-    const missingLocales = requiredLocales.filter((locale) => !localeCodes.includes(locale));
-
-    if (missingLocales.length) {
-        throw new Error(`${missingLocales.join(", ")} locale(s) are required for this build. Active locales: ${localeCodes.join(", ")}`);
-    }
-}
 
 function renderExercisePage(exercise, catalogData, unit, variant, locale) {
     const name = getExerciseName(exercise, locale);
@@ -155,7 +157,7 @@ function renderExercisePage(exercise, catalogData, unit, variant, locale) {
         data-category-label="${escapeAttribute(categoryLabel)}"
         data-measurement-kind="${escapeAttribute(measurementKind)}"
         data-unit="${unit}"
-        data-row-copy="${escapeAttribute(JSON.stringify({ years: copy.years, reps: copy.repetitions, missing: copy.missingRow, closest: copy.closestWeight }))}"
+        data-row-copy="${escapeAttribute(rowCopy(locale))}"
         data-summary="${escapeAttribute(summary)}"
         data-description="${escapeAttribute(description)}"
         data-primary-muscles="${escapeAttribute(primaryMuscles.join(" | "))}"
@@ -199,7 +201,7 @@ ${renderStaticFooter(currentFile, locale)}
             file: currentFile,
             canonicalFile,
             description: seoDescription,
-            ogImage: `https://shibamuscle.com/assets/og/exercises/${exercise.slug}.svg`,
+            ogImage: `https://shibamuscle.com/assets/og/exercises/${exercise.slug}.jpg`,
             ogImageAlt: summary,
             includeAlternates: isIndexableUnit,
             robots: isIndexableUnit ? INDEXABLE_ROBOTS : "noindex,follow,noarchive",
@@ -280,7 +282,7 @@ ${renderStaticFooter(targetFile, locale)}
             canonicalFile,
             redirectTo: targetFile,
             description: copy.description,
-            ogImage: `${SITE_ORIGIN}/assets/og/exercises/${exercise.slug}.svg`,
+            ogImage: `${SITE_ORIGIN}/assets/og/exercises/${exercise.slug}.jpg`,
             ogImageAlt: name,
             includeAlternates: false,
             robots: "noindex,follow,noarchive",
@@ -346,7 +348,9 @@ function getLegacyAliasCopy(locale, name) {
             link: "Open the new page"
         }
     };
-    const localized = copy[locale] || copy.en;
+    const nav = dictionary(locale)?.nav;
+    const localized = nav ? { heading: nav.moved, message: nav.loading.replace("{name}", () => name), link: nav.newPage }
+        : copy[baseLanguage(locale)];
 
     return {
         ...localized,
@@ -368,7 +372,7 @@ function buildExerciseStructuredData({ exercise, unit, locale, canonicalFile, ti
     const measurementCopy = getMeasurementCopy(measurementKind, locale);
     const exerciseTermId = `${canonicalUrl}#exercise`;
     const imageUrl = absoluteAssetUrl(exercise.image.src);
-    const ogImageUrl = `${SITE_ORIGIN}/assets/og/exercises/${exercise.slug}.svg`;
+    const ogImageUrl = `${SITE_ORIGIN}/assets/og/exercises/${exercise.slug}.jpg`;
     const publisher = { "@id": `${SITE_ORIGIN}/#organization` };
     const publishingPrinciplesUrl = absoluteUrlForFile("methodology.html", locale);
     const licenseUrl = absoluteUrlForFile("data-terms.html", locale);
@@ -399,7 +403,7 @@ function buildExerciseStructuredData({ exercise, unit, locale, canonicalFile, ti
             name,
             description: seoDescription,
             url: canonicalUrl,
-            inLanguage: getLocaleConfig(locale).hreflang,
+            inLanguage: languageTag(locale),
             datePublished,
             dateModified,
             image: [ogImageUrl, imageUrl],
@@ -419,7 +423,7 @@ function buildExerciseStructuredData({ exercise, unit, locale, canonicalFile, ti
             name: getExerciseDataCatalogName(locale),
             description: getExerciseDataCatalogDescription(locale),
             url: dataCatalogUrl,
-            inLanguage: getLocaleConfig(locale).hreflang,
+            inLanguage: languageTag(locale),
             publisher,
             dataset: { "@id": datasetId },
             publishingPrinciples: publishingPrinciplesUrl
@@ -431,7 +435,7 @@ function buildExerciseStructuredData({ exercise, unit, locale, canonicalFile, ti
             name: `${name} ${measurementCopy.averageLabel} / ${measurementCopy.standardsLabel}${weightUnit}`,
             description: seoDescription,
             url: canonicalUrl,
-            inLanguage: getLocaleConfig(locale).hreflang,
+            inLanguage: languageTag(locale),
             datePublished,
             dateModified,
             image: ogImageUrl,
@@ -455,6 +459,9 @@ function buildExerciseStructuredData({ exercise, unit, locale, canonicalFile, ti
 }
 
 function getDatasetMeasurementTechnique(measurementKind, locale) {
+    const dict = dictionary(locale);
+    if (dict) return [dict.interface[measurementKind], dict.interface.standards].join(" · ");
+    locale = baseLanguage(locale);
     const techniques = {
         ja: {
             reps: "性別、体重、年齢別の平均レップ数と基準レップ数の表です。",
@@ -503,6 +510,8 @@ function getDatasetMeasurementTechnique(measurementKind, locale) {
 }
 
 function getExerciseDataCatalogName(locale) {
+    if (dictionary(locale)) return "Shiba Muscle · " + dictionary(locale).detail.strength;
+    locale = baseLanguage(locale);
     const names = {
         ja: "Shiba Muscle 筋力基準データ",
         ko: "Shiba Muscle 근력 기준 데이터",
@@ -520,6 +529,8 @@ function getExerciseDataCatalogName(locale) {
 }
 
 function getExerciseDataCatalogDescription(locale) {
+    if (dictionary(locale)) return dictionary(locale).exercises.description;
+    locale = baseLanguage(locale);
     const descriptions = {
         ja: "種目別の平均重量、基準重量、体重別・年齢別の筋力基準をまとめたShiba Muscleのデータカタログです。",
         ko: "운동별 평균 중량, 기준 중량, 체중 및 나이별 근력 기준을 모은 Shiba Muscle 데이터 카탈로그입니다.",
@@ -716,7 +727,7 @@ function localizeRecordDetails(html, locale, exercise) {
             const dateMatch = text.match(/([A-Za-z]+\s+\d{1,2},\s+\d{4})$/);
             if (dateMatch) {
                 const rendered = text.replace(dateMatch[1], date.format(new Date(`${dateMatch[1]} 00:00:00 UTC`)))
-                    .replace(/^Last Updated:\s*/, locale === "ja" ? "最終更新　" : "Last updated ");
+                    .replace(/^Last Updated:\s*/, escapeHtml(localeLabels(locale).updated) + " ");
                 return `<p class="update-info">${rendered}</p>`;
             }
             const note = labels?.info?.[decodeHtml(text)];
@@ -725,11 +736,11 @@ function localizeRecordDetails(html, locale, exercise) {
                 : `<p class="update-info" lang="en">${text}</p>`;
         });
 
-    if (locale !== "en") {
+    if (baseLanguage(locale) !== "en") {
         const extra = locale === "ja" ? "加重" : labels.fields.added;
         const repetitions = interfaceCopy(locale).repetitions;
         const space = /^(ja|ko|zh-)/.test(locale) ? "" : " ";
-        content = content.replace(/alt="Official Record"/g, 'alt="公式記録"')
+        content = content.replace(/alt="Official Record"/g, `alt="${escapeAttribute(localeLabels(locale).official)}"`)
             .replace(/(<p class="record-weight">)([\d,.]+ (?:kg|lb)) added weight<\/p>/g, `$1${extra} $2</p>`)
             .replace(/(<p class="record-weight">)([\d,.]+) (?:reps|burpees|chin-ups|dips|handstand push-ups|jump squats|jumping jacks|lunges|muscle-ups|pistol squats|pull-ups|push[ -]ups|ring dips|ring muscle-ups|squats|sumo squats)<\/p>/gi,
                 `$1$2${space}${escapeHtml(repetitions)}</p>`);
@@ -877,6 +888,8 @@ function decodeHtml(text) {
 }
 
 function getAppAnalysisCtaCopy(locale) {
+    if (dictionary(locale)) return { description: dictionary(locale).detail.review };
+    locale = baseLanguage(locale);
     const copy = {
         ja: {
             title: "記録と分析はShibaアプリで",

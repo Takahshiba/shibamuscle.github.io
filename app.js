@@ -22,6 +22,12 @@ function initPage() {
     body.dataset.pageType = pageType;
     body.dataset.locale = locale;
 
+    if (pageType === "exercise" && document.querySelector("[data-layout-header]")) {
+        // The core exercise, both unit links, tables and related links work
+        // even if the optional translated controls couldn't be downloaded.
+        if (typeof shibaExerciseLayout === "undefined") return;
+        attachExerciseLayout(shibaExerciseLayout);
+    }
     initGrowthAnalytics(pageType, locale);
     initNavigation();
     initDialogs();
@@ -37,6 +43,7 @@ function initPage() {
 
 function initNavigation() {
     const menus = document.querySelectorAll("[data-dropdown]");
+    for (const picker of document.querySelectorAll(".language-picker")) initLanguages(picker);
     const closeOutside = (event) => {
         for (const menu of menus) {
             if (menu.open && !menu.contains(event.target)) menu.open = false;
@@ -59,6 +66,63 @@ function initNavigation() {
             if (event.target.closest("a")) menu.open = false;
         });
     }
+}
+
+// Search by native name, site language, browser language or locale code.
+// Keep all anchors intact so the menu still works without JavaScript.
+function initLanguages(picker) {
+    if (location.hash === "#languages") picker.open = true;
+    const input = picker.querySelector("input");
+    const reset = picker.querySelector(".language-reset");
+    if (!input || !reset) return;
+    input.closest("label").hidden = false;
+    const links = [...picker.querySelectorAll("a[data-lang]")];
+    const normalize = value => value.normalize("NFKD").toLowerCase()
+        .replace(/[\u0300-\u036f\u064b-\u065f]/g, "").replace(/[\s_()-]/g, "");
+    let names;
+    function filter() {
+        const query = normalize(input.value);
+        if (query && !names) {
+            const languages = new Set(["en", document.documentElement.lang, navigator.language]);
+            const lookups = [];
+            if (Intl.DisplayNames) for (const lang of languages) {
+                try { lookups.push(new Intl.DisplayNames([lang], { type: "language" })); } catch { /* native names remain */ }
+            }
+            names = links.map(link => normalize([
+                link.textContent, link.lang, link.dataset.lang, link.dataset.storeLocale,
+                ...lookups.map(lookup => lookup.of(link.lang))
+            ].join("|")));
+        }
+        const byCode = query && (links.find(link => normalize(link.dataset.lang) === query) ||
+            links.find(link => [link.dataset.storeLocale, link.lang].some(code => code && normalize(code) === query)));
+        links.forEach((link, i) => {
+            const family = query.length === 2 && link.dataset.lang.startsWith(query + "-");
+            link.hidden = byCode ? link !== byCode && !family : Boolean(query && !names[i].includes(query));
+        });
+        reset.hidden = links.some(link => !link.hidden);
+        picker.querySelector(".dropdown").scrollTop = 0;
+    }
+    input.addEventListener("input", filter);
+    input.addEventListener("keydown", event => {
+        if (event.isComposing) return;
+        const first = links.find(link => !link.hidden && link.dataset.lang === input.value.trim().toLowerCase()) ||
+            links.find(link => !link.hidden);
+        if (event.key === "ArrowDown" && first) { event.preventDefault(); first.focus(); }
+        if (event.key === "Enter" && first && input.value.trim()) { event.preventDefault(); first.click(); }
+        if (event.key === "Escape" && input.value) {
+            event.stopPropagation();
+            event.preventDefault();
+            input.value = "";
+            filter();
+        }
+    });
+    reset.addEventListener("click", () => { input.value = ""; filter(); input.focus(); });
+    picker.addEventListener("toggle", () => {
+        if (!picker.open) {
+            input.value = "";
+            filter();
+        } else if (matchMedia("(pointer:fine)").matches) input.focus({ preventScroll: true });
+    });
 }
 
 function initPreview() {
@@ -129,7 +193,8 @@ function initPreview() {
     }
 
     function handleKey(event) {
-        const next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: screens.length - 1 }[event.key];
+        const step = document.dir === "rtl" ? -1 : 1;
+        const next = { ArrowRight: index + step, ArrowLeft: index - step, Home: 0, End: screens.length - 1 }[event.key];
         if (next === undefined || event.ctrlKey || event.altKey || event.metaKey) return;
         event.preventDefault();
         select(next, "keyboard");
@@ -231,7 +296,7 @@ function attachSwipe(element, onSwipe) {
         start = null;
         if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
         swiped = true;
-        onSwipe(dx < 0 ? 1 : -1);
+        onSwipe((dx < 0 ? 1 : -1) * (document.dir === "rtl" ? -1 : 1));
     });
     element.addEventListener("click", (event) => {
         if (!swiped || event.detail === 0) return;
@@ -311,7 +376,13 @@ function initEstimate(box) {
     const suffix = box.querySelector("[data-calc-unit]");
     const units = [...box.querySelectorAll(".calc-units button")];
     const formatter = new Intl.NumberFormat(document.documentElement.lang, { maximumFractionDigits: 1 });
-    const number = (input) => input.value.normalize("NFKC").trim().replace(",", ".");
+    // Decimal keyboards may enter one of the local numeral systems.
+    const zeroes = [0x660, 0x6f0, 0x966, 0x9e6, 0xa66, 0xae6, 0xb66, 0xbe6, 0xc66, 0xce6, 0xd66, 0xe50];
+    const number = input => input.value.normalize("NFKC").trim().replace(/[,٫]/, ".").replace(/\p{Nd}/gu, digit => {
+        const point = digit.codePointAt(0);
+        const zero = zeroes.find(start => point >= start && point < start + 10);
+        return zero ? String(point - zero) : digit;
+    });
     const warning = (input, invalid) => {
         input.setAttribute("aria-invalid", String(invalid));
         document.getElementById(input.getAttribute("aria-describedby")).hidden = !invalid;
@@ -375,6 +446,62 @@ function initEstimate(box) {
     }
     box.hidden = false;
     calculate();
+}
+
+// Shared strings are generated from the same escaped templates as the
+// standalone pages. Never insert a URL, query, stored value or input as HTML.
+function attachExerciseLayout(layout) {
+    const main = document.querySelector("main[data-exercise-slug]");
+    const { unit, exerciseSlug: slug, measurementKind: kind } = main.dataset;
+    if (!/^(kg|lb)$/.test(unit) || !/^[a-z0-9-]+$/.test(slug)) return;
+    const parts = layout[unit];
+    Object.assign(main.dataset, layout.messages);
+    const replace = (selector, html) => {
+        const node = document.querySelector(selector);
+        node.insertAdjacentHTML("beforebegin", html);
+        node.remove();
+    };
+    replace("[data-layout-header]", parts.header.replaceAll("@@SLUG@@", slug));
+    replace("[data-layout-footer]", parts.footer);
+
+    main.querySelector(".exercise-hero-cta").insertAdjacentHTML("beforeend", layout.ctaArrow);
+    main.querySelector(".exercise-title").insertAdjacentHTML("beforeend", layout.bookmark);
+    main.querySelector("[data-motion]")?.insertAdjacentHTML("afterend", layout.motion);
+    main.querySelector(".average-section-table").insertAdjacentHTML("beforebegin", layout.compare);
+    if (kind === "weight") {
+        main.querySelector(".exercise-overview").insertAdjacentHTML("afterend", parts.estimate);
+        main.querySelector(".estimate-trigger")?.insertAdjacentHTML("afterbegin", layout.calculatorIcon);
+    }
+    main.querySelector('[data-tab-group="Standards Exercise"]').insertAdjacentHTML("afterbegin", layout.gender);
+    main.querySelector('[data-tab-group="By Weight and Age"]').insertAdjacentHTML("afterbegin", layout.axis);
+    if (main.querySelector("[data-layout-levels]")) replace("[data-layout-levels]", layout.levels);
+    for (const link of main.querySelectorAll(".card-link")) {
+        const key = /^(?:kg|lb)_([a-z0-9-]+)\.html$/.exec(link.getAttribute("href"))?.[1];
+        if (!key || !Object.hasOwn(layout.cards, key)) continue;
+        const [image, responsive, categories] = layout.cards[key];
+        const picture = document.createElement("img");
+        picture.alt = "";
+        picture.setAttribute("aria-hidden", "true");
+        picture.loading = "lazy";
+        picture.decoding = "async";
+        picture.fetchPriority = "low";
+        picture.width = picture.height = 512;
+        picture.sizes = "auto, (max-width: 720px) 44vw, (max-width: 1080px) 31vw, 288px";
+        picture.srcset = responsive + "-144.webp 144w, " + responsive + "-512.webp 512w";
+        picture.src = image;
+        const card = document.createElement("div");
+        card.className = "exercise-card";
+        card.dataset.cardSlug = key;
+        const details = document.createElement("div");
+        details.className = "exercise-details";
+        const title = document.createElement("div");
+        title.className = "name";
+        title.textContent = link.textContent;
+        details.append(title);
+        details.insertAdjacentHTML("beforeend", categories[main.dataset.categoryId]);
+        card.append(picture, details);
+        link.replaceChildren(card);
+    }
 }
 
 function initExercise() {
@@ -593,7 +720,8 @@ function initComparison(main, summary, returning, changed) {
             if (row && source.note) notes.add(source.note);
             [...table.tBodies[0].rows].forEach((line, i) => {
                 const text = row?.cells[i + 1].textContent.trim() || "—";
-                line.cells[column + 1].textContent = format(text, isReps ? copy.reps : unit);
+                const reps = copy.single && (text === "1" || text === "< 1") ? copy.single : copy.reps;
+                line.cells[column + 1].textContent = format(text, isReps ? reps : unit);
             });
         });
         notice.textContent = [...notes].join(" ");
@@ -666,7 +794,7 @@ function initFullTable(panel) {
     const area = panel.querySelector(".table-container");
     area.setAttribute("role", "region");
     area.setAttribute("aria-label", panel.querySelector(".subtitle-standards").textContent.trim());
-    area.addEventListener("scroll", () => area.classList.toggle("shifted", area.scrollLeft > 0), { passive: true });
+    area.addEventListener("scroll", () => area.classList.toggle("shifted", Math.abs(area.scrollLeft) > 0), { passive: true });
     function measure() {
         if (area.scrollWidth > area.clientWidth + 1) area.tabIndex = 0;
         else area.removeAttribute("tabindex");
@@ -809,7 +937,10 @@ function sameTab(event) {
 
 function normalizeLibrarySearchText(value) {
     return String(value || "").normalize("NFKC").toLowerCase()
-        .replace(/ß/g, "ss")
+        .replace(/[’‘ʼ']/g, "").replace(/æ/g, "ae").replace(/œ/g, "oe").replace(/ø/g, "o")
+        .replace(/ي/g, "ی").replace(/ك/g, "ک")
+        .replace(/ß/g, "ss").replace(/ı/g, "i").replace(/ς/g, "σ").replace(/đ/g, "d").replace(/ł/g, "l")
+        .replace(/[\u0640\u064b-\u065f\u200c\u200d]/g, "").replace(/[أإآ]/g, "ا")
         .replace(/[ぁ-ゖ]/g, (kana) => String.fromCharCode(kana.charCodeAt(0) + 96))
         .replace(/マシーン/g, "マシン").replace(/(?:ロウ|ローイング)$/g, "ロー")
         .normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC")
@@ -820,12 +951,15 @@ function normalizeLibrarySearchText(value) {
 // with support for local aliases, kana, spaces and accent-insensitive queries.
 function makeSearch(options, items) {
     const normal = normalizeLibrarySearchText;
+    // Prefer the letters the user typed before trying an accent-free match.
+    // In Vietnamese “tạ đơn” and “tạ đòn” describe different equipment.
+    const precise = value => value.normalize("NFKC").toLowerCase().replace(/\s+/gu, " ").trim();
     const aliases = new Map(Object.entries(options.aliases).map(([a, b]) => [normal(a), normal(b)]));
     const canonical = (value) => aliases.get(value) || value;
     const free = new Map(options.equipmentFree.map((slug, index) => [slug, index]));
     const gearTerms = options.terms.map(normal).sort((a, b) => b.length - a.length);
     const index = items.map((item, order) => ({
-        item, order, name: normal(item.name), slug: normal(item.slug),
+        item, order, precise: precise(item.name), name: normal(item.name), slug: normal(item.slug),
         terms: normal(item.terms + "|" + (options.extraTerms?.[item.slug] || ""))
     }));
     function score(row, key) {
@@ -836,7 +970,9 @@ function makeSearch(options, items) {
     }
     return function search(raw, noEquipment = false) {
         const query = normal(raw);
-        const gear = gearTerms.find((term) => query.includes(term));
+        const typed = precise(raw);
+        const exactName = typed && index.some(row => row.precise === typed);
+        const gear = !exactName && gearTerms.find((term) => query.includes(term));
         const key = canonical(gear ? query.replace(gear, "") : query);
         const tokens = raw.trim().split(/\s+/).map((word) => canonical(normal(word))).filter(Boolean);
         const exact = key && index.some((row) => row.name === key || row.slug === key);
@@ -844,6 +980,8 @@ function makeSearch(options, items) {
         for (const row of index) {
             if ((gear || noEquipment) && !free.has(row.item.slug)) continue;
             let rank = score(row, key);
+            if (typed && row.precise === typed) rank = -1;
+            else if (rank === 1 || rank === 2) rank -= row.precise.includes(typed) ? 0.5 : 0;
             if (exact && rank > 2) continue;
             if (rank === Infinity && !gear && tokens.length > 1 &&
                 tokens.every((token) => score(row, token) !== Infinity)) rank = 4;

@@ -1,0 +1,117 @@
+{
+  "home": {
+    "title": "Shiba | Registro de rutinas de gimnasio para iPhone",
+    "description": "Planea tu rutina de fuerza en el iPhone. Elige ejercicios, registra tus series, revisa el volumen y tu 1RM estimado, consulta el mapa muscular y comparte tus resultados.",
+    "heading": "Tu rutina de fuerza en iPhone",
+    "intro": "Anota tus series.",
+    "outcome.1": "Mide tu avance.",
+    "lead": "Registra cuánto peso levantas y cuántas repeticiones haces para ver cómo cambia tu fuerza cada semana.",
+    "privacy": "No necesitas crear una cuenta. Tus entrenamientos se guardan en tu iPhone.",
+    "premium": "Accede a todo tu historial, revisa tu avance a largo plazo y crea más rutinas. Consulta los precios para México en el App Store.",
+    "screens.overview.benefit": "Consulta en un solo lugar cuántos ejercicios hiciste, el peso total que levantaste y cuánto duró tu entrenamiento.",
+    "screens.shareCard.caption": "Comparte tus resultados",
+    "free": "Empieza gratis · Sin registro",
+    "screens.today.benefit": "Arma tu rutina y decide cuántas series harás de cada ejercicio antes de llegar al gimnasio.",
+    "screens.logging.benefit": "Anota el peso y las repeticiones y mide cuánto descansas entre series.",
+    "screens.analytics.benefit": "Revisa cómo cambian el volumen de entrenamiento y tu 1RM estimado de una semana a otra.",
+    "screens.heatmap.benefit": "Revisa qué músculos trabajaste y elige cuáles entrenar en tu próxima rutina.",
+    "screens.shareCard.benefit": "Crea una tarjeta con tu posición en la clasificación de fuerza y compártela con tus compañeros de entrenamiento.",
+    "browse": "Encuentra ejercicios para tu rutina",
+    "install": "Empieza a registrar tus rutinas con Shiba"
+  },
+  "exercises": {
+    "title": "Ejercicios de gimnasio y estándares de fuerza | Shiba Muscle",
+    "description": "Encuentra 287 ejercicios por nombre, músculo o parte del cuerpo. Revisa cuánto peso se levanta en promedio, los niveles de fuerza y los músculos que trabajas.",
+    "heading": "Ejercicios de gimnasio",
+    "intro.0": "Elige un ejercicio y compara el peso máximo que levantas en una repetición (1RM) o tus repeticiones por serie con los valores de referencia para tu peso corporal o tu edad.",
+    "searchPlaceholder": "Ejercicio o grupo muscular",
+    "emptyText": "Intenta con otra palabra o cambia el filtro de grupo muscular.",
+    "categoryLabel": "Filtrar por grupo muscular",
+    "resultTemplate": "Ejercicios · {count}",
+    "emptyHeading": "No se encontraron ejercicios"
+  },
+  "contact": {
+    "description": "Obtén ayuda con Shiba, la app de entrenamiento de fuerza. Contáctanos por problemas con la app, compras, privacidad o eliminación de datos, o envíanos tus sugerencias.",
+    "intro.0": "Escríbenos por correo si tienes problemas con la app, dudas sobre una compra o quieres corregir los datos de un ejercicio.",
+    "sections.0.blocks.0.items.3": "Capturas de pantalla, si ayudan a entender el problema. No envíes contraseñas ni datos de pago completos.",
+    "sections.1.paragraphs.1": "Usamos la información que nos envías para atender tu solicitud y responderte."
+  },
+  "404": {
+    "description": "No encontramos la página en Shiba Muscle. Vuelve al inicio, contacta al equipo de soporte o consulta la guía para interpretar los datos.",
+    "intro.0": "Encuentra el ejercicio que necesitas en la biblioteca.",
+    "sections.0.blocks.1.text": "Cómo leer los datos",
+    "sections.0.blocks.2.text": "Contactar al equipo de soporte"
+  },
+  "about": {
+    "description": "Descubre qué publicamos en Shiba Muscle, cómo interpretar los pesos promedio y los niveles de fuerza, y cómo administramos el sitio.",
+    "intro.0": "Consulta el peso promedio, la cantidad de repeticiones y los músculos que trabajas con cada ejercicio.",
+    "sections.0.paragraphs.0": "Incluso en ejercicios para la misma zona, como el pecho, la espalda o las piernas, pueden variar mucho el equipo, los músculos que más trabajan y el peso habitual. En Shiba Muscle agrupamos los ejercicios por zona del cuerpo para que encuentres los que mejor se ajustan a tu objetivo.",
+    "sections.0.paragraphs.1": "Los pesos promedio y las tablas de referencia te ayudan a ubicar tu nivel y a comparar ejercicios similares. No garantizan resultados en competencias ni sustituyen la orientación de un médico o entrenador.",
+    "sections.1.blocks.0.items.0": "Peso promedio o promedio de repeticiones por ejercicio",
+    "sections.2.heading": "Cómo administramos el sitio",
+    "sections.2.paragraphs.0": "Mantenemos al día la estructura de las páginas, los títulos, las descripciones, los enlaces a otros idiomas y el mapa del sitio para que encuentres fácilmente la información que buscas."
+  },
+  "methodology": {
+    "description": "Aprende a interpretar los pesos promedio, las repeticiones, los niveles de fuerza y los datos de los músculos en Shiba Muscle, y a cambiar entre kg y lb de forma segura.",
+    "intro.0": "Los pesos y las repeticiones son valores de referencia. Tus resultados dependen del peso corporal, la técnica y la experiencia.",
+    "sections.0.heading": "Peso promedio y promedio de repeticiones",
+    "sections.0.paragraphs.0": "En los ejercicios con carga mostramos el peso promedio. Cuando es más fácil comparar la cantidad de repeticiones, como en muchos ejercicios con el peso corporal, mostramos el promedio de repeticiones. Ambos valores son orientativos y no reflejan las diferencias individuales.",
+    "sections.0.paragraphs.1": "Las páginas en kg y en lb muestran el mismo ejercicio en distintas unidades. La unidad predeterminada es el kg.",
+    "sections.1.paragraphs.0": "Elige el sexo y la fila que corresponda a tu peso corporal o edad. El sitio muestra las filas de la tabla original sin calcular valores intermedios.",
+    "sections.1.paragraphs.1": "Para una repetición, Shiba usa el peso que levantaste. Para varias, aplica la fórmula peso × (1 + repeticiones ÷ 30). En los ejercicios que se miden en repeticiones, usa la cantidad que completas en una serie.",
+    "sections.2.blocks.0.items.0": "Base · Estás aprendiendo la técnica y empiezas a entrenar con regularidad.",
+    "sections.2.blocks.0.items.1": "Principiante · Entrenas con regularidad desde hace al menos seis meses.",
+    "sections.2.blocks.0.items.2": "Intermedio · Llevas más de dos años entrenando.",
+    "sections.2.blocks.0.items.3": "Avanzado · Sigues un plan de entrenamiento desde hace varios años.",
+    "sections.2.blocks.0.items.4": "Pro · Nivel de referencia alto para quienes se especializan en el ejercicio.",
+    "sections.3.paragraphs.0": "Si sientes dolor o pierdes la técnica, no te fuerces para alcanzar un valor de la tabla. Para levantar cargas pesadas, calienta bien, usa barras de seguridad y pídele a alguien que te asista.",
+    "sections.3.paragraphs.1": "La información publicada es de carácter general. Si tienes dudas sobre lesiones, dolor, antecedentes médicos, embarazo o rehabilitación, consulta a un profesional de la salud o del entrenamiento calificado.",
+    "sections.4.paragraphs.0": "En todos los idiomas usamos las tablas japonesas de Shiba con cinco niveles. Se desconocen el tamaño de la muestra, la población estudiada y las fechas de recopilación de datos.",
+    "sections.4.paragraphs.1": "El redondeo y los rangos de peso corporal pueden variar según la unidad. Para las tablas en lb de arranque femenino por edad y de dominadas con agarre supino por peso corporal, usamos como referencia las tablas en kg y convertimos solo los pesos."
+  },
+  "data-terms": {
+    "description": "Condiciones de uso de los datos de Shiba Muscle, como el peso promedio, el promedio de repeticiones, los valores de referencia de fuerza y los metadatos de los ejercicios."
+  },
+  "detail": {
+    "weightDescription": "{name} · Revisa el peso promedio y compara tu 1RM según tu peso corporal y edad. Conoce qué músculos trabajas.",
+    "repsDescription": "{name} · Compara tus repeticiones por serie con el promedio para tu peso corporal y edad. Revisa qué músculos trabajas."
+  },
+  "interface": {
+    "weight": "Peso promedio",
+    "reps": "Repeticiones promedio",
+    "average": "Promedio",
+    "bodyweight": "Peso corporal",
+    "standards": "Referencias por peso corporal y edad",
+    "weightGuide": "Pesos de referencia",
+    "repGuide": "Repeticiones de referencia",
+    "dumbbell": "Por mancuerna",
+    "recordWorkout": "Registra tu entrenamiento",
+    "matches": "Resultados de todos los grupos musculares · {count}",
+    "area": "Grupo muscular",
+    "retryCategory": "Buscar en todos los grupos musculares",
+    "clearText": "Borrar búsqueda",
+    "total": "Ejercicios · {count}",
+    "priceNote": "Las funciones básicas son gratis. El plan Premium tiene costo.",
+    "strength": "Peso máximo para una repetición (1RM)",
+    "machine": "El peso puede variar según la máquina.",
+    "estimate": "Los valores dependen del peso corporal y la experiencia de entrenamiento.",
+    "records": "Marcas de competencia y de referencia",
+    "inclineRecord": "Marca de referencia en banca inclinada",
+    "savedEmpty": "Para guardar un ejercicio en este navegador, toca el ícono de marcador.",
+    "invalidLoad": "Ingresa un peso mayor que cero.",
+    "repLimit": "Ingresa un número entero del 1 al 12.",
+    "caution": "Para una sola repetición usamos el peso que levantaste. Las estimaciones solo sirven para comparar.",
+    "seeResults": "Ver todos los resultados ({count})",
+    "write": "Enviar correo a soporte"
+  },
+  "nav": {
+    "musclesHeading": "Músculos que trabajas",
+    "dataTerms": "Condiciones de uso de los datos",
+    "privacy": "Política de privacidad del sitio"
+  },
+  "examples": {
+    "weight": "Con un peso corporal de 70 kg, el máximo para una repetición en el nivel intermedio es de {male} kg para hombres y {female} kg para mujeres.",
+    "dumbbell": "Con un peso corporal de 70 kg, el máximo por mancuerna para una repetición en el nivel intermedio es de {male} kg para hombres y {female} kg para mujeres.",
+    "reps": "Con un peso corporal de 70 kg, la referencia para una serie de nivel intermedio es de {male} repeticiones para hombres y {female} para mujeres."
+  }
+}

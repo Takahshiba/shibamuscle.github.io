@@ -17,7 +17,7 @@ export function scriptHash(code) {
 
 // GitHub Pages serves the same document to every visitor. Hash only the trusted
 // templates here, never scripts discovered in the assembled page or source data.
-export function pageSecurity({ ads, redirectTo, file, nested }) {
+export function pageSecurity({ ads, redirectTo, file, nested, layout = "" }) {
     if (redirectTo && redirectTo !== "/" && !/^(kg|lb)_[a-z0-9-]+\.html$/.test(redirectTo)) {
         throw new Error(`Unexpected redirect target for ${file}`);
     }
@@ -25,14 +25,13 @@ export function pageSecurity({ ads, redirectTo, file, nested }) {
         ? `window.location.replace(${JSON.stringify(redirectTo)} + window.location.search + window.location.hash);`
         : "";
     const app = `${nested ? "../" : ""}app.js?v=${appVersion}`;
+    if (layout && !/^[a-z0-9-]+\.js\?v=[a-f0-9]{12}$/.test(layout)) throw new Error("Unexpected layout asset");
+    const assets = layout ? [`${nested ? "../" : ""}assets/layout/${layout}`, app] : [app];
+    // Dynamic scripts with async=false load in parallel and execute in order.
+    // Only these build-time paths participate in the trusted page bootstrap.
     // Keep the UI independent of extensions that filter advertising or analytics code.
-    const appLoader = redirect ? "" : `
-      (() => {
-        const script = document.createElement("script");
-        script.src = "${app}";
-        document.head.append(script);
-      })();
-    `;
+    const appLoader = redirect ? "" :
+        `for(const src of ${JSON.stringify(assets)}){const s=document.createElement("script");s.async=false;s.src=src;document.head.append(s)}`;
     const bootstrap = `
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -49,7 +48,7 @@ export function pageSecurity({ ads, redirectTo, file, nested }) {
         load("${tagManager}/gtag/js?id=${ANALYTICS_ID}");${ads ? `
         load("${adsense}?client=${ADSENSE_CLIENT_ID}", true);` : ""}
       })();
-    `;
+    `.trim().replace(/\s*\n\s*/g, "");
 
     // Hosts are a fallback for browsers without strict-dynamic. AdSense loads
     // its own frames and measurement resources from variable HTTPS origins.

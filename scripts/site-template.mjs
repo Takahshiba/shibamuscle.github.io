@@ -1,3 +1,4 @@
+import { fontFamily, labels, languageTag } from "./i18n.mjs";
 import { createHash } from "node:crypto";
 import { icon, interfaceCopy } from "./interface.mjs";
 import { cardSources } from "./card-images.mjs";
@@ -28,22 +29,15 @@ import { ADSENSE_CLIENT_ID, adSlotScript, pageSecurity } from "./site-security.m
 const NO_VIGNETTE = ' data-google-vignette="false"';
 const SITE_ORIGIN = "https://shibamuscle.com";
 const SITE_NAME = "Shiba Muscle";
-const SITE_DESCRIPTION = "Shiba Muscle provides localized strength training standards and the Shiba workout planning and logging app.";
+const aboutSource = JSON.parse(readFileSync(join(process.cwd(), "src/pages/about.json"), "utf8"));
+const descriptions = new Map();
+function organizationDescription(locale) {
+    if (!descriptions.has(locale)) descriptions.set(locale, localizeStaticPage(aboutSource, locale).description);
+    return descriptions.get(locale);
+}
 const SUPPORT_EMAIL = "info@shibamuscle.com";
 const THEME_COLOR = "#ffffff";
 const APP_STORE_ID = "6785443075";
-const APP_STORE_STOREFRONTS = {
-    ja: "jp",
-    ko: "kr",
-    "zh-hant": "tw",
-    "zh-hans": "cn",
-    es: "es",
-    fr: "fr",
-    de: "de",
-    id: "id",
-    "pt-br": "br",
-    en: "us"
-};
 const APP_STORE_URL = `https://apps.apple.com/us/app/id${APP_STORE_ID}`;
 const APP_STORE_BADGE_ASSET = "app/download-on-the-app-store.svg";
 const SITE_STYLESHEET = versionedFile("styles.css");
@@ -59,15 +53,7 @@ function versionedFile(file) {
 }
 
 function buildFontBlock(locale = "ja") {
-    const family = locale === "ko"
-        ? "Noto+Sans+KR"
-        : locale === "zh-hant"
-            ? "Noto+Sans+TC"
-            : locale === "zh-hans"
-                ? "Noto+Sans+SC"
-                : locale === "ja"
-                    ? "Noto+Sans+JP"
-                    : "Noto+Sans";
+    const family = fontFamily(locale);
     return `
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -158,7 +144,7 @@ function renderDocument({ title, stylesheets = ["styles.css"], body, generatedCo
     const localeConfig = getLocaleConfig(locale);
     const comment = generatedComment ? `${generatedComment}\n` : "";
     const stylesheetLinks = stylesheets.map((href) => `    <link rel="stylesheet" href="${escapeAttribute(stylesheetHref(resolveStylesheetHref(href), resourceLocale))}">`).join("\n");
-    const documentLang = htmlLang || localeConfig.hreflang;
+    const documentLang = htmlLang || languageTag(locale);
     const seoBlock = seo ? buildSeoBlock({ ...seo, title, locale, documentLang }) : "";
     const { policy, appLoader, bootstrap, redirect } = pageSecurity({
         ads: enableAds, redirectTo: seo?.redirectTo, file: seo?.file, nested: Boolean(getLocaleConfig(resourceLocale).outputDir)
@@ -296,7 +282,7 @@ function buildStructuredDataBlock({ canonicalUrl, title, description, locale, do
         return "";
     }
 
-    const language = documentLang || getLocaleConfig(locale).hreflang;
+    const language = documentLang || languageTag(locale);
     const organizationId = `${SITE_ORIGIN}/#organization`;
     const websiteId = `${SITE_ORIGIN}/#website`;
     const webpageId = `${canonicalUrl}#webpage`;
@@ -308,7 +294,7 @@ function buildStructuredDataBlock({ canonicalUrl, title, description, locale, do
             "@id": organizationId,
             name: SITE_NAME,
             alternateName: "Shiba",
-            description: SITE_DESCRIPTION,
+            description: organizationDescription(locale),
             url: SITE_ORIGIN,
             email: SUPPORT_EMAIL,
             publishingPrinciples: `${SITE_ORIGIN}/methodology.html`,
@@ -400,8 +386,7 @@ function buildSiteNavigationElements(locale = "ja") {
 }
 
 function getStructuredDataNavigationLocale(locale = "ja", language = "") {
-    const normalizedLanguage = String(language || "").toLowerCase();
-    return normalizedLanguage === "en" || normalizedLanguage.startsWith("en-") ? "en" : locale;
+    return locale;
 }
 
 function buildBreadcrumbStructuredData(items, canonicalUrl, locale) {
@@ -765,9 +750,10 @@ function renderStaticHeader({ pageType = "content", file = "index.html", locale 
         `<a href="${absoluteUrlForFile(url, textLocale)}${url === "methodology.html" ? "#estimate" : ""}"${active ? ' aria-current="page"' : ""}${url !== "index.html" ? workoutLink : ""}>${escapeHtml(label)}</a>`
     ).join("\n                ");
     const languageLinks = languageAlternates(file).map((item) =>
-        `<a href="${escapeAttribute(item.href)}" data-lang="${item.code}" lang="${item.hreflang}"${item.code === textLocale ? ' aria-current="true"' : ""}${workoutLink}>${escapeHtml(item.displayName)}</a>`
+        `<a href="${escapeAttribute(item.href)}" data-lang="${item.code}" lang="${languageTag(item.code)}" dir="${item.dir}"${item.appStoreLocale ? ` data-store-locale="${item.appStoreLocale}"` : ""}${item.code === textLocale ? ' aria-current="true"' : ""}${workoutLink}>${escapeHtml(item.displayName)}</a>`
     ).join("\n                    ");
-    const localeLabel = { ja: "日本語", ko: "한국어", "zh-hans": "简体中文", "zh-hant": "繁體中文", "pt-br": "PT" }[textLocale] || textLocale.toUpperCase();
+    const localeLabel = { ja: "日本語", ko: "한국어", "zh-hans": "简体中文", "zh-hant": "繁體中文", "zh-hk": "香港", "es-419": "ES LAT" }[textLocale] || textLocale.toUpperCase();
+    const pickerLabel = escapeAttribute(labels(textLocale).searchLanguage);
     const searchButton = pageType === "library"
         ? `<button class="find-more" type="button" hidden aria-label="${escapeAttribute(copy.returnSearch)}" aria-controls="exercise-library-search">${icon("search")}</button>`
         : `<a class="search-trigger" data-open-search href="${absoluteUrlForFile("exercises.html", textLocale)}" title="${escapeAttribute(copy.find)}"${workoutLink}>${icon("search")}<span>${escapeHtml(copy.search)}</span></a>`;
@@ -784,10 +770,14 @@ function renderStaticHeader({ pageType = "content", file = "index.html", locale 
             </nav>
             <div class="header-actions">
                 ${searchButton}
-                <details class="language-picker" name="header" data-dropdown>
+                <details class="language-picker" id="languages" name="header" data-dropdown>
                     <summary aria-label="${escapeAttribute(getUiText(textLocale, "language"))} · ${escapeAttribute(localeLabel)}">${icon("globe")}<span>${escapeHtml(localeLabel)}</span>${icon("down")}</summary>
                     <div class="dropdown">
+                        <label class="language-search" hidden>${icon("search")}<input type="search" dir="auto" autocomplete="off" autocapitalize="none" maxlength="70" placeholder="${pickerLabel}" aria-label="${pickerLabel}"></label>
+                        <div class="language-options">
                     ${languageLinks}
+                        </div>
+                        <button type="button" class="language-reset" hidden>${escapeHtml(copy.clearText)}</button>
                     </div>
                 </details>
                 ${action}
@@ -803,7 +793,7 @@ function renderStaticHeader({ pageType = "content", file = "index.html", locale 
 }
 
 function getAppStoreUrl(locale = "en") {
-    const storefront = APP_STORE_STOREFRONTS[locale] || APP_STORE_STOREFRONTS.en;
+    const { storefront } = getLocaleConfig(locale);
     return `https://apps.apple.com/${storefront}/app/id${APP_STORE_ID}`;
 }
 
@@ -837,7 +827,7 @@ function renderStaticFooter(file, locale = "ja", resourceLocale = locale) {
                 <nav aria-label="${escapeAttribute(getUiText(locale, "support"))}">
                     ${link("data-terms.html", "dataTerms")}
                     ${link("privacy-policy.html", "privacy")}
-                    <a href="${absoluteUrlForFile("shiba-privacy-policy.html", "ja")}" hreflang="en">${escapeHtml(copy.privacy)}</a>
+                    <a href="${absoluteUrlForFile("shiba-privacy-policy.html", locale)}">${escapeHtml(copy.privacy)}</a>
                 </nav>
             </div>
             ${appleCredit}

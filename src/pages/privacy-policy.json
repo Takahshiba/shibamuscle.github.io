@@ -534,11 +534,11 @@
     },
     "fr": {
       "title": "Politique de confidentialité | Shiba Muscle",
-      "description": "Politique de confidentialité, cookies, publicité et conditions d’utilisation de Shiba Muscle.",
+      "description": "Politique de confidentialité de Shiba Muscle sur les cookies, l’analyse d’audience, la publicité, les liens externes, les droits d’auteur et les conditions d’utilisation.",
       "heading": "Politique de confidentialité",
       "intro": [
-        "Shiba Muscle traite les informations uniquement dans la mesure nécessaire au service et cherche à protéger la confidentialité des utilisateurs.",
-        "Dernière mise à jour: 27 avril 2026"
+        "Shiba Muscle veille à protéger ta vie privée et ne traite les informations que dans la mesure nécessaire au fonctionnement et à l’amélioration du site. Cette page explique comment nous traitons les informations et à quelles conditions tu peux utiliser le site.",
+        "Dernière mise à jour le 27 avril 2026"
       ],
       "sections": [
         {
@@ -551,27 +551,27 @@
             },
             {
               "type": "paragraph",
-              "text": "Les informations du site peuvent être consultées ou citées dans un cadre raisonnable. Toute republication trompeuse, utilisation malveillante ou utilisation portant préjudice à un tiers est interdite."
+              "text": "Tu peux faire référence aux informations du site ou les citer dans des limites raisonnables. Il est interdit de republier du contenu de façon trompeuse, de l’utiliser à des fins malveillantes ou de porter préjudice à autrui. Si tu cites ou republies du contenu, indique clairement le nom du site comme source."
             },
             {
               "type": "subheading",
-              "text": "Conduites interdites"
+              "text": "Pratiques interdites"
             },
             {
               "type": "list",
               "items": [
-                "Modifier le contenu sans autorisation et le redistribuer de manière trompeuse",
-                "Causer un préjudice à d’autres personnes ou à des tiers",
-                "Perturber le service par accès non autorisé ou attaque serveur"
+                "Modifier le contenu du site sans autorisation et le diffuser à nouveau de manière trompeuse",
+                "Gêner, désavantager ou léser d’autres utilisateurs ou des tiers",
+                "Perturber le fonctionnement du site, notamment par un accès non autorisé ou une attaque contre ses serveurs"
               ]
             },
             {
               "type": "subheading",
-              "text": "Responsabilité"
+              "text": "Limites de responsabilité, modifications du service et liens externes"
             },
             {
               "type": "paragraph",
-              "text": "Nous faisons de notre mieux pour maintenir les informations exactes et à jour, sans garantir leur exhaustivité. Le site n’est pas responsable des dommages liés à l’utilisation des informations publiées."
+              "text": "Nous nous efforçons de fournir des informations exactes et à jour, sans en garantir l’exhaustivité ni l’exactitude. Shiba Muscle décline toute responsabilité pour les dommages résultant de l’utilisation des informations publiées. Nous pouvons modifier, suspendre ou supprimer sans préavis le contenu, la structure ou les services du site. Shiba Muscle n’est pas responsable des dommages liés à ces changements ni des informations, services ou autres contenus proposés par les sites externes auxquels tu accèdes par les liens ou les bannières de ce site."
             }
           ]
         },
@@ -579,41 +579,41 @@
           "className": "content-card policy-section",
           "heading": "Droits d’auteur",
           "paragraphs": [
-            "Les textes, images et données appartiennent à l’exploitant du site ou à leurs titulaires légitimes. Toute citation ou réutilisation doit mentionner la source."
+            "Les droits d’auteur sur les textes, images, données et autres contenus du site appartiennent à l’exploitant du site ou aux titulaires des droits correspondants. Si tu cites ou republies du contenu, mentionne la source et limite ton utilisation à ce qui est raisonnable."
           ]
         },
         {
           "className": "content-card policy-section",
-          "heading": "Politique de cookies",
+          "heading": "Politique relative aux cookies",
           "paragraphs": [
-            "Le site peut utiliser des cookies ou technologies similaires pour l’analyse, la publicité et l’amélioration de l’expérience.",
-            "Vous pouvez désactiver les cookies dans votre navigateur et gérer la personnalisation des annonces via les paramètres Google."
+            "Le site peut utiliser des cookies et des technologies similaires pour analyser les visites, diffuser des publicités et faciliter la navigation. Ces outils nous aident à comprendre les habitudes de navigation et les tendances d’utilisation, à améliorer le site et à proposer des publicités plus pertinentes.",
+            "Si tu ne souhaites pas utiliser de cookies, tu peux les désactiver dans les paramètres de ton navigateur. Tu peux aussi gérer la personnalisation des annonces dans les paramètres publicitaires de Google."
           ]
         },
         {
           "className": "content-card policy-section",
           "heading": "Analyse d’audience",
           "paragraphs": [
-            "Le site peut utiliser Google Analytics pour améliorer la qualité, la vitesse et la navigation. Les données collectées ne visent pas à identifier directement une personne."
+            "Le site peut utiliser Google Analytics pour s’améliorer. Google Analytics utilise des cookies et des technologies similaires pour recueillir des informations sur les pages vues, l’environnement de navigation et les sites d’origine des visites. Ces informations ne permettent pas d’identifier directement les personnes. Nous les utilisons pour améliorer la qualité du site, la vitesse de chargement des pages et la navigation, et pour mieux comprendre les tendances d’utilisation."
           ]
         },
         {
           "className": "content-card policy-section",
           "heading": "Publicité",
           "paragraphs": [
-            "Le site peut utiliser Google AdSense. Google et d’autres fournisseurs peuvent afficher des annonces selon les informations de navigation passées.",
-            "Les annonces personnalisées peuvent être gérées via les paramètres Google ou le navigateur."
+            "Ce site utilise Google AdSense, un service publicitaire tiers. Google et d’autres prestataires publicitaires peuvent diffuser des annonces en fonction des visites antérieures des utilisateurs.",
+            "Google peut utiliser des cookies publicitaires pour afficher des annonces en fonction de tes visites sur ce site et sur d’autres sites. Si tu ne souhaites pas recevoir d’annonces personnalisées, tu peux modifier les paramètres publicitaires de Google ou ceux de ton navigateur. Pour en savoir plus sur le contenu des annonces, les modes de diffusion et les options de personnalisation, consulte les règles de Google et de chaque prestataire publicitaire."
           ]
         }
       ]
     },
     "de": {
       "title": "Datenschutzerklärung | Shiba Muscle",
-      "description": "Datenschutz, Cookies, Werbung und Nutzungsbedingungen von Shiba Muscle.",
+      "description": "Datenschutzerklärung von Shiba Muscle zu Cookies, Nutzungsanalysen, Werbung, externen Links, Urheberrecht und Nutzungsbedingungen.",
       "heading": "Datenschutzerklärung",
       "intro": [
-        "Shiba Muscle verarbeitet Informationen nur im für den Service notwendigen Umfang und achtet auf den Schutz der Privatsphäre.",
-        "Letzte Aktualisierung: 27. April 2026"
+        "Shiba Muscle schützt deine Privatsphäre und verarbeitet Informationen nur, soweit dies für den Betrieb und die Verbesserung der Website erforderlich ist. Hier erfährst du, wie wir mit Informationen umgehen und welche Bedingungen für die Nutzung der Website gelten.",
+        "Zuletzt aktualisiert am 27. April 2026"
       ],
       "sections": [
         {
@@ -626,7 +626,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Die Informationen der Website dürfen in angemessenem Umfang angesehen und zitiert werden. Irreführende Wiederveröffentlichung, böswillige Nutzung oder Nutzung zum Nachteil Dritter ist untersagt."
+              "text": "Du darfst in angemessenem Umfang auf Informationen dieser Website verweisen und daraus zitieren. Es ist untersagt, Inhalte in irreführender Form erneut zu veröffentlichen, sie in böswilliger Absicht zu verwenden oder damit anderen zu schaden. Gib bei Zitaten und erneuten Veröffentlichungen den Namen der Website deutlich als Quelle an."
             },
             {
               "type": "subheading",
@@ -635,18 +635,18 @@
             {
               "type": "list",
               "items": [
-                "Inhalte ohne Erlaubnis verändern und irreführend weiterverbreiten",
-                "Anderen Nutzern oder Dritten Nachteile oder Schäden zufügen",
-                "Den Betrieb durch unbefugten Zugriff oder Serverangriffe stören"
+                "Inhalte der Website ohne Erlaubnis ändern und in irreführender Form weiterverbreiten",
+                "Andere Nutzer oder Dritte belästigen, benachteiligen oder schädigen",
+                "Den Betrieb der Website stören, etwa durch unbefugte Zugriffe oder Angriffe auf die Server"
               ]
             },
             {
               "type": "subheading",
-              "text": "Haftungsausschluss"
+              "text": "Haftungsausschluss, Änderungen des Angebots und externe Links"
             },
             {
               "type": "paragraph",
-              "text": "Wir bemühen uns um korrekte und aktuelle Informationen, garantieren aber keine Vollständigkeit oder Genauigkeit. Für Schäden durch Nutzung der veröffentlichten Informationen übernimmt die Website keine Verantwortung."
+              "text": "Wir bemühen uns, die Informationen auf dieser Website möglichst genau und aktuell zu halten, übernehmen aber keine Gewähr für ihre Vollständigkeit oder Richtigkeit. Shiba Muscle haftet nicht für Schäden, die durch die Nutzung der veröffentlichten Informationen entstehen. Inhalte, Aufbau und Dienste der Website können ohne Vorankündigung geändert, vorübergehend ausgesetzt oder eingestellt werden. Shiba Muscle haftet nicht für daraus entstehende Schäden und ist nicht für Informationen, Dienste oder sonstige Inhalte externer Websites verantwortlich, die du über Links oder Banner auf dieser Website erreichst."
             }
           ]
         },
@@ -654,30 +654,30 @@
           "className": "content-card policy-section",
           "heading": "Urheberrecht",
           "paragraphs": [
-            "Texte, Bilder und Daten gehören dem Betreiber oder den jeweiligen Rechteinhabern. Bei Zitaten oder Wiederverwendung ist die Quelle anzugeben."
+            "Die Urheberrechte an Texten, Bildern, Daten und anderen Inhalten dieser Website liegen beim Betreiber oder den jeweiligen Rechteinhabern. Gib bei Zitaten oder erneuten Veröffentlichungen die Quelle an und verwende die Inhalte nur in angemessenem Umfang."
           ]
         },
         {
           "className": "content-card policy-section",
           "heading": "Cookie-Richtlinie",
           "paragraphs": [
-            "Die Website kann Cookies oder ähnliche Technologien für Analyse, Werbung und Verbesserung der Nutzerfreundlichkeit verwenden.",
-            "Cookies können im Browser deaktiviert werden; personalisierte Werbung lässt sich über die Google-Anzeigeneinstellungen verwalten."
+            "Diese Website kann Cookies und ähnliche Technologien einsetzen, um Zugriffe auszuwerten, Werbung anzuzeigen und die Bedienung zu erleichtern. So können wir das Surfverhalten und Nutzungstrends besser verstehen, die Website verbessern und relevantere Werbung anzeigen.",
+            "Wenn du keine Cookies möchtest, kannst du sie in den Einstellungen deines Browsers deaktivieren. In den Anzeigeneinstellungen von Google kannst du außerdem die Personalisierung von Werbung verwalten."
           ]
         },
         {
           "className": "content-card policy-section",
-          "heading": "Analyse",
+          "heading": "Nutzungsanalyse",
           "paragraphs": [
-            "Die Website kann Google Analytics nutzen, um Qualität, Geschwindigkeit und Navigation zu verbessern. Die Daten dienen nicht der direkten Identifikation einzelner Personen."
+            "Zur Verbesserung der Website können wir Google Analytics einsetzen. Google Analytics verwendet Cookies und ähnliche Technologien, um unter anderem Informationen zu Seitenaufrufen, zur Nutzungsumgebung und zu verweisenden Seiten zu erfassen. Anhand der erfassten Informationen lassen sich einzelne Personen nicht direkt identifizieren. Die Daten helfen uns, die Qualität der Website, die Ladezeiten und die Navigation zu verbessern und Nutzungstrends besser zu verstehen."
           ]
         },
         {
           "className": "content-card policy-section",
           "heading": "Werbung",
           "paragraphs": [
-            "Die Website kann Google AdSense verwenden. Google und andere Anbieter können Anzeigen anhand früherer Zugriffsinformationen anzeigen.",
-            "Personalisierte Werbung kann über Google-Einstellungen oder den Browser verwaltet werden."
+            "Diese Website nutzt Google AdSense, einen Werbedienst eines Drittanbieters. Google und andere Werbeanbieter können Anzeigen auf Grundlage von Informationen über frühere Websitebesuche schalten.",
+            "Google kann mithilfe von Werbe-Cookies Anzeigen auf Grundlage deiner Besuche auf dieser und anderen Websites schalten. Wenn du keine personalisierte Werbung möchtest, kannst du dies in den Anzeigeneinstellungen von Google oder in deinem Browser festlegen. Näheres zu Anzeigeninhalten, Auslieferungsmethoden und Personalisierungseinstellungen findest du in den Richtlinien von Google und der jeweiligen Werbeanbieter."
           ]
         }
       ]

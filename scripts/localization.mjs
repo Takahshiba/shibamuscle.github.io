@@ -1,26 +1,15 @@
+import {
+    baseLanguage, dictionary, exerciseName, localesByCode, measurement,
+    region, translateBlock, translatedTerms, translatePage
+} from "./i18n.mjs";
 import { join } from "node:path";
 import { standardExample } from "./standards-examples.mjs";
 
-import { ROOT, SRC_ROOT, loadLocales, readJson } from "./source-data.mjs";
+import { ROOT, SRC_ROOT, readJson } from "./source-data.mjs";
 
 const exerciseNames = readJson(join(SRC_ROOT, "exercise-names.json"));
 
 const SITE_ORIGIN = "https://shibamuscle.com";
-const ACTIVE_LOCALE_CODES = ["ja", "ko", "zh-hant", "zh-hans", "es", "fr", "de", "id", "pt-br", "en"];
-const INACTIVE_LOCALE_CODES = new Set([]);
-let cachedLocaleConfigs = null;
-const SIMPLIFIED_CHINESE_LOCALE_CONFIG = {
-    code: "zh-hans",
-    routePrefix: "/zh-hans/",
-    outputDir: "zh-hans",
-    displayName: "简体中文",
-    hreflang: "zh-Hans",
-    dir: "ltr",
-    defaultUnit: "kg",
-    origin: SITE_ORIGIN,
-    ogLocale: "zh_CN",
-    generated: true
-};
 const UI_TEXT = {
     ja: {
         ad: "広告",
@@ -2837,6 +2826,18 @@ const STATIC_CONTENT_OG_IMAGE_ALT = {
 };
 
 function getStaticContentOgImageAlt(page = {}, locale = "ja", textLocale = "") {
+    const dict = dictionary(locale);
+    if (dict) {
+        const screen = {
+            "today-screen-current.png": "today",
+            "strength-percentile.jpg": "shareCard",
+            "muscle-heatmap.png": "heatmap"
+        }[getStaticContentOgImageKey(page.ogImage)];
+        if (screen) return "Shiba · " + dict.home["screens." + screen + ".alt"];
+        return dict.nav.preview;
+    }
+    locale = baseLanguage(locale);
+    textLocale = baseLanguage(textLocale);
     if (page.ogImageAlt) {
         return page.ogImageAlt;
     }
@@ -2851,11 +2852,12 @@ function getStaticContentOgImageAlt(page = {}, locale = "ja", textLocale = "") {
 
 function getStaticContentOgImageKey(image) {
     const value = String(image || "").split(/[?#]/)[0];
-
+    if (value.includes("/assets/og/app/")) return "shiba-social-card.png";
     return value.slice(value.lastIndexOf("/") + 1);
 }
 
 function getStaticContentOgImageAltLocale(locale) {
+    locale = baseLanguage(locale);
     const normalized = String(locale || "").toLowerCase();
     if (normalized === "zh-hant" || normalized === "zh-tw") return "zh-hant";
     if (normalized === "zh-hans" || normalized === "zh-cn") return "zh-hans";
@@ -2865,19 +2867,7 @@ function getStaticContentOgImageAltLocale(locale) {
 }
 
 function getLocaleConfigs() {
-    if (!cachedLocaleConfigs) {
-        const localeByCode = new Map(loadLocales().locales.map((locale) => [locale.code, locale]));
-        localeByCode.set("zh-hans", {
-            ...SIMPLIFIED_CHINESE_LOCALE_CONFIG,
-            ...(localeByCode.get("zh-hans") || {})
-        });
-        cachedLocaleConfigs = ACTIVE_LOCALE_CODES
-            .filter((code) => !INACTIVE_LOCALE_CODES.has(code))
-            .map((code) => localeByCode.get(code))
-            .filter(Boolean);
-    }
-
-    return cachedLocaleConfigs;
+    return [...localesByCode.values()];
 }
 
 const CATEGORY_LABELS_DE = {
@@ -3473,12 +3463,13 @@ function getGeneratedLocales() {
 }
 
 function getLocaleConfig(localeCode = "ja") {
-    const locales = getLocaleConfigs();
-    return locales.find((locale) => locale.code === localeCode) || locales.find((locale) => locale.code === "ja");
+    const locale = localesByCode.get(localeCode);
+    if (!locale) throw new Error(`Unknown website locale ${localeCode}`);
+    return locale;
 }
 
 function isGeneratedLocale(localeCode) {
-    return Boolean(getLocaleConfig(localeCode)?.generated);
+    return Boolean(localesByCode.get(localeCode)?.generated);
 }
 
 function getOgLocale(localeCode) {
@@ -3537,38 +3528,31 @@ function buildAlternateUrls(file) {
 }
 
 function languageAlternates(file) {
-    return getLocaleConfigs().map((locale) => ({
+    return getGeneratedLocales().map((locale) => ({
         ...locale,
         href: absoluteUrlForFile(file, locale.code)
     }));
 }
 
 function localizeStaticPage(page, localeCode = "ja") {
-    const { locales, ...basePage } = page;
-    if (localeCode === "ja") {
-        return basePage;
-    }
-
-    const fallbackLocale = localeCode === "zh-hans"
-        ? simplifyChineseText(locales?.["zh-hant"] || {})
-        : localeCode === "pt-br"
-            ? locales?.en || {}
-            : {};
-    return {
-        ...basePage,
-        ...fallbackLocale,
-        ...(locales?.[localeCode] || {}),
-        file: basePage.file,
-        kind: basePage.kind,
-        stylesheets: basePage.stylesheets
-    };
+    return translatePage(page, localeCode);
 }
 
 function getUiText(localeCode, key) {
-    return UI_TEXT[localeCode]?.[key] || UI_TEXT.ja[key] || key;
+    const dict = dictionary(localeCode);
+    if (!dict) return region(localeCode)?.nav?.[key] || UI_TEXT[baseLanguage(localeCode)]?.[key] || key;
+    const text = dict.nav[key] || ({
+        exerciseLibrary: dict.interface.library, about: dict.about.heading, moreWorkouts: dict.exercises.libraryHeading,
+        data: dict.methodology.heading, muscles: dict.interface.area, group: dict.nav.categories
+    })[key];
+    if (!text) throw new Error(`Missing UI label: ${localeCode} / ${key}`);
+    return text;
 }
 
 function getCategoryLabels(localeCode) {
+    const terms = translatedTerms(localeCode);
+    if (terms) return terms.categories;
+    localeCode = baseLanguage(localeCode);
     if (localeCode === "ko") return CATEGORY_LABELS_KO;
     if (localeCode === "zh-hant") return CATEGORY_LABELS_ZH_HANT;
     if (localeCode === "zh-hans") return CATEGORY_LABELS_ZH_HANS;
@@ -3582,6 +3566,7 @@ function getCategoryLabels(localeCode) {
 }
 
 function getCategoryAliases(localeCode) {
+    localeCode = baseLanguage(localeCode);
     if (localeCode === "ko") return CATEGORY_ALIASES_KO;
     if (localeCode === "zh-hant") return CATEGORY_ALIASES_ZH_HANT;
     if (localeCode === "zh-hans") return CATEGORY_ALIASES_ZH_HANS;
@@ -3595,6 +3580,7 @@ function getCategoryAliases(localeCode) {
 }
 
 function getCategoryDefaultTags(localeCode) {
+    localeCode = baseLanguage(localeCode);
     if (localeCode === "ko") return CATEGORY_DEFAULT_TAGS_KO;
     if (localeCode === "zh-hant") return CATEGORY_DEFAULT_TAGS_ZH_HANT;
     if (localeCode === "zh-hans") return CATEGORY_DEFAULT_TAGS_ZH_HANS;
@@ -3608,6 +3594,9 @@ function getCategoryDefaultTags(localeCode) {
 }
 
 function getEquipmentTags(localeCode) {
+    const terms = translatedTerms(localeCode);
+    if (terms) return terms.equipment;
+    localeCode = baseLanguage(localeCode);
     if (localeCode === "ko") return EQUIPMENT_TAGS_KO;
     if (localeCode === "zh-hant") return EQUIPMENT_TAGS_ZH_HANT;
     if (localeCode === "zh-hans") return EQUIPMENT_TAGS_ZH_HANS;
@@ -3626,7 +3615,7 @@ function getCategoryNavItems(localeCode = "ja") {
         label: getUiText(localeCode, item.key),
         icon: assetHref(item.icon, localeCode),
         alt: getUiText(localeCode, item.key),
-        description: item.descriptions[localeCode] || (localeCode === "zh-hans" ? simplifyChineseText(item.descriptions["zh-hant"]) : item.descriptions.ja)
+        description: getCategoryDescription(item.id, localeCode)
     }));
 }
 
@@ -3649,12 +3638,22 @@ function getCategoryLabel(sectionOrId, localeCode = "ja") {
 }
 
 function getCategoryDescription(sectionOrId, localeCode = "ja") {
+    if (dictionary(localeCode)) return getCategoryLabel(sectionOrId, localeCode);
+    localeCode = baseLanguage(localeCode);
     const id = typeof sectionOrId === "string" ? sectionOrId : sectionOrId?.id;
     const navItem = CATEGORY_NAV.find((item) => item.id === id);
     return navItem?.descriptions[localeCode] || (localeCode === "zh-hans" ? simplifyChineseText(navItem?.descriptions["zh-hant"] || "") : navItem?.descriptions.ja || "");
 }
 
 function getMeasurementCopy(kind = "weight", localeCode = "ja") {
+    const dict = dictionary(localeCode);
+    if (dict) return measurement(kind, dict);
+    if (region(localeCode)) {
+        const copy = getMeasurementCopy(kind, baseLanguage(localeCode));
+        const overrides = region(localeCode).interface || {};
+        return { ...copy, averageLabel: overrides[kind] || copy.averageLabel,
+            standardsLabel: overrides[kind === "reps" ? "repGuide" : "weightGuide"] || copy.standardsLabel };
+    }
     if (localeCode === "zh-hant") {
         if (kind === "reps") {
             return {
@@ -3856,6 +3855,9 @@ function getMeasurementCopy(kind = "weight", localeCode = "ja") {
 }
 
 function getExerciseName(exerciseOrCard, localeCode = "ja") {
+    const localized = exerciseName(exerciseOrCard.slug, localeCode);
+    if (localized) return localized;
+    localeCode = baseLanguage(localeCode);
     const label = exerciseNames[localeCode]?.[exerciseOrCard.slug];
     if (label) return label;
     if (localeCode === "zh-hant") {
@@ -3955,7 +3957,14 @@ function getExerciseTitleMetric(kind = "weight", localeCode = "ja") {
     return metrics[localeCode]?.[metricKind] || metrics.ja[metricKind];
 }
 
+function missingTerm(locale, text) {
+    throw new Error(`Missing muscle term for ${locale}: ${text}`);
+}
+
 function getMuscleGroupLabel(label, localeCode = "ja") {
+    const terms = translatedTerms(localeCode);
+    if (terms) return terms.muscles[label] || missingTerm(localeCode, label);
+    localeCode = baseLanguage(localeCode);
     if (localeCode === "zh-hant") {
         return MUSCLE_GROUPS_ZH_HANT[label] || label;
     }
@@ -3993,6 +4002,9 @@ function getMuscleGroupLabel(label, localeCode = "ja") {
 }
 
 function getMuscleName(name, localeCode = "ja") {
+    const terms = translatedTerms(localeCode);
+    if (terms) return terms.muscles[name] || missingTerm(localeCode, name);
+    localeCode = baseLanguage(localeCode);
     if (localeCode === "zh-hant") {
         return MUSCLES_ZH_HANT[name] || name;
     }
@@ -4059,6 +4071,10 @@ function formatKoreanMeasurementPair(copy) {
 }
 
 function buildExerciseSummary(exercise, section, measurementKind, localeCode = "ja") {
+    if (dictionary(localeCode) || region(localeCode)) {
+        const muscles = getLocalizedMuscleGroups(exercise, localeCode)[0]?.items || [];
+        return [getExerciseName(exercise, localeCode), getUiText(localeCode, "musclesHeading"), muscles.join(", ")].join(" · ");
+    }
     if (localeCode === "ja") {
         return exercise.metadata?.summary?.ja || "";
     }
@@ -4180,6 +4196,9 @@ function buildExerciseSummary(exercise, section, measurementKind, localeCode = "
 }
 
 function buildExerciseDescription(exercise, section, measurementKind, localeCode = "ja") {
+    if (dictionary(localeCode) || region(localeCode)) {
+        return exerciseSynopsis(exercise, measurementKind, localeCode);
+    }
     if (localeCode === "ja") {
         return exercise.metadata?.description?.ja || "";
     }
@@ -4301,6 +4320,19 @@ function buildExerciseDescription(exercise, section, measurementKind, localeCode
 }
 
 function buildExerciseSeo(exercise, measurementKind, unit, localeCode = "ja") {
+    const seo = exerciseSeoCopy(exercise, measurementKind, unit, localeCode);
+    if (countCharacters(seo.title) > 75) seo.title = getExerciseName(exercise, localeCode) + " | Shiba Muscle";
+    return seo;
+}
+
+function exerciseSeoCopy(exercise, measurementKind, unit, localeCode) {
+    if (dictionary(localeCode) || region(localeCode)) {
+        const name = getExerciseName(exercise, localeCode);
+        const metric = getMeasurementCopy(measurementKind, localeCode).standardsLabel;
+        const suffix = " | Shiba Muscle";
+        const title = [name + " · " + metric, name].find(text => countCharacters(text + suffix) <= 75) || name;
+        return { title: title + suffix, descriptionPrefix: exerciseSynopsis(exercise, measurementKind, localeCode) };
+    }
     if (localeCode === "ja") {
         const copy = getMeasurementCopy(measurementKind, "ja");
         const titleMetric = getExerciseTitleMetric(measurementKind, "ja");
@@ -4421,7 +4453,21 @@ function buildExerciseSeo(exercise, measurementKind, unit, localeCode = "ja") {
 
 const SEO_DESCRIPTION_MAX_CHARACTERS = 170;
 
+function exerciseSynopsis(exercise, kind, locale) {
+    const name = getExerciseName(exercise, locale);
+    const text = (dictionary(locale) || region(locale)).detail[kind + "Description"];
+    return text.replace("{name}", () => name);
+}
+
 function buildExerciseSeoDescription(exercise, section, measurementKind, unit, localeCode = "ja") {
+    if (dictionary(localeCode) || region(localeCode)) {
+        const copy = exerciseSynopsis(exercise, measurementKind, localeCode);
+        const metric = getMeasurementCopy(measurementKind, localeCode);
+        const summary = [getExerciseName(exercise, localeCode), metric.averageLabel,
+            metric.standardsLabel, getCategoryLabel(section, localeCode)].join(" · ");
+        const specific = countCharacters(copy) <= 174 ? copy : summary;
+        return specific + " (" + unit + ")";
+    }
     if (localeCode === "ja") {
         const name = getExerciseName(exercise, "ja");
         const category = section?.label?.ja || section?.titles?.ja || getCategoryLabel(section || exercise.categoryId, "ja");
@@ -4730,6 +4776,16 @@ function getSearchTerms(exercise, sectionId, localeCode = "ja") {
 function localizeExerciseHtml(html, { exercise, unit, locale = "ja", block = "" } = {}) {
     let next = localizeHtmlAssetPaths(html || "", locale);
     next = keepCurrentUnitWeights(next, unit);
+    // recordTitle reads the original English event, including sex, class
+    // and conditions. A partial translation would erase those distinctions.
+    if (block === "records") return next;
+    const dict = dictionary(locale);
+    if (dict) return translateBlock(next, block, dict, escapeHtml);
+    if (region(locale)) {
+        // Region-specific names are already used in the H1, hero and links.
+        // The shared language supplies only the table labels here.
+        locale = baseLanguage(locale);
+    }
 
     if (locale === "ja") {
         return next;
@@ -5355,6 +5411,10 @@ function formatCardCategory(sectionId, slug, measurementKind, tags, localeCode =
 }
 
 function buildCardDescription(card, section, localeCode) {
+    if (dictionary(localeCode) || region(localeCode)) {
+        const metric = getMeasurementCopy(card.measurementKind, localeCode);
+        return [getExerciseName(card, localeCode), getCategoryLabel(section, localeCode), metric.standardsLabel].join(" · ");
+    }
     const name = getExerciseName({ slug: card.slug, names: card.names }, localeCode);
     const sectionLabel = getCategoryLabel(section, localeCode);
     const primaryMuscles = (card.primaryMuscles?.ja || [])

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { translationSources } from "./i18n.mjs";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -259,7 +260,7 @@ function buildPageContext(entry, html) {
             homeLabel,
             description: description || `${getExerciseName(exercise, locale)} page moved.`,
             canonicalUrl: absoluteUrlForFile(targetFile, locale),
-            ogImage: `${SITE_ORIGIN}/assets/og/exercises/${legacyCanonicalSlug}.svg`,
+            ogImage: `${SITE_ORIGIN}/assets/og/exercises/${legacyCanonicalSlug}.jpg`,
             type: "website",
             twitterCard: "summary_large_image",
             dateModified,
@@ -345,7 +346,7 @@ function buildPageContext(entry, html) {
             homeLabel,
             description: buildExerciseSeoDescription(exercise, section, measurementKind, unit, locale),
             canonicalUrl: resolvedCanonicalUrl,
-            ogImage: `${SITE_ORIGIN}/assets/og/exercises/${exercise.slug}.svg`,
+            ogImage: `${SITE_ORIGIN}/assets/og/exercises/${exercise.slug}.jpg`,
             ogImageAlt: existingOgImageAlt || getExerciseName(exercise, locale),
             preloadImages: isIndexableUnit ? [assetHref(exercise.image?.src || "", locale)] : [],
             type: "article",
@@ -860,7 +861,9 @@ function buildSitemap(entries) {
         .map(([url, entry]) => ({
             url,
             lastmod: buildSitemapLastmod(entry),
-            alternateLinks: isEnglishOnlyStaticPage(entry.file) ? "" : buildSitemapAlternateLinks(entry.file),
+            // Every indexed exercise already carries the full reciprocal set in its head.
+            // Duplicating it here would push the XML past the 50 MiB protocol limit.
+            alternateLinks: isEnglishOnlyStaticPage(entry.file) || entry.file.startsWith("kg_") ? "" : buildSitemapAlternateLinks(entry.file),
             imageLinks: buildSitemapImageLinks(entry.file, entry.locale)
         }))
         .sort((left, right) => left.url.localeCompare(right.url));
@@ -881,7 +884,7 @@ function getSitemapSourceFiles(file, locale) {
     const staticPage = staticPageIndex.get(file);
     if (staticPage) {
         const pageSourceFile = file === "index.html" ? "home.json" : file.replace(/\.html$/, ".json");
-        const sourceFiles = [join(PAGES_ROOT, pageSourceFile)];
+        const sourceFiles = [join(PAGES_ROOT, pageSourceFile), ...translationSources(locale, file)];
         if (file === "index.html" || file === "exercises.html") {
             sourceFiles.push(CATALOG_PATH);
         }

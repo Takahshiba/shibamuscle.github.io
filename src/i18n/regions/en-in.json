@@ -1,0 +1,31 @@
+{
+  "home": {
+    "title": "Shiba | Gym workout tracker for iPhone",
+    "description": "Plan your gym workouts, log sets and check your progress on iPhone. Track your training volume and estimated 1RM, and pick exercises for each muscle group.",
+    "heading": "Gym tracker for iPhone",
+    "intro": "Record your sets.",
+    "outcome.1": "Track your strength.",
+    "lead": "Note the weight and reps for each set and see how much stronger you get week by week.",
+    "privacy": "No sign-up required. Your workout records stay on your iPhone.",
+    "premium": "Access your entire workout history, long-term trends and more routines. Check the App Store for pricing."
+  },
+  "exercises": {
+    "title": "Gym exercise library and strength standards | Shiba Muscle",
+    "description": "Look up 287 gym exercises by muscle group, body area or name. See the muscles involved, average weights and strength standards for each exercise.",
+    "heading": "Gym exercise library",
+    "intro.0": "Select an exercise and compare your one-rep max (1RM) or reps per set with the standards for your age or body weight.",
+    "searchPlaceholder": "Exercise or muscle group",
+    "emptyText": "Search for a different exercise or change the body area filter."
+  },
+  "detail": {
+    "weightDescription": "{name} · Find the average weight and 1RM standards for your age and body weight. See the muscles involved.",
+    "repsDescription": "{name} · Find the average reps per set for your age and body weight. See the muscles involved."
+  },
+  "interface": {
+    "weightGuide": "Strength standards",
+    "bodyweight": "Body weight",
+    "standards": "Standards by body weight and age",
+    "estimate": "These figures vary with your body weight and training experience.",
+    "closestWeight": "Showing the nearest listed body weight to {from}."
+  }
+}

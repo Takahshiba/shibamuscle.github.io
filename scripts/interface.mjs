@@ -1,13 +1,38 @@
+import { baseLanguage, dictionary, labels, region } from "./i18n.mjs";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { SRC_ROOT } from "./source-data.mjs";
 
 const translations = JSON.parse(readFileSync(join(SRC_ROOT, "interface.json"), "utf8"));
 
+const prepared = new Map();
 export function interfaceCopy(locale) {
-    const copy = translations[locale];
-    if (!copy) throw new Error(`Missing interface copy for ${locale}`);
-    return copy;
+    if (!prepared.has(locale)) {
+        const dict = dictionary(locale);
+        const copy = dict ? { ...dict.interface, ...dict.tools } : {
+            ...translations[baseLanguage(locale)],
+            privacy: labels(locale).appPrivacy,
+            ...region(locale)?.interface
+        };
+        if (!copy?.library || !copy?.calc) throw new Error(`Missing interface copy for ${locale}`);
+        prepared.set(locale, copy);
+    }
+    return prepared.get(locale);
+}
+
+// Counts are printed alongside the unchanged numerical reference. A few
+// languages need a different word for one rep, including “less than one”.
+const singleRep = {
+    en: "rep", da: "gentagelse", fi: "toisto", nb: "repetisjon", nl: "herhaling", sv: "repetition",
+    he: "חזרה", hi: "रेप", mr: "रेप", pa: "ਰੈਪ", ur: "ریپ", gu: "રેપ", ta: "ரெப்", te: "రెప్", kn: "ರೆಪ್", ml: "റെപ്പ്"
+};
+
+export function rowCopy(locale) {
+    const copy = interfaceCopy(locale);
+    return JSON.stringify({
+        years: copy.years, reps: copy.repetitions, single: singleRep[baseLanguage(locale)],
+        missing: copy.missingRow, closest: copy.closestWeight
+    });
 }
 
 const glyphs = {

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { appBadge, baseLanguage, dictionary, labels, languageTag, translationSources } from "./i18n.mjs";
 import { createHash } from "node:crypto";
 import { icon, interfaceCopy } from "./interface.mjs";
 import { renderBookmark, renderEstimate } from "./training-tools.mjs";
@@ -8,7 +9,6 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 import {
-    APP_STORE_BADGE_ASSET,
     escapeAttribute,
     escapeHtml,
     getAppStoreUrl,
@@ -60,7 +60,7 @@ const previews = [
     { key: "overview", id: "summary", icon: "overview" },
     { key: "shareCard", id: "share", icon: "share" }
 ];
-assertExpectedLocales(locales);
+if (!locales.length) throw new Error("No matching locales");
 
 let generatedPages = 0;
 ensureDirectory(join(ASSETS_ROOT, "search"));
@@ -72,9 +72,7 @@ for (const locale of locales) {
     }
 
     for (const sourcePage of pages) {
-        const page = isEnglishOnlyAppPage(sourcePage)
-            ? englishOnlyPage(sourcePage)
-            : localizeStaticPage(sourcePage, locale.code);
+        const page = localizeStaticPage(sourcePage, locale.code);
         let html = "";
 
         if (page.kind === "home") {
@@ -105,25 +103,6 @@ writeFileSync(japaneseHomeAlias, renderHomePage(localizeStaticPage(staticPageByF
 
 console.log(`Generated ${generatedPages} localized static pages from src/pages/.`);
 
-function assertExpectedLocales(locales) {
-    const localeCodes = locales.map((locale) => locale.code);
-    const requiredLocales = ["ja", "ko", "zh-hant", "zh-hans", "es", "fr", "de", "id", "pt-br", "en"];
-    const missingLocales = requiredLocales.filter((locale) => !localeCodes.includes(locale));
-
-    if (missingLocales.length) {
-        throw new Error(`${missingLocales.join(", ")} locale(s) are required for this build. Active locales: ${localeCodes.join(", ")}`);
-    }
-}
-
-function isEnglishOnlyAppPage(page) {
-    return page.englishOnly === true;
-}
-
-function englishOnlyPage(page) {
-    const { locales, ...basePage } = page;
-    return basePage;
-}
-
 function previewUrl(file, locale) {
     const hash = createHash("sha256").update(readFileSync(join(ASSETS_ROOT, file))).digest("hex").slice(0, 10);
     return `${assetHref(file, locale)}?v=${hash}`;
@@ -133,7 +112,7 @@ function renderHomePage(page, catalogData, locale, { resourceLocale = locale, ro
     const textLocale = locale === "ja" && page.textLocale ? page.textLocale : locale;
     const canonicalUrl = absoluteUrlForFile(page.file, locale);
     const datePublished = getStaticPageDatePublished(page.file);
-    const dateModified = getStaticPageDateModified(page.file);
+    const dateModified = getStaticPageDateModified(page.file, locale);
     const appImages = page.appImages;
     const body = `${renderStaticHeader({ pageType: "home", locale, textLocale, resourceLocale })}
 
@@ -356,7 +335,7 @@ ${libraryCards}
 }
 
 function renderAppStoreBadge(locale, placement, assetLocale) {
-    const badge = assetHref(APP_STORE_BADGE_ASSET, assetLocale);
+    const badge = assetHref(appBadge(locale), assetLocale);
     return `<a href="${getAppStoreUrl(locale)}" class="store-badge" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="${placement}"><img src="${badge}" alt="${escapeAttribute(interfaceCopy(locale).store)}" decoding="async"${imageSizeAttributes(badge)}></a>`;
 }
 
@@ -462,18 +441,24 @@ function searchOptions(locale) {
     // out of its catalog category. Only arm exercises count as arm curls.
     const back = catalog.sections.find((section) => section.id === "back-section");
     const extraTerms = { superman: getCategoryLabel(back, locale) };
-    if (locale === "ja") {
-        for (const { card, sectionIds } of libraryRecords) {
-            if (sectionIds.includes("arm-section") && card.slug.endsWith("curl") && !card.slug.includes("wrist")) {
-                extraTerms[card.slug] = "アームカール";
-            }
+    const category = new Map(catalog.sections.map(section => [section.id, getCategoryLabel(section, locale)]));
+    for (const { card, sectionIds } of libraryRecords) {
+        if (sectionIds.length > 1) {
+            extraTerms[card.slug] = sectionIds.map(id => category.get(id)).join("|");
+        }
+        if (locale === "ja" && sectionIds.includes("arm-section") && card.slug.endsWith("curl") && !card.slug.includes("wrist")) {
+            extraTerms[card.slug] = [extraTerms[card.slug], "アームカール"].filter(Boolean).join("|");
         }
     }
     return {
         extraTerms,
         aliases: locale === "ja" ? search.aliases : { bp: "bench press", dl: "deadlift", sq: "squat" },
         equipmentFree: search.equipmentFree,
-        terms: [...new Set([...search.equipmentFreeTerms[locale], ...search.equipmentFreeTerms.en])]
+        terms: [...new Set([
+            interfaceCopy(locale).noEquipment,
+            ...(search.equipmentFreeTerms[baseLanguage(locale)] || [labels(locale).noEquipment, labels(locale).withoutEquipment]),
+            ...search.equipmentFreeTerms.en
+        ].filter(Boolean))]
     };
 }
 
@@ -499,7 +484,7 @@ function renderLibraryPage(page, catalogData, locale) {
     const unit = page.unit || "kg";
     const canonicalUrl = absoluteUrlForFile(page.file, locale);
     const datePublished = getStaticPageDatePublished(page.file);
-    const dateModified = getStaticPageDateModified(page.file);
+    const dateModified = getStaticPageDateModified(page.file, locale);
     const breadcrumbs = [
         { label: getUiText(locale, "home"), href: absoluteUrlForFile("index.html", locale) },
         { label: page.heading }
@@ -614,7 +599,10 @@ ${renderStaticFooter(page.file, locale)}
 }
 
 function renderLibraryAppCta(locale) {
-    const copy = {
+    const dict = dictionary(locale);
+    const copy = dict ? {
+        title: dict.interface.recordWorkout, text: dict.home.lead, cta: dict.home.install
+    } : {
         ja: { title: "見つけた種目を、そのまま記録", text: "Shibaなら重量・回数をすばやく残し、推定1RMや筋力の現在地まで確認できます。", cta: "Shibaを無料で始める" },
         ko: { title: "찾은 운동을 바로 기록하세요", text: "Shiba에서 중량과 반복 횟수를 빠르게 남기고, 추정 1RM과 현재 근력 수준까지 확인할 수 있습니다.", cta: "Shiba 무료로 시작" },
         "zh-hant": { title: "找到動作後，直接開始記錄", text: "使用 Shiba 快速記下重量與次數，並查看估算 1RM 與目前肌力位置。", cta: "免費開始使用 Shiba" },
@@ -625,11 +613,7 @@ function renderLibraryAppCta(locale) {
         id: { title: "Temukan latihan, lalu langsung catat", text: "Dengan Shiba, simpan beban dan repetisi dengan cepat lalu lihat estimasi 1RM dan level kekuatanmu.", cta: "Mulai Shiba gratis" },
         "pt-br": { title: "Encontre um exercício e registre na hora", text: "Com Shiba, você salva carga e repetições rapidamente e revisa o 1RM estimado e seu nível de força.", cta: "Começar Shiba grátis" },
         en: { title: "Find an exercise, then log it", text: "Shiba lets you save weight and reps quickly, then review estimated 1RM and your current strength level.", cta: "Start Shiba free" }
-    }[locale] || {
-        title: "Find an exercise, then log it",
-        text: "Shiba lets you save weight and reps quickly, then review estimated 1RM and your current strength level.",
-        cta: "Start Shiba free"
-    };
+    }[baseLanguage(locale)];
 
     return `        <section class="container exercise-app-cta-band exercise-library-app-cta">
             <div>
@@ -696,6 +680,9 @@ function buildLibraryStructuredData(records, unit, locale, canonicalUrl, page) {
 function renderContentActions(page, locale) {
     const copy = interfaceCopy(locale);
     const go = (href, label, className = "") => `<a${className ? ` class="${className}"` : ""} href="${absoluteUrlForFile(href, locale)}">${escapeHtml(label)}${icon("next")}</a>`;
+    if (page.file === "shiba-privacy-policy.html" && baseLanguage(locale) !== "en") {
+        return `<p><a class="original-policy" href="${absoluteUrlForFile(page.file, "en")}" hreflang="en">${escapeHtml(labels(locale).originalPolicy)}</a></p>`;
+    }
     if (page.file === "404.html") return go("exercises.html", copy.openLibrary, "button recovery");
     if (page.file === "about.html") {
         return `<div class="more-ways">${go("exercises.html", copy.find)}${go("methodology.html", copy.guide)}</div>`;
@@ -741,7 +728,7 @@ function renderContentPage(page, locale) {
     const canonicalLocale = englishOnly ? "ja" : locale;
     const canonicalUrl = absoluteUrlForFile(page.file, canonicalLocale);
     const datePublished = getStaticPageDatePublished(page.file);
-    const dateModified = getStaticPageDateModified(page.file);
+    const dateModified = getStaticPageDateModified(page.file, locale);
     const textLocale = page.textLocale || (appShell && page.htmlLang === "en" ? "en" : locale);
     const breadcrumbs = [
         { label: getUiText(locale, "home"), href: absoluteUrlForFile("index.html", locale) },
@@ -860,7 +847,7 @@ function buildStaticContentKeywords(page) {
 }
 
 function getGeneratedLocaleHreflang(locale) {
-    return locales.find((entry) => entry.code === locale)?.hreflang || locale;
+    return languageTag(locale);
 }
 
 function getStaticWebPageType(file) {
@@ -872,7 +859,7 @@ function getStaticWebPageType(file) {
     return types[file] || "WebPage";
 }
 
-function getStaticPageDateModified(file) {
+function getStaticPageDateModified(file, locale) {
     const sourceFile = file === "index.html" ? "home.json" : file.replace(/\.html$/, ".json");
     const sourceFiles = [join(PAGES_ROOT, sourceFile)];
 
@@ -880,7 +867,7 @@ function getStaticPageDateModified(file) {
         sourceFiles.push(CATALOG_PATH);
     }
 
-    return getSourceLastmodIso(sourceFiles);
+    return getSourceLastmodIso([...sourceFiles, ...translationSources(locale, file)]);
 }
 
 function getStaticPageDatePublished(file) {
@@ -927,7 +914,7 @@ ${block.items.map((item) => `                    <li>${escapeHtml(item)}</li>`).
         const external = /^https?:\/\//i.test(block.href) && !block.href.startsWith(`${SITE_ORIGIN}/`);
         const attributes = external ? ' target="_blank" rel="noopener noreferrer"' : "";
         return `                <p class="${escapeAttribute(block.className || "content-link")}">
-                    ${block.label ? `<span>${escapeHtml(block.label)}:</span> ` : ""}<a href="${escapeAttribute(href)}"${attributes}${block.href === "shiba-privacy-policy.html" ? ' hreflang="en"' : ""}>${escapeHtml(block.text || block.href)}</a>
+                    ${block.label ? `<span>${escapeHtml(block.label)}:</span> ` : ""}<a href="${escapeAttribute(href)}"${attributes}>${escapeHtml(block.text || block.href)}</a>
                 </p>`;
     }
 

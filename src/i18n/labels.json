@@ -1,0 +1,12 @@
+{
+  "ja": { "searchLanguage": "言語を検索", "originalPolicy": "英語の原文を読む", "appPrivacy": "アプリのプライバシー", "updated": "最終更新", "official": "公式記録" },
+  "ko": { "searchLanguage": "언어 검색", "originalPolicy": "영어 원문 보기", "appPrivacy": "앱 개인정보 처리방침", "updated": "최종 업데이트", "official": "공식 기록" },
+  "zh-hant": { "searchLanguage": "搜尋語言", "originalPolicy": "查看英文原文", "appPrivacy": "App 隱私權政策", "updated": "最後更新", "official": "官方紀錄" },
+  "zh-hans": { "searchLanguage": "搜索语言", "originalPolicy": "查看英文原文", "appPrivacy": "App 隐私政策", "updated": "最后更新", "official": "官方纪录" },
+  "es": { "searchLanguage": "Buscar idioma", "originalPolicy": "Ver el original en inglés", "appPrivacy": "Privacidad de la app", "updated": "Última actualización", "official": "Récord oficial" },
+  "fr": { "searchLanguage": "Rechercher une langue", "originalPolicy": "Lire le texte original en anglais", "appPrivacy": "Confidentialité de l’app", "updated": "Mis à jour le", "official": "Record officiel" },
+  "de": { "searchLanguage": "Sprache suchen", "originalPolicy": "Englisches Original lesen", "appPrivacy": "Datenschutz in der App", "updated": "Zuletzt aktualisiert am", "official": "Offizieller Rekord" },
+  "id": { "searchLanguage": "Cari bahasa", "originalPolicy": "Baca versi asli dalam bahasa Inggris", "appPrivacy": "Privasi aplikasi", "updated": "Terakhir diperbarui", "official": "Rekor resmi" },
+  "pt-br": { "searchLanguage": "Buscar idioma", "originalPolicy": "Ler o original em inglês", "appPrivacy": "Privacidade do app", "updated": "Última atualização", "official": "Recorde oficial" },
+  "en": { "searchLanguage": "Find a language", "originalPolicy": "Original policy in English", "appPrivacy": "App privacy", "updated": "Last updated", "official": "Official record" }
+}

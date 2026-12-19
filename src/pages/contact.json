@@ -43,7 +43,7 @@
       "blocks": [
         {
           "type": "link",
-          "text": "アプリのプライバシー（英語）",
+          "text": "アプリのプライバシー",
           "href": "shiba-privacy-policy.html"
         }
       ]
@@ -127,7 +127,7 @@
           "blocks": [
             {
               "type": "link",
-              "text": "앱 개인정보 처리방침(영어)",
+              "text": "앱 개인정보 처리방침",
               "href": "shiba-privacy-policy.html"
             }
           ]
@@ -169,7 +169,7 @@
           "blocks": [
             {
               "type": "link",
-              "text": "App 隱私權（英文）",
+              "text": "App 隱私權政策",
               "href": "shiba-privacy-policy.html"
             }
           ]
@@ -211,7 +211,7 @@
           "blocks": [
             {
               "type": "link",
-              "text": "App 隐私政策（英文）",
+              "text": "App 隐私政策",
               "href": "shiba-privacy-policy.html"
             }
           ]
@@ -253,7 +253,7 @@
           "blocks": [
             {
               "type": "link",
-              "text": "Privacidad de la app (inglés)",
+              "text": "Privacidad de la app",
               "href": "shiba-privacy-policy.html"
             }
           ]
@@ -295,7 +295,7 @@
           "blocks": [
             {
               "type": "link",
-              "text": "Confidentialité de l’app (anglais)",
+              "text": "Confidentialité de l’app",
               "href": "shiba-privacy-policy.html"
             }
           ]
@@ -337,7 +337,7 @@
           "blocks": [
             {
               "type": "link",
-              "text": "App-Datenschutz (Englisch)",
+              "text": "Datenschutz in der App",
               "href": "shiba-privacy-policy.html"
             }
           ]
@@ -379,7 +379,7 @@
           "blocks": [
             {
               "type": "link",
-              "text": "Privasi aplikasi (Inggris)",
+              "text": "Privasi aplikasi",
               "href": "shiba-privacy-policy.html"
             }
           ]
@@ -418,7 +418,7 @@
           "blocks": [
             {
               "type": "link",
-              "text": "Privacidade do app (inglês)",
+              "text": "Privacidade do app",
               "href": "shiba-privacy-policy.html"
             }
           ]

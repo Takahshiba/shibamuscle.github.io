@@ -1,3 +1,4 @@
+import { baseLanguage, dictionary, region, translationSources } from "./i18n.mjs";
 import { join } from "node:path";
 import { extractTableValue, inferEquipmentTags } from "./exercise-metadata.mjs";
 import { CATALOG_PATH, EXERCISE_SRC_ROOT, SRC_ROOT, readJson } from "./source-data.mjs";
@@ -13,7 +14,7 @@ export function exerciseContentSources(slug, unit, locale) {
         sources.push(templatePath);
         if (locale === "ja" && comparisons[slug]) sources.push(comparisonsPath);
     }
-    return sources;
+    return [...sources, ...translationSources(locale, unit + "_" + slug + ".html")];
 }
 
 export function comparisonTip(slug, unit, locale) {
@@ -24,7 +25,7 @@ export function comparisonTip(slug, unit, locale) {
 export function standardExample(exercise, locale) {
     const kind = exercise.metadata.measurementKind === "reps" ? "reps"
         : inferEquipmentTags(exercise).includes("ダンベル") ? "dumbbell" : "weight";
-    const template = templates[locale]?.[kind];
+    const template = (dictionary(locale)?.examples || region(locale)?.examples || templates[baseLanguage(locale)])?.[kind];
     if (!template || !template.includes("{male}") || !template.includes("{female}")) {
         throw new Error("Missing standards example for " + locale + " / " + kind);
     }

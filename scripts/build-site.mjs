@@ -9,15 +9,9 @@ import { getGeneratedLocales } from "./localization.mjs";
 const NORMALIZE_SCRIPT = "scripts/normalize-site.mjs";
 const NORMALIZE_CHUNK_SIZE = Number.parseInt(process.env.SHIBA_NORMALIZE_CHUNK_SIZE || "1000", 10);
 const NORMALIZE_HTML = process.env.SHIBA_NORMALIZE_HTML === "1";
-const generatedLocaleCodes = getGeneratedLocales().map((locale) => locale.code);
-const REQUIRED_GENERATED_LOCALE_CODES = ["ja", "ko", "zh-hant", "zh-hans", "es", "fr", "de", "id", "pt-br", "en"];
-
-const missingLocales = REQUIRED_GENERATED_LOCALE_CODES.filter((locale) => !generatedLocaleCodes.includes(locale));
-if (missingLocales.length) {
-    throw new Error(`${missingLocales.join(", ")} locale(s) are required for this build. Active locales: ${generatedLocaleCodes.join(", ")}`);
-}
 
 const steps = [
+    ["scripts/audit-locales.mjs", "Checking Apple locale coverage, terms, exercise names and placeholders"],
     ["scripts/prepare-app-screens.mjs", "Preparing the app preview"],
     ["scripts/prepare-card-images.mjs", "Preparing exercise images for search and cards"],
     // These published assets only change on a brand refresh or a store export.
@@ -27,10 +21,13 @@ const steps = [
     ["scripts/audit-standards.mjs", "Validating weights, repetitions, age and bodyweight tables"],
     ["scripts/sync-exercise-metadata.mjs", "Syncing exercise metadata into src/"],
     ["scripts/generate-og-images.mjs", "Generating dedicated OG image assets"],
+    ...(process.env.SHIBA_REFRESH_SOCIAL === "1" ? [["scripts/generate-localized-previews.mjs", "Refreshing localized social cards"]] : []),
     ["scripts/build-static-pages.mjs", "Generating shared static pages from src/pages/"],
     ["scripts/build-exercise-pages.mjs", "Generating exercise pages from src/"],
     [NORMALIZE_SCRIPT, "Normalizing shared head/meta/footer markup"],
-    ["scripts/audit-site.mjs", "Running site audit"]
+    ["scripts/audit-site.mjs", "Auditing complete localized page markup"],
+    ["scripts/compact-exercise-pages.mjs", "Sharing identical controls across exercise pages"],
+    ["scripts/audit-public.mjs", "Checking the final static HTML, reference tables, links and publication size"]
 ];
 
 for (const [script, label] of steps) {

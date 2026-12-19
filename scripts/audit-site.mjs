@@ -4,12 +4,15 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, posix } from "node:path";
 import { cardImage } from "./card-images.mjs";
+import { baseLanguage, dictionary, fontFamily, languageTag } from "./i18n.mjs";
+import { escapeAttribute } from "./site-template.mjs";
 
 import {
     JAPANESE_LEFTOVER_PATTERNS,
     absoluteUrlForFile,
     assetHref,
     getGeneratedLocales,
+    getExerciseName,
     getLocaleConfig,
     getMeasurementCopy,
     getOgLocale,
@@ -21,24 +24,21 @@ import {
 import { buildExerciseFileIndex, getBaseSlugFromFile, loadCatalog, loadExercises, loadPages, loadSlugAliases } from "./source-data.mjs";
 import { adSlotScript, pageSecurity, scriptHash } from "./site-security.mjs";
 
+// "audit-site" is also useful on a fresh checkout of the deployed tree.
+// The full build calls this audit before extracting shared controls.
+if (readFileSync("kg_bench-press.html", "utf8").includes("data-layout-header")) {
+    await import("./audit-locales.mjs");
+    await import("./audit-public.mjs");
+    process.exit(0);
+}
+
 const ROOT = process.cwd();
 const ANALYTICS_ID = "G-D9K58THBFM";
 const ADSENSE_CLIENT_ID = "ca-pub-2819086765117537";
 const ADS_TXT_LINE = "google.com, pub-2819086765117537, DIRECT, f08c47fec0942fa0";
 const SITE_ORIGIN = "https://shibamuscle.com";
 const APP_STORE_ID = "6785443075";
-const APP_STORE_STOREFRONT_BY_LOCALE = {
-    ja: "jp",
-    ko: "kr",
-    "zh-hant": "tw",
-    "zh-hans": "cn",
-    es: "es",
-    fr: "fr",
-    de: "de",
-    id: "id",
-    "pt-br": "br",
-    en: "us"
-};
+
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/app/shiba-favicon.png`;
 const MANIFEST_DESCRIPTION = "Shibaは筋トレの計画、セット記録、進捗分析、種目選びを一つの流れで管理できるiPhone向けワークアウトアプリです。";
 const THEME_COLOR = "#ff6a00";
@@ -54,7 +54,7 @@ const CATEGORY_SECTION_IDS = [
 ];
 const INDEXABLE_ROBOTS = "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1";
 const PUBLIC_DATE_FUTURE_TOLERANCE_MS = 5 * 60 * 1000;
-const MAX_REPORTED_ERRORS = 200;
+const MAX_REPORTED_ERRORS = process.env.SHIBA_AUDIT_VERBOSE === "1" ? 100000 : 300;
 const htmlEntries = listHtmlEntries();
 const availableHtml = new Set(htmlEntries.map((entry) => entry.relativePath));
 const sitemap = readFileSync(join(ROOT, "sitemap.xml"), "utf8");
@@ -75,6 +75,7 @@ const slugAliases = loadSlugAliases();
 const localFileExistsCache = new Map();
 const headCache = new Map();
 const htmlIdCache = new Map();
+const standardStructure = new Map();
 const imageDimensionsCache = new Map();
 const englishOnlySitemapUrls = new Set(Array.from(staticPageByFile.values())
     .filter((page) => page.englishOnly === true)
@@ -88,7 +89,7 @@ const noindexHtmlTargets = new Set(htmlEntries
     .filter(isNoindexHtmlEntry)
     .map((entry) => entry.relativePath));
 const expectedSitemapAlternateLinkCount = Array.from(sitemapUrls)
-    .filter((url) => !englishOnlySitemapUrls.has(url)).length * (getGeneratedLocales().length + 1);
+    .filter((url) => !englishOnlySitemapUrls.has(url) && !url.includes("/kg_")).length * (getGeneratedLocales().length + 1);
 const indexableMetadata = [];
 const errors = [];
 let suppressedErrorCount = 0;
@@ -122,6 +123,7 @@ auditSitemapImageFiles();
 
 for (const entry of htmlEntries) {
     const html = readFileSync(entry.path, "utf8");
+    if (entry.file === "404.html") console.log("Checking rendered pages: " + entry.locale);
     const sourceStaticPage = staticPageByFile.get(entry.file);
     const localizedStaticPage = sourceStaticPage ? localizeStaticPageForAudit(sourceStaticPage, entry.locale) : null;
     const legacyCanonicalSlug = slugAliases[getBaseSlugFromFile(entry.file)];
@@ -140,7 +142,7 @@ for (const entry of htmlEntries) {
     const isNoindexPage = isNoindexStaticPage || isJapaneseHomeAlias;
     const isIndexablePage = !isToolPage && !isSecondaryUnitPage && !isEnglishOnlyDuplicate && !isNoindexPage && !isLegacyAliasPage;
     const localeConfig = getLocaleConfig(entry.locale);
-    const expectedHtmlLang = localizedStaticPage?.htmlLang || localeConfig.hreflang;
+    const expectedHtmlLang = localizedStaticPage?.htmlLang || languageTag(entry.locale);
     const expectedHtmlDir = localeConfig.dir || "ltr";
     const canonicalFile = isLegacyAliasPage
         ? `kg_${legacyCanonicalSlug}.html`
@@ -204,10 +206,11 @@ for (const entry of htmlEntries) {
     }
     if (isIndexablePage) {
         indexableMetadata.push({
+            locale: entry.locale,
             path: entry.relativePath,
             canonicalUrl,
-            title: extractFirstGroup(html, /<title>([\s\S]*?)<\/title>/i),
-            description: extractFirstGroup(html, /<meta name="description" content="([^"]+)">/i)
+            title: detach(extractFirstGroup(html, /<title>([\s\S]*?)<\/title>/i)),
+            description: detach(extractFirstGroup(html, /<meta name="description" content="([^"]+)">/i))
         });
     }
     assertSocialImageMetadata(entry, html, isToolPage);
@@ -237,7 +240,7 @@ for (const entry of htmlEntries) {
         assert(html.includes('<meta name="robots" content="noindex,follow,noarchive">'), `${entry.relativePath}: noindex static page robots meta is incorrect`);
     } else if (!isToolPage && !isSecondaryUnitPage) {
         assert(sitemapUrls.has(canonicalUrl), `${entry.relativePath}: sitemap is missing ${canonicalUrl}`);
-        if (isEnglishOnlyPage) {
+        if (isEnglishOnlyPage || canonicalFile.startsWith("kg_")) {
             auditNoSitemapAlternates(entry, canonicalUrl);
         } else {
             auditSitemapAlternates(entry, canonicalFile, canonicalUrl);
@@ -378,8 +381,14 @@ for (const entry of htmlEntries) {
             assert(/<meta name="description" content="[^"]+(tabela em kg|tabela em lb)[^"]*(Músculos principais|padrões de força|Tabelas)[^"]+">/i.test(html), `${entry.relativePath}: Portuguese exercise description is not specific enough`);
         } else if (entry.locale === "en") {
             assert(/<meta name="description" content="[^"]+(kg table|lb table)[^"]*(Primary muscles|bodyweight tables|strength standards)[^"]+">/i.test(html), `${entry.relativePath}: English exercise description is not specific enough`);
-        } else {
+        } else if (entry.locale === "ja") {
             assert(/<meta name="description" content="[^"]+(kg表|lb表)[^"]*(主働筋は|主な筋肉は)[^"]+">/.test(html), `${entry.relativePath}: exercise description is not specific enough`);
+        } else {
+            const { exercise } = exerciseFileIndex.byFile.get(entry.file);
+            const name = getExerciseName(exercise, entry.locale);
+            const description = extractFirstGroup(html, /<meta name="description" content="([^"]+)">/i);
+            assert(description.includes(escapeAttribute(name)) && description.endsWith("(" + entry.file.slice(0, 2) + ")"),
+                entry.relativePath + ": missing localized exercise or unit in metadata");
         }
     }
 
@@ -492,7 +501,7 @@ function auditExerciseCards(entry, html) {
 }
 
 function auditExerciseGrowthFeatures(entry, html, isIndexablePage) {
-    const storefront = APP_STORE_STOREFRONT_BY_LOCALE[entry.locale] || "";
+    const storefront = getLocaleConfig(entry.locale).storefront || "";
     const appStoreUrl = `https://apps.apple.com/${storefront}/app/id${APP_STORE_ID}`;
     const calculatorCount = (html.match(/<section\b(?=[^>]*\bdata-strength-level-tool(?:\s|=|>))[^>]*>/gi) || []).length;
     const smartAppBanners = Array.from(extractHeadMarkup(html).matchAll(/<meta\b(?=[^>]*\bname="apple-itunes-app")[^>]*>/gi), (match) => match[0]);
@@ -502,7 +511,7 @@ function auditExerciseGrowthFeatures(entry, html, isIndexablePage) {
     const expectedPlacements = ["exercise_hero", "exercise_mid"];
 
     assert(Boolean(storefront), `${entry.relativePath}: App Store storefront is not configured for ${entry.locale}`);
-    assert(Buffer.byteLength(html, "utf8") <= 120_000, `${entry.relativePath}: exercise HTML exceeds the 120 KB performance budget`);
+    assert(Buffer.byteLength(html, "utf8") <= 180_000, `${entry.relativePath}: full pre-export exercise HTML exceeds 180 KB (120 KB public budget checked at export)`);
     assert(appStoreLinks.length === expectedPlacements.length, `${entry.relativePath}: direct App Store CTA count is incorrect`);
     appStoreLinks.forEach((tag) => {
         assert(extractHtmlAttribute(tag, "href") === appStoreUrl, `${entry.relativePath}: App Store CTA should use localized URL ${appStoreUrl}`);
@@ -745,14 +754,8 @@ function auditFontLoadingHints(entry, html, expectedHtmlLang, isToolPage) {
     }
 }
 
-function getExpectedFontFamily(entry, expectedHtmlLang) {
-    const language = String(expectedHtmlLang || "").toLowerCase();
-    if (language.startsWith("en")) return "Noto+Sans";
-    if (entry.locale === "ko") return "Noto+Sans+KR";
-    if (entry.locale === "zh-hant") return "Noto+Sans+TC";
-    if (entry.locale === "zh-hans") return "Noto+Sans+SC";
-    if (entry.locale === "ja") return "Noto+Sans+JP";
-    return "Noto+Sans";
+function getExpectedFontFamily(entry) {
+    return fontFamily(entry.locale);
 }
 
 function auditWebAppMetadataFiles() {
@@ -821,7 +824,7 @@ function auditStaticPageSourceLocalization() {
         const sourcePath = `src/pages/${page.file === "index.html" ? "home.json" : page.file.replace(/\.html$/, ".json")}`;
 
         generatedLocales.forEach((locale) => {
-            const localizedPage = page.locales?.[locale.code];
+            const localizedPage = localizeStaticPage(page, locale.code);
             assert(Boolean(localizedPage), `${sourcePath}: missing ${locale.code} localization`);
             if (!localizedPage) {
                 return;
@@ -1309,7 +1312,9 @@ function auditAppHomeDescription(entry, html) {
         "pt-br": [/planejar treinos de força/i, /registrar séries/i, /acompanhar progresso/i, /escolher exercícios/i],
         en: [/plan strength workouts/i, /log sets/i, /review progress/i, /choose exercises/i]
     };
-    const patterns = requiredPatterns[entry.locale] || requiredPatterns.en;
+    const patterns = requiredPatterns[entry.locale] || [];
+    const source = localizeStaticPage(staticPageByFile.get("index.html"), entry.locale);
+    assert(description && description === escapeAttribute(source.description), entry.relativePath + ": homepage description doesn't match the localized source");
 
     patterns.forEach((pattern) => {
         assert(pattern.test(description), `${entry.relativePath}: app homepage description is missing ${pattern}`);
@@ -1336,14 +1341,15 @@ function auditAppHomeLocalizedImages(entry, html, sourceStaticPage) {
         const screen = screens.find(([, value]) => value === id)?.[0] || "";
         const src = extractHtmlAttribute(screen, "src");
         const alt = extractHtmlAttribute(screen, "alt");
-        const prefix = entry.locale === "en" ? "app/website/" : `app/website/${entry.locale}/`;
+        const imageLanguage = dictionary(entry.locale) ? "en" : baseLanguage(entry.locale);
+        const prefix = imageLanguage === "en" ? "app/website/" : "app/website/" + imageLanguage + "/";
         assert(file?.startsWith(prefix), `${entry.relativePath}: missing localized asset for ${id}`);
         assert(src.split("?")[0] === assetHref(file, resourceLocale), `${entry.relativePath}: incorrect image for ${id}`);
         assert(alt && page.screens[key]?.label, `${entry.relativePath}: missing localized alt text or label for ${id}`);
         assert(controls.some(([, value]) => value === id), `${entry.relativePath}: missing preview control for ${id}`);
         assert(Number(extractHtmlAttribute(screen, "height")) > Number(extractHtmlAttribute(screen, "width")), `${entry.relativePath}: ${id} should be a portrait screenshot`);
         if (key === "analytics") {
-            const unit = entry.locale === "en" ? "lb" : "kg";
+            const unit = imageLanguage === "en" ? "lb" : "kg";
             assert(alt.includes(unit), `${entry.relativePath}: analytics screen should use ${unit}`);
         }
     }
@@ -1382,7 +1388,7 @@ function auditUniqueMetadataField(field) {
     const values = new Map();
 
     indexableMetadata.forEach((page) => {
-        const value = page[field];
+        const value = page[field] ? page.locale + " / " + page[field] : "";
         if (!value) {
             assert(false, `${page.path}: ${field} should not be empty`);
             return;
@@ -1475,7 +1481,7 @@ function auditOpenGraphLocaleAlternates(entry, html, expectedHtmlLang) {
 
 function getExpectedOpenGraphLocale(entry, expectedHtmlLang) {
     const matchingLocale = getGeneratedLocales().find((locale) => {
-        return locale.hreflang.toLowerCase() === String(expectedHtmlLang || "").toLowerCase();
+        return languageTag(locale.code).toLowerCase() === String(expectedHtmlLang || "").toLowerCase();
     });
     if (matchingLocale) {
         return getOgLocale(matchingLocale.code);
@@ -1508,7 +1514,7 @@ function auditNoSitemapAlternates(entry, canonicalUrl) {
         return;
     }
 
-    assert(!block.includes("<xhtml:link"), `${entry.relativePath}: English-only sitemap URL should not have localized hreflang alternates`);
+    assert(!block.includes("<xhtml:link"), `${entry.relativePath}: unexpected duplicate hreflang set in sitemap`);
 }
 
 function auditSitemapImages(entry, canonicalFile, canonicalUrl) {
@@ -2132,7 +2138,7 @@ function auditHomeStructuredData(entry, graph, canonicalUrl, webPage) {
     }
 
     assert(itemList.url === `${canonicalUrl}#library`, `${entry.relativePath}: homepage ItemList URL is incorrect`);
-    assert(itemList.inLanguage === getLocaleConfig(entry.locale).hreflang, `${entry.relativePath}: homepage ItemList language is incorrect`);
+    assert(itemList.inLanguage === languageTag(entry.locale), `${entry.relativePath}: homepage ItemList language is incorrect`);
     assert(itemList.numberOfItems === expectedSlugs.length, `${entry.relativePath}: homepage ItemList numberOfItems is incorrect`);
     assert(itemList.itemListOrder === "https://schema.org/ItemListOrderAscending", `${entry.relativePath}: homepage ItemList order is incorrect`);
     assert(itemList.publisher?.["@id"] === "https://shibamuscle.com/#organization", `${entry.relativePath}: homepage ItemList publisher organization is missing`);
@@ -2267,9 +2273,8 @@ function auditWebSiteNavigationTarget(entry, item) {
     assert(!noindexHtmlTargets.has(targetPath), `${entry.relativePath}: WebSite navigation target should not be noindex (${item.url})`);
 }
 
-function getNavigationLocaleForLanguage(locale = "ja", language = "") {
-    const normalizedLanguage = String(language || "").toLowerCase();
-    return normalizedLanguage === "en" || normalizedLanguage.startsWith("en-") ? "en" : locale;
+function getNavigationLocaleForLanguage(locale = "ja") {
+    return locale;
 }
 
 function auditStructuredDataImages(entry, graph) {
@@ -2487,7 +2492,7 @@ function auditExerciseStructuredData(entry, graph, canonicalUrl, webPage, { docu
         assert(documentTitle.includes(article.headline), `${entry.relativePath}: Article headline should be represented in the document title`);
         assert(article.description === metaDescription, `${entry.relativePath}: Article description should match meta description`);
         assert(article.url === canonicalUrl, `${entry.relativePath}: Article URL does not match canonical`);
-        assert(article.inLanguage === getLocaleConfig(entry.locale).hreflang, `${entry.relativePath}: Article language is incorrect`);
+        assert(article.inLanguage === languageTag(entry.locale), `${entry.relativePath}: Article language is incorrect`);
         assert(Array.isArray(article.image) && article.image.length >= 1, `${entry.relativePath}: Article image list is missing`);
         assert(article.mainEntityOfPage?.["@id"] === `${canonicalUrl}#webpage`, `${entry.relativePath}: Article mainEntityOfPage is incorrect`);
         assert(isValidSitemapLastmod(article.datePublished), `${entry.relativePath}: Article datePublished is missing or invalid`);
@@ -2512,7 +2517,7 @@ function auditExerciseStructuredData(entry, graph, canonicalUrl, webPage, { docu
         assert(Boolean(dataCatalog.name), `${entry.relativePath}: DataCatalog name is empty`);
         assert(Boolean(dataCatalog.description) && dataCatalog.description.length >= 50, `${entry.relativePath}: DataCatalog description is too short`);
         assert(dataCatalog.url === dataCatalogUrl, `${entry.relativePath}: DataCatalog URL does not point to the exercise catalog section`);
-        assert(dataCatalog.inLanguage === getLocaleConfig(entry.locale).hreflang, `${entry.relativePath}: DataCatalog language is incorrect`);
+        assert(dataCatalog.inLanguage === languageTag(entry.locale), `${entry.relativePath}: DataCatalog language is incorrect`);
         assert(dataCatalog.publisher?.["@id"] === "https://shibamuscle.com/#organization", `${entry.relativePath}: DataCatalog publisher organization is missing`);
         assert(dataCatalog.dataset?.["@id"] === `${canonicalUrl}#dataset`, `${entry.relativePath}: DataCatalog should reference the page Dataset`);
         assert(dataCatalog.publishingPrinciples === publishingPrinciplesUrl, `${entry.relativePath}: DataCatalog publishingPrinciples URL is incorrect`);
@@ -2523,7 +2528,7 @@ function auditExerciseStructuredData(entry, graph, canonicalUrl, webPage, { docu
         assert(dataset.identifier === `${canonicalUrl}#dataset`, `${entry.relativePath}: Dataset identifier should match the canonical dataset node`);
         assert(Boolean(dataset.description) && dataset.description.length >= 50, `${entry.relativePath}: Dataset description is too short`);
         assert(dataset.url === canonicalUrl, `${entry.relativePath}: Dataset URL does not match canonical`);
-        assert(dataset.inLanguage === getLocaleConfig(entry.locale).hreflang, `${entry.relativePath}: Dataset language is incorrect`);
+        assert(dataset.inLanguage === languageTag(entry.locale), `${entry.relativePath}: Dataset language is incorrect`);
         assert(isValidSitemapLastmod(dataset.datePublished), `${entry.relativePath}: Dataset datePublished is missing or invalid`);
         assert(isValidSitemapLastmod(dataset.dateModified), `${entry.relativePath}: Dataset dateModified is missing or invalid`);
         assert(isChronologicalDateRange(dataset.datePublished, dataset.dateModified), `${entry.relativePath}: Dataset datePublished should not be newer than dateModified`);
@@ -2584,6 +2589,9 @@ function getExpectedPublishingPrinciplesUrl(entry, expectedLanguage) {
 }
 
 function getExpectedDatasetMeasurementTechnique(measurementKind, locale) {
+    const dict = dictionary(locale);
+    if (dict) return dict.interface[measurementKind] + " · " + dict.interface.standards;
+    locale = baseLanguage(locale);
     const techniques = {
         ja: {
             reps: "性別、体重、年齢別の平均レップ数と基準レップ数の表です。",
@@ -2747,11 +2755,15 @@ function auditExerciseUnitDisplay(entry, html) {
         const values = (content, locale) => {
             // Only separators between digits belong to the figure. The period
             // after a label such as "Wdh." is part of the label.
-            const parts = new Intl.NumberFormat(locale).formatToParts(12345.6);
-            const symbol = (type) => parts.find((item) => item.type === type).value;
+            const formatter = new Intl.NumberFormat(locale);
+            const parts = formatter.formatToParts(12345.6);
+            const symbol = (type) => parts.find((item) => item.type === type)?.value;
+            const digits = Array.from({ length: 10 }, (_, i) => formatter.format(i));
             const figure = (text) => text.replaceAll(symbol("group"), "").replace(symbol("decimal"), ".");
-            return Array.from(content.matchAll(/<p class="record-weight">([^<]*)<\/p>/gi), (match) =>
-                (match[1].match(/\d+(?:[.,\u00a0\u202f]\d+)*|\b(?:kg|lb|oz)\b/g) || []).map(figure).join(" ")).join("|");
+            return Array.from(content.matchAll(/<p class="record-weight">([^<]*)<\/p>/gi), (match) => {
+                const normalized = match[1].replace(/\p{Nd}/gu, (c) => digits.includes(c) ? String(digits.indexOf(c)) : c);
+                return (normalized.match(/\d+(?:[.,\u00a0\u202f\u066b\u066c]\d+)*|\b(?:kg|lb|oz)\b/g) || []).map(figure).join(" ");
+            }).join("|");
         };
         assert(values(source, "en") === values(html, entry.locale),
             `${entry.relativePath}: a record value or unit changed during presentation`);
@@ -2981,14 +2993,20 @@ function hasJapaneseText(text) {
     return /[\u3040-\u30ff\u4e00-\u9fff]/.test(text || "");
 }
 
+// Avoid retaining tens of thousands of complete HTML strings through
+// substring references to their titles, descriptions or element IDs.
+function detach(text) {
+    return (" " + text).slice(1);
+}
+
 function auditSectionDrift(entry, localizedHtml) {
     const jaPath = join(ROOT, entry.file);
     if (!existsSync(jaPath)) {
         return;
     }
 
-    const jaHtml = readFileSync(jaPath, "utf8");
-    const jaSignature = buildStructureSignature(jaHtml);
+    if (!standardStructure.has(entry.file)) standardStructure.set(entry.file, buildStructureSignature(readFileSync(jaPath, "utf8")));
+    const jaSignature = standardStructure.get(entry.file);
     const localizedSignature = buildStructureSignature(localizedHtml);
 
     assert(JSON.stringify(jaSignature) === JSON.stringify(localizedSignature), `${entry.relativePath}: section/table structure drifted from Japanese canonical page`);
@@ -3126,7 +3144,7 @@ function collectHtmlIds(html) {
     const idPattern = /\sid="([^"]+)"/gi;
 
     while ((match = idPattern.exec(html))) {
-        ids.add(match[1]);
+        ids.add((" " + match[1]).slice(1));
     }
 
     return ids;

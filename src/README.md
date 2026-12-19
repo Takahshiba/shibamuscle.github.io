@@ -28,9 +28,24 @@
 - `pages/*.json`
   Source content for shared static pages like the homepage, contact page, and privacy policy.
 - `locales.json`
-  Locale routing and SEO configuration. Japanese is generated at `/`; Korean, Traditional Chinese, Simplified Chinese, Spanish, French, German, Indonesian, Brazilian Portuguese, and English are generated under `/ko/`, `/zh-hant/`, `/zh-hans/`, `/es/`, `/fr/`, `/de/`, `/id/`, `/pt-br/`, and `/en/`.
+  The 57 editions and their routing, language tags, direction, font, Apple metadata locale and store country. Keep Japanese at `/` and keep existing links such as `/ko/`, `/es/`, `/en/` and `/zh-hant/` stable.
+- [i18n/](i18n/)
+  Extra dictionaries for the site, exercise names, regional wording and translations of the app privacy policy. See the editing guide below.
 
-Build flow:
+## Language coverage
+
+As of December 2026 the site covers all 50 [App Store metadata locales](https://developer.apple.com/documentation/appstoreconnectapi/managing-metadata-in-your-app-by-using-locale-shortcodes) and all 55 entries in [Apple’s iOS system language list](https://www.apple.com/ios/feature-availability/#system-language-system-language). Their union includes 57 language and region combinations. The seven additions to the App Store list are Bulgarian, Kazakh, Lithuanian, English for India, Spanish for Latin America and the United States, and Traditional Chinese for Hong Kong. For storefront defaults, refer to [App Store localizations](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations/).
+
+Keep the URL, HTML language, search engine language tag, App Store metadata code and storefront as separate fields. For example, `/nb/` uses the Norwegian Bokmål language tag and Apple’s `no` metadata code. The Latin American route `/es-419/` uses `lang="es-419"` and general Spanish `hreflang="es"`. The Japanese root is the default destination. Use `dir="rtl"` for Arabic, Hebrew and Urdu. All editions start in kg and keep the original exercise slug and unit when switching languages.
+
+## Editing a translation
+
+1. For the original ten languages, edit the files listed above. For an additional language, edit `i18n/<code>.json` and `i18n/names/<code>.json`. Each exercise name must identify the movement in the picture. The JSON keys in page sections are field paths into the shared template, such as `sections.0.heading`. Preserve placeholders like `{count}`, URLs, measurements and examples. Use local gym vocabulary and verify the equipment, stance and number of limbs.
+2. Regional editions inherit their declared base language. Use `i18n/regions/<code>.json` for local spelling, app terminology and exercise names. The three American Spanish editions share `i18n/names/es-mx.json` with individual corrections in the appropriate region file. The app policy’s English source is in `pages/shiba-privacy-policy.json`. Translations for the original language set are in `i18n/policies/`. Each translated policy links to the English original.
+3. Website coverage and app UI support are independent. Use actual exported app screenshots. Where a matching export is unavailable the website shows the existing English screens with localized labels and descriptions. Store badges in `assets/app/badges/` come from [Apple Marketing Tools](https://toolbox.marketingtools.apple.com/). English, Hindi and Kazakh use the shared English artwork. Each QR code in `assets/app/qr/` must resolve to the same country and app ID as the download link. Bengali uses the India storefront.
+4. Check the language inventory, names, translated fields, placeholders and referenced assets with `node scripts/audit-locales.mjs`. After changing hero text or screenshots, regenerate the 1200 × 630 share cards with `node scripts/generate-localized-previews.mjs --app`. Use `--exercises` after changing illustrations. The optional renderer uses Playwright, Chromium and local Noto fonts. Commit the JPEGs so ordinary builds need no browser.
+
+## Building and testing
 
 ```bash
 node scripts/build-site.mjs
@@ -38,24 +53,21 @@ node scripts/build-site.mjs
 
 The build keeps the existing site icons, social image and legacy App Store artwork by default. Use `SHIBA_REFRESH_ICONS=1` for the macOS icon generator, `SHIBA_REFRESH_SOCIAL=1` to render the social image with Chrome or Chromium, or `SHIBA_APP_SCREENSHOT_SOURCE` to export legacy App Store artwork from a local source directory. The Japanese home is also available at the previous `/ja/` URL as a non-indexed alias.
 
-The build also:
+The build performs the following checks and updates.
 
 - checks the original numeric tables with `node scripts/audit-standards.mjs` before writing derived metadata
 - syncs exercise metadata back into `src/exercises/*.json` and `src/catalog.json`
 - checks the 144px and 512px WebP files in `assets/cards/`. The generated files are committed. Only new or changed exercise stills require ImageMagick (`magick`). Run `node scripts/prepare-card-images.mjs` to prepare them separately.
 - writes `assets/search/<locale>.json` from the same catalog, terms and aliases as the full library. Rebuild the static pages before the exercise pages so every header references the current index version.
-- generates dedicated OG assets in `assets/og/`
-- audits SEO, analytics, breadcrumbs, locale routing, search indexes, exercise controls and localized output quality
+- generates dedicated OG assets in `assets/og/` and uses the localized JPEGs for link previews
+- audits SEO, analytics, breadcrumbs, locale routing, search indexes, exercise controls and localized output quality on the complete markup
+- factors identical controls into `assets/layout/<code>.js` and then reads back all final HTML, checking table cells against the source, localized links, scripts, structured data and the [GitHub Pages size limit](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
+
+Allow several GB for the intermediate HTML. Before committing, check the build’s final size report. Only the final compact files belong in the published tree. The main text, demonstration, kg/lb links, related exercises and full tables remain in the HTML. Recheck the existing output with `node scripts/audit-site.mjs`. To test page navigation, search, mobile layouts, right-to-left controls, saved exercises, the calculator and tables with JavaScript disabled, use `node scripts/verify-languages.mjs` with Playwright and Chromium. An optional list of codes limits the browser test, e.g. `node scripts/verify-languages.mjs ja ar or zh-hk`. This test serves generated files locally and blocks external requests.
 
 The shared browser code and styles are in `app.js` and `styles.css`. Exercise links and full reference tables work without JavaScript. The compact comparison uses the rows of those same tables. Bookmarks use exercise slugs in local storage. Temporary return navigation uses the current tab, and calculator inputs stay on the page.
 
-Bootstrap / re-extract source from the current generated HTML:
-
-```bash
-node scripts/extract-exercise-source.mjs
-```
-
-The generated root HTML files and locale HTML files under `/ko/`, `/zh-hant/`, `/zh-hans/`, `/es/`, `/fr/`, `/de/`, `/id/`, `/pt-br/`, and `/en/` are build outputs. Edit `src/` instead of editing the generated exercise pages directly.
+Root and locale HTML files are generated outputs. Do not run the legacy extractor on compact pages. They omit repeated controls that are stored separately.
 
 Today this covers the homepage, the 287-exercise library at `exercises.html`, contact page, privacy policy, and all exercise pages. `Shift2ics.html` is a hand-maintained notice at the former converter URL. Keep it free of scripts, trackers and file or name inputs. The normalizer still supplies its icons and page metadata.
 
@@ -67,10 +79,10 @@ The site loads its own UI separately from Google Analytics and AdSense. Only pri
 
 Keep [Enforce HTTPS](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https) enabled for the custom domain. The [`frame-ancestors` directive](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors) requires an HTTP response header. Configure it at the hosting layer if embedding needs to be blocked. Jekyll exclusions reduce what is served on the site origin. All committed files remain public in GitHub.
 
-Localization notes:
+## Localization checks
 
 - Japanese exercise numeric data, standards, and section structure are canonical.
 - Localized pages reuse the same filenames and slugs under their locale directory.
 - Localized copy should use natural local gym terminology and must not visibly fall back to Japanese.
 - Simplified Chinese copy must use Simplified Chinese terminology and must not visibly fall back to Japanese, Traditional Chinese, or old Chinese subdomain URLs.
-- SEO normalization owns canonical, hreflang, OG/Twitter tags, footer language URLs, and sitemap entries for generated locales.
+- Check all 57 reciprocal language links and the default link in the HTML of each indexable page. The sitemap lists every canonical page. To keep the XML within protocol limits, alternate sets for exercise pages live in their HTML. The lb alternatives and previous slugs point to their canonical kg pages and stay out of the index.

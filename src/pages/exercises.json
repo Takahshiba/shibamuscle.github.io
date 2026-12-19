@@ -87,7 +87,7 @@
       "searchPlaceholder": "Ejercicio o músculo",
       "categoryLabel": "Filtrar por zona",
       "allCategories": "Todos",
-      "resultTemplate": "{count} ejercicios",
+      "resultTemplate": "Ejercicios · {count}",
       "emptyHeading": "No hay ejercicios coincidentes",
       "emptyText": "Prueba otra búsqueda o cambia el filtro de zona."
     },
@@ -104,7 +104,7 @@
       "searchPlaceholder": "Exercice ou muscle",
       "categoryLabel": "Filtrer par zone",
       "allCategories": "Tous",
-      "resultTemplate": "{count} exercices",
+      "resultTemplate": "Exercices · {count}",
       "emptyHeading": "Aucun exercice correspondant",
       "emptyText": "Modifie la recherche ou le filtre de zone."
     },
@@ -121,7 +121,7 @@
       "searchPlaceholder": "Übung oder Muskel",
       "categoryLabel": "Nach Körperbereich filtern",
       "allCategories": "Alle",
-      "resultTemplate": "{count} Übungen",
+      "resultTemplate": "Übungen · {count}",
       "emptyHeading": "Keine passenden Übungen",
       "emptyText": "Ändere den Suchbegriff oder den Körperbereich."
     },
@@ -155,7 +155,7 @@
       "searchPlaceholder": "Exercise or muscle",
       "categoryLabel": "Filter by body area",
       "allCategories": "All",
-      "resultTemplate": "{count} exercises",
+      "resultTemplate": "Exercises · {count}",
       "emptyHeading": "No matching exercises",
       "emptyText": "Try another search or change the body-area filter."
     },
@@ -172,7 +172,7 @@
       "searchPlaceholder": "Exercício ou músculo",
       "categoryLabel": "Filtrar por região",
       "allCategories": "Todos",
-      "resultTemplate": "{count} exercícios",
+      "resultTemplate": "Exercícios · {count}",
       "emptyHeading": "Nenhum exercício encontrado",
       "emptyText": "Tente outra busca ou mude o filtro de região."
     }
