@@ -157,6 +157,18 @@ for (const entry of htmlEntries) {
     auditHtmlAppIconMetadata(entry, html);
     auditSingletonHeadMetadata(entry, html);
     auditHeadUrlMetadata(entry, html);
+    const refreshTags = html.match(/<meta\b[^>]*\bhttp-equiv=["']refresh["'][^>]*>/gi) || [];
+    if (isLegacyAliasPage || isJapaneseHomeAlias) {
+        const target = isJapaneseHomeAlias ? "/" : `${isSecondaryUnitPage ? "lb" : "kg"}_${legacyCanonicalSlug}.html`;
+        assert(refreshTags.length === 1 && extractHtmlAttribute(refreshTags[0], "content") === `0; url=${target}`,
+            `${entry.relativePath}: legacy URL should immediately redirect to ${target} without JavaScript`);
+        assert(html.includes(`window.location.replace("${target}" + window.location.search + window.location.hash)`),
+            `${entry.relativePath}: legacy redirect should preserve query and fragment`);
+        assert(availableHtml.has(resolveLocalCrawlPath(entry.relativePath, target)),
+            `${entry.relativePath}: missing legacy redirect target ${target}`);
+    } else if (isIndexablePage) {
+        assert(refreshTags.length === 0, `${entry.relativePath}: indexable pages should not redirect`);
+    }
     const expectedAlternates = isToolPage || isSecondaryUnitPage || isEnglishOnlyPage || isNoindexPage || isLegacyAliasPage ? 0 : getGeneratedLocales().length + 1;
     assert((html.match(/<link rel="alternate" hreflang="/g) || []).length === expectedAlternates, `${entry.relativePath}: hreflang set is incomplete`);
     assert(html.includes(`<link rel="canonical" href="${canonicalUrl}">`), `${entry.relativePath}: canonical is missing or malformed`);

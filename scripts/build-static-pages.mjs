@@ -96,6 +96,7 @@ const japaneseHomeAlias = join(process.cwd(), "ja", "index.html");
 ensureDirectory(dirname(japaneseHomeAlias));
 writeFileSync(japaneseHomeAlias, renderHomePage(localizeStaticPage(staticPageByFile.get("index.html"), "ja"), catalog, "ja", {
     resourceLocale: "en",
+    redirectTo: "/",
     robots: "noindex,follow,noarchive"
 }));
 
@@ -125,7 +126,7 @@ function previewUrl(file, locale) {
     return `${assetHref(file, locale)}?v=${hash}`;
 }
 
-function renderHomePage(page, catalogData, locale, { resourceLocale = locale, robots = null } = {}) {
+function renderHomePage(page, catalogData, locale, { resourceLocale = locale, robots = null, redirectTo = null } = {}) {
     const textLocale = locale === "ja" && page.textLocale ? page.textLocale : locale;
     const canonicalUrl = absoluteUrlForFile(page.file, locale);
     const datePublished = getStaticPageDatePublished(page.file);
@@ -156,6 +157,7 @@ ${renderStaticFooter(page.file, textLocale, resourceLocale)}
             twitterCard: "summary_large_image",
             appleAppId: "6785443075",
             includeAlternates: !robots,
+            redirectTo,
             ...(robots ? { robots } : {}),
             webPageType: "CollectionPage",
             preloadImages: [previewUrl(appImages[previews[0].key], resourceLocale)],
@@ -489,7 +491,10 @@ function renderLibraryPage(page, catalogData, locale) {
     <main class="page-main" id="main" data-exercise-library data-search-options="${escapeAttribute(JSON.stringify(options))}" data-result-template="${escapeAttribute(page.resultTemplate || "{count}")}">
 ${renderBreadcrumb(breadcrumbs, locale)}
         <div class="container exercise-library-hero">
-            <div class="library-title"><h1>${escapeHtml(page.heading)}</h1><small>${escapeHtml(copy.total.replace("{count}", records.length))}</small></div>
+            <div>
+                <div class="library-title"><h1>${escapeHtml(page.heading)}</h1><small>${escapeHtml(copy.total.replace("{count}", records.length))}</small></div>
+                <p class="avg-note">${escapeHtml(page.intro.join(" "))} <a href="${absoluteUrlForFile("methodology.html", locale)}">${escapeHtml(copy.guide)}</a></p>
+            </div>
             <div class="exercise-library-search-row">
                 <label class="exercise-library-search" for="exercise-library-search">
                     ${icon("search")}<span class="sr-only">${escapeHtml(page.searchLabel || "Search")}</span>

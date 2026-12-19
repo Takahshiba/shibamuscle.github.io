@@ -1,0 +1,52 @@
+{
+  "ja": {
+    "weight": "体重70kgの場合、中級の1RMの目安は男性{male}kg、女性{female}kgです。",
+    "dumbbell": "体重70kgの場合、中級の1RMの目安はダンベル1個あたり男性{male}kg、女性{female}kgです。",
+    "reps": "体重70kgの場合、中級の目安は1セットで男性{male}回、女性{female}回です。"
+  },
+  "en": {
+    "weight": "At a body weight of 70 kg, the intermediate one-rep max is {male} kg for men and {female} kg for women.",
+    "dumbbell": "At a body weight of 70 kg, the intermediate one-rep max per dumbbell is {male} kg for men and {female} kg for women.",
+    "reps": "At a body weight of 70 kg, the intermediate benchmark for one set is {male} reps for men and {female} for women."
+  },
+  "ko": {
+    "weight": "체중 70kg 기준 중급자의 1RM은 남성 {male}kg, 여성 {female}kg입니다.",
+    "dumbbell": "체중 70kg 기준 중급자의 1RM은 덤벨 한 개당 남성 {male}kg, 여성 {female}kg입니다.",
+    "reps": "체중 70kg 기준 중급자의 세트당 반복 횟수는 남성 {male}회, 여성 {female}회입니다."
+  },
+  "zh-hant": {
+    "weight": "以體重 70 公斤為例，中級的 1RM 參考值為男性 {male} 公斤、女性 {female} 公斤。",
+    "dumbbell": "以體重 70 公斤為例，中級的 1RM 以單支啞鈴計算，男性為 {male} 公斤，女性為 {female} 公斤。",
+    "reps": "以體重 70 公斤為例，中級的單組次數為男性 {male} 次、女性 {female} 次。"
+  },
+  "zh-hans": {
+    "weight": "以体重 70 公斤为例，中级的 1RM 参考值为男性 {male} 公斤、女性 {female} 公斤。",
+    "dumbbell": "以体重 70 公斤为例，中级的 1RM 按单只哑铃计算，男性为 {male} 公斤，女性为 {female} 公斤。",
+    "reps": "以体重 70 公斤为例，中级的单组次数为男性 {male} 次、女性 {female} 次。"
+  },
+  "es": {
+    "weight": "Con 70 kg de peso corporal, la referencia de 1RM para el nivel intermedio es de {male} kg en hombres y {female} kg en mujeres.",
+    "dumbbell": "Con 70 kg de peso corporal, la referencia de 1RM para el nivel intermedio es de {male} kg por mancuerna en hombres y {female} kg en mujeres.",
+    "reps": "Con 70 kg de peso corporal, la referencia de nivel intermedio por serie es de {male} repeticiones en hombres y {female} en mujeres."
+  },
+  "fr": {
+    "weight": "Pour un poids de corps de 70 kg, le 1RM de niveau intermédiaire est de {male} kg pour les hommes et de {female} kg pour les femmes.",
+    "dumbbell": "Pour un poids de corps de 70 kg, le 1RM de niveau intermédiaire par haltère est de {male} kg pour les hommes et de {female} kg pour les femmes.",
+    "reps": "Pour un poids de corps de 70 kg, le repère de niveau intermédiaire par série est de {male} répétitions pour les hommes et de {female} pour les femmes."
+  },
+  "de": {
+    "weight": "Bei 70 kg Körpergewicht liegt der 1RM-Richtwert auf mittlerem Niveau für Männer bei {male} kg und für Frauen bei {female} kg.",
+    "dumbbell": "Bei 70 kg Körpergewicht liegt der 1RM-Richtwert auf mittlerem Niveau pro Kurzhantel für Männer bei {male} kg und für Frauen bei {female} kg.",
+    "reps": "Bei 70 kg Körpergewicht gelten auf mittlerem Niveau pro Satz {male} Wiederholungen für Männer und {female} für Frauen als Richtwert."
+  },
+  "id": {
+    "weight": "Untuk berat badan 70 kg, acuan 1RM tingkat menengah adalah {male} kg untuk pria dan {female} kg untuk wanita.",
+    "dumbbell": "Untuk berat badan 70 kg, acuan 1RM tingkat menengah per dumbbell adalah {male} kg untuk pria dan {female} kg untuk wanita.",
+    "reps": "Untuk berat badan 70 kg, acuan tingkat menengah per set adalah {male} repetisi untuk pria dan {female} untuk wanita."
+  },
+  "pt-br": {
+    "weight": "Para quem pesa 70 kg, a referência de 1RM no nível intermediário é de {male} kg para homens e {female} kg para mulheres.",
+    "dumbbell": "Para quem pesa 70 kg, a referência de 1RM por halter no nível intermediário é de {male} kg para homens e {female} kg para mulheres.",
+    "reps": "Para quem pesa 70 kg, a referência no nível intermediário por série é de {male} repetições para homens e {female} para mulheres."
+  }
+}

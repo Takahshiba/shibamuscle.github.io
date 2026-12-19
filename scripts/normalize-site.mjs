@@ -3,6 +3,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { exerciseContentSources } from "./standards-examples.mjs";
 import { findSectionTaxonomy } from "./exercise-metadata.mjs";
 import {
     absoluteUrlForFile,
@@ -362,10 +363,7 @@ function buildPageContext(entry, html) {
             twitterCard: "summary_large_image",
             dateModified,
             articlePublishedTime: isIndexableUnit ? getSourceCreatedIso(join(EXERCISE_SRC_ROOT, `${exercise.slug}.json`)) : null,
-            articleModifiedTime: isIndexableUnit ? getSourceLastmodIso([
-                join(EXERCISE_SRC_ROOT, `${exercise.slug}.json`),
-                CATALOG_PATH
-            ]) : null,
+            articleModifiedTime: isIndexableUnit ? dateModified : null,
             articleSection: isIndexableUnit ? categoryLabel : null,
             articleTags: isIndexableUnit ? getRelatedTags(exercise, exercise.categoryId, locale) : [],
             alternates: buildAlternateUrls(canonicalFile),
@@ -887,10 +885,10 @@ function buildSitemap(entries) {
 }
 
 function buildSitemapLastmod(entry) {
-    return getSourceLastmodIso(getSitemapSourceFiles(entry.file));
+    return getSourceLastmodIso(getSitemapSourceFiles(entry.file, entry.locale));
 }
 
-function getSitemapSourceFiles(file) {
+function getSitemapSourceFiles(file, locale) {
     const staticPage = staticPageIndex.get(file);
     if (staticPage) {
         const pageSourceFile = file === "index.html" ? "home.json" : file.replace(/\.html$/, ".json");
@@ -903,10 +901,7 @@ function getSitemapSourceFiles(file) {
 
     const exerciseMatch = exerciseFileIndex.byFile.get(file);
     if (exerciseMatch) {
-        return [
-            join(EXERCISE_SRC_ROOT, `${exerciseMatch.exercise.slug}.json`),
-            CATALOG_PATH
-        ].filter((filePath) => existsSync(filePath));
+        return exerciseContentSources(exerciseMatch.exercise.slug, exerciseMatch.unit, locale);
     }
 
     if (discoveryFileIndex.has(file)) {

@@ -161,6 +161,10 @@ function renderDocument({ title, stylesheets = ["styles.css"], body, generatedCo
     const stylesheetLinks = stylesheets.map((href) => `    <link rel="stylesheet" href="${escapeAttribute(stylesheetHref(resolveStylesheetHref(href), resourceLocale))}">`).join("\n");
     const documentLang = htmlLang || localeConfig.hreflang;
     const seoBlock = seo ? buildSeoBlock({ ...seo, title, locale, documentLang }) : "";
+    // Keep deep links intact in browsers, with a static redirect for crawlers and non-JS clients.
+    const redirect = seo?.redirectTo ? `
+    <script>window.location.replace(${JSON.stringify(seo.redirectTo).replace(/</g, "\\u003c")} + window.location.search + window.location.hash);</script>
+    <meta http-equiv="refresh" content="0; url=${escapeAttribute(seo.redirectTo)}">` : "";
     const adsenseScript = enableAds ? `
     <script async src="${ADSENSE_SCRIPT_SRC}"
      crossorigin="anonymous"></script>
@@ -173,7 +177,7 @@ ${comment}<html lang="${escapeAttribute(documentLang)}" dir="${escapeAttribute(l
 <head>
     <meta charset="UTF-8">${seo?.file === "404.html" ? `\n    <base href="${absoluteUrlForFile("index.html", locale)}">` : ""}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${escapeHtml(title)}</title>
+    <title>${escapeHtml(title)}</title>${redirect}
 ${adsenseScript}
     <link rel="preload" href="${assetHref("fonts/inter.woff2", resourceLocale)}" as="font" type="font/woff2" crossorigin>
 ${buildFontBlock(fontLocale || locale)}

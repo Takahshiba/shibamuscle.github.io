@@ -1,4 +1,5 @@
 import { join } from "node:path";
+import { standardExample } from "./standards-examples.mjs";
 
 import { ROOT, SRC_ROOT, loadLocales, readJson } from "./source-data.mjs";
 
@@ -4428,7 +4429,7 @@ function buildExerciseSeoDescription(exercise, section, measurementKind, unit, l
         const metricPhrase = measurementKind === "reps" ? "平均回数・基準回数" : "平均重量・筋力基準";
         const requiredParts = [
             `${name}の${metricPhrase}を${unitLabel}で確認できます。`,
-            `${category}の代表種目です。`
+            unit === "kg" ? standardExample(exercise, "ja") : `${category}の代表種目です。`
         ];
         const muscleDescription = buildFittingSeoMuscleDescription(requiredParts, exercise, "ja", {
             separator: "・",

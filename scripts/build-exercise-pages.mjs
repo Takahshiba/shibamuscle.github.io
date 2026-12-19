@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { comparisonTip, exerciseContentSources, standardExample } from "./standards-examples.mjs";
 import { inferEquipmentTags } from "./exercise-metadata.mjs";
 import { icon, interfaceCopy } from "./interface.mjs";
 import { writeFileSync } from "node:fs";
@@ -39,7 +40,6 @@ import {
     stylesheetHref
 } from "./localization.mjs";
 import {
-    CATALOG_PATH,
     EXERCISE_SRC_ROOT,
     SRC_ROOT,
     readJson,
@@ -125,7 +125,7 @@ function renderExercisePage(exercise, catalogData, unit, variant, locale) {
     const description = buildExerciseDescription(exercise, currentCategory, measurementKind, locale);
     const seoDescription = buildExerciseSeoDescription(exercise, currentCategory, measurementKind, unit, locale);
     const datePublished = getExerciseDatePublished(exercise);
-    const dateModified = getExerciseDateModified(exercise);
+    const dateModified = getSourceLastmodIso(exerciseContentSources(exercise.slug, unit, locale));
     const canonicalUrl = absoluteUrlForFile(canonicalFile, locale);
     const relatedTags = getRelatedTags(exercise, exercise.categoryId, locale);
     const primaryMuscles = getLocalizedPrimaryMuscles(exercise, locale);
@@ -271,8 +271,6 @@ ${renderBreadcrumb(breadcrumbs, locale)}
     </main>
 
 ${renderStaticFooter(targetFile, locale)}
-
-    <script>window.location.replace(${JSON.stringify(targetFile)} + window.location.hash);</script>
 `;
 
     return renderDocument({
@@ -283,6 +281,7 @@ ${renderStaticFooter(targetFile, locale)}
         seo: {
             file: aliasFile,
             canonicalFile,
+            redirectTo: targetFile,
             description: copy.description,
             ogImage: `${SITE_ORIGIN}/assets/og/exercises/${exercise.slug}.svg`,
             ogImageAlt: name,
@@ -544,13 +543,6 @@ function getExerciseDatePublished(exercise) {
     return getSourceCreatedIso(join(EXERCISE_SRC_ROOT, `${exercise.slug}.json`));
 }
 
-function getExerciseDateModified(exercise) {
-    return getSourceLastmodIso([
-        join(EXERCISE_SRC_ROOT, `${exercise.slug}.json`),
-        CATALOG_PATH
-    ]);
-}
-
 function absoluteAssetUrl(file) {
     if (/^https?:\/\//i.test(file || "")) {
         return file;
@@ -588,13 +580,16 @@ function renderLocalizedExerciseBlock(html, options) {
     const sibling = shared?.find((slug) => slug !== exercise.slug);
     let content = localizeExerciseHtml(html, options);
     if (block === "average") {
+        const example = unit === "kg" ? escapeHtml(standardExample(exercise, locale)) + " " : "";
+        const tip = comparisonTip(exercise.slug, unit, locale);
+        const comparison = tip ? `<p class="data-source-note">${escapeHtml(tip)}</p>` : "";
         const sharedNote = sibling ? `<p class="data-source-note">${escapeHtml(copy.sharedValues.replace("{other}", getExerciseName(exerciseBySlug.get(sibling), locale)))}</p>` : "";
         content = content
             .replace('<div class="container">', '<div class="container summary-table">')
             .replace(/<img class="gender-icon"[^>]*\/(male|female)-icon\.webp"[^>]*>/gi,
                 (_, gender) => escapeHtml(getUiText(locale, gender.toLowerCase())))
             .replace("</h2>", `</h2>\n        <p class="headline-note">${headline}</p>`)
-            .replace(/<p class="average-section-note">[\s\S]*?<\/p>/, `<p class="avg-note">${note} <a href="methodology.html">${escapeHtml(copy.guide)}</a></p>${sharedNote}`);
+            .replace(/<p class="average-section-note">[\s\S]*?<\/p>/, `<p class="avg-note">${example}${note} <a href="methodology.html">${escapeHtml(copy.guide)}</a></p>${comparison}${sharedNote}`);
     }
     if (block === "standards") {
         const missing = standardNotes.unconfirmed[exercise.slug];
