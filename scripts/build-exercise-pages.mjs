@@ -3,6 +3,7 @@
 import { comparisonTip, exerciseContentSources, standardExample } from "./standards-examples.mjs";
 import { inferEquipmentTags } from "./exercise-metadata.mjs";
 import { icon, interfaceCopy } from "./interface.mjs";
+import { renderBookmark, renderEstimate } from "./training-tools.mjs";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -142,7 +143,7 @@ function renderExercisePage(exercise, catalogData, unit, variant, locale) {
                 <a href="kg_${exercise.slug}.html"${kgSwitchAttributes}>kg</a>
                 <a href="lb_${exercise.slug}.html"${lbSwitchAttributes}>lb</a>
             </div>`;
-    const body = `${renderStaticHeader({ pageType: "exercise", file: currentFile, unitSwitchHtml, locale })}
+    const body = `${renderStaticHeader({ pageType: "exercise", file: currentFile, locale })}
 
     <hr class="top-divider">
 
@@ -153,18 +154,18 @@ function renderExercisePage(exercise, catalogData, unit, variant, locale) {
         data-category-id="${escapeAttribute(exercise.categoryId)}"
         data-category-label="${escapeAttribute(categoryLabel)}"
         data-measurement-kind="${escapeAttribute(measurementKind)}"
-        data-average-label="${escapeAttribute(copy[measurementKind])}"
-        data-standards-label="${escapeAttribute(copy.standards)}"
         data-unit="${unit}"
-        data-row-copy="${escapeAttribute(JSON.stringify({ all: copy.tableAll, years: copy.years, reps: copy.repetitions, choose: copy.choose }))}"
+        data-row-copy="${escapeAttribute(JSON.stringify({ years: copy.years, reps: copy.repetitions, missing: copy.missingRow, closest: copy.closestWeight }))}"
         data-summary="${escapeAttribute(summary)}"
         data-description="${escapeAttribute(description)}"
         data-primary-muscles="${escapeAttribute(primaryMuscles.join(" | "))}"
         data-related-tags="${escapeAttribute(relatedTags.join(" | "))}">
 ${renderBreadcrumb(breadcrumbs, locale)}
+    <div class="container exercise-overview">
 ${renderHero(exercise, locale)}
-${renderAverageSummary(exercise, variant, measurementKind, locale)}
-${renderLocalizedExerciseBlock(variant.averageBlock, { exercise, unit, locale, block: "average" })}
+${renderLocalizedExerciseBlock(variant.averageBlock, { exercise, unit, locale, block: "average", unitSwitchHtml })}
+    </div>
+${measurementKind === "weight" ? `    <dialog class="estimate-dialog" aria-labelledby="estimate-title">${renderEstimate(locale, unit)}</dialog>` : ""}
 ${renderLocalizedExerciseBlock(variant.standardsBlock, { exercise, unit, locale, block: "standards" })}
 ${postMusclesAdSlotHtml}
 ${renderAppAnalysisCta(locale)}
@@ -576,15 +577,35 @@ function renderLocalizedExerciseBlock(html, options) {
     const sibling = shared?.find((slug) => slug !== exercise.slug);
     let content = localizeExerciseHtml(html, options);
     if (block === "average") {
-        const example = unit === "kg" ? escapeHtml(standardExample(exercise, locale)) + " " : "";
+        const example = unit === "kg" ? `<span class="example">${escapeHtml(standardExample(exercise, locale))} </span>` : "";
         const tip = comparisonTip(exercise.slug, unit, locale);
         const comparison = tip ? `<p class="data-source-note">${escapeHtml(tip)}</p>` : "";
         const sharedNote = sibling ? `<p class="data-source-note">${escapeHtml(copy.sharedValues.replace("{other}", getExerciseName(exerciseBySlug.get(sibling), locale)))}</p>` : "";
         content = content
-            .replace('<div class="container">', '<div class="container summary-table">')
+            .replace('<div class="container">', '<div class="summary-table">')
             .replace(/<img class="gender-icon"[^>]*\/(male|female)-icon\.webp"[^>]*>/gi,
                 (_, gender) => escapeHtml(getUiText(locale, gender.toLowerCase())))
-            .replace("</h2>", `</h2>\n        <p class="headline-note">${headline}</p>`)
+            .replace(/<h2 class="section-title">[\s\S]*?<\/h2>/, `<div class="reading-title">
+            <h2 class="section-title" id="compare-title">${escapeHtml(reps ? copy.repGuide : copy.weightGuide)}</h2>
+            ${options.unitSwitchHtml}
+        </div>
+        <div class="reading-note">
+            <p class="headline-note">${headline}</p>
+            ${reps ? "" : `<a class="estimate-trigger" href="methodology.html#estimate"${unit === "kg" ? NO_VIGNETTE : ""}>${icon("calculator")}${escapeHtml(copy.calc)}</a>`}
+        </div>
+        <div class="compare-tabs" role="group" aria-labelledby="compare-title" hidden>
+            <button type="button" data-view="average" aria-pressed="true">${escapeHtml(copy.average)}</button>
+            <button type="button" data-view="By bodyweight" aria-pressed="false">${escapeHtml(copy.bodyweight)}</button>
+            <button type="button" data-view="By Age" aria-pressed="false">${escapeHtml(copy.age)}</button>
+        </div>
+        <div class="compare-picker" hidden>
+            <label for="compare-row"></label>
+            <div class="stepper">
+                <button type="button" data-offset="-1" aria-label="${escapeAttribute(copy.decrease)}">${icon("previous")}</button>
+                <select id="compare-row"></select>
+                <button type="button" data-offset="1" aria-label="${escapeAttribute(copy.increase)}">${icon("next")}</button>
+            </div>
+        </div>`)
             .replace(/<p class="average-section-note">[\s\S]*?<\/p>/, `<p class="avg-note">${example}${note} <a href="methodology.html">${escapeHtml(copy.guide)}</a></p>${comparison}${sharedNote}`);
     }
     if (block === "standards") {
@@ -592,6 +613,7 @@ function renderLocalizedExerciseBlock(html, options) {
         // Retain the original cells. Replace the controls and add an explicit axis
         // and unit, even when only the bodyweight column uses a weight unit.
         content = content
+            .replace(/(<h2 class="section-title">)[\s\S]*?<\/h2>/, `$1${escapeHtml(copy.standards)}</h2>`)
             .replace(/(<li\b[^>]*data-tab="([^"]+)"[^>]*>)\s*<a\b[^>]*>([\s\S]*?)<\/a>\s*<\/li>/gi,
                 (_, start, key, label) => {
                     const text = /^(Male|Female)$/.test(key) ? escapeHtml(getUiText(locale, key.toLowerCase())) : label.trim();
@@ -620,6 +642,16 @@ function renderLocalizedExerciseBlock(html, options) {
     if (block === "records") {
         const title = exercise.slug === "dumbbell-bench-press" ? copy.inclineRecord : copy.records;
         content = localizeRecordDetails(content, locale, exercise).replace(/<h2 class="section-title">.*?<\/h2>/, `<h2 class="section-title">${escapeHtml(title)}</h2>`);
+    }
+    if (block !== "average") {
+        // Native disclosures keep the complete reference tables available
+        // without any JavaScript or reparenting as the viewport changes.
+        content = content.trim()
+            .replace(/<div class="container">\s*(<h2\b[^>]*>[\s\S]*?<\/h2>)/, `<div class="container reference-section">
+        <details class="exercise-disclosure" id="reference-${block}">
+            <summary>$1</summary>`)
+            .replace(/<\/div>$/, '    </details>\n    </div>');
+        if (!content.includes('class="exercise-disclosure"')) throw new Error(`Missing heading in ${block} / ${exercise.slug} / ${locale}`);
     }
     return normalizeTargetBlankRel(normalizeContentImageLoading(addTableHeaders(content))).trim().replace(/[ \t]+$/gm, "");
 }
@@ -783,13 +815,10 @@ function renderHero(exercise, locale) {
     const image = `<img loading="eager" fetchpriority="high" decoding="async" src="${escapeAttribute(source)}" alt="${escapeAttribute(name)}" class="workout-main-image"${imageSizeAttributes(source)}>`;
 
     return `
-    <section class="container exercise-hero">
+    <section class="exercise-hero">
         <div class="exercise-hero-copy">
-            <h1>${escapeHtml(name)}</h1>
-            ${muscles.length ? `<p class="hero-description"><span>${escapeHtml(getUiText(locale, "musclesHeading"))}</span>${muscles.map((name) => `<span class="muscle">${escapeHtml(name)}</span>`).join(" · ")}</p>` : ""}
-            <div class="exercise-hero-actions">
-                <a href="${escapeAttribute(getAppStoreUrl(locale))}" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">${escapeHtml(appCta)}</a>
-            </div>
+            <div class="exercise-title"><h1>${escapeHtml(name)}</h1>${renderBookmark(locale)}</div>
+            ${muscles.length ? `<p class="hero-description"><span>${escapeHtml(getUiText(locale, "musclesHeading"))}</span>${muscles.map((name) => `<span class="muscle">${escapeHtml(name)}</span>`).join("")}</p>` : ""}
         </div>
         <div class="exercise-hero-media">
             ${animate ? `<picture data-motion>
@@ -801,170 +830,11 @@ function renderHero(exercise, locale) {
                 <span data-pause>${icon("pause")}<span>${escapeHtml(copy.pause)}</span></span>
             </button>` : image}
         </div>
-    </section>
-`;
-}
-
-function renderAverageSummary(exercise, variant, measurementKind, locale) {
-    const snapshot = extractAverageSnapshot(variant.averageBlock);
-    if (!snapshot) {
-        return "";
-    }
-
-    const measurementCopy = getMeasurementCopy(measurementKind, locale);
-    const copy = getAverageSummaryCopy(locale, measurementCopy);
-    const maleLabel = getUiText(locale, "male");
-    const femaleLabel = getUiText(locale, "female");
-    const statCards = [
-        renderAverageStatCard(maleLabel, snapshot.male),
-        renderAverageStatCard(femaleLabel, snapshot.female)
-    ].join("\n");
-
-    return `
-    <section class="container exercise-average-summary" aria-labelledby="average-summary-title">
-        <div class="exercise-average-summary-copy">
-            <h2 id="average-summary-title">${escapeHtml(copy.title)}</h2>
-            <p class="headline-note">${measurementInfo(exercise, locale).headline}</p>
-        </div>
-        <div class="exercise-average-summary-grid">
-${statCards}
+        <div class="exercise-hero-actions">
+            <a href="${escapeAttribute(getAppStoreUrl(locale))}" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">${escapeHtml(appCta)}${icon("arrow")}</a>
         </div>
     </section>
 `;
-}
-
-function renderStrengthLevelTool(exercise, unit, measurementKind, locale) {
-    const name = getExerciseName(exercise, locale);
-    const copy = getStrengthLevelToolCopy(locale, measurementKind, name);
-    const isWeight = measurementKind !== "reps";
-    const isPerDumbbell = isWeight && /ダンベル1個あたり/.test(exercise.variants?.[unit]?.standardsBlock || "");
-    const loadQualifier = isPerDumbbell ? getPerDumbbellQualifier(locale) : "";
-    const valueField = isWeight
-        ? `                <label class="strength-level-field">
-                    <span>${escapeHtml(copy.loadLabel)}${escapeHtml(loadQualifier)} (${escapeHtml(unit)})</span>
-                    <input type="number" min="0.5" step="0.5" inputmode="decimal" autocomplete="off" required data-level-load>
-                </label>
-                <label class="strength-level-field">
-                    <span>${escapeHtml(copy.repsLabel)}</span>
-                    <input type="number" min="1" max="12" step="1" inputmode="numeric" autocomplete="off" value="1" required data-level-reps>
-                </label>`
-        : `                <label class="strength-level-field">
-                    <span>${escapeHtml(copy.repsLabel)}</span>
-                    <input type="number" min="1" step="1" inputmode="numeric" autocomplete="off" required data-level-reps>
-                </label>`;
-
-    return `
-    <section class="container strength-level-tool" data-strength-level-tool
-        data-measurement-kind="${escapeAttribute(measurementKind)}"
-        data-unit="${escapeAttribute(unit)}"
-        data-below-label="${escapeAttribute(copy.belowLabel)}"
-        data-result-template="${escapeAttribute(copy.resultTemplate)}"
-        data-estimate-template="${escapeAttribute(copy.estimateTemplate)}"
-        data-next-template="${escapeAttribute(copy.nextTemplate)}"
-        data-top-template="${escapeAttribute(copy.topTemplate)}"
-        data-reference-template="${escapeAttribute(copy.referenceTemplate)}"
-        data-error-message="${escapeAttribute(copy.errorMessage)}">
-        <div class="strength-level-copy">
-            <p class="eyebrow">${escapeHtml(copy.eyebrow)}</p>
-            <h2>${escapeHtml(copy.title)}</h2>
-            <p>${escapeHtml(copy.description)}</p>
-        </div>
-        <form class="strength-level-form" data-level-form>
-            <div class="strength-level-fields">
-                <label class="strength-level-field">
-                    <span>${escapeHtml(copy.genderLabel)}</span>
-                    <select data-level-gender>
-                        <option value="Male">${escapeHtml(getUiText(locale, "male"))}</option>
-                        <option value="Female">${escapeHtml(getUiText(locale, "female"))}</option>
-                    </select>
-                </label>
-                <label class="strength-level-field">
-                    <span>${escapeHtml(copy.bodyweightLabel)} (${escapeHtml(unit)})</span>
-                    <input type="number" min="20" max="700" step="0.5" inputmode="decimal" autocomplete="off" required data-level-bodyweight>
-                </label>
-${valueField}
-            </div>
-            <button type="submit" class="strength-level-submit">${escapeHtml(copy.submit)}</button>
-        </form>
-        <p class="strength-level-live" data-level-live role="status" aria-live="polite" aria-atomic="true"></p>
-        <div class="strength-level-result" data-level-result hidden>
-            <span class="strength-level-result-label">${escapeHtml(copy.resultLabel)}</span>
-            <strong data-level-result-primary></strong>
-            <p data-level-result-estimate></p>
-            <p data-level-result-next></p>
-            <a href="${escapeAttribute(getAppStoreUrl(locale))}" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="level_result">${escapeHtml(copy.appCta)}</a>
-        </div>
-        <p class="strength-level-note">${escapeHtml(copy.note)} <a href="methodology.html">${escapeHtml(copy.methodology)}</a></p>
-    </section>
-`;
-}
-
-function getPerDumbbellQualifier(locale) {
-    const qualifiers = {
-        ja: "（ダンベル1個あたり）",
-        ko: " (덤벨 1개 기준)",
-        "zh-hant": "（每支啞鈴）",
-        "zh-hans": "（每只哑铃）",
-        es: " (por mancuerna)",
-        fr: " (par haltère)",
-        de: " (pro Hantel)",
-        id: " (per dumbel)",
-        "pt-br": " (por halter)",
-        en: " (per dumbbell)"
-    };
-
-    return qualifiers[locale] || qualifiers.en;
-}
-
-function getStrengthLevelToolCopy(locale, measurementKind, name) {
-    const isWeight = measurementKind !== "reps";
-    const copy = {
-        ja: {
-            eyebrow: "あなたの現在地",
-            title: isWeight ? `${name}の推定1RMとレベルを計算` : `${name}のレベルを確認`,
-            description: isWeight ? "実際に挙げた重量と回数から推定1RMを計算し、体重別の基準と比較します。" : "1セットでできた回数を、体重別の基準と比較します。",
-            genderLabel: "性別", bodyweightLabel: "体重", loadLabel: "挙げた重量", repsLabel: isWeight ? "回数（1〜12回）" : "できた回数", submit: "レベルを判定",
-            resultLabel: "判定結果", belowLabel: "基礎未満", resultTemplate: "目安レベル: {level}", estimateTemplate: isWeight ? "推定1RM: {value} {unit}" : "入力した回数: {value}回", nextTemplate: isWeight ? "次の「{level}」基準は約{value} {unit}です。" : "次の「{level}」基準は約{value}回です。", topTemplate: "最上位の基準を満たしています。", referenceTemplate: "体重{bodyweight} {unit}の基準を使って判定しました。", errorMessage: "入力値と基準表を確認してください。",
-            appCta: `${name}をShibaで記録`, note: "推定値は目安です。フォーム、可動域、疲労などで結果は変わります。", methodology: "計算方法を見る"
-        },
-        ko: {
-            eyebrow: "나의 현재 위치", title: isWeight ? `${name} 추정 1RM과 레벨 계산` : `${name} 레벨 확인`, description: isWeight ? "실제로 든 중량과 반복 횟수로 추정 1RM을 계산해 체중별 기준과 비교합니다." : "한 세트에서 수행한 횟수를 체중별 기준과 비교합니다.",
-            genderLabel: "성별", bodyweightLabel: "체중", loadLabel: "사용 중량", repsLabel: isWeight ? "반복 횟수(1~12회)" : "수행 횟수", submit: "레벨 확인", resultLabel: "결과", belowLabel: "입문 미만", resultTemplate: "예상 레벨: {level}", estimateTemplate: isWeight ? "추정 1RM: {value} {unit}" : "입력 횟수: {value}회", nextTemplate: isWeight ? "다음 ‘{level}’ 기준은 약 {value} {unit}입니다." : "다음 ‘{level}’ 기준은 약 {value}회입니다.", topTemplate: "최상위 기준을 충족했습니다.", referenceTemplate: "체중 {bodyweight} {unit} 기준으로 판정했습니다.", errorMessage: "입력값과 기준표를 확인해 주세요.", appCta: `Shiba에서 ${name} 기록하기`, note: "추정치는 참고용입니다. 자세, 가동 범위, 피로도에 따라 달라질 수 있습니다.", methodology: "계산 방법 보기"
-        },
-        "zh-hant": {
-            eyebrow: "你的目前位置", title: isWeight ? `計算${name}估算 1RM 與等級` : `查看${name}等級`, description: isWeight ? "依實際重量與次數估算 1RM，並和體重標準比較。" : "將單組完成次數和體重標準比較。", genderLabel: "性別", bodyweightLabel: "體重", loadLabel: "實際重量", repsLabel: isWeight ? "次數（1–12 次）" : "完成次數", submit: "判定等級", resultLabel: "判定結果", belowLabel: "低於初學者", resultTemplate: "參考等級：{level}", estimateTemplate: isWeight ? "估算 1RM：{value} {unit}" : "輸入次數：{value} 次", nextTemplate: isWeight ? "下一個「{level}」標準約為 {value} {unit}。" : "下一個「{level}」標準約為 {value} 次。", topTemplate: "已達最高等級標準。", referenceTemplate: "依體重 {bodyweight} {unit} 的標準判定。", errorMessage: "請確認輸入值與標準表。", appCta: `用 Shiba 記錄${name}`, note: "估算結果僅供參考，姿勢、活動範圍與疲勞都會影響結果。", methodology: "查看計算方式"
-        },
-        "zh-hans": {
-            eyebrow: "你的当前位置", title: isWeight ? `计算${name}估算 1RM 与等级` : `查看${name}等级`, description: isWeight ? "根据实际重量与次数估算 1RM，并与体重标准比较。" : "将单组完成次数与体重标准比较。", genderLabel: "性别", bodyweightLabel: "体重", loadLabel: "实际重量", repsLabel: isWeight ? "次数（1–12 次）" : "完成次数", submit: "判断等级", resultLabel: "判断结果", belowLabel: "低于初学者", resultTemplate: "参考等级：{level}", estimateTemplate: isWeight ? "估算 1RM：{value} {unit}" : "输入次数：{value} 次", nextTemplate: isWeight ? "下一个“{level}”标准约为 {value} {unit}。" : "下一个“{level}”标准约为 {value} 次。", topTemplate: "已达到最高等级标准。", referenceTemplate: "按体重 {bodyweight} {unit} 的标准判断。", errorMessage: "请检查输入值与标准表。", appCta: `用 Shiba 记录${name}`, note: "估算结果仅供参考，动作姿势、活动范围和疲劳都会影响结果。", methodology: "查看计算方式"
-        },
-        es: {
-            eyebrow: "Tu nivel actual", title: isWeight ? `Calcula el 1RM estimado y nivel de ${name}` : `Comprueba tu nivel de ${name}`, description: isWeight ? "Calcula el 1RM estimado con el peso y las repeticiones reales y compáralo con el estándar por peso corporal." : "Compara las repeticiones de una serie con el estándar por peso corporal.", genderLabel: "Sexo", bodyweightLabel: "Peso corporal", loadLabel: "Peso levantado", repsLabel: isWeight ? "Repeticiones (1–12)" : "Repeticiones logradas", submit: "Calcular nivel", resultLabel: "Resultado", belowLabel: "Por debajo de principiante", resultTemplate: "Nivel orientativo: {level}", estimateTemplate: isWeight ? "1RM estimado: {value} {unit}" : "Repeticiones: {value}", nextTemplate: isWeight ? "El siguiente nivel, «{level}», está cerca de {value} {unit}." : "El siguiente nivel, «{level}», está cerca de {value} repeticiones.", topTemplate: "Cumples el estándar del nivel más alto.", referenceTemplate: "Calculado con el estándar para {bodyweight} {unit} de peso corporal.", errorMessage: "Revisa los valores y la tabla de estándares.", appCta: `Registrar ${name} en Shiba`, note: "Es una estimación. La técnica, el rango de movimiento y la fatiga pueden cambiar el resultado.", methodology: "Ver el método"
-        },
-        fr: {
-            eyebrow: "Ton niveau actuel", title: isWeight ? `Calcul du 1RM estimé et du niveau en ${name}` : `Vérifier ton niveau en ${name}`, description: isWeight ? "Estime le 1RM à partir de la charge et des répétitions, puis compare-le au standard par poids de corps." : "Compare les répétitions d’une série au standard par poids de corps.", genderLabel: "Sexe", bodyweightLabel: "Poids de corps", loadLabel: "Charge soulevée", repsLabel: isWeight ? "Répétitions (1–12)" : "Répétitions réalisées", submit: "Calculer le niveau", resultLabel: "Résultat", belowLabel: "En dessous du niveau débutant", resultTemplate: "Niveau indicatif : {level}", estimateTemplate: isWeight ? "1RM estimé : {value} {unit}" : "Répétitions : {value}", nextTemplate: isWeight ? "Le niveau suivant « {level} » se situe vers {value} {unit}." : "Le niveau suivant « {level} » se situe vers {value} répétitions.", topTemplate: "Le standard du niveau le plus élevé est atteint.", referenceTemplate: "Calcul avec le standard correspondant à {bodyweight} {unit} de poids de corps.", errorMessage: "Vérifie les valeurs et le tableau de standards.", appCta: `Noter ${name} dans Shiba`, note: "Cette estimation reste indicative. Technique, amplitude et fatigue peuvent modifier le résultat.", methodology: "Voir la méthode"
-        },
-        de: {
-            eyebrow: "Dein aktueller Stand", title: isWeight ? `Geschätztes 1RM und Level für ${name}` : `Level für ${name} prüfen`, description: isWeight ? "Berechne aus Gewicht und Wiederholungen das geschätzte 1RM und vergleiche es mit dem Körpergewichtsstandard." : "Vergleiche Wiederholungen pro Satz mit dem Körpergewichtsstandard.", genderLabel: "Geschlecht", bodyweightLabel: "Körpergewicht", loadLabel: "Bewegtes Gewicht", repsLabel: isWeight ? "Wiederholungen (1–12)" : "Erreichte Wiederholungen", submit: "Level berechnen", resultLabel: "Ergebnis", belowLabel: "Unter Einsteiger-Niveau", resultTemplate: "Richtwert-Level: {level}", estimateTemplate: isWeight ? "Geschätztes 1RM: {value} {unit}" : "Wiederholungen: {value}", nextTemplate: isWeight ? "Das nächste Level „{level}“ liegt bei etwa {value} {unit}." : "Das nächste Level „{level}“ liegt bei etwa {value} Wiederholungen.", topTemplate: "Der höchste Standard ist erreicht.", referenceTemplate: "Berechnet mit dem Standard für {bodyweight} {unit} Körpergewicht.", errorMessage: "Prüfe Eingaben und Standardtabelle.", appCta: `${name} in Shiba loggen`, note: "Die Schätzung ist ein Richtwert. Technik, Bewegungsumfang und Ermüdung verändern das Ergebnis.", methodology: "Methode ansehen"
-        },
-        id: {
-            eyebrow: "Posisimu saat ini", title: isWeight ? `Hitung estimasi 1RM dan level ${name}` : `Cek level ${name}`, description: isWeight ? "Hitung estimasi 1RM dari beban dan repetisi lalu bandingkan dengan standar berat badan." : "Bandingkan repetisi satu set dengan standar berat badan.", genderLabel: "Jenis kelamin", bodyweightLabel: "Berat badan", loadLabel: "Beban yang diangkat", repsLabel: isWeight ? "Repetisi (1–12)" : "Repetisi tercapai", submit: "Hitung level", resultLabel: "Hasil", belowLabel: "Di bawah pemula", resultTemplate: "Perkiraan level: {level}", estimateTemplate: isWeight ? "Estimasi 1RM: {value} {unit}" : "Repetisi: {value}", nextTemplate: isWeight ? "Level berikutnya, “{level}”, sekitar {value} {unit}." : "Level berikutnya, “{level}”, sekitar {value} repetisi.", topTemplate: "Standar level tertinggi telah tercapai.", referenceTemplate: "Dihitung dengan standar berat badan {bodyweight} {unit}.", errorMessage: "Periksa input dan tabel standar.", appCta: `Catat ${name} di Shiba`, note: "Hasil ini hanya perkiraan. Teknik, rentang gerak, dan kelelahan dapat mengubah hasil.", methodology: "Lihat metode"
-        },
-        "pt-br": {
-            eyebrow: "Seu nível atual", title: isWeight ? `Calcule o 1RM estimado e o nível de ${name}` : `Confira seu nível em ${name}`, description: isWeight ? "Estime o 1RM pela carga e repetições realizadas e compare com padrões por peso corporal." : "Compare as repetições de uma série com padrões por peso corporal.", genderLabel: "Sexo", bodyweightLabel: "Peso corporal", loadLabel: "Carga levantada", repsLabel: isWeight ? "Repetições (1–12)" : "Repetições feitas", submit: "Calcular nível", resultLabel: "Resultado", belowLabel: "Abaixo de iniciante", resultTemplate: "Nível estimado: {level}", estimateTemplate: isWeight ? "1RM estimado: {value} {unit}" : "Repetições informadas: {value}", nextTemplate: isWeight ? "O próximo padrão “{level}” fica perto de {value} {unit}." : "O próximo padrão “{level}” fica perto de {value} repetições.", topTemplate: "Você atinge o padrão mais alto exibido.", referenceTemplate: "Calculado com o padrão para {bodyweight} {unit} de peso corporal.", errorMessage: "Confira os valores e a tabela de padrões.", appCta: `Registrar ${name} no Shiba`, note: "Isto é uma estimativa. Técnica, amplitude e fadiga podem alterar o resultado.", methodology: "Ver método"
-        },
-        en: {
-            eyebrow: "Your current level", title: isWeight ? `Calculate your ${name} estimated 1RM and level` : `Check your ${name} level`, description: isWeight ? "Estimate 1RM from the weight and reps you performed, then compare it with bodyweight standards." : "Compare reps in one set with bodyweight standards.", genderLabel: "Sex", bodyweightLabel: "Bodyweight", loadLabel: "Weight lifted", repsLabel: isWeight ? "Reps (1–12)" : "Reps achieved", submit: "Calculate level", resultLabel: "Result", belowLabel: "Below beginner", resultTemplate: "Estimated level: {level}", estimateTemplate: isWeight ? "Estimated 1RM: {value} {unit}" : "Reps entered: {value}", nextTemplate: isWeight ? "The next “{level}” standard is about {value} {unit}." : "The next “{level}” standard is about {value} reps.", topTemplate: "You meet the highest standard shown.", referenceTemplate: "Calculated with the standard for {bodyweight} {unit} bodyweight.", errorMessage: "Check the inputs and standards table.", appCta: `Log ${name} in Shiba`, note: "This is an estimate. Technique, range of motion, and fatigue can change the result.", methodology: "See the method"
-        }
-    };
-
-    return copy[locale] || copy.en;
-}
-
-function renderAverageStatCard(label, value) {
-    return `            <div class="exercise-stat-card">
-                <span class="exercise-stat-label">${escapeHtml(label)}</span>
-                <strong class="exercise-stat-value">${escapeHtml(value)}</strong>
-            </div>`;
 }
 
 function renderAppAnalysisCta(locale) {
@@ -986,38 +856,6 @@ function getLocalizedPrimaryMuscles(exercise, locale) {
     return getLocalizedMuscleGroups(exercise, locale)[0]?.items || [];
 }
 
-function extractAverageSnapshot(averageBlock) {
-    const rows = extractTableRows(averageBlock);
-    const row = rows.find((current) => current[0] === "中級") || rows[0];
-    if (!row?.[1] || !row?.[2]) {
-        return null;
-    }
-
-    return {
-        label: row[0],
-        male: row[1],
-        female: row[2]
-    };
-}
-
-function extractTableRows(tableHtml) {
-    const body = (tableHtml.match(/<tbody[^>]*>([\s\S]*?)<\/tbody>/i) || [])[1] || "";
-
-    return Array.from(body.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)).map((match) => {
-        return Array.from(match[1].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)).map((cell) => {
-            return normalizeTableCell(cell[1]);
-        });
-    });
-}
-
-function normalizeTableCell(html) {
-    return decodeHtml(stripTags(html.replace(/<br\s*\/?>/gi, " "))).replace(/\s+/g, " ").trim();
-}
-
-function stripTags(html) {
-    return html.replace(/<[^>]+>/g, "");
-}
-
 function decodeHtml(text) {
     const named = {
         amp: "&",
@@ -1036,69 +874,6 @@ function decodeHtml(text) {
 
         return named[entity.toLowerCase()] || match;
     });
-}
-
-function getAverageSummaryCopy(locale, measurementCopy) {
-    const level = getIntermediateLabel(locale);
-    const copy = {
-        ja: {
-            title: `${level}の${measurementCopy.averageLabel}`,
-            note: "平均的な中級者の目安です。"
-        },
-        ko: {
-            title: `${level} ${measurementCopy.averageLabel}`,
-            note: "평균적인 중급자의 기준입니다."
-        },
-        "zh-hant": {
-            title: `${level}${measurementCopy.averageLabel}`,
-            note: "一般中級訓練者的參考值。"
-        },
-        "zh-hans": {
-            title: `${level}${measurementCopy.averageLabel}`,
-            note: "一般中级训练者的参考值。"
-        },
-        es: {
-            title: `${measurementCopy.averageLabel}: ${level}`,
-            note: "Referencia para una persona de nivel intermedio."
-        },
-        fr: {
-            title: `${measurementCopy.averageLabel} : ${level}`,
-            note: "Repère pour une personne de niveau intermédiaire."
-        },
-        de: {
-            title: `${measurementCopy.averageLabel}: ${level}`,
-            note: "Richtwert für eine Person auf mittlerem Niveau."
-        },
-        id: {
-            title: `${measurementCopy.averageLabel}: ${level}`,
-            note: "Acuan untuk level menengah."
-        },
-        "pt-br": {
-            title: `${measurementCopy.averageLabel}: ${level}`,
-            note: "Referência para uma pessoa de nível intermediário."
-        }
-    };
-
-    return copy[locale] || {
-        title: `${measurementCopy.averageLabel}: ${level}`,
-        note: "Reference for an intermediate lifter."
-    };
-}
-
-function getIntermediateLabel(locale) {
-    const labels = {
-        ja: "中級",
-        ko: "중급",
-        "zh-hant": "中級",
-        "zh-hans": "中级",
-        es: "Intermedio",
-        fr: "Intermédiaire",
-        de: "Mittelstufe",
-        id: "Menengah",
-        "pt-br": "Intermediário"
-    };
-
-    return labels[locale] || "Intermediate";
 }
 
 function getAppAnalysisCtaCopy(locale) {
@@ -1145,20 +920,4 @@ function getAppAnalysisCtaCopy(locale) {
         title: "Track and analyze in the Shiba app",
         description: "Review weight, reps, and progress in one place."
     };
-}
-
-function getExerciseHeroCtaText(locale) {
-    const text = {
-        ja: "Shibaで記録する",
-        ko: "Shiba에서 기록하기",
-        "zh-hant": "用 Shiba 記錄",
-        "zh-hans": "用 Shiba 记录",
-        es: "Registrar en Shiba",
-        fr: "Noter dans Shiba",
-        de: "In Shiba loggen",
-        id: "Catat di Shiba",
-        "pt-br": "Registrar no Shiba"
-    };
-
-    return text[locale] || "Log in Shiba";
 }

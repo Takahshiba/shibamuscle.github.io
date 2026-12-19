@@ -6,7 +6,7 @@
   "ads": false,
   "title": "Shiba | iPhoneで筋トレを記録・分析",
   "description": "ShibaはiPhoneで使える筋トレ記録アプリ。トレーニングの計画、セット記録、推定1RMや総重量の進捗分析、次の種目選びまで。鍛えた部位はヒートマップで確認できます。",
-  "heading": "筋トレ記録アプリ",
+  "heading": "iPhoneの筋トレ記録アプリ",
   "lead": "重量と回数を記録すると、週ごとの変化がわかります。",
   "libraryAction": "全{count}種目を見る",
   "privacy": "登録不要。記録はiPhoneに保存。",
@@ -15,36 +15,42 @@
     "today": {
       "label": "メニュー",
       "alt": "今日のトレーニングメニューとセット数",
-      "caption": "今日のメニュー"
+      "caption": "今日のメニュー",
+      "benefit": "今日の種目とセット数を決めておけば、ジムで迷わず始められます。"
     },
     "logging": {
       "label": "セット記録",
       "alt": "重量・回数の入力と休憩タイマー",
-      "caption": "セット記録と休憩タイマー"
+      "caption": "セット記録と休憩タイマー",
+      "benefit": "重量と回数を入力したら、次のセットまでの休憩をタイマーで。"
     },
     "analytics": {
       "label": "分析",
       "alt": "総重量と推定1RMの推移（kg）",
-      "caption": "総重量と推定1RMの推移"
+      "caption": "総重量と推定1RMの推移",
+      "benefit": "総重量と推定1RMの変化を、週ごとに振り返れます。"
     },
     "heatmap": {
       "label": "ヒートマップ",
       "alt": "鍛えた部位を示す筋肉ヒートマップ",
-      "caption": "鍛えた部位を確認"
+      "caption": "鍛えた部位を確認",
+      "benefit": "鍛えた部位を色で確認。次に鍛える部位を選びやすくなります。"
     },
     "overview": {
       "label": "サマリー",
       "alt": "合計重量、時間、種目数のまとめ",
-      "caption": "トレーニングのまとめ"
+      "caption": "トレーニングのまとめ",
+      "benefit": "種目数や合計重量、トレーニング時間を1枚にまとめます。"
     },
     "shareCard": {
       "label": "シェア",
       "alt": "筋力の順位をシェアできるカード",
-      "caption": "成果をシェア"
+      "caption": "成果をシェア",
+      "benefit": "筋力の順位をカードにして、トレーニング仲間にシェアできます。"
     }
   },
   "appImages": {
-    "lcp": "app/white-plates.webp",
+    "lcp": "app/plates.webp",
     "today": "app/website/ja/today.jpg",
     "logging": "app/website/ja/rest-timer.jpg",
     "analytics": "app/website/ja/analytics.jpg",
@@ -65,36 +71,42 @@
         "today": {
           "label": "Plan",
           "alt": "Today’s workout with exercises and sets",
-          "caption": "Today’s workout"
+          "caption": "Today’s workout",
+          "benefit": "Pick your exercises and set counts before you get to the gym."
         },
         "logging": {
           "label": "Log sets",
           "alt": "Weight, reps and rest timer",
-          "caption": "Log sets and time rests"
+          "caption": "Log sets and time rests",
+          "benefit": "Log the weight and reps, then time your rest before the next set."
         },
         "analytics": {
           "label": "Analytics",
           "alt": "Training volume and estimated 1RM trends in lb",
-          "caption": "Volume and estimated 1RM"
+          "caption": "Volume and estimated 1RM",
+          "benefit": "See how your training volume and estimated one-rep max change week by week."
         },
         "heatmap": {
           "label": "Heatmap",
           "alt": "Muscle heatmap showing the areas trained",
-          "caption": "Muscle heatmap"
+          "caption": "Muscle heatmap",
+          "benefit": "See which muscles you trained and decide what to work on next."
         },
         "overview": {
           "label": "Summary",
           "alt": "Workout volume, duration and exercises",
-          "caption": "Workout summary"
+          "caption": "Workout summary",
+          "benefit": "Review your exercise count, total weight and workout time in one place."
         },
         "shareCard": {
           "label": "Share",
           "alt": "Shareable strength percentile card",
-          "caption": "Share your results"
+          "caption": "Share your results",
+          "benefit": "Turn your strength ranking into a card to share with your training partners."
         }
       },
       "appImages": {
-        "lcp": "app/white-plates.webp",
+        "lcp": "app/plates.webp",
         "today": "app/website/today.jpg",
         "logging": "app/website/rest-timer.jpg",
         "analytics": "app/website/analytics.jpg",
@@ -109,7 +121,9 @@
         ""
       ],
       "browse": "Explore exercises",
-      "install": "Start logging with Shiba"
+      "install": "Start logging with Shiba",
+      "free": "Free to start · No sign-up",
+      "preview": "App features"
     },
     "ko": {
       "title": "Shiba | 진지한 근력 운동 기록·분석 앱",
@@ -123,36 +137,42 @@
         "today": {
           "label": "루틴",
           "alt": "오늘의 운동 루틴과 세트 수",
-          "caption": "오늘의 운동"
+          "caption": "오늘의 운동",
+          "benefit": "오늘 할 운동과 세트 수를 미리 정하고 바로 시작하세요."
         },
         "logging": {
           "label": "세트 기록",
           "alt": "중량, 반복 횟수 입력과 휴식 타이머",
-          "caption": "세트 기록과 휴식 타이머"
+          "caption": "세트 기록과 휴식 타이머",
+          "benefit": "중량과 횟수를 기록하고 다음 세트까지 휴식 시간을 재세요."
         },
         "analytics": {
           "label": "분석",
           "alt": "총 운동량과 추정 1RM 추이(kg)",
-          "caption": "총 볼륨과 추정 1RM 추이"
+          "caption": "총 볼륨과 추정 1RM 추이",
+          "benefit": "총 볼륨과 추정 1RM이 매주 어떻게 변하는지 확인하세요."
         },
         "heatmap": {
           "label": "히트맵",
           "alt": "운동한 부위를 보여 주는 근육 히트맵",
-          "caption": "근육 히트맵"
+          "caption": "근육 히트맵",
+          "benefit": "운동한 부위를 색으로 확인하고 다음에 훈련할 부위를 정하세요."
         },
         "overview": {
           "label": "요약",
           "alt": "총 운동량, 시간, 종목 수",
-          "caption": "운동 요약"
+          "caption": "운동 요약",
+          "benefit": "운동 종목 수, 총 중량, 운동 시간을 한눈에 확인하세요."
         },
         "shareCard": {
           "label": "공유",
           "alt": "근력 백분위가 표시된 공유 카드",
-          "caption": "성과 공유"
+          "caption": "성과 공유",
+          "benefit": "내 근력 순위를 카드로 만들어 운동 친구들과 공유하세요."
         }
       },
       "appImages": {
-        "lcp": "app/white-plates.webp",
+        "lcp": "app/plates.webp",
         "today": "app/website/ko/today.jpg",
         "logging": "app/website/ko/rest-timer.jpg",
         "analytics": "app/website/ko/analytics.jpg",
@@ -167,7 +187,9 @@
         "을 한눈에."
       ],
       "browse": "운동 찾기",
-      "install": "Shiba로 기록하기"
+      "install": "Shiba로 기록하기",
+      "free": "기본 무료 · 가입 불필요",
+      "preview": "앱 기능"
     },
     "zh-hant": {
       "title": "Shiba | 認真重訓的紀錄與分析 App",
@@ -181,36 +203,42 @@
         "today": {
           "label": "課表",
           "alt": "今天的訓練課表與組數",
-          "caption": "今日課表"
+          "caption": "今日課表",
+          "benefit": "事先排好今天的動作和組數，到健身房就能開始訓練。"
         },
         "logging": {
           "label": "紀錄",
           "alt": "輸入重量和次數，並計時組間休息",
-          "caption": "組數紀錄與休息計時"
+          "caption": "組數紀錄與休息計時",
+          "benefit": "記下重量和次數，再用計時器掌握組間休息時間。"
         },
         "analytics": {
           "label": "分析",
           "alt": "總訓練量與預估 1RM 趨勢（kg）",
-          "caption": "總訓練量與預估 1RM"
+          "caption": "總訓練量與預估 1RM",
+          "benefit": "每週追蹤總訓練量與估算 1RM 的變化。"
         },
         "heatmap": {
           "label": "熱力圖",
           "alt": "顯示訓練部位的肌肉熱力圖",
-          "caption": "肌群熱圖"
+          "caption": "肌群熱圖",
+          "benefit": "從熱圖看出練過的部位，安排下一次訓練。"
         },
         "overview": {
           "label": "摘要",
           "alt": "總訓練量、時間與動作數",
-          "caption": "訓練摘要"
+          "caption": "訓練摘要",
+          "benefit": "一眼掌握動作數、總重量與訓練時間。"
         },
         "shareCard": {
           "label": "分享",
           "alt": "可分享的肌力百分位卡片",
-          "caption": "分享成果"
+          "caption": "分享成果",
+          "benefit": "將肌力排名製成卡片，分享給訓練夥伴。"
         }
       },
       "appImages": {
-        "lcp": "app/white-plates.webp",
+        "lcp": "app/plates.webp",
         "today": "app/website/zh-hant/today.jpg",
         "logging": "app/website/zh-hant/rest-timer.jpg",
         "analytics": "app/website/zh-hant/analytics.jpg",
@@ -225,7 +253,9 @@
         "看進步。"
       ],
       "browse": "探索訓練動作",
-      "install": "用 Shiba 記錄訓練"
+      "install": "用 Shiba 記錄訓練",
+      "free": "基本功能免費・免註冊",
+      "preview": "App 功能"
     },
     "zh-hans": {
       "title": "Shiba | 认真力量训练的记录与分析 App",
@@ -239,36 +269,42 @@
         "today": {
           "label": "计划",
           "alt": "今天的训练计划和组数",
-          "caption": "今日训练"
+          "caption": "今日训练",
+          "benefit": "提前安排今天的动作和组数，到健身房就能开始训练。"
         },
         "logging": {
           "label": "记录",
           "alt": "记录重量和次数，并为组间休息计时",
-          "caption": "组数记录与休息计时"
+          "caption": "组数记录与休息计时",
+          "benefit": "记录重量和次数，再用计时器掌握组间休息时间。"
         },
         "analytics": {
           "label": "分析",
           "alt": "总训练量与预估 1RM 趋势（kg）",
-          "caption": "总训练量与预估 1RM"
+          "caption": "总训练量与预估 1RM",
+          "benefit": "按周查看总训练量与估算 1RM 的变化。"
         },
         "heatmap": {
           "label": "热力图",
           "alt": "显示训练部位的肌肉热力图",
-          "caption": "肌群热力图"
+          "caption": "肌群热力图",
+          "benefit": "从热力图查看练过的部位，安排下一次训练。"
         },
         "overview": {
           "label": "总结",
           "alt": "总训练量、时长和动作数",
-          "caption": "训练总结"
+          "caption": "训练总结",
+          "benefit": "一眼看清动作数、总重量和训练时间。"
         },
         "shareCard": {
           "label": "分享",
           "alt": "可分享的力量百分位卡片",
-          "caption": "分享成果"
+          "caption": "分享成果",
+          "benefit": "将力量排名做成卡片，分享给训练伙伴。"
         }
       },
       "appImages": {
-        "lcp": "app/white-plates.webp",
+        "lcp": "app/plates.webp",
         "today": "app/website/zh-hans/today.jpg",
         "logging": "app/website/zh-hans/rest-timer.jpg",
         "analytics": "app/website/zh-hans/analytics.jpg",
@@ -283,7 +319,9 @@
         "看进步。"
       ],
       "browse": "查找训练动作",
-      "install": "用 Shiba 记录训练"
+      "install": "用 Shiba 记录训练",
+      "free": "基础功能免费・无需注册",
+      "preview": "应用功能"
     },
     "es": {
       "title": "Shiba | Registro y análisis para entrenar en serio",
@@ -297,36 +335,42 @@
         "today": {
           "label": "Rutina",
           "alt": "Rutina de hoy con ejercicios y series",
-          "caption": "Entrenamiento de hoy"
+          "caption": "Entrenamiento de hoy",
+          "benefit": "Elige los ejercicios y las series de hoy antes de llegar al gimnasio."
         },
         "logging": {
           "label": "Registro",
           "alt": "Peso, repeticiones y temporizador de descanso",
-          "caption": "Series y descansos"
+          "caption": "Series y descansos",
+          "benefit": "Anota el peso y las repeticiones y mide el descanso entre series."
         },
         "analytics": {
           "label": "Análisis",
           "alt": "Evolución del volumen y del 1RM estimado en kg",
-          "caption": "Volumen y 1RM estimado"
+          "caption": "Volumen y 1RM estimado",
+          "benefit": "Sigue la evolución de tu volumen de entrenamiento y tu 1RM estimado cada semana."
         },
         "heatmap": {
           "label": "Músculos",
           "alt": "Mapa de calor de los músculos trabajados",
-          "caption": "Mapa muscular"
+          "caption": "Mapa muscular",
+          "benefit": "Consulta qué músculos has trabajado y decide cuáles entrenar después."
         },
         "overview": {
           "label": "Resumen",
           "alt": "Volumen, duración y número de ejercicios",
-          "caption": "Resumen de la sesión"
+          "caption": "Resumen de la sesión",
+          "benefit": "Revisa el número de ejercicios, el peso total y la duración de la sesión."
         },
         "shareCard": {
           "label": "Compartir",
           "alt": "Tarjeta para compartir tu percentil de fuerza",
-          "caption": "Compartir resultados"
+          "caption": "Compartir resultados",
+          "benefit": "Crea una tarjeta con tu posición en la clasificación de fuerza y compártela con tus compañeros."
         }
       },
       "appImages": {
-        "lcp": "app/white-plates.webp",
+        "lcp": "app/plates.webp",
         "today": "app/website/es/today.jpg",
         "logging": "app/website/es/rest-timer.jpg",
         "analytics": "app/website/es/analytics.jpg",
@@ -341,7 +385,9 @@
         ""
       ],
       "browse": "Explora los ejercicios",
-      "install": "Entrena con Shiba"
+      "install": "Entrena con Shiba",
+      "free": "Inicio gratis · Sin registro",
+      "preview": "Funciones de la app"
     },
     "fr": {
       "title": "Shiba | Suivi et analyse pour s'entraîner sérieusement",
@@ -355,36 +401,42 @@
         "today": {
           "label": "Séance",
           "alt": "Exercices et séries du jour",
-          "caption": "Séance du jour"
+          "caption": "Séance du jour",
+          "benefit": "Prépare les exercices et les séries du jour avant d’arriver à la salle."
         },
         "logging": {
           "label": "Séries",
           "alt": "Charge, répétitions et minuteur de repos",
-          "caption": "Séries et temps de repos"
+          "caption": "Séries et temps de repos",
+          "benefit": "Note la charge et les répétitions, puis chronomètre ta pause entre les séries."
         },
         "analytics": {
           "label": "Analyse",
           "alt": "Évolution du volume et du 1RM estimé en kg",
-          "caption": "Volume et 1RM estimé"
+          "caption": "Volume et 1RM estimé",
+          "benefit": "Suis chaque semaine l’évolution de ton volume d’entraînement et de ton 1RM estimé."
         },
         "heatmap": {
           "label": "Muscles",
           "alt": "Carte des muscles sollicités",
-          "caption": "Muscles sollicités"
+          "caption": "Muscles sollicités",
+          "benefit": "Repère les muscles sollicités pour choisir ceux à travailler ensuite."
         },
         "overview": {
           "label": "Bilan",
           "alt": "Volume, durée et nombre d’exercices",
-          "caption": "Bilan de séance"
+          "caption": "Bilan de séance",
+          "benefit": "Retrouve le nombre d’exercices, la charge totale et la durée de ta séance."
         },
         "shareCard": {
           "label": "Partage",
           "alt": "Carte à partager avec votre percentile de force",
-          "caption": "Partager ses résultats"
+          "caption": "Partager ses résultats",
+          "benefit": "Partage ton classement de force avec tes partenaires sur une carte."
         }
       },
       "appImages": {
-        "lcp": "app/white-plates.webp",
+        "lcp": "app/plates.webp",
         "today": "app/website/fr/today.jpg",
         "logging": "app/website/fr/rest-timer.jpg",
         "analytics": "app/website/fr/analytics.jpg",
@@ -399,7 +451,9 @@
         ""
       ],
       "browse": "Explorer les exercices",
-      "install": "S’entraîner avec Shiba"
+      "install": "S’entraîner avec Shiba",
+      "free": "Début gratuit · Sans inscription",
+      "preview": "Fonctions de l’app"
     },
     "de": {
       "title": "Shiba | Ernsthaftes Krafttraining loggen und analysieren",
@@ -413,36 +467,42 @@
         "today": {
           "label": "Plan",
           "alt": "Heutiges Training mit Übungen und Sätzen",
-          "caption": "Heutiges Training"
+          "caption": "Heutiges Training",
+          "benefit": "Plane deine Übungen und Sätze, bevor du ins Studio gehst."
         },
         "logging": {
           "label": "Sätze",
           "alt": "Gewicht, Wiederholungen und Pausentimer",
-          "caption": "Sätze und Pausentimer"
+          "caption": "Sätze und Pausentimer",
+          "benefit": "Erfasse Gewicht und Wiederholungen und stoppe die Zeit bis zum nächsten Satz."
         },
         "analytics": {
           "label": "Analyse",
           "alt": "Trainingsvolumen und geschätztes 1RM in kg",
-          "caption": "Volumen und geschätztes 1RM"
+          "caption": "Volumen und geschätztes 1RM",
+          "benefit": "Verfolge dein Trainingsvolumen und dein geschätztes 1RM von Woche zu Woche."
         },
         "heatmap": {
           "label": "Heatmap",
           "alt": "Heatmap der beanspruchten Muskeln",
-          "caption": "Trainierte Muskeln"
+          "caption": "Trainierte Muskeln",
+          "benefit": "Sieh auf einen Blick, welche Muskeln du trainiert hast und welche als Nächstes dran sind."
         },
         "overview": {
           "label": "Überblick",
           "alt": "Volumen, Dauer und Anzahl der Übungen",
-          "caption": "Trainingsübersicht"
+          "caption": "Trainingsübersicht",
+          "benefit": "Sieh dir die Anzahl der Übungen, das Gesamtgewicht und die Trainingszeit zusammen an."
         },
         "shareCard": {
           "label": "Teilen",
           "alt": "Karte mit deinem Kraftperzentil zum Teilen",
-          "caption": "Ergebnisse teilen"
+          "caption": "Ergebnisse teilen",
+          "benefit": "Teile deine Platzierung im Kraftvergleich als Karte mit deinen Trainingspartnern."
         }
       },
       "appImages": {
-        "lcp": "app/white-plates.webp",
+        "lcp": "app/plates.webp",
         "today": "app/website/de/today.jpg",
         "logging": "app/website/de/rest-timer.jpg",
         "analytics": "app/website/de/analytics.jpg",
@@ -457,7 +517,9 @@
         ""
       ],
       "browse": "Übungen entdecken",
-      "install": "Mit Shiba trainieren"
+      "install": "Mit Shiba trainieren",
+      "free": "Gratis starten · Ohne Anmeldung",
+      "preview": "App-Funktionen"
     },
     "id": {
       "title": "Shiba | Catatan dan analitik untuk latihan serius",
@@ -471,36 +533,42 @@
         "today": {
           "label": "Program",
           "alt": "Latihan dan set hari ini",
-          "caption": "Latihan hari ini"
+          "caption": "Latihan hari ini",
+          "benefit": "Siapkan latihan dan jumlah set hari ini sebelum tiba di gym."
         },
         "logging": {
           "label": "Catat set",
           "alt": "Beban, repetisi, dan pengatur waktu istirahat",
-          "caption": "Set dan waktu istirahat"
+          "caption": "Set dan waktu istirahat",
+          "benefit": "Catat beban dan repetisi, lalu atur waktu istirahat sebelum set berikutnya."
         },
         "analytics": {
           "label": "Analisis",
           "alt": "Tren volume latihan dan estimasi 1RM dalam kg",
-          "caption": "Volume dan estimasi 1RM"
+          "caption": "Volume dan estimasi 1RM",
+          "benefit": "Pantau perubahan volume latihan dan estimasi 1RM dari minggu ke minggu."
         },
         "heatmap": {
           "label": "Peta otot",
           "alt": "Peta intensitas otot yang dilatih",
-          "caption": "Peta otot"
+          "caption": "Peta otot",
+          "benefit": "Lihat otot yang sudah dilatih dan pilih bagian yang akan dilatih berikutnya."
         },
         "overview": {
           "label": "Ringkasan",
           "alt": "Volume, durasi, dan jumlah latihan",
-          "caption": "Ringkasan latihan"
+          "caption": "Ringkasan latihan",
+          "benefit": "Tinjau jumlah latihan, beban total, dan durasi dalam satu tampilan."
         },
         "shareCard": {
           "label": "Bagikan",
           "alt": "Kartu persentil kekuatan untuk dibagikan",
-          "caption": "Bagikan hasil"
+          "caption": "Bagikan hasil",
+          "benefit": "Bagikan peringkat kekuatanmu kepada teman latihan dalam bentuk kartu."
         }
       },
       "appImages": {
-        "lcp": "app/white-plates.webp",
+        "lcp": "app/plates.webp",
         "today": "app/website/id/today.jpg",
         "logging": "app/website/id/rest-timer.jpg",
         "analytics": "app/website/id/analytics.jpg",
@@ -515,7 +583,9 @@
         ""
       ],
       "browse": "Cari latihan",
-      "install": "Catat dengan Shiba"
+      "install": "Catat dengan Shiba",
+      "free": "Mulai gratis · Tanpa daftar",
+      "preview": "Fitur aplikasi"
     },
     "pt-br": {
       "title": "Shiba | Registro e análise para treino de força sério",
@@ -529,36 +599,42 @@
         "today": {
           "label": "Treino",
           "alt": "Exercícios e séries de hoje",
-          "caption": "Treino de hoje"
+          "caption": "Treino de hoje",
+          "benefit": "Escolha os exercícios e as séries de hoje antes de chegar à academia."
         },
         "logging": {
           "label": "Registro",
           "alt": "Carga, repetições e cronômetro de descanso",
-          "caption": "Séries e descanso"
+          "caption": "Séries e descanso",
+          "benefit": "Registre a carga e as repetições e cronometre o descanso entre as séries."
         },
         "analytics": {
           "label": "Análise",
           "alt": "Evolução do volume e da estimativa de 1RM em kg",
-          "caption": "Volume e 1RM estimado"
+          "caption": "Volume e 1RM estimado",
+          "benefit": "Acompanhe a evolução do seu volume de treino e do 1RM estimado a cada semana."
         },
         "heatmap": {
           "label": "Músculos",
           "alt": "Mapa de calor dos músculos trabalhados",
-          "caption": "Mapa muscular"
+          "caption": "Mapa muscular",
+          "benefit": "Veja quais músculos você treinou e escolha os próximos."
         },
         "overview": {
           "label": "Resumo",
           "alt": "Volume, duração e número de exercícios",
-          "caption": "Resumo do treino"
+          "caption": "Resumo do treino",
+          "benefit": "Confira o número de exercícios, a carga total e a duração do treino."
         },
         "shareCard": {
           "label": "Compartilhar",
           "alt": "Cartão para compartilhar seu percentil de força",
-          "caption": "Compartilhar resultados"
+          "caption": "Compartilhar resultados",
+          "benefit": "Crie um cartão com sua posição no ranking de força e compartilhe com seus parceiros de treino."
         }
       },
       "appImages": {
-        "lcp": "app/white-plates.webp",
+        "lcp": "app/plates.webp",
         "today": "app/website/pt-br/today.jpg",
         "logging": "app/website/pt-br/rest-timer.jpg",
         "analytics": "app/website/pt-br/analytics.jpg",
@@ -573,7 +649,9 @@
         ""
       ],
       "browse": "Explorar exercícios",
-      "install": "Treine com o Shiba"
+      "install": "Treine com o Shiba",
+      "free": "Comece grátis · Sem cadastro",
+      "preview": "Recursos do app"
     }
   },
   "intro": "筋トレを記録。",
@@ -583,5 +661,7 @@
     "に。"
   ],
   "browse": "種目から探す",
-  "install": "Shibaで記録する"
+  "install": "Shibaで記録する",
+  "free": "基本無料・登録不要",
+  "preview": "アプリの機能"
 }

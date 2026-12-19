@@ -2,6 +2,8 @@
 
 import { createHash } from "node:crypto";
 import { icon, interfaceCopy } from "./interface.mjs";
+import { renderBookmark, renderEstimate } from "./training-tools.mjs";
+import { cardImage, cardSources } from "./card-images.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
@@ -44,6 +46,7 @@ import {
 
 const catalog = loadCatalog();
 const search = readJson(join(SRC_ROOT, "library-search.json"));
+const libraryRecords = buildUniqueLibraryRecords(catalog);
 const pages = loadPages();
 const staticPageByFile = new Map(pages.map((page) => [page.file, page]));
 const locales = getGeneratedLocales();
@@ -60,6 +63,8 @@ const previews = [
 assertExpectedLocales(locales);
 
 let generatedPages = 0;
+ensureDirectory(join(ASSETS_ROOT, "search"));
+for (const locale of locales) writeSearchIndex(locale.code);
 
 for (const locale of locales) {
     if (locale.outputDir) {
@@ -250,17 +255,20 @@ function renderAppLanding(page, catalogData, locale, textLocale, assetLocale) {
         const file = page.appImages[key];
         const src = asset(file);
         const priority = index === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" fetchpriority="low"';
-        return `                            <img data-screen="${id}" src="${escapeAttribute(previewUrl(file, assetLocale))}" data-caption="${escapeAttribute(page.screens[key].caption)}" alt="${escapeAttribute(page.screens[key].alt)}"${imageSizeAttributes(src)} ${priority} decoding="async"${index ? ' hidden' : ''}>`;
+        return `                            <img data-screen="${id}" src="${escapeAttribute(previewUrl(file, assetLocale))}" data-caption="${escapeAttribute(page.screens[key].caption)}" data-benefit="${escapeAttribute(page.screens[key].benefit)}" alt="${escapeAttribute(page.screens[key].alt)}"${imageSizeAttributes(src)} ${priority} decoding="async"${index ? ' hidden' : ''}>`;
     }).join("\n");
     const controls = previews.map(({ key, id, icon: glyph }, index) => {
         return `                        <button type="button" id="${id}" data-select="${id}" aria-pressed="${index === 0}" aria-controls="app-preview">${icon(glyph)}<span>${escapeHtml(page.screens[key].label)}</span></button>`;
     }).join("\n");
     const closeButton = `<form method="dialog"><button class="close-dialog" aria-label="${escapeAttribute(copy.close)}">${icon("close")}</button></form>`;
     const libraryCards = previewCards.map((card) => `                    <a class="featured-lift" href="${absoluteUrlForFile(card.href, locale)}">
-                        <div class="lift-art"><img src="${escapeAttribute(card.image)}" alt="" aria-hidden="true" loading="lazy" fetchpriority="low" decoding="async"${imageSizeAttributes(card.image)}></div>
-                        <h3>${escapeHtml(card.name)}</h3>
+                        <div class="lift-art"><img src="${escapeAttribute(card.image)}" ${cardSources(card.image)} alt="" aria-hidden="true" loading="lazy" fetchpriority="low" decoding="async"${imageSizeAttributes(card.image)}></div>
+                        <h3>${escapeHtml(card.name)}${icon("arrow")}</h3>
                         <span>${escapeHtml(card.category)}</span>
                     </a>`).join("\n");
+    const shortcuts = catalogData.sections.map((section) =>
+        `<a href="${absoluteUrlForFile("exercises.html", textLocale)}#${section.id}">${escapeHtml(getCategoryLabel(section, textLocale))}</a>`
+    ).join("\n                        ");
 
     return `        <div class="app-home-shell" id="top">
             <section class="showcase" id="screenshots" aria-labelledby="app-title">
@@ -271,21 +279,21 @@ function renderAppLanding(page, catalogData, locale, textLocale, assetLocale) {
                             <span class="kicker" id="screenshots-heading"><span class="sr-only">Shiba </span>${escapeHtml(page.heading)}</span>
                             <span class="headline">${escapeHtml(page.intro)}<br>${escapeHtml(before)}<em>${escapeHtml(accent)}</em>${escapeHtml(after)}</span>
                         </h1>
-                        <p>${escapeHtml(page.lead)}</p>
+                        <p class="app-benefit">${escapeHtml(page.screens.analytics.benefit)}</p>
                         <div class="store-actions" id="app-store">
                             ${renderAppStoreBadge(textLocale, "hero", assetLocale)}
                             <button type="button" class="qr-trigger" data-show-qr aria-label="${escapeAttribute(copy.qr)}" title="${escapeAttribute(copy.qr)}" aria-haspopup="dialog" aria-controls="download-code">${icon("qr")}</button>
                         </div>
+                        <span class="store-note">${icon("check")}${escapeHtml(page.free)}</span>
                     </div>
                     <div class="phone-scene">
-                        <div class="plate-rings" aria-hidden="true"><i></i><b></b><span></span></div>
                         <button class="device" id="app-preview" type="button" aria-haspopup="dialog" aria-label="${escapeAttribute(copy.zoom)}" aria-describedby="screen-caption">
                             <span class="device-glass">
 ${phoneScreens}
                             </span>
                             <span class="device-side" aria-hidden="true"></span>
                         </button>
-                        <button type="button" class="zoom-trigger" data-zoom aria-haspopup="dialog" aria-label="${escapeAttribute(copy.zoom)}" title="${escapeAttribute(copy.zoom)}">${icon("zoom")}</button>
+                        <span class="zoom-trigger" data-zoom aria-hidden="true">${icon("zoom")}</span>
                         <span id="screen-caption" class="sr-only" role="status">${escapeHtml(page.screens.analytics.alt)}</span>
                     </div>
                 </div>
@@ -298,7 +306,7 @@ ${phoneScreens}
                         </div>
                         <button type="button" data-step="1" aria-label="${escapeAttribute(copy.next)}" aria-controls="app-preview">${icon("next")}</button>
                     </div>
-                    <div class="wrapper screen-options" role="group" aria-label="${escapeAttribute(copy.screens)}">
+                    <div class="wrapper screen-options" role="group" aria-label="${escapeAttribute(page.preview)}">
 ${controls}
                     </div>
                 </div>
@@ -312,14 +320,19 @@ ${controls}
             <dialog class="screen-dialog" aria-label="${escapeAttribute(copy.screens)}">
                 ${closeButton}
                 <div class="enlarged-screen"></div>
+                <p class="enlarged-caption" role="status"></p>
                 <div class="lightbox-controls" role="group" aria-label="${escapeAttribute(copy.screens)}"></div>
             </dialog>
             <section class="featured-section" id="library" aria-labelledby="library-title">
                 <div class="wrapper">
                     <div class="section-head">
                         <h2 id="library-title">${escapeHtml(page.browse)}</h2>
-                        <a class="button library-link" href="${absoluteUrlForFile("exercises.html", textLocale)}">${icon("grid")}${escapeHtml(libraryAction)}</a>
+                        <a class="button library-link" href="${absoluteUrlForFile("exercises.html", textLocale)}">${escapeHtml(libraryAction)}${icon("arrow")}</a>
                     </div>
+                    <nav class="home-shortcuts" aria-label="${escapeAttribute(copy.find)}">
+                        <a data-open-search href="${absoluteUrlForFile("exercises.html", textLocale)}">${icon("search")}${escapeHtml(copy.search)}</a>
+                        ${shortcuts}
+                    </nav>
                     <div class="featured-grid">
 ${libraryCards}
                     </div>
@@ -444,14 +457,45 @@ function englishCategoryLabel(sectionId) {
     return labels[sectionId] || "Exercise";
 }
 
-function renderLibraryPage(page, catalogData, locale) {
-    const records = buildUniqueLibraryRecords(catalogData);
-    const copy = interfaceCopy(locale);
-    const options = {
+function searchOptions(locale) {
+    // Search can include another trained area without moving the exercise
+    // out of its catalog category. Only arm exercises count as arm curls.
+    const back = catalog.sections.find((section) => section.id === "back-section");
+    const extraTerms = { superman: getCategoryLabel(back, locale) };
+    if (locale === "ja") {
+        for (const { card, sectionIds } of libraryRecords) {
+            if (sectionIds.includes("arm-section") && card.slug.endsWith("curl") && !card.slug.includes("wrist")) {
+                extraTerms[card.slug] = "アームカール";
+            }
+        }
+    }
+    return {
+        extraTerms,
         aliases: locale === "ja" ? search.aliases : { bp: "bench press", dl: "deadlift", sq: "squat" },
         equipmentFree: search.equipmentFree,
         terms: [...new Set([...search.equipmentFreeTerms[locale], ...search.equipmentFreeTerms.en])]
     };
+}
+
+// Fetched only when someone opens quick search. The library itself already has
+// these fields in its HTML and can filter without a second request.
+function writeSearchIndex(locale) {
+    const items = libraryRecords.map(({ card, section }) => {
+        const info = buildLocalizedCard(card, section, locale);
+        const terms = [...new Set([...info.tags[locale], ...info.aliases[locale], ...info.primaryMuscles[locale], info.description[locale]])];
+        return {
+            slug: card.slug, name: info.names[locale], category: info.categories[locale],
+            image: cardImage(assetHref(card.image, locale), 144), terms: terms.join("|")
+        };
+    });
+    const index = { options: searchOptions(locale), items };
+    writeFileSync(join(ASSETS_ROOT, "search", locale + ".json"), JSON.stringify(index) + "\n");
+}
+
+function renderLibraryPage(page, catalogData, locale) {
+    const records = libraryRecords;
+    const copy = interfaceCopy(locale);
+    const options = searchOptions(locale);
     const unit = page.unit || "kg";
     const canonicalUrl = absoluteUrlForFile(page.file, locale);
     const datePublished = getStaticPageDatePublished(page.file);
@@ -474,7 +518,7 @@ function renderLibraryPage(page, catalogData, locale) {
         const image = assetHref(sample.image, locale);
         const label = locale === "ja" ? section.titles.ja : getCategoryLabel(section, locale);
         return `                        <button type="button" id="${escapeAttribute(section.id)}" class="exercise-library-filter" data-library-category="${escapeAttribute(section.id)}" aria-pressed="false" aria-controls="exercise-library-grid">
-                            <img class="filter-art" src="${escapeAttribute(image)}" alt="" aria-hidden="true" loading="lazy" fetchpriority="low" decoding="async"${imageSizeAttributes(image)}>
+                            <img class="filter-art" src="${escapeAttribute(image)}" srcset="${cardImage(image, 144)} 1x" alt="" aria-hidden="true" loading="lazy" fetchpriority="low" decoding="async"${imageSizeAttributes(image)}>
                             <span>${escapeHtml(label)}<span class="exercise-library-filter-count"> ${section.cards.length}</span></span>
                         </button>`;
     }).join("\n");
@@ -488,7 +532,7 @@ function renderLibraryPage(page, catalogData, locale) {
 ${renderBreadcrumb(breadcrumbs, locale)}
         <div class="container exercise-library-hero">
             <div>
-                <div class="library-title"><h1>${escapeHtml(page.heading)}</h1><small>${escapeHtml(copy.total.replace("{count}", records.length))}</small></div>
+                <div class="library-title"><h1>${escapeHtml(page.heading)}</h1></div>
                 <p class="avg-note">${escapeHtml(page.intro.join(" "))} <a href="${absoluteUrlForFile("methodology.html", locale)}">${escapeHtml(copy.guide)}</a></p>
             </div>
             <div class="exercise-library-search-row">
@@ -513,16 +557,26 @@ ${categoryButtons}
                     </div>
                 </fieldset>
             </div>
+            <div class="library-tools" hidden>
+                <button type="button" data-no-equipment aria-pressed="false" aria-controls="exercise-library-grid">${icon("person")}${escapeHtml(copy.noEquipment)}</button>
+                <button type="button" data-saved-only aria-pressed="false" aria-controls="exercise-library-grid">${icon("bookmark")}${escapeHtml(copy.saved)} <span></span></button>
+                <template id="bookmark-template">${renderBookmark(locale)}</template>
+            </div>
             <div class="library-status">
                 <button type="button" class="clear-category" hidden><span></span>${icon("close")}<span class="sr-only">${escapeHtml(page.allCategories)}</span></button>
                 <p class="exercise-library-results" data-library-results role="status" aria-live="polite" aria-atomic="true">${escapeHtml(resultText)}</p>
+                <button type="button" class="reset-filters" hidden>${escapeHtml(copy.resetFilters)}</button>
             </div>
             <ul id="exercise-library-grid" class="exercise-cards-container exercise-library-grid" data-library-grid>
 ${cards}
             </ul>
+            <div class="library-more" hidden>
+                <button type="button" class="button more-exercises" data-more="${escapeAttribute(copy.more)}" aria-controls="exercise-library-grid">${icon("plus")}<span></span></button>
+                <button type="button" class="show-all" aria-controls="exercise-library-grid">${escapeHtml(copy.showAll)}</button>
+            </div>
             <div class="exercise-library-empty" data-library-empty hidden>
                 <h3>${escapeHtml(page.emptyHeading || "No exercises found")}</h3>
-                <p data-match-message="${escapeAttribute(copy.matches)}">${escapeHtml(page.emptyText)}</p>
+                <p data-match-message="${escapeAttribute(copy.matches)}" data-saved-empty="${escapeAttribute(copy.savedEmpty)}">${escapeHtml(page.emptyText)}</p>
                 <button type="button" class="try-category" hidden>${escapeHtml(copy.retryCategory)}</button>
                 <button type="button" class="exercise-library-reset" data-library-reset>${escapeHtml(copy.clearText)}</button>
             </div>
@@ -654,7 +708,8 @@ function renderContentActions(page, locale) {
                 </div>`;
     }
     if (page.file === "methodology.html") {
-        return `<dl class="data-gloss">
+        return `${renderEstimate(locale, "kg", { example: true })}
+                <dl class="data-gloss">
                     <div><dt>1RM</dt><dd>${escapeHtml(copy.strength.replace(/\s*[（(]1RM[）)]/i, ""))}</dd></div>
                     <div><dt>${escapeHtml(copy.repetitions)}</dt><dd>${escapeHtml(copy.perSet)}</dd></div>
                 </dl>`;

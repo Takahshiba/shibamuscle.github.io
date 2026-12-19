@@ -5,7 +5,7 @@
 - [app-screens/](app-screens/README.md)
   ホームのアプリ画面を1枚ずつ更新するためのフォルダです。先頭の分析画面は `app-screens/ja/analytics.png`、2枚目のセット記録は `app-screens/ja/rest-timer.png`、メニューは `app-screens/ja/today.png` で差し替えられます。
 - `interface.json`
-  Short interface labels for the header, footer and preview controls in each language.
+  Localized navigation, app preview, search, bookmark, comparison and calculator labels. Shared controls for saving exercises and estimating a one-rep max are in `scripts/training-tools.mjs`.
 - `record-labels.json`
   Localized event names, competition conditions, notes and country codes. Figures, athlete names, link targets and dates are in `exercises/*.json`.
 - `exercise-names.json`
@@ -42,8 +42,12 @@ The build also:
 
 - checks the original numeric tables with `node scripts/audit-standards.mjs` before writing derived metadata
 - syncs exercise metadata back into `src/exercises/*.json` and `src/catalog.json`
+- checks the 144px and 512px WebP files in `assets/cards/`. The generated files are committed. Only new or changed exercise stills require ImageMagick (`magick`). Run `node scripts/prepare-card-images.mjs` to prepare them separately.
+- writes `assets/search/<locale>.json` from the same catalog, terms and aliases as the full library. Rebuild the static pages before the exercise pages so every header references the current index version.
 - generates dedicated OG assets in `assets/og/`
-- audits SEO, analytics, breadcrumbs, locale routing, and localized output quality
+- audits SEO, analytics, breadcrumbs, locale routing, search indexes, exercise controls and localized output quality
+
+The shared browser code and styles are in `app.js` and `styles.css`. Exercise links and full reference tables work without JavaScript. The compact comparison uses the rows of those same tables. Bookmarks use exercise slugs in local storage. Temporary return navigation uses the current tab, and calculator inputs stay on the page.
 
 Bootstrap / re-extract source from the current generated HTML:
 

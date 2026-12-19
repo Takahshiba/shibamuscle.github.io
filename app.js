@@ -10,6 +10,9 @@ if (document.readyState === "loading") {
 }
 
 function initPage() {
+    // The local typefaces can paint while the optional language font loads.
+    const font = document.getElementById("locale-font");
+    if (font) font.media = "all";
     const { body } = document;
     const pageType = body.classList.contains("home-page") ? "home"
         : body.classList.contains("exercise-library-page") ? "library"
@@ -21,6 +24,10 @@ function initPage() {
 
     initGrowthAnalytics(pageType, locale);
     initNavigation();
+    initDialogs();
+    initExerciseSearch();
+    const estimate = document.querySelector("#estimate");
+    if (estimate) initEstimate(estimate);
 
     if (pageType === "home") initPreview();
     if (pageType === "library") enhanceLibraryPage(document.querySelector("main"));
@@ -59,6 +66,7 @@ function initPreview() {
     const screens = [...phone.querySelectorAll("[data-screen]")];
     const buttons = [...document.querySelectorAll(".screen-options [data-select]")];
     const caption = document.querySelector("#screen-caption");
+    const benefit = document.querySelector(".app-benefit");
     const arrows = document.querySelector(".screen-arrows");
     const steps = [...arrows.querySelectorAll("[data-step]")];
     const viewer = document.querySelector(".screen-dialog");
@@ -82,6 +90,7 @@ function initPreview() {
         image.loading = "eager";
         image.draggable = false;
         viewerImage.replaceChildren(image);
+        viewer.querySelector(".enlarged-caption").textContent = image.dataset.caption;
     }
 
     function select(value, method) {
@@ -100,6 +109,7 @@ function initPreview() {
         }
         for (const link of languageLinks) link.hash = index === 0 ? "" : current.dataset.screen;
         document.body.dataset.selectedScreen = current.dataset.screen;
+        benefit.textContent = current.dataset.benefit;
         caption.textContent = `${current.alt} (${index + 1} / ${screens.length})`;
         arrows.querySelector("strong").textContent = current.dataset.caption;
         arrows.querySelector("b").textContent = String(index + 1);
@@ -123,8 +133,9 @@ function initPreview() {
         if (next === undefined || event.ctrlKey || event.altKey || event.metaKey) return;
         event.preventDefault();
         select(next, "keyboard");
-        if (!viewer.open && compactView.matches) return;
-        (viewer.open ? viewerButtons : buttons)[index].focus({ preventScroll: true });
+        if (viewer.open || buttons.includes(event.target)) {
+            (viewer.open ? viewerButtons : buttons)[index].focus({ preventScroll: true });
+        }
     }
 
     for (const group of [buttons, viewerButtons]) {
@@ -171,7 +182,28 @@ function initPreview() {
         trackGrowthEvent("app_qr_open", { screen_id: screens[index].dataset.screen });
     });
 
-    for (const dialog of [qr, viewer]) {
+}
+
+function initDialogs() {
+    // On phones the keyboard can cover part of a fixed dialog while 100dvh
+    // stays unchanged. Keep the result list and calculator scrollable above it.
+    const viewport = window.visualViewport;
+    function fitKeyboard() {
+        const current = document.querySelector(".quick-search[open], .estimate-dialog[open]");
+        if (!current || !viewport) return;
+        const covered = document.documentElement.clientHeight - viewport.height;
+        const keyboard = viewport.scale === 1 && covered > 100;
+        current.toggleAttribute("data-keyboard", keyboard);
+        if (keyboard) {
+            current.style.setProperty("--visible-height", `${viewport.height}px`);
+            current.style.setProperty("--visible-top", `${viewport.offsetTop}px`);
+        }
+    }
+    viewport?.addEventListener("resize", fitKeyboard);
+    viewport?.addEventListener("scroll", fitKeyboard);
+    for (const dialog of document.querySelectorAll("dialog")) {
+        dialog.addEventListener("focusin", fitKeyboard);
+        dialog.addEventListener("close", () => dialog.removeAttribute("data-keyboard"));
         dialog.addEventListener("click", (event) => {
             if (event.target !== dialog) return;
             const box = dialog.getBoundingClientRect();
@@ -209,22 +241,162 @@ function attachSwipe(element, onSwipe) {
     }, true);
 }
 
+// Exercise slugs are the only persistent data. A failed write must not turn a
+// bookmark on, even if the browser allowed a read (e.g. a full storage quota).
+function createBookmarks(onChange = () => {}) {
+    const key = "shiba-saved-v1";
+    const buttons = new Map();
+    function read() {
+        try {
+            const slugs = JSON.parse(localStorage.getItem(key));
+            return new Set(Array.isArray(slugs) ? slugs.filter((slug) => typeof slug === "string") : []);
+        } catch { return new Set(); }
+    }
+    let saved = read();
+    const toast = document.createElement("div");
+    toast.className = "save-notice";
+    toast.setAttribute("role", "status");
+    document.body.append(toast);
+    let timer;
+    function notify(text) {
+        clearTimeout(timer);
+        toast.textContent = text;
+        timer = setTimeout(() => { toast.textContent = ""; }, 2300);
+    }
+    function paint(button, slug) {
+        button.setAttribute("aria-pressed", String(saved.has(slug)));
+        button.title = saved.has(slug) ? button.dataset.saved : button.dataset.save;
+    }
+    function sync() {
+        saved = read();
+        for (const [slug, button] of buttons) paint(button, slug);
+        onChange();
+    }
+    window.addEventListener("pageshow", (event) => { if (event.persisted) sync(); });
+    window.addEventListener("storage", (event) => {
+        if (event.key === key || event.key === null) sync();
+    });
+    function register(button, slug, name) {
+        if (buttons.has(slug)) return;
+        buttons.set(slug, button);
+        button.setAttribute("aria-label", `${button.dataset.save} · ${name}`);
+        button.hidden = false;
+        paint(button, slug);
+        button.addEventListener("click", () => {
+            const next = read();
+            const remove = next.has(slug);
+            if (remove) next.delete(slug);
+            else next.add(slug);
+            try {
+                if (next.size) localStorage.setItem(key, JSON.stringify([...next]));
+                else localStorage.removeItem(key);
+            } catch {
+                notify(button.dataset.error);
+                return;
+            }
+            notify(remove ? button.dataset.removed : button.dataset.added);
+            sync();
+        });
+    }
+    return { register, has: (slug) => saved.has(slug) };
+}
+
+function initEstimate(box) {
+    const dialog = box.closest("dialog");
+    const trigger = document.querySelector(".estimate-trigger");
+    const compare = box.querySelector(".use-estimate");
+    const load = box.querySelector("#lift-load");
+    const count = box.querySelector("#lift-count");
+    const output = box.querySelector("output");
+    const suffix = box.querySelector("[data-calc-unit]");
+    const units = [...box.querySelectorAll(".calc-units button")];
+    const formatter = new Intl.NumberFormat(document.documentElement.lang, { maximumFractionDigits: 1 });
+    const number = (input) => input.value.normalize("NFKC").trim().replace(",", ".");
+    const warning = (input, invalid) => {
+        input.setAttribute("aria-invalid", String(invalid));
+        document.getElementById(input.getAttribute("aria-describedby")).hidden = !invalid;
+    };
+    const label = trigger?.textContent.trim();
+    function calculate() {
+        const mass = number(load);
+        const reps = number(count);
+        const validLoad = /^(?:\d+\.?\d*|\.\d+)$/.test(mass) && Number(mass) > 0;
+        const validCount = /^\d+$/.test(reps) && Number(reps) >= 1 && Number(reps) <= 12;
+        warning(load, Boolean(mass && !validLoad));
+        warning(count, Boolean(reps && !validCount));
+        // Match the published method. A single lift is its own 1RM.
+        const value = Number(reps) === 1 ? Number(mass) : Number(mass) * (1 + Number(reps) / 30);
+        const valid = validLoad && validCount;
+        output.value = valid ? `${value < 0.1 ? "< " + formatter.format(0.1) : formatter.format(value)} ${suffix.textContent}` : "—";
+        if (compare) compare.disabled = !valid;
+        if (trigger) {
+            trigger.lastChild.textContent = valid ? `${box.querySelector('label[for="estimate-value"]').textContent} ${output.value}` : label;
+        }
+    }
+    // Keep the original input through repeated unit switches to avoid accumulating rounding errors.
+    let original;
+    load.addEventListener("input", () => { original = null; });
+    for (const button of units) button.addEventListener("click", () => {
+        const unit = button.textContent;
+        if (unit === suffix.textContent) return;
+        if (load.value && load.getAttribute("aria-invalid") === "false") {
+            original ||= { unit: suffix.textContent, text: number(load) };
+            const factor = unit === "kg" ? 0.45359237 : 1 / 0.45359237;
+            load.value = unit === original.unit ? original.text : String(Number((original.text * factor).toFixed(2)));
+        }
+        suffix.textContent = unit;
+        for (const item of units) item.setAttribute("aria-pressed", String(item === button));
+        calculate();
+    });
+    box.addEventListener("input", (event) => { if (!event.isComposing) calculate(); });
+    box.addEventListener("compositionend", calculate);
+    box.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" || event.isComposing || !event.target.matches("input")) return;
+        event.preventDefault();
+        if (event.target === load) count.focus();
+        else if (output.value !== "—" && compare) compare.click();
+        else event.target.blur();
+    });
+    if (dialog) {
+        if (typeof dialog.showModal !== "function") return;
+        compare?.addEventListener("click", () => {
+            dialog.close();
+            trigger.focus({ preventScroll: true });
+            trigger.closest(".summary-table").scrollIntoView({ block: "nearest" });
+        });
+        trigger.setAttribute("aria-haspopup", "dialog");
+        trigger.addEventListener("click", (event) => {
+            if (!sameTab(event)) return;
+            event.preventDefault();
+            dialog.showModal();
+            load.focus();
+            load.select();
+        });
+    }
+    box.hidden = false;
+    calculate();
+}
+
 function initExercise() {
     const main = document.querySelector("main[data-exercise-slug]");
     const { library, standards } = readNavigation();
     initLibraryReturn(main, library);
     initMotion(main);
+    const exercise = main.dataset.exerciseSlug;
+    const returning = standards?.exercise === exercise ? standards : null;
+    createBookmarks().register(main.querySelector(".bookmark"), exercise, main.querySelector("h1").textContent.trim());
     const group = main.querySelector('[data-tab-group="Standards Exercise"]');
-    const units = document.querySelector(".header-actions .toggle-buttons");
+    const disclosure = group.closest("details");
+    const units = main.querySelector(".reading-title .toggle-buttons");
     const reps = main.dataset.measurementKind === "reps";
     const genders = [...group.querySelectorAll(".image-group [data-tab]")];
     const axes = [...group.querySelectorAll(".category-group [data-tab]")];
     const panels = [...group.querySelectorAll(".tab")];
-    const choices = JSON.parse(main.dataset.rowCopy);
-    const exercise = main.dataset.exerciseSlug;
-    const returning = standards?.exercise === exercise;
-    const results = group.closest(".container");
-    const selected = (list) => list.find((item) => item.classList.contains("is-active"))?.dataset.tab;
+    const summary = main.querySelector(".summary-table");
+    const cta = main.querySelector(".exercise-app-cta-band");
+    const selected = (list) => list.find((item) => item.classList.contains("is-active")).dataset.tab;
+    const extraUnits = units.cloneNode(true);
+    group.querySelector(".category-group").after(extraUnits);
 
     function choose(items, key) {
         const current = items.find((el) => el.dataset.tab === key) || items[0];
@@ -240,11 +412,12 @@ function initExercise() {
             panel.hidden = panel.id !== id;
             panel.classList.toggle("is-active", !panel.hidden);
         }
-        units.hidden = reps && compactView.matches && selected(axes) !== "By bodyweight";
+        extraUnits.hidden = reps && selected(axes) === "By Age";
+        units.hidden = reps && summary.dataset.view !== "By bodyweight";
     }
 
     for (const items of [genders, axes]) {
-        choose(items, returning && (items === genders ? standards.gender : standards.axis));
+        choose(items, items === genders ? returning?.gender : returning?.axis);
         for (const item of items) {
             item.querySelector("button").addEventListener("click", () => {
                 choose(items, item.dataset.tab);
@@ -253,33 +426,23 @@ function initExercise() {
             });
         }
     }
-    for (const panel of panels) initTableReader(panel, main.dataset.unit, reps, choices);
-
-    const anchor = units.nextElementSibling;
-    const average = main.querySelector(".summary-table");
-    const note = average.querySelector(".headline-note");
-    const cta = main.querySelector(".exercise-app-cta-band");
-    const ctaNext = cta?.nextElementSibling;
-    const sections = [results, main.querySelector(".record-cards")?.closest(".container"), main.querySelector("#about-table").closest(".container")].filter(Boolean);
-    const headings = [
-        [average, main.dataset.averageLabel],
-        [results, main.dataset.standardsLabel]
-    ].map(([section, short]) => {
-        const title = section.querySelector(".section-title");
-        return { title, full: title.textContent.trim(), short };
+    for (const panel of panels) initFullTable(panel);
+    const comparison = initComparison(main, summary, returning, (axis) => {
+        if (axis !== "average") choose(axes, axis);
+        display();
     });
-    const openStates = new Map();
-    if (returning) openStates.set(results, standards.open);
+    // The full table may be on a different axis from the quick comparison.
+    // Restore both independently, synchronizing only a new user selection.
+    display();
 
     function showTarget() {
         if (!location.hash) return;
         let id;
         try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
-        // On first load Chromium may set :target only after DOMContentLoaded.
         const target = document.getElementById(id);
-        const panel = target?.closest(".exercise-disclosure");
-        if (!panel && !panels.includes(target)) return;
-        if (panel) panel.open = true;
+        const details = target?.closest(".exercise-disclosure");
+        if (!details) return;
+        details.open = true;
         if (panels.includes(target)) {
             const [gender, axis] = target.id.split("-");
             choose(genders, gender);
@@ -289,66 +452,42 @@ function initExercise() {
         target.scrollIntoView();
     }
 
+    const ctaAnchor = cta.nextElementSibling;
     function arrange() {
-        const compact = compactView.matches;
-        if (compact) {
-            if (reps) group.querySelector(".category-group").after(units);
-            else note.before(units);
-            main.append(cta);
-        } else {
-            anchor.before(units);
-            ctaNext.before(cta);
-        }
-        display();
-        for (const { title, full, short } of headings) title.textContent = compact ? short : full;
-        for (const section of sections) {
-            const panel = section.querySelector(":scope > .exercise-disclosure");
-            if (compact && !panel) {
-                const title = section.querySelector(":scope > .section-title");
-                if (!title) continue;
-                const details = document.createElement("details");
-                details.className = "exercise-disclosure";
-                const summary = document.createElement("summary");
-                summary.append(title);
-                details.append(summary, ...section.childNodes);
-                details.open = Boolean(openStates.get(section));
-                if (section === results) {
-                    details.addEventListener("toggle", () => {
-                        if (details.open) trackGrowthEvent("standards_open");
-                    });
-                }
-                section.append(details);
-            } else if (!compact && panel) {
-                openStates.set(section, panel.open);
-                const summary = panel.querySelector("summary");
-                summary.replaceWith(...summary.childNodes);
-                panel.replaceWith(...panel.childNodes);
-            }
-        }
-        showTarget();
+        if (compactView.matches) main.append(cta);
+        else ctaAnchor.before(cta);
     }
-
     arrange();
     compactView.addEventListener("change", arrange);
+    if (returning?.open) disclosure.open = true;
+    disclosure.addEventListener("toggle", () => {
+        if (disclosure.open) trackGrowthEvent("standards_open");
+    });
+    showTarget();
     window.addEventListener("hashchange", showTarget);
-    units.addEventListener("click", (event) => {
+    function switchUnit(event) {
         const link = event.target.closest("a");
         if (!link || !sameTab(event)) return;
         if (link.hasAttribute("aria-current")) {
             event.preventDefault();
             return;
         }
-        const visible = results.getBoundingClientRect();
-        const open = results.querySelector("details.exercise-disclosure")?.open ?? (visible.top < innerHeight && visible.bottom > 0);
-        const state = { exercise, open, gender: selected(genders), axis: selected(axes) };
-        history.replaceState({ ...history.state, shiba: { library, standards: state } }, "");
+        const state = {
+            exercise, open: disclosure.open, gender: selected(genders), axis: selected(axes),
+            view: summary.dataset.view, full: event.currentTarget === extraUnits,
+            row: comparison.selection()
+        };
+        // The chosen reference row travels only to the requested sibling page.
         passToNextPage(link.pathname, { library, standards: state });
-        trackGrowthEvent("exercise_unit_change", { unit: link.textContent.trim(), in_table: open });
-    });
-    if (returning && standards.open && !location.hash) {
+        trackGrowthEvent("exercise_unit_change", { unit: link.textContent.trim(), in_table: state.full });
+    }
+    units.addEventListener("click", switchUnit);
+    extraUnits.addEventListener("click", switchUnit);
+    if (returning && !location.hash) {
         requestAnimationFrame(() => {
-            results.scrollIntoView({ block: "start" });
-            group.querySelector(".category-group .is-active button")?.focus({ preventScroll: true });
+            const target = returning.full ? disclosure : summary;
+            if (returning.full || compactView.matches) target.scrollIntoView({ block: "start" });
+            target.querySelector('.toggle-buttons [aria-current]')?.focus({ preventScroll: true });
         });
     }
 
@@ -373,13 +512,6 @@ function initExercise() {
 
 function initMotion(main) {
     const hero = main.querySelector(".exercise-hero");
-    const heading = hero.querySelector("h1");
-    const fit = () => {
-        const lines = heading.getBoundingClientRect().height / parseFloat(getComputedStyle(heading).lineHeight);
-        hero.classList.toggle("wrap-hero", lines > 1.5);
-    };
-    fit();
-    if (window.ResizeObserver) new ResizeObserver(fit).observe(heading);
     const source = hero.querySelector("[data-motion] source");
     if (!source) return;
     const button = hero.querySelector(".motion-toggle");
@@ -400,87 +532,147 @@ function initMotion(main) {
     button.addEventListener("click", () => show(!playing));
 }
 
-// Only present a single-row view when the six original columns do not fit.
-// The original table stays keyboard accessible and supplies every displayed value.
-function initTableReader(panel, unit, reps, copy) {
-    const area = panel.querySelector(".table-container");
-    const box = area.parentElement;
-    const table = area.querySelector("table");
-    const caption = box.querySelector(".subtitle-standards");
-    const weight = panel.id.endsWith("bodyweight");
-    area.setAttribute("role", "region");
-    area.setAttribute("aria-label", caption.textContent.trim());
-    area.addEventListener("scroll", () => area.classList.toggle("shifted", area.scrollLeft > 0), { passive: true });
-    let picker, all;
-    let selectedRow = "";
-    let showAll = false;
-    function createPicker() {
-        const labels = Array.from(table.tHead.rows[0].cells, (cell) => cell.firstChild.textContent.trim());
-        const rows = [...table.tBodies[0].rows];
-        picker = document.createElement("div");
-        picker.className = "condensed";
-        const label = document.createElement("label");
-        label.className = "choose-now";
-        const select = document.createElement("select");
-        select.add(new Option(copy.choose, ""));
-        rows.forEach((row, i) => select.add(new Option(`${row.cells[0].textContent} ${weight ? unit : copy.years}`, String(i))));
-        label.append(labels[0], select);
-        const list = document.createElement("dl");
-        list.className = "pick-table";
-        list.setAttribute("aria-live", "polite");
-        const showSelection = () => {
-            list.replaceChildren();
-            if (!select.value) return;
-            const row = rows[Number(select.value)];
-            labels.slice(1).forEach((name, index) => {
-                const line = document.createElement("div");
-                const term = document.createElement("dt");
-                const value = document.createElement("dd");
-                const text = row.cells[index + 1].textContent.trim();
-                term.textContent = name;
-                value.textContent = text === "—" ? text : `${text} ${reps ? copy.reps : unit}`;
-                line.append(term, value);
-                list.append(line);
-            });
-        };
-        select.value = selectedRow;
-        showSelection();
-        select.addEventListener("change", () => {
-            selectedRow = select.value;
-            showSelection();
-        });
-        picker.append(label, list);
-        all = document.createElement("details");
-        all.className = "all-table";
-        all.open = showAll;
-        const summary = document.createElement("summary");
-        summary.textContent = copy.all;
-        all.append(summary);
-        area.before(picker, all);
-        all.append(area);
+// The compact view is a transposition of two original rows. Match the printed
+// row key (never its index): the available bodyweights can differ by sex.
+function initComparison(main, summary, returning, changed) {
+    const { unit } = main.dataset;
+    const copy = JSON.parse(main.dataset.rowCopy);
+    const isReps = main.dataset.measurementKind === "reps";
+    const tabs = summary.querySelector(".compare-tabs");
+    const views = [...tabs.querySelectorAll("button")];
+    const picker = summary.querySelector(".compare-picker");
+    const select = picker.querySelector("select");
+    const steppers = [...picker.querySelectorAll("button")];
+    const average = summary.querySelector("table");
+    const example = summary.querySelector(".example");
+    const table = average.cloneNode(true);
+    const notice = document.createElement("p");
+    notice.className = "data-source-note compare-notice";
+    const live = document.createElement("span");
+    live.className = "sr-only";
+    live.setAttribute("role", "status");
+    live.setAttribute("aria-atomic", "true");
+    average.after(table, notice, live);
+    const sources = new Map();
+    for (const panel of main.querySelectorAll(".tab")) {
+        const rows = new Map();
+        for (const row of panel.querySelector("tbody").rows) rows.set(Number(row.cells[0].textContent), row);
+        sources.set(panel.id, { rows, note: panel.querySelector(".data-source-note")?.textContent });
     }
-
-    let measuredWidth = 0;
-    function measure() {
-        const width = box.clientWidth;
-        if (!width || width === measuredWidth) return;
-        if (all) {
-            showAll = all.open;
-            all.before(area);
-            picker.remove();
-            all.remove();
-            all = null;
+    const choices = { "By bodyweight": unit === "kg" ? 70 : 150, "By Age": 30 };
+    // Keep the original reference through a round trip, even where the two
+    // tables have different steps. Choosing a new row replaces the reference.
+    let reference = returning?.row?.view === "By bodyweight" ? returning.row : null;
+    let marked = [];
+    function clearMarks() {
+        for (const row of marked) row.removeAttribute("aria-current");
+        marked = [];
+    }
+    const format = (value, suffix) => {
+        if (value === "—") return value;
+        const space = /^[\u3000-\u9fff\uac00-\ud7a3]/.test(suffix) ? "" : " ";
+        return value + space + suffix;
+    };
+    function paint() {
+        const view = summary.dataset.view;
+        const key = Number(select.value);
+        choices[view] = key;
+        const notes = new Set();
+        clearMarks();
+        if (view === "By bodyweight" && reference && reference.unit !== unit) {
+            notes.add(copy.closest.replace("{from}", format(reference.value, reference.unit)));
         }
-        if (!area.clientWidth) return;
-        measuredWidth = width;
-        if (area.scrollWidth > area.clientWidth + 1) {
-            area.tabIndex = 0;
-            if (compactView.matches) createPicker();
-        } else area.removeAttribute("tabindex");
+        ["Male", "Female"].forEach((gender, column) => {
+            const source = sources.get(gender + "-" + view);
+            const row = source.rows.get(key);
+            if (row) {
+                row.setAttribute("aria-current", "true");
+                marked.push(row);
+            }
+            if (!row) notes.add(copy.missing);
+            if (row && source.note) notes.add(source.note);
+            [...table.tBodies[0].rows].forEach((line, i) => {
+                const text = row?.cells[i + 1].textContent.trim() || "—";
+                line.cells[column + 1].textContent = format(text, isReps ? copy.reps : unit);
+            });
+        });
+        notice.textContent = [...notes].join(" ");
+        notice.hidden = !notes.size;
+        steppers[0].disabled = select.selectedIndex <= 0;
+        steppers[1].disabled = select.selectedIndex === select.length - 1;
+        const selection = select.selectedOptions[0].textContent;
+        if (example) example.hidden = view !== "By bodyweight" || key !== 70;
+        const label = picker.querySelector("label").textContent + " " + selection;
+        table.setAttribute("aria-label", label);
+        const middle = [...table.tBodies[0].rows[2].cells];
+        live.textContent = [label, middle[0].textContent, ...middle.slice(1).map((cell, i) =>
+            table.tHead.rows[0].cells[i + 1].textContent + " " + cell.textContent)].join(" · ");
     }
-    if (window.ResizeObserver) new ResizeObserver(measure).observe(box);
+    function show(view, row) {
+        const overall = view === "average";
+        summary.dataset.view = view;
+        for (const button of views) button.setAttribute("aria-pressed", String(button.dataset.view === view));
+        average.hidden = !overall;
+        if (example) example.hidden = true;
+        picker.hidden = table.hidden = overall;
+        notice.hidden = true;
+        if (!overall) {
+            const keys = [...new Set(["Male", "Female"].flatMap((gender) =>
+                [...sources.get(gender + "-" + view).rows.keys()]))].sort((a, b) => a - b);
+            const suffix = view === "By Age" ? copy.years : unit;
+            const label = views.find((button) => button.dataset.view === view).textContent;
+            picker.querySelector("label").textContent = label;
+            select.replaceChildren(...keys.map((value) => new Option(format(value, suffix), value)));
+            let target = choices[view];
+            if (row && row.view === view) {
+                // Switching units can change the available steps. Select a real
+                // row and always show its actual weight, never interpolate cells.
+                target = view === "By Age" || row.unit === unit ? row.value
+                    : row.value * (unit === "kg" ? 0.45359237 : 1 / 0.45359237);
+            }
+            select.value = String(keys.reduce((a, b) => Math.abs(a - target) <= Math.abs(b - target) ? a : b));
+            paint();
+        } else {
+            clearMarks();
+            live.textContent = "";
+        }
+    }
+    function chooseRow() {
+        if (summary.dataset.view === "By bodyweight") reference = null;
+        paint();
+    }
+    select.addEventListener("change", chooseRow);
+    for (const button of steppers) button.addEventListener("click", () => {
+        select.selectedIndex += Number(button.dataset.offset);
+        chooseRow();
+    });
+    for (const button of views) button.addEventListener("click", () => {
+        show(button.dataset.view);
+        changed(button.dataset.view);
+        trackGrowthEvent("standards_view", { method: "compact" });
+    });
+    tabs.hidden = false;
+    show(views.some((button) => button.dataset.view === returning?.view) ? returning.view : "average", returning?.row);
+    return {
+        selection() {
+            const view = summary.dataset.view;
+            if (view === "By bodyweight" && reference) return reference;
+            return view === "average" ? null : { view, value: choices[view], unit };
+        }
+    };
+}
+
+function initFullTable(panel) {
+    const area = panel.querySelector(".table-container");
+    area.setAttribute("role", "region");
+    area.setAttribute("aria-label", panel.querySelector(".subtitle-standards").textContent.trim());
+    area.addEventListener("scroll", () => area.classList.toggle("shifted", area.scrollLeft > 0), { passive: true });
+    function measure() {
+        if (area.scrollWidth > area.clientWidth + 1) area.tabIndex = 0;
+        else area.removeAttribute("tabindex");
+    }
+    if (window.ResizeObserver) new ResizeObserver(measure).observe(area);
     else window.addEventListener("resize", measure);
-    document.fonts?.ready.then(measure);
     measure();
 }
 
@@ -562,20 +754,32 @@ function passToNextPage(pathname, state) {
 // Keep only fields this page understands, even when restoring an old history entry.
 function navigationState(state) {
     const restored = {};
+    const validSlug = (value) => typeof value === "string" && /^[a-z0-9-]{1,128}$/.test(value);
+    const axes = ["By bodyweight", "By Age"];
     if (state?.library) {
-        const { path, query, category, y } = state.library;
+        const { path, query, category, y, noEquipment, savedOnly, limit, slug } = state.library;
         if (path === new URL("exercises.html", location.href).pathname &&
             typeof query === "string" && query.length <= 150 &&
             typeof category === "string" && /^(?:all|[a-z-]{1,48}-section)$/.test(category) &&
             Number.isFinite(y)) {
             restored.library = { path, query, category, y };
+            if (noEquipment === true) restored.library.noEquipment = true;
+            if (savedOnly === true) restored.library.savedOnly = true;
+            if (Number.isSafeInteger(limit) && limit > 0) restored.library.limit = limit;
+            if (validSlug(slug)) restored.library.slug = slug;
         }
     }
     if (state?.standards) {
-        const { exercise, open, gender, axis } = state.standards;
-        if (typeof exercise === "string" && typeof open === "boolean" &&
-            typeof gender === "string" && typeof axis === "string") {
+        const { exercise, open, gender, axis, view, row, full } = state.standards;
+        if (validSlug(exercise) && typeof open === "boolean" &&
+            ["Male", "Female"].includes(gender) && axes.includes(axis)) {
             restored.standards = { exercise, open, gender, axis };
+            if (view === "average" || axes.includes(view)) restored.standards.view = view;
+            if (full === true) restored.standards.full = true;
+            if (axes.includes(view) && row?.view === view && ["kg", "lb"].includes(row.unit) &&
+                Number.isFinite(row.value) && row.value > 0) {
+                restored.standards.row = { view, unit: row.unit, value: row.value };
+            }
         }
     }
     return restored;
@@ -605,9 +809,158 @@ function sameTab(event) {
 
 function normalizeLibrarySearchText(value) {
     return String(value || "").normalize("NFKC").toLowerCase()
+        .replace(/ß/g, "ss")
         .replace(/[ぁ-ゖ]/g, (kana) => String.fromCharCode(kana.charCodeAt(0) + 96))
+        .replace(/マシーン/g, "マシン").replace(/(?:ロウ|ローイング)$/g, "ロー")
         .normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC")
         .replace(/[\s‐‑–—・_./-]+/gu, "");
+}
+
+// Both surfaces rank the same catalog. Keep name matches ahead of muscle tags,
+// with support for local aliases, kana, spaces and accent-insensitive queries.
+function makeSearch(options, items) {
+    const normal = normalizeLibrarySearchText;
+    const aliases = new Map(Object.entries(options.aliases).map(([a, b]) => [normal(a), normal(b)]));
+    const canonical = (value) => aliases.get(value) || value;
+    const free = new Map(options.equipmentFree.map((slug, index) => [slug, index]));
+    const gearTerms = options.terms.map(normal).sort((a, b) => b.length - a.length);
+    const index = items.map((item, order) => ({
+        item, order, name: normal(item.name), slug: normal(item.slug),
+        terms: normal(item.terms + "|" + (options.extraTerms?.[item.slug] || ""))
+    }));
+    function score(row, key) {
+        if (!key || row.name === key || row.slug === key) return 0;
+        if (row.name.startsWith(key) || row.slug.startsWith(key)) return 1;
+        if (row.name.includes(key) || row.slug.includes(key)) return 2;
+        return row.terms.includes(key) ? 3 : Infinity;
+    }
+    return function search(raw, noEquipment = false) {
+        const query = normal(raw);
+        const gear = gearTerms.find((term) => query.includes(term));
+        const key = canonical(gear ? query.replace(gear, "") : query);
+        const tokens = raw.trim().split(/\s+/).map((word) => canonical(normal(word))).filter(Boolean);
+        const exact = key && index.some((row) => row.name === key || row.slug === key);
+        const matches = [];
+        for (const row of index) {
+            if ((gear || noEquipment) && !free.has(row.item.slug)) continue;
+            let rank = score(row, key);
+            if (exact && rank > 2) continue;
+            if (rank === Infinity && !gear && tokens.length > 1 &&
+                tokens.every((token) => score(row, token) !== Infinity)) rank = 4;
+            if (rank !== Infinity) {
+                matches.push({ item: row.item, rank, order: gear || noEquipment ? free.get(row.item.slug) : row.order });
+            }
+        }
+        return matches.sort((a, b) => a.rank - b.rank || a.order - b.order).map(({ item }) => item);
+    };
+}
+
+function initExerciseSearch() {
+    const dialog = document.querySelector("#quick-search");
+    const field = document.querySelector("[data-library-search]");
+    const triggers = document.querySelectorAll("[data-open-search]");
+    const keyboard = (event) => {
+        if (event.isComposing || event.defaultPrevented || document.querySelector("dialog[open]") ||
+            event.target.closest("input, select, textarea, [contenteditable]")) return;
+        if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
+        if (field) field.focus();
+        else if (triggers.length) triggers[0].click();
+        else return;
+        event.preventDefault();
+    };
+    document.addEventListener("keydown", keyboard);
+    if (!dialog || typeof dialog.showModal !== "function") return;
+    const input = dialog.querySelector("input");
+    const list = dialog.querySelector("ul");
+    const status = dialog.querySelector(".quick-status");
+    const empty = dialog.querySelector(".quick-empty");
+    const library = dialog.querySelector(".quick-library");
+    const libraryLabel = library.firstChild.textContent;
+    const base = new URL(library.href);
+    const unit = document.querySelector("main[data-unit]")?.dataset.unit || "kg";
+    let search, request;
+    function render() {
+        if (!search) return;
+        const query = input.value.trim();
+        const matches = search(query);
+        const fragment = document.createDocumentFragment();
+        for (const item of matches.slice(0, 8)) {
+            const li = document.createElement("li");
+            const link = document.createElement("a");
+            link.href = new URL(`${unit}_${item.slug}.html`, base);
+            link.dataset.googleVignette = "false";
+            const image = new Image(56, 56);
+            image.alt = "";
+            image.src = new URL(item.image, base);
+            const text = document.createElement("span");
+            const category = document.createElement("small");
+            category.textContent = item.category;
+            text.append(item.name, category);
+            link.append(image, text);
+            li.append(link);
+            fragment.append(li);
+        }
+        list.replaceChildren(fragment);
+        list.scrollTop = 0;
+        status.textContent = query ? dialog.dataset.count.replace("{count}", matches.length) : dialog.dataset.picks;
+        library.firstChild.textContent = query && matches.length > 8
+            ? dialog.dataset.results.replace("{count}", matches.length)
+            : libraryLabel;
+        empty.hidden = matches.length !== 0;
+    }
+
+    async function open() {
+        dialog.showModal();
+        input.focus();
+        input.select();
+        if (search) return;
+        status.textContent = dialog.dataset.loading;
+        try {
+            const signal = window.AbortSignal?.timeout?.(8000);
+            request ||= fetch(dialog.dataset.source, { signal }).then((response) => {
+                if (!response.ok) throw new Error("Search index unavailable");
+                return response.json();
+            });
+            const { options, items } = await request;
+            search = makeSearch(options, items);
+            render();
+        } catch {
+            request = null;
+            // The full library is a working fallback, including on file://.
+            status.textContent = dialog.dataset.error;
+        }
+    }
+    for (const link of triggers) {
+        link.setAttribute("aria-haspopup", "dialog");
+        link.setAttribute("aria-controls", dialog.id);
+        link.addEventListener("click", (event) => {
+            if (!sameTab(event)) return;
+            event.preventDefault();
+            open();
+        });
+    }
+    input.addEventListener("input", render);
+    dialog.addEventListener("keydown", (event) => {
+        if (event.isComposing) return;
+        if (event.key === "Enter" && event.target === input) {
+            event.preventDefault();
+            (list.querySelector("a") || library).click();
+            return;
+        }
+        if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
+        const items = [input, ...list.querySelectorAll("a"), library];
+        const index = items.indexOf(event.target);
+        if (index < 0) return;
+        event.preventDefault();
+        items[(index + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length].focus();
+    });
+    dialog.addEventListener("click", (event) => {
+        const link = event.target.closest("a");
+        if (!link || !sameTab(event)) return;
+        const context = { path: base.pathname, query: input.value, category: "all", y: 0 };
+        passToNextPage(link.pathname, { library: context });
+        dialog.close();
+    });
 }
 
 function enhanceLibraryPage(root) {
@@ -624,26 +977,33 @@ function enhanceLibraryPage(root) {
     const panel = root.querySelector("#library-categories");
     const clear = root.querySelector(".clear-category");
     const find = document.querySelector(".find-more");
+    const gear = root.querySelector("[data-no-equipment]");
+    const saved = root.querySelector("[data-saved-only]");
+    const resetAll = root.querySelector(".reset-filters");
+    const template = root.querySelector("#bookmark-template");
+    const more = root.querySelector(".library-more");
+    const next = more.querySelector(".more-exercises");
     const categories = new Map([...panel.querySelectorAll("[data-library-category]")].map((button) => [button.dataset.libraryCategory, button]));
-    const normal = normalizeLibrarySearchText;
-    const options = JSON.parse(root.dataset.searchOptions);
-    const aliases = new Map(Object.entries(options.aliases).map(([a, b]) => [normal(a), normal(b)]));
-    const canonical = (value) => aliases.get(value) || value;
-    const equipmentFree = new Map(options.equipmentFree.map((slug, index) => [slug, index]));
-    const terms = options.terms.map(normal).sort((a, b) => b.length - a.length);
-    const cards = [...grid.children].map((element, index) => {
+    const cards = [...grid.children].map((element) => {
         const card = element.querySelector(".exercise-card");
         const { cardSlug, categoryIds, tags, aliases, primaryMuscles, description } = card.dataset;
         return {
-            element, index, slug: cardSlug,
-            name: normal(card.querySelector(".name").textContent),
-            key: normal(cardSlug),
+            element, slug: cardSlug,
+            name: card.querySelector(".name").textContent,
             categories: categoryIds.split(" "),
-            terms: normal([tags, aliases, primaryMuscles, description].join("|"))
+            terms: [tags, aliases, primaryMuscles, description].join("|")
         };
     });
-    let category = categoryFromHash();
+    const search = makeSearch(JSON.parse(root.dataset.searchOptions), cards);
+    const batchSize = 24;
+    const { library } = readNavigation();
+    const restore = library?.path === location.pathname && categories.has(library.category);
+    let category = restore ? library.category : categoryFromHash();
+    let limit = Math.min((restore && library.limit) || batchSize, cards.length);
+    let noEquipment = Boolean(restore && library.noEquipment);
+    let savedOnly = Boolean(restore && library.savedOnly);
     let previousOrder = "";
+    let matches = [];
     let searchTimer;
     let pendingSearch;
     let recovering = false;
@@ -665,59 +1025,72 @@ function enhanceLibraryPage(root) {
         history.replaceState({ ...history.state, shiba: null }, "", url);
     }
 
-    function score(card, key) {
-        if (!key || card.name === key || card.key === key) return 0;
-        if (card.name.startsWith(key) || card.key.startsWith(key)) return 1;
-        if (card.name.includes(key) || card.key.includes(key)) return 2;
-        if (key === "アームカール" && card.categories.includes("arm-section") &&
-            card.slug.endsWith("curl") && !card.slug.includes("wrist")) return 2;
-        return card.terms.includes(key) ? 3 : Infinity;
+    function updateSaved() {
+        saved.querySelector("span").textContent = cards.filter((item) => bookmarks.has(item.slug)).length;
+        if (!savedOnly) return;
+        const active = document.activeElement;
+        const index = matches.findIndex(({ element }) => element.contains(active));
+        applyFilters();
+        if (index >= 0 && active.closest("li")?.hidden) {
+            const following = matches[Math.min(index, matches.length - 1)]?.element;
+            (following?.querySelector(".bookmark") || saved).focus();
+        }
+    }
+    const bookmarks = createBookmarks(updateSaved);
+
+    function renderBatch() {
+        const visible = new Set(matches.slice(0, limit));
+        for (const item of cards) {
+            const { element, name, slug } = item;
+            element.hidden = !visible.has(item);
+            if (element.hidden || element.querySelector(".bookmark")) continue;
+            const button = template.content.firstElementChild.cloneNode(true);
+            bookmarks.register(button, slug, name);
+            element.append(button);
+        }
+        const remaining = matches.length - limit;
+        more.hidden = remaining <= 0;
+        next.querySelector("span").textContent = next.dataset.more.replace("{count}", Math.min(batchSize, Math.max(0, remaining)));
+        more.querySelector(".show-all").hidden = remaining <= batchSize;
     }
 
     function applyFilters() {
         const raw = input.value.trim();
-        const query = normal(raw);
-        const gear = terms.find((term) => query.includes(term));
-        const key = canonical(gear ? query.replace(gear, "") : query);
-        const tokens = raw.split(/\s+/).map((word) => canonical(normal(word))).filter(Boolean);
-        const exact = key && cards.some((card) => card.name === key || card.key === key);
-        const matches = [];
-        let count = 0;
-
-        for (const card of cards) {
-            let rank = score(card, key);
-            if (exact && rank > 2) rank = Infinity;
-            if (!exact && !gear && rank === Infinity && tokens.length > 1 &&
-                tokens.every((token) => score(card, token) !== Infinity)) rank = 4;
-            if (gear && !equipmentFree.has(card.slug)) rank = Infinity;
-            if (rank !== Infinity) matches.push({ card, rank });
-            const visible = rank !== Infinity && (category === "all" || card.categories.includes(category));
-            card.element.hidden = !visible;
-            if (visible) count += 1;
-        }
-        if (raw !== previousOrder) {
-            const order = (card) => gear ? equipmentFree.get(card.slug) : card.index;
-            matches.sort((a, b) => a.rank - b.rank || order(a.card) - order(b.card));
+        const found = search(raw, noEquipment).filter((card) => !savedOnly || bookmarks.has(card.slug));
+        // Reorder only when ranking changes. Moving a focused card on save
+        // would lose keyboard focus, even when it stays in the results.
+        const order = raw + ":" + noEquipment + ":" + savedOnly;
+        if (order !== previousOrder) {
             const fragment = document.createDocumentFragment();
-            for (const { card } of matches) fragment.append(card.element);
+            for (const card of found) fragment.append(card.element);
             grid.prepend(fragment);
-            previousOrder = raw;
+            previousOrder = order;
         }
-
+        const byCategory = (id, item) => id === "all" || item.categories.includes(id);
+        matches = found.filter((item) => byCategory(category, item));
+        const count = matches.length;
+        renderBatch();
         for (const [id, button] of categories) {
             button.classList.toggle("is-active", id === category);
             button.setAttribute("aria-pressed", String(id === category));
+            button.querySelector(".exercise-library-filter-count").textContent = " " + found.filter((item) => byCategory(id, item)).length;
         }
+        saved.setAttribute("aria-pressed", String(savedOnly));
+        gear.setAttribute("aria-pressed", String(noEquipment));
         clear.hidden = category === "all";
         clear.firstElementChild.textContent = categories.get(category).querySelector("span").firstChild.textContent.trim();
-        root.toggleAttribute("data-filtered", Boolean(query) || !clear.hidden);
+        resetAll.hidden = !raw && clear.hidden && !savedOnly && !noEquipment;
+        root.toggleAttribute("data-filtered", !resetAll.hidden);
         result.textContent = root.dataset.resultTemplate.replace("{count}", count);
         grid.hidden = !count;
         empty.hidden = Boolean(count);
         callout.hidden = !count;
         if (!count) {
-            retry.hidden = !matches.length;
-            message.textContent = matches.length ? message.dataset.matchMessage.replace("{count}", matches.length) : hint;
+            retry.hidden = !found.length;
+            const nothingSaved = savedOnly && !cards.some((card) => bookmarks.has(card.slug));
+            message.textContent = found.length ? message.dataset.matchMessage.replace("{count}", found.length)
+                : nothingSaved ? message.dataset.savedEmpty : hint;
+            reset.hidden = !raw;
         }
         return count;
     }
@@ -733,6 +1106,7 @@ function enhanceLibraryPage(root) {
     function selectCategory(id) {
         recordSearch();
         category = id;
+        limit = batchSize;
         updateLocation();
         showCategories(false);
         const count = applyFilters();
@@ -743,11 +1117,41 @@ function enhanceLibraryPage(root) {
     function clearSearch() {
         recordSearch();
         input.value = "";
+        limit = batchSize;
         const count = applyFilters();
         input.focus();
         trackGrowthEvent("exercise_filter_reset", { result_count: count });
     }
 
+    root.querySelector(".library-tools").hidden = false;
+    for (const option of [saved, gear]) {
+        option.addEventListener("click", () => {
+            recordSearch();
+            if (option === saved) savedOnly = !savedOnly;
+            else noEquipment = !noEquipment;
+            limit = batchSize;
+            showCategories(false);
+            applyFilters();
+        });
+    }
+    more.addEventListener("click", (event) => {
+        const button = event.target.closest("button");
+        if (!button) return;
+        const firstNew = matches[limit]?.element;
+        limit = button === next ? limit + batchSize : cards.length;
+        renderBatch();
+        if (firstNew) {
+            firstNew.querySelector("a").focus({ preventScroll: true });
+            firstNew.scrollIntoView({ block: "start" });
+        }
+    });
+    resetAll.addEventListener("click", () => {
+        category = "all";
+        savedOnly = noEquipment = false;
+        updateLocation();
+        showCategories(false);
+        clearSearch();
+    });
     showCategories(false);
     compactView.addEventListener("change", () => showCategories(false));
     toggle.addEventListener("click", () => {
@@ -758,19 +1162,29 @@ function enhanceLibraryPage(root) {
     clear.addEventListener("click", () => selectCategory("all"));
     retry.addEventListener("click", () => {
         selectCategory("all");
-        grid.querySelector("li:not([hidden]) a")?.focus({ preventScroll: true });
+        matches[0]?.element.querySelector("a").focus({ preventScroll: true });
         grid.scrollIntoView({ block: "start" });
     });
     reset.addEventListener("click", clearSearch);
-    input.addEventListener("input", (event) => {
+    function filterInput(event) {
+        if (event.isComposing) return;
+        limit = batchSize;
         const count = applyFilters();
         clearTimeout(searchTimer);
-        const length = normal(input.value).length;
-        pendingSearch = length && !event.isComposing ? { query_length: length, filter_category: category, result_count: count } : null;
+        const length = normalizeLibrarySearchText(input.value).length;
+        pendingSearch = length ? { query_length: length, filter_category: category, result_count: count } : null;
         if (pendingSearch) searchTimer = setTimeout(recordSearch, 600);
-    });
+    }
+    input.addEventListener("input", filterInput);
+    input.addEventListener("compositionend", filterInput);
     root.addEventListener("keydown", (event) => {
-        if (event.key !== "Escape" || event.isComposing) return;
+        if (event.isComposing) return;
+        if (event.key === "Enter" && event.target === input && matches.length) {
+            event.preventDefault();
+            matches[0].element.querySelector("a").focus();
+            return;
+        }
+        if (event.key !== "Escape") return;
         if (!panel.hidden && compactView.matches) {
             showCategories(false);
             toggle.focus();
@@ -780,7 +1194,7 @@ function enhanceLibraryPage(root) {
         event.preventDefault();
     });
 
-    const updateFindButton = () => { find.hidden = scrollY < 420; };
+    const updateFindButton = () => { find.hidden = scrollY < 320; };
     window.addEventListener("scroll", updateFindButton, { passive: true });
     find.addEventListener("click", () => {
         window.scrollTo(0, 0);
@@ -791,28 +1205,35 @@ function enhanceLibraryPage(root) {
         const link = event.target.closest("a.card-link");
         if (!link) return;
         recordSearch();
+        const slug = link.querySelector(".exercise-card").dataset.cardSlug;
         trackGrowthEvent("library_exercise_open", {
-            exercise_slug: link.querySelector(".exercise-card").dataset.cardSlug,
-            from_search: Boolean(input.value), after_no_results: recovering, filter_category: category
+            exercise_slug: slug, from_search: Boolean(input.value), after_no_results: recovering, filter_category: category
         });
         if (!sameTab(event)) return;
-        const library = { path: location.pathname, query: input.value, category, y: scrollY };
+        const library = { path: location.pathname, query: input.value, category, y: scrollY, noEquipment, savedOnly, limit, slug };
         history.replaceState({ ...history.state, shiba: { library } }, "");
         passToNextPage(link.pathname, { library });
     });
     window.addEventListener("hashchange", () => {
         category = categoryFromHash();
+        limit = batchSize;
         applyFilters();
     });
 
-    const { library } = readNavigation();
-    if (library?.path === location.pathname && categories.has(library.category)) {
+    if (restore) {
         input.value = library.query;
-        category = library.category;
-        updateLocation();
-        requestAnimationFrame(() => window.scrollTo(0, library.y));
+        if (categoryFromHash() !== category) updateLocation();
+        requestAnimationFrame(() => {
+            const target = matches.find((item) => item.slug === library.slug)?.element;
+            target?.querySelector("a").focus({ preventScroll: true });
+            window.scrollTo(0, library.y);
+            if (target && (target.getBoundingClientRect().bottom < 90 || target.getBoundingClientRect().top > innerHeight)) {
+                target.scrollIntoView({ block: "center" });
+            }
+        });
     }
-    applyFilters();
+    updateSaved();
+    if (!savedOnly) applyFilters();
     updateFindButton();
 }
 

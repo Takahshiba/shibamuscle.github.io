@@ -5,12 +5,12 @@
   "description": "Shiba Muscleの筋トレ種目ライブラリです。全287種目を部位、筋肉、種目名から検索し、平均重量・基準重量・鍛えられる筋肉の詳細ページを確認できます。",
   "heading": "種目ライブラリ",
   "intro": [
-    "種目を選ぶと、1回の最大重量（1RM）または1セットの回数を、体重別・年齢別の基準と比べられます。"
+    "種目ごとの動きと、体重別・年齢別の筋力の目安を確認できます。"
   ],
   "eyebrow": "Exercise Library",
   "libraryHeading": "全種目",
   "searchLabel": "種目を検索",
-  "searchPlaceholder": "種目名・筋肉名",
+  "searchPlaceholder": "種目名・筋肉名で検索",
   "categoryLabel": "部位で絞り込む",
   "allCategories": "すべて",
   "resultTemplate": "{count}種目",

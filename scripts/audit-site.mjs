@@ -3,6 +3,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, posix } from "node:path";
+import { cardImage } from "./card-images.mjs";
 
 import {
     JAPANESE_LEFTOVER_PATTERNS,
@@ -91,6 +92,7 @@ const expectedSitemapAlternateLinkCount = Array.from(sitemapUrls)
 const indexableMetadata = [];
 const errors = [];
 let suppressedErrorCount = 0;
+const searchFiles = auditSearchFiles();
 
 assert(!/https:\/\/(?:ko|zh-hant|zh-hans|es|fr|de|id|pt-br|en)\.shibamuscle\.com/i.test(sitemap), "sitemap.xml: old locale subdomain URL remains");
 assert(sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'), "sitemap.xml: xhtml namespace for hreflang alternates is missing");
@@ -323,12 +325,26 @@ for (const entry of htmlEntries) {
         auditExerciseCards(entry, html);
     }
 
+    if (!isToolPage && sourceStaticPage?.kind !== "library") {
+        const code = isEnglishOnlyPage ? "en" : entry.locale;
+        const source = extractHtmlAttribute(extractFirstMatch(html, /<dialog class="quick-search"[^>]*>/), "data-source");
+        const url = new URL(source || "", SITE_ORIGIN + "/" + entry.relativePath);
+        assert(url.origin === SITE_ORIGIN && url.pathname + url.search === searchFiles.get(code),
+            `${entry.relativePath}: quick search should load the current ${code} exercise index`);
+    }
+
     if (isExercisePage) {
         assert(/<main class="page-main"/.test(html), `${entry.relativePath}: static main wrapper is missing`);
         assert(/<nav class="breadcrumb" aria-label="/.test(html), `${entry.relativePath}: static breadcrumb is missing`);
         assert(html.includes('id="other-workouts"'), `${entry.relativePath}: other workouts section is missing`);
         auditExerciseTitleLocalization(entry, html);
         auditExercisePrimaryImageAlt(entry, html);
+        const weight = exerciseFileIndex.byFile.get(entry.file).exercise.metadata.measurementKind === "weight";
+        assert(count(html, /<button type="button" data-view=/g) === 3 &&
+            html.includes('id="compare-row"') && html.includes('class="bookmark"'),
+            `${entry.relativePath}: missing exercise comparison or bookmark controls`);
+        assert(html.includes('class="estimate-trigger"') === weight && html.includes('id="estimate-value"') === weight,
+            `${entry.relativePath}: only weight exercises should offer a 1RM estimate`);
         auditRecordImageLoading(entry, html);
         assert(count(html, /<li\b[^>]*\bdata-tab="[^"]+"><button type="button" aria-pressed="(?:true|false)">/g) === 4,
             `${entry.relativePath}: missing keyboard-accessible standards filters`);
@@ -409,6 +425,34 @@ function auditExerciseCategoryLinks(entry, html) {
     });
 }
 
+function auditSearchFiles() {
+    const versions = new Map();
+    for (const { code } of getGeneratedLocales()) {
+        const path = `assets/search/${code}.json`;
+        const raw = readFileSync(join(ROOT, path), "utf8");
+        const { items, options } = JSON.parse(raw);
+        const hash = createHash("sha256").update(raw).digest("hex").slice(0, 10);
+        versions.set(code, `/${path}?v=${hash}`);
+        const slugs = new Set(items.map(item => item.slug));
+        assert(slugs.size === cardImages.size && items.length === slugs.size, `${path}: expected one result per exercise`);
+        assert(options.equipmentFree.length && options.equipmentFree.every(slug => slugs.has(slug)),
+            `${path}: invalid equipment-free exercise list`);
+        for (const item of items) {
+            const image = cardImages.get(item.slug);
+            assert(image && item.name && item.category && item.terms &&
+                item.image === cardImage(assetHref(image, code), 144),
+                `${path}: missing search text or incorrect thumbnail for ${item.slug}`);
+        }
+    }
+    for (const image of cardImages.values()) {
+        for (const width of [144, 512]) {
+            const file = cardImage(image, width);
+            assert(existsSync(join(ROOT, file)), `Missing responsive image: ${file}`);
+        }
+    }
+    return versions;
+}
+
 function auditExerciseCards(entry, html) {
     const detailPage = exerciseFileIndex.byFile.get(entry.file);
     const unit = detailPage?.unit || staticPageByFile.get(entry.file)?.unit || "kg";
@@ -435,6 +479,11 @@ function auditExerciseCards(entry, html) {
         assert(exerciseFileIndex.bySlug.has(slug) && href === `${unit}_${slug}.html` && href !== entry.file, `${label} links to the wrong workout or unit`);
         assert(/<div class="name">\s*[^\s<]/.test(anchor), `${label} is missing its accessible name`);
         assert(image && extractHtmlAttribute(tag, "src") === assetHref(image, entry.locale), `${label} needs its catalog image`);
+        if (image) {
+            const src = assetHref(image, entry.locale);
+            assert(extractHtmlAttribute(tag, "srcset") === `${cardImage(src, 144)} 144w, ${cardImage(src, 512)} 512w`,
+                `${label} needs responsive versions of the catalog image`);
+        }
         assert(extractHtmlAttribute(tag, "loading") === "lazy", `${label} should load its image lazily`);
         assert(!seen.has(slug), `${label} appears twice`);
         seen.add(slug);
@@ -496,10 +545,13 @@ function auditExerciseGrowthFeatures(entry, html, isIndexablePage) {
         assert(/<body class="[^"]*\bgoogle-anno-skip\b/.test(html) && !html.includes("data-overlays="),
             `${entry.relativePath}: exercise pages should exclude ad intents and respect anchor settings`);
         const navigation = extractFirstMatch(html, /<header\b[\s\S]*?<\/header>/);
-        const uninterrupted = [...navigation.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag)
-            .filter(tag => tag.includes("data-lang=") || /href="(?:kg|lb)_/.test(tag));
-        assert(uninterrupted.length === getGeneratedLocales().length + 2 &&
-            uninterrupted.every(tag => extractHtmlAttribute(tag, "data-google-vignette") === "false"),
+        const languages = [...navigation.matchAll(/<a\b[^>]*data-lang=[^>]*>/g)].map(([tag]) => tag);
+        const controls = extractFirstMatch(html, /<div class="reading-title">[\s\S]*?<\/div>/);
+        const units = [...controls.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag);
+        assert(languages.length === getGeneratedLocales().length && units.length === 2 &&
+            units[0].includes(`href="${entry.file}"`) && units[0].includes('aria-current="page"') &&
+            units[1].includes(`href="${entry.file.replace(/^kg_/, "lb_")}"`) &&
+            [...languages, ...units].every(tag => extractHtmlAttribute(tag, "data-google-vignette") === "false"),
             `${entry.relativePath}: unit and language changes should skip full-screen ads`);
         const returns = html.match(/<a\b[^>]*href="[^"]*exercises\.html(?:#[^"]*)?"[^>]*>/g) || [];
         assert(returns.length > 0 && returns.every(tag => extractHtmlAttribute(tag, "data-google-vignette") === "false"),

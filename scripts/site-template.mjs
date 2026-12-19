@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { icon, interfaceCopy } from "./interface.mjs";
+import { cardSources } from "./card-images.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -16,6 +17,7 @@ import {
     getOgLocale,
     getUiText,
     languageAlternates,
+    localizeStaticPage,
     stylesheetHref
 } from "./localization.mjs";
 
@@ -69,7 +71,7 @@ function buildFontBlock(locale = "ja") {
     return `
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=${family}:wght@100..900&display=swap" rel="stylesheet">
+    <link id="locale-font" href="https://fonts.googleapis.com/css2?family=${family}:wght@100..900&display=swap" rel="stylesheet" media="print">
 `;
 }
 
@@ -721,25 +723,57 @@ function renderBrand(locale, resourceLocale) {
     return `<a href="${absoluteUrlForFile("index.html", locale)}" class="brand"><img src="${img}" width="192" height="192" alt="" aria-hidden="true"><span>Shiba</span></a>`;
 }
 
-function renderStaticHeader({ pageType = "content", file = "index.html", unitSwitchHtml = "", locale = "ja", textLocale = locale, resourceLocale = locale } = {}) {
+const librarySource = JSON.parse(readFileSync(join(ROOT, "src/pages/exercises.json"), "utf8"));
+const searchVersions = new Map();
+
+function renderQuickSearch(locale, resourceLocale, extra) {
+    const copy = interfaceCopy(locale);
+    const page = localizeStaticPage(librarySource, locale);
+    if (!searchVersions.has(locale)) {
+        searchVersions.set(locale, versionedFile(`assets/search/${locale}.json`));
+    }
+    const source = assetHref(searchVersions.get(locale), resourceLocale);
+    return `
+    <dialog class="quick-search" id="quick-search" aria-labelledby="find-title" data-source="${source}"
+        data-picks="${escapeAttribute(copy.picks)}" data-count="${escapeAttribute(page.resultTemplate)}"
+        data-loading="${escapeAttribute(copy.loading)}" data-error="${escapeAttribute(copy.searchError)}"
+        data-results="${escapeAttribute(copy.seeResults)}">
+        <div class="quick-head">
+            <h2 id="find-title">${escapeHtml(copy.find)}</h2>
+            <form method="dialog"><button class="close-dialog" aria-label="${escapeAttribute(copy.close)}">${icon("close")}</button></form>
+        </div>
+        <label class="exercise-library-search">
+            ${icon("search")}<span class="sr-only">${escapeHtml(page.searchLabel)}</span>
+            <input type="search" enterkeyhint="search" autocomplete="off" maxlength="150" aria-controls="quick-results" placeholder="${escapeAttribute(page.searchPlaceholder)}" autofocus>
+        </label>
+        <p class="quick-status" role="status" aria-atomic="true"></p>
+        <ul id="quick-results"></ul>
+        <p class="quick-empty" hidden>${escapeHtml(page.emptyText)}</p>
+        <a class="quick-library" href="${absoluteUrlForFile("exercises.html", locale)}"${extra}>${escapeHtml(copy.openLibrary)}${icon("arrow")}</a>
+    </dialog>`;
+}
+
+function renderStaticHeader({ pageType = "content", file = "index.html", locale = "ja", textLocale = locale, resourceLocale = locale } = {}) {
     const copy = interfaceCopy(textLocale);
     const workoutLink = pageType === "exercise" && file.startsWith("kg_") ? NO_VIGNETTE : "";
     const links = [
         ["index.html", copy.app, pageType === "home"],
         ["exercises.html", copy.library, pageType === "library" || pageType === "exercise"],
+        ["methodology.html", copy.calc, file === "methodology.html"],
         ["about.html", copy.about, file === "about.html"]
     ].map(([url, label, active]) =>
-        `<a href="${absoluteUrlForFile(url, textLocale)}"${active ? ' aria-current="page"' : ""}${url === "exercises.html" ? workoutLink : ""}>${escapeHtml(label)}</a>`
+        `<a href="${absoluteUrlForFile(url, textLocale)}${url === "methodology.html" ? "#estimate" : ""}"${active ? ' aria-current="page"' : ""}${url !== "index.html" ? workoutLink : ""}>${escapeHtml(label)}</a>`
     ).join("\n                ");
     const languageLinks = languageAlternates(file).map((item) =>
         `<a href="${escapeAttribute(item.href)}" data-lang="${item.code}" lang="${item.hreflang}"${item.code === textLocale ? ' aria-current="true"' : ""}${workoutLink}>${escapeHtml(item.displayName)}</a>`
     ).join("\n                    ");
     const localeLabel = { ja: "日本語", ko: "한국어", "zh-hans": "简体中文", "zh-hant": "繁體中文", "pt-br": "PT" }[textLocale] || textLocale.toUpperCase();
+    const searchButton = pageType === "library"
+        ? `<button class="find-more" type="button" hidden aria-label="${escapeAttribute(copy.returnSearch)}" aria-controls="exercise-library-search">${icon("search")}</button>`
+        : `<a class="search-trigger" data-open-search href="${absoluteUrlForFile("exercises.html", textLocale)}" title="${escapeAttribute(copy.find)}"${workoutLink}>${icon("search")}<span>${escapeHtml(copy.search)}</span></a>`;
     const action = pageType === "home"
         ? `<a class="button header-download" href="${getAppStoreUrl(textLocale)}" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="header">${escapeHtml(copy.download)}</a>`
-        : pageType === "library"
-            ? `<button class="find-more" type="button" hidden aria-label="${escapeAttribute(copy.returnSearch)}" aria-controls="exercise-library-search">${icon("search")}</button>`
-            : unitSwitchHtml;
+        : "";
 
     return `    <a class="skip-link" href="#main">${escapeHtml(copy.skip)}</a>
     <header class="site-header">
@@ -749,6 +783,7 @@ function renderStaticHeader({ pageType = "content", file = "index.html", unitSwi
                 ${links}
             </nav>
             <div class="header-actions">
+                ${searchButton}
                 <details class="language-picker" name="header" data-dropdown>
                     <summary aria-label="${escapeAttribute(getUiText(textLocale, "language"))} · ${escapeAttribute(localeLabel)}">${icon("globe")}<span>${escapeHtml(localeLabel)}</span>${icon("down")}</summary>
                     <div class="dropdown">
@@ -764,7 +799,7 @@ function renderStaticHeader({ pageType = "content", file = "index.html", unitSwi
                 </details>
             </div>
         </div>
-    </header>`;
+    </header>${pageType === "library" ? "" : renderQuickSearch(textLocale, resourceLocale, workoutLink)}`;
 }
 
 function getAppStoreUrl(locale = "en") {
@@ -883,7 +918,7 @@ ${sections.map((section) => {
             cards.splice(6, 0, middleAd);
         }
         return `        <h2 id="${escapeAttribute(section.id)}" class="section-title" hidden>${escapeHtml(localizedTitle)}</h2>
-        <div class="exercise-cards-container" aria-labelledby="${escapeAttribute(titleId)}">
+        <div class="exercise-cards-container" role="group" aria-labelledby="${escapeAttribute(titleId)}">
 ${cards.join("\n")}
         </div>`;
     }).join("\n")}${viewAllLink}
@@ -922,7 +957,7 @@ function renderCard(card, unit, locale = "ja", section = {}, { skipVignette = fa
                     data-primary-muscles="${escapeAttribute(primaryMuscles)}"
                     data-tags="${escapeAttribute(tags)}"
                     data-aliases="${escapeAttribute(aliases)}">
-                    <img src="${escapeAttribute(image)}" alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low"${imageSizeAttributes(image)}>
+                    <img src="${escapeAttribute(image)}" ${cardSources(image)} alt="" aria-hidden="true" loading="lazy" decoding="async" fetchpriority="low"${imageSizeAttributes(image)}>
                     <div class="exercise-details">
                         <div class="name">${escapeHtml(name)}</div>
                         <div class="category">${escapeHtml(category)}</div>

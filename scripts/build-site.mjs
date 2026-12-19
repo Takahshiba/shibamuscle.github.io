@@ -19,6 +19,7 @@ if (missingLocales.length) {
 
 const steps = [
     ["scripts/prepare-app-screens.mjs", "Preparing the app preview"],
+    ["scripts/prepare-card-images.mjs", "Preparing exercise images for search and cards"],
     // These published assets only change on a brand refresh or a store export.
     ...(process.env.SHIBA_REFRESH_ICONS === "1" ? [["scripts/generate-site-icons.mjs", "Generating site icons"]] : []),
     ...(process.env.SHIBA_REFRESH_SOCIAL === "1" ? [["scripts/generate-app-social-card.mjs", "Generating the social card"]] : []),
