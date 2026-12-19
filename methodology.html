@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>データの見方 | Shiba Muscle</title>
+    <title>推定1RMの計算方法と筋力基準表の見方 | Shiba Muscle</title>
 
     <link rel="preload" href="./assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -63,7 +63,7 @@
 
     <link rel="stylesheet" href="styles.css?v=e3f007d6df">
 
-    <meta name="description" content="平均重量、平均レップ数、筋力基準表、主働筋情報、kg/lb単位切替を安全に読み解く方法を説明します。">
+    <meta name="description" content="ベンチプレスで60kgを5回挙げたら、推定1RMは何kg？ 重量と回数から計算するEpley式と、計算結果を体重別の筋力基準表で比較する手順を具体例で解説します。">
     <meta name="author" content="Shiba Muscle">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
     <meta name="theme-color" content="#ffffff">
@@ -81,10 +81,10 @@
     <link rel="alternate" hreflang="en" href="https://shibamuscle.com/en/methodology.html">
     <link rel="alternate" hreflang="x-default" href="https://shibamuscle.com/en/methodology.html">
     <meta property="og:type" content="article">
-    <meta property="og:updated_time" content="2026-12-18T23:22:07.000Z">
+    <meta property="og:updated_time" content="2026-12-19T04:15:43.000Z">
     <meta property="article:published_time" content="2026-04-27T05:42:06.000Z">
-    <meta property="article:modified_time" content="2026-12-18T23:22:07.000Z">
-    <meta property="article:section" content="データの見方">
+    <meta property="article:modified_time" content="2026-12-19T04:15:43.000Z">
+    <meta property="article:section" content="推定1RMの計算方法と筋力基準表の見方">
     <meta property="og:site_name" content="Shiba Muscle">
     <meta property="og:locale" content="ja_JP">
     <meta property="og:locale:alternate" content="ko_KR">
@@ -96,8 +96,8 @@
     <meta property="og:locale:alternate" content="id_ID">
     <meta property="og:locale:alternate" content="pt_BR">
     <meta property="og:locale:alternate" content="en_US">
-    <meta property="og:title" content="データの見方 | Shiba Muscle">
-    <meta property="og:description" content="平均重量、平均レップ数、筋力基準表、主働筋情報、kg/lb単位切替を安全に読み解く方法を説明します。">
+    <meta property="og:title" content="推定1RMの計算方法と筋力基準表の見方 | Shiba Muscle">
+    <meta property="og:description" content="ベンチプレスで60kgを5回挙げたら、推定1RMは何kg？ 重量と回数から計算するEpley式と、計算結果を体重別の筋力基準表で比較する手順を具体例で解説します。">
     <meta property="og:url" content="https://shibamuscle.com/methodology.html">
     <meta property="og:image" content="https://shibamuscle.com/assets/app/strength-percentile.jpg">
     <meta property="og:image:secure_url" content="https://shibamuscle.com/assets/app/strength-percentile.jpg">
@@ -106,11 +106,11 @@
     <meta property="og:image:height" content="900">
     <meta property="og:image:alt" content="ShibaのStrength Percentile分析画面プレビュー">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="データの見方 | Shiba Muscle">
-    <meta name="twitter:description" content="平均重量、平均レップ数、筋力基準表、主働筋情報、kg/lb単位切替を安全に読み解く方法を説明します。">
+    <meta name="twitter:title" content="推定1RMの計算方法と筋力基準表の見方 | Shiba Muscle">
+    <meta name="twitter:description" content="ベンチプレスで60kgを5回挙げたら、推定1RMは何kg？ 重量と回数から計算するEpley式と、計算結果を体重別の筋力基準表で比較する手順を具体例で解説します。">
     <meta name="twitter:image" content="https://shibamuscle.com/assets/app/strength-percentile.jpg">
     <meta name="twitter:image:alt" content="ShibaのStrength Percentile分析画面プレビュー">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://shibamuscle.com/#organization","name":"Shiba Muscle","alternateName":"Shiba","description":"Shiba Muscle provides localized strength training standards and the Shiba workout planning and logging app.","url":"https://shibamuscle.com","email":"info@shibamuscle.com","publishingPrinciples":"https://shibamuscle.com/methodology.html","logo":{"@type":"ImageObject","url":"https://shibamuscle.com/assets/app/shiba-favicon.png","contentUrl":"https://shibamuscle.com/assets/app/shiba-favicon.png","encodingFormat":"image/png","width":1024,"height":1024},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"info@shibamuscle.com","url":"https://shibamuscle.com/contact.html","availableLanguage":["ja","en","ko","zh-Hant","zh-Hans","es","fr","de","id"]}},{"@type":"WebSite","@id":"https://shibamuscle.com/#website","url":"https://shibamuscle.com/","name":"Shiba Muscle","inLanguage":"ja","hasPart":[{"@type":"SiteNavigationElement","name":"ホーム","url":"https://shibamuscle.com/"},{"@type":"SiteNavigationElement","name":"種目ライブラリ","url":"https://shibamuscle.com/exercises.html"},{"@type":"SiteNavigationElement","name":"Shiba Muscleについて","url":"https://shibamuscle.com/about.html"},{"@type":"SiteNavigationElement","name":"データの見方","url":"https://shibamuscle.com/methodology.html"},{"@type":"SiteNavigationElement","name":"データ利用条件","url":"https://shibamuscle.com/data-terms.html"},{"@type":"SiteNavigationElement","name":"お問い合わせ","url":"https://shibamuscle.com/contact.html"},{"@type":"SiteNavigationElement","name":"プライバシーポリシー","url":"https://shibamuscle.com/privacy-policy.html"}],"publisher":{"@id":"https://shibamuscle.com/#organization"}},{"@type":"ImageObject","@id":"https://shibamuscle.com/methodology.html#primaryimage","url":"https://shibamuscle.com/assets/app/strength-percentile.jpg","contentUrl":"https://shibamuscle.com/assets/app/strength-percentile.jpg","encodingFormat":"image/jpeg","width":414,"height":900,"caption":"ShibaのStrength Percentile分析画面プレビュー","representativeOfPage":true},{"@type":["WebPage"],"@id":"https://shibamuscle.com/methodology.html#webpage","url":"https://shibamuscle.com/methodology.html","name":"データの見方 | Shiba Muscle","description":"平均重量、平均レップ数、筋力基準表、主働筋情報、kg/lb単位切替を安全に読み解く方法を説明します。","inLanguage":"ja","datePublished":"2026-04-27T05:42:06.000Z","dateModified":"2026-12-18T23:22:07.000Z","isPartOf":{"@id":"https://shibamuscle.com/#website"},"publisher":{"@id":"https://shibamuscle.com/#organization"},"primaryImageOfPage":{"@id":"https://shibamuscle.com/methodology.html#primaryimage"},"image":{"@id":"https://shibamuscle.com/methodology.html#primaryimage"},"breadcrumb":{"@id":"https://shibamuscle.com/methodology.html#breadcrumb"},"mainEntity":{"@id":"https://shibamuscle.com/methodology.html#article"}},{"@type":"BreadcrumbList","@id":"https://shibamuscle.com/methodology.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://shibamuscle.com/"},{"@type":"ListItem","position":2,"name":"データの見方","item":"https://shibamuscle.com/methodology.html"}]},{"@type":"Article","@id":"https://shibamuscle.com/methodology.html#article","headline":"データの見方","name":"データの見方","description":"平均重量、平均レップ数、筋力基準表、主働筋情報、kg/lb単位切替を安全に読み解く方法を説明します。","url":"https://shibamuscle.com/methodology.html","inLanguage":"ja","datePublished":"2026-04-27T05:42:06.000Z","dateModified":"2026-12-18T23:22:07.000Z","image":["https://shibamuscle.com/assets/app/strength-percentile.jpg"],"mainEntityOfPage":{"@id":"https://shibamuscle.com/methodology.html#webpage"},"articleSection":"データの見方","keywords":"データの見方, 平均重量と平均レップ数, サイトの表とアプリの推定1RM, 基準表のレベル, 安全に使うために, データの出典と換算","author":{"@id":"https://shibamuscle.com/#organization"},"publisher":{"@id":"https://shibamuscle.com/#organization"},"publishingPrinciples":"https://shibamuscle.com/methodology.html","isAccessibleForFree":true}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://shibamuscle.com/#organization","name":"Shiba Muscle","alternateName":"Shiba","description":"Shiba Muscle provides localized strength training standards and the Shiba workout planning and logging app.","url":"https://shibamuscle.com","email":"info@shibamuscle.com","publishingPrinciples":"https://shibamuscle.com/methodology.html","logo":{"@type":"ImageObject","url":"https://shibamuscle.com/assets/app/shiba-favicon.png","contentUrl":"https://shibamuscle.com/assets/app/shiba-favicon.png","encodingFormat":"image/png","width":1024,"height":1024},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"info@shibamuscle.com","url":"https://shibamuscle.com/contact.html","availableLanguage":["ja","en","ko","zh-Hant","zh-Hans","es","fr","de","id"]}},{"@type":"WebSite","@id":"https://shibamuscle.com/#website","url":"https://shibamuscle.com/","name":"Shiba Muscle","inLanguage":"ja","hasPart":[{"@type":"SiteNavigationElement","name":"ホーム","url":"https://shibamuscle.com/"},{"@type":"SiteNavigationElement","name":"種目ライブラリ","url":"https://shibamuscle.com/exercises.html"},{"@type":"SiteNavigationElement","name":"Shiba Muscleについて","url":"https://shibamuscle.com/about.html"},{"@type":"SiteNavigationElement","name":"データの見方","url":"https://shibamuscle.com/methodology.html"},{"@type":"SiteNavigationElement","name":"データ利用条件","url":"https://shibamuscle.com/data-terms.html"},{"@type":"SiteNavigationElement","name":"お問い合わせ","url":"https://shibamuscle.com/contact.html"},{"@type":"SiteNavigationElement","name":"プライバシーポリシー","url":"https://shibamuscle.com/privacy-policy.html"}],"publisher":{"@id":"https://shibamuscle.com/#organization"}},{"@type":"ImageObject","@id":"https://shibamuscle.com/methodology.html#primaryimage","url":"https://shibamuscle.com/assets/app/strength-percentile.jpg","contentUrl":"https://shibamuscle.com/assets/app/strength-percentile.jpg","encodingFormat":"image/jpeg","width":414,"height":900,"caption":"ShibaのStrength Percentile分析画面プレビュー","representativeOfPage":true},{"@type":["WebPage"],"@id":"https://shibamuscle.com/methodology.html#webpage","url":"https://shibamuscle.com/methodology.html","name":"推定1RMの計算方法と筋力基準表の見方 | Shiba Muscle","description":"ベンチプレスで60kgを5回挙げたら、推定1RMは何kg？ 重量と回数から計算するEpley式と、計算結果を体重別の筋力基準表で比較する手順を具体例で解説します。","inLanguage":"ja","datePublished":"2026-04-27T05:42:06.000Z","dateModified":"2026-12-19T04:15:43.000Z","isPartOf":{"@id":"https://shibamuscle.com/#website"},"publisher":{"@id":"https://shibamuscle.com/#organization"},"primaryImageOfPage":{"@id":"https://shibamuscle.com/methodology.html#primaryimage"},"image":{"@id":"https://shibamuscle.com/methodology.html#primaryimage"},"breadcrumb":{"@id":"https://shibamuscle.com/methodology.html#breadcrumb"},"mainEntity":{"@id":"https://shibamuscle.com/methodology.html#article"}},{"@type":"BreadcrumbList","@id":"https://shibamuscle.com/methodology.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://shibamuscle.com/"},{"@type":"ListItem","position":2,"name":"推定1RMの計算方法と筋力基準表の見方","item":"https://shibamuscle.com/methodology.html"}]},{"@type":"Article","@id":"https://shibamuscle.com/methodology.html#article","headline":"推定1RMの計算方法と筋力基準表の見方","name":"推定1RMの計算方法と筋力基準表の見方","description":"ベンチプレスで60kgを5回挙げたら、推定1RMは何kg？ 重量と回数から計算するEpley式と、計算結果を体重別の筋力基準表で比較する手順を具体例で解説します。","url":"https://shibamuscle.com/methodology.html","inLanguage":"ja","datePublished":"2026-04-27T05:42:06.000Z","dateModified":"2026-12-19T04:15:43.000Z","image":["https://shibamuscle.com/assets/app/strength-percentile.jpg"],"mainEntityOfPage":{"@id":"https://shibamuscle.com/methodology.html#webpage"},"articleSection":"推定1RMの計算方法と筋力基準表の見方","keywords":"推定1RMの計算方法と筋力基準表の見方, 平均重量と平均レップ数, 推定1RMの計算例｜ベンチプレス60kgを5回, 体重別の筋力基準表でレベルを確認する方法, 安全に使うために, データの出典と換算","author":{"@id":"https://shibamuscle.com/#organization"},"publisher":{"@id":"https://shibamuscle.com/#organization"},"publishingPrinciples":"https://shibamuscle.com/methodology.html","isAccessibleForFree":true}]}</script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-D9K58THBFM"></script>
     <script>
@@ -164,8 +164,8 @@
 
         <section class="container content-shell policy-shell app-policy-shell">
             <div class="content-intro">
-                <h1>データの見方</h1>
-                <p>重量や回数は目安です。体重、フォーム、経験によって変わります。</p>
+                <h1>推定1RMの計算方法と筋力基準表の見方</h1>
+                <p>ベンチプレスで60kgを正しいフォームで挙げられるのが5回までなら、推定1RMは70kgです。この例で、普段のセット記録から1回の最大重量を見積もり、基準表と比べてみましょう。</p>
                 <dl class="data-gloss">
                     <div><dt>1RM</dt><dd>1回の最大重量</dd></div>
                     <div><dt>回</dt><dd>1セットあたり</dd></div>
@@ -174,8 +174,8 @@
                     <summary>目次から探す<svg class="icon icon-next" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></summary>
                     <nav aria-label="目次から探す">
                         <a href="#section-1">平均重量と平均レップ数</a>
-                        <a href="#section-2">サイトの表とアプリの推定1RM</a>
-                        <a href="#section-3">基準表のレベル</a>
+                        <a href="#section-2">推定1RMの計算例｜ベンチプレス60kgを5回</a>
+                        <a href="#section-3">体重別の筋力基準表でレベルを確認する方法</a>
                         <a href="#section-4">安全に使うために</a>
                         <a href="#section-5">データの出典と換算</a>
                     </nav>
@@ -184,18 +184,25 @@
 
             <section class="content-card policy-section">
                 <h2 id="section-1" tabindex="-1">平均重量と平均レップ数</h2>
-                <p>重量種目では平均重量を、主に自重や反復回数で比較しやすい種目では平均レップ数を表示しています。どちらも、個人差をならした参考値として扱ってください。</p>
-                <p>kgページとlbページは同じ種目の単位違いです。日本語ページではkgを初期単位にしています。</p>
+                <p>重量で比べる種目では、1回だけ挙げられる最大重量（1RM）を基準にします。複数回挙げたときは、セットで使った重量を推定1RMに換算してから平均重量と比べます。</p>
+                <p>平均レップ数が表示される種目では、1セットでできた回数をそのまま比べます。複数のセットの回数は合計しません。</p>
             </section>
 
             <section class="content-card policy-section">
-                <h2 id="section-2" tabindex="-1">サイトの表とアプリの推定1RM</h2>
-                <p>サイトでは性別と体重または年齢を選び、該当する行を読みます。掲載していない条件の値は補間しません。</p>
-                <p>Shibaアプリでは、1回なら挙げた重量、複数回なら重量 ×（1 ＋ 回数 ÷ 30）を推定1RMに使います。回数種目は1セットの回数を比べます。</p>
+                <h2 id="section-2" tabindex="-1">推定1RMの計算例｜ベンチプレス60kgを5回</h2>
+                <p>Shibaアプリでは、1回なら挙げた重量をそのまま使います。2回以上なら、Epley式で推定1RMを求めます。</p>
+                <p>推定1RM ＝ 重量 ×（1 ＋ 回数 ÷ 30）</p>
+                <p>60kg ×（1 ＋ 5 ÷ 30）＝ 70kg</p>
+                <p>推定値には誤差があります。余力を残してセットを終えた場合は、実際の最大重量より低く出ることがあります。推定した重量に挑戦する必要はありません。</p>
             </section>
 
             <section class="content-card policy-section">
-                <h2 id="section-3" tabindex="-1">基準表のレベル</h2>
+                <h2 id="section-3" tabindex="-1">体重別の筋力基準表でレベルを確認する方法</h2>
+                <p>種目ページで性別と「体重別」を選び、自分の体重の行を横に読みます。年齢で比べる場合は「年齢別」に切り替えます。表にない体重や年齢の値は補間していません。</p>
+                <p>例えば体重65kgの男性の場合、ベンチプレスの初級は57kg、中級は79kgです。先ほどの推定1RMの70kgは、初級と中級の間にあたります。</p>
+                <p class="content-link">
+                    <a href="kg_bench-press.html">ベンチプレスの体重別・年齢別の基準重量を見る</a>
+                </p>
                 <ul>
                     <li>基礎　フォームを身につけ、継続を始めた段階の目安</li>
                     <li>初級　半年以上、継続的にトレーニングしている段階の目安</li>
@@ -203,6 +210,9 @@
                     <li>上級　5年以上、計画的に鍛えている人の目安</li>
                     <li>プロ　その種目を専門的に鍛えている高い水準の目安</li>
                 </ul>
+                <p class="content-link">
+                    <a href="exercises.html">ほかの種目の基準を筋トレ種目ライブラリで探す</a>
+                </p>
             </section>
 
             <section class="content-card policy-section">
