@@ -21,6 +21,9 @@ import {
 
 const ADSENSE_CLIENT_ID = "ca-pub-2819086765117537";
 const ADSENSE_SCRIPT_SRC = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`;
+// Opt specific workout links out of interstitials. Do not force anchor ads
+// through data-overlays, which can override a disabled site setting.
+const NO_VIGNETTE = ' data-google-vignette="false"';
 const ANALYTICS_ID = "G-D9K58THBFM";
 const SITE_ORIGIN = "https://shibamuscle.com";
 const SITE_NAME = "Shiba Muscle";
@@ -129,6 +132,7 @@ function iconAssetHref(file, locale = "ja") {
 
 export {
     ADSENSE_CLIENT_ID,
+    NO_VIGNETTE,
     APP_STORE_BADGE_ASSET,
     APP_STORE_URL,
     SITE_SCRIPT,
@@ -724,15 +728,16 @@ function renderBrand(locale, resourceLocale) {
 
 function renderStaticHeader({ pageType = "content", file = "index.html", unitSwitchHtml = "", locale = "ja", textLocale = locale, resourceLocale = locale } = {}) {
     const copy = interfaceCopy(textLocale);
+    const workoutLink = pageType === "exercise" && file.startsWith("kg_") ? NO_VIGNETTE : "";
     const links = [
         ["index.html", copy.app, pageType === "home"],
         ["exercises.html", copy.library, pageType === "library" || pageType === "exercise"],
         ["about.html", copy.about, file === "about.html"]
     ].map(([url, label, active]) =>
-        `<a href="${absoluteUrlForFile(url, textLocale)}"${active ? ' aria-current="page"' : ""}>${escapeHtml(label)}</a>`
+        `<a href="${absoluteUrlForFile(url, textLocale)}"${active ? ' aria-current="page"' : ""}${url === "exercises.html" ? workoutLink : ""}>${escapeHtml(label)}</a>`
     ).join("\n                ");
     const languageLinks = languageAlternates(file).map((item) =>
-        `<a href="${escapeAttribute(item.href)}" data-lang="${item.code}" lang="${item.hreflang}"${item.code === textLocale ? ' aria-current="true"' : ""}>${escapeHtml(item.displayName)}</a>`
+        `<a href="${escapeAttribute(item.href)}" data-lang="${item.code}" lang="${item.hreflang}"${item.code === textLocale ? ' aria-current="true"' : ""}${workoutLink}>${escapeHtml(item.displayName)}</a>`
     ).join("\n                    ");
     const localeLabel = { ja: "日本語", ko: "한국어", "zh-hans": "简体中文", "zh-hant": "繁體中文", "pt-br": "PT" }[textLocale] || textLocale.toUpperCase();
     const action = pageType === "home"
@@ -775,11 +780,12 @@ function getAppStoreUrl(locale = "en") {
 function renderStaticFooter(file, locale = "ja", resourceLocale = locale) {
     const copy = interfaceCopy(locale);
     const home = absoluteUrlForFile("index.html", locale);
-    const link = (file, key) => `<a href="${absoluteUrlForFile(file, locale)}">${escapeHtml(getUiText(locale, key))}</a>`;
+    const workoutLink = file.startsWith("kg_") ? NO_VIGNETTE : "";
+    const link = (target, key) => `<a href="${absoluteUrlForFile(target, locale)}"${target === "exercises.html" ? workoutLink : ""}>${escapeHtml(getUiText(locale, key))}</a>`;
     const isExercise = /^(kg|lb)_/.test(file);
     const categoryLinks = isExercise ? `
             <nav class="footer-categories" id="global-category-nav" aria-label="${escapeAttribute(getUiText(locale, "categories"))}">
-                ${getCategoryNavItems(locale).map(({ id, label }) => `<a href="exercises.html#${id}">${escapeHtml(label)}</a>`).join("\n                ")}
+                ${getCategoryNavItems(locale).map(({ id, label }) => `<a href="exercises.html#${id}"${workoutLink}>${escapeHtml(label)}</a>`).join("\n                ")}
             </nav>` : "";
     const appleCredit = file === "index.html"
         ? '<small lang="en">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</small>'
@@ -812,7 +818,7 @@ function renderStaticFooter(file, locale = "ja", resourceLocale = locale) {
 function renderBreadcrumb(items, locale = "ja") {
     const renderedItems = items.map((item) => {
         if (item.href) {
-            return `<a href="${escapeAttribute(item.href)}">${escapeHtml(item.label)}</a>`;
+            return `<a href="${escapeAttribute(item.href)}"${item.skipVignette ? NO_VIGNETTE : ""}>${escapeHtml(item.label)}</a>`;
         }
 
         return `<span>${escapeHtml(item.label)}</span>`;
@@ -839,6 +845,7 @@ function renderExerciseLibrary(catalogData, {
     cardLimit = 0,
     currentSlug = "",
     middleAd = "",
+    skipVignette = false,
     viewAllHref = "",
     viewAllText = ""
 } = {}) {
@@ -865,7 +872,7 @@ function renderExerciseLibrary(catalogData, {
         })
         .filter((section) => section.cards.length);
     const viewAllLink = viewAllHref
-        ? `\n        <div class="exercise-library-all"><a href="${escapeAttribute(viewAllHref)}">${escapeHtml(viewAllText || getUiText(locale, "exerciseLibrary"))}</a></div>`
+        ? `\n        <div class="exercise-library-all"><a href="${escapeAttribute(viewAllHref)}"${skipVignette ? NO_VIGNETTE : ""}>${escapeHtml(viewAllText || getUiText(locale, "exerciseLibrary"))}</a></div>`
         : "";
     return `
     <div class="${escapeAttribute(containerClass)}">
@@ -875,7 +882,7 @@ ${sections.map((section) => {
         const localizedTitle = locale === "ja" ? section.titles.ja : getCategoryLabel(section, locale);
         // Place the unit in the initial HTML. Moving a loaded AdSense node can
         // reset its iframe or cause a second request on orientation changes.
-        const cards = section.cards.map((card) => renderCard(card, unit, locale, section));
+        const cards = section.cards.map((card) => renderCard(card, unit, locale, section, { skipVignette }));
         if (middleAd) {
             if (cards.length !== 12 || sections.length !== 1) throw new Error(`${currentSlug}: expected 12 related exercises`);
             cards.splice(6, 0, middleAd);
@@ -895,7 +902,7 @@ ${cards.map((card) => renderCard(card, unit, locale)).join("\n")}
         </div>`;
 }
 
-function renderCard(card, unit, locale = "ja", section = {}) {
+function renderCard(card, unit, locale = "ja", section = {}, { skipVignette = false } = {}) {
     const localizedCard = buildLocalizedCard(card, section, locale);
     const tags = (localizedCard.tags?.[locale] || localizedCard.tags?.ja || []).join(" | ");
     const aliases = (localizedCard.aliases?.[locale] || localizedCard.aliases?.ja || []).join(" | ");
@@ -910,7 +917,7 @@ function renderCard(card, unit, locale = "ja", section = {}) {
         ? card.sectionIds
         : [section.id].filter(Boolean);
 
-    return `            <a class="card-link" href="${escapeAttribute(`${unit}_${card.slug}.html`)}">
+    return `            <a class="card-link" href="${escapeAttribute(`${unit}_${card.slug}.html`)}"${skipVignette ? NO_VIGNETTE : ""}>
                 <div class="exercise-card"
                     data-card-slug="${escapeAttribute(card.slug)}"
                     data-category-ids="${escapeAttribute(categoryIds.join(" "))}"
@@ -956,14 +963,16 @@ function renderAdSlot(placement = "", locale = "ja") {
     const index = ["after-muscles", "after-details", "before-footer"].indexOf(placement);
     const label = escapeAttribute(getUiText(locale, "ad"));
     const position = index < 0 ? "" : ` ${index + 1} / 3`;
+    // Keep a responsive banner while reading and browsing. The unit after
+    // all twelve cards can still use the full selection of responsive sizes.
+    const format = placement === "after-muscles" || placement === "after-details" ? "horizontal" : "auto";
     return `
     <div class="container ad-slot-container"${placementAttribute} role="complementary" data-ad-label="${label}" aria-label="${label}${position}">
-        <!-- shiba-horizontal -->
         <ins class="adsbygoogle"
              style="display:block"
              data-ad-client="${ADSENSE_CLIENT_ID}"
              data-ad-slot="3763544828"
-             data-ad-format="auto"
+             data-ad-format="${format}"
              data-full-width-responsive="true"></ins>
         <script>
             (window.adsbygoogle = window.adsbygoogle || []).push({});

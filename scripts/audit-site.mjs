@@ -405,11 +405,15 @@ function auditExerciseCards(entry, html) {
     }
     const expectedCount = detailPage ? 12 : exerciseFileIndex.bySlug.size;
     const seen = new Set();
-    for (const [anchor, href] of html.matchAll(/<a class="card-link" href="([^"]+)">[\s\S]*?<\/a>/g)) {
+    for (const [anchor, href] of html.matchAll(/<a class="card-link" href="([^"]+)"[^>]*>[\s\S]*?<\/a>/g)) {
         const slug = extractHtmlAttribute(anchor, "data-card-slug");
         const image = cardImages.get(slug);
         const tag = extractFirstMatch(anchor, /<img\b[^>]*>/i);
         const label = `${entry.relativePath}: exercise card ${href}`;
+        if (detailPage && unit === "kg") {
+            assert(extractHtmlAttribute(anchor.split(">")[0], "data-google-vignette") === "false",
+                `${label} must allow uninterrupted exercise navigation`);
+        }
         assert(exerciseFileIndex.bySlug.has(slug) && href === `${unit}_${slug}.html` && href !== entry.file, `${label} links to the wrong workout or unit`);
         assert(/<div class="name">\s*[^\s<]/.test(anchor), `${label} is missing its accessible name`);
         assert(image && extractHtmlAttribute(tag, "src") === assetHref(image, entry.locale), `${label} needs its catalog image`);
@@ -467,6 +471,21 @@ function auditExerciseGrowthFeatures(entry, html, isIndexablePage) {
             `${entry.relativePath}: middle placement should be between cards 6 and 7 and last below the list`);
         assert((html.match(/data-ad-slot="3763544828"/g) || []).length === 3 &&
             (html.match(/class="adsbygoogle"/g) || []).length === 3, `${entry.relativePath}: ad unit mismatch`);
+        const formats = [...html.matchAll(/<ins class="adsbygoogle"[^>]*>/g)]
+            .map(([tag]) => extractHtmlAttribute(tag, "data-ad-format"));
+        assert(formats.join(",") === "horizontal,horizontal,auto",
+            `${entry.relativePath}: expected two horizontal units followed by one automatic unit`);
+        assert(/<body class="[^"]*\bgoogle-anno-skip\b/.test(html) && !html.includes("data-overlays="),
+            `${entry.relativePath}: exercise pages should exclude ad intents and respect anchor settings`);
+        const navigation = extractFirstMatch(html, /<header\b[\s\S]*?<\/header>/);
+        const uninterrupted = [...navigation.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag)
+            .filter(tag => tag.includes("data-lang=") || /href="(?:kg|lb)_/.test(tag));
+        assert(uninterrupted.length === getGeneratedLocales().length + 2 &&
+            uninterrupted.every(tag => extractHtmlAttribute(tag, "data-google-vignette") === "false"),
+            `${entry.relativePath}: unit and language changes should skip full-screen ads`);
+        const returns = html.match(/<a\b[^>]*href="[^"]*exercises\.html(?:#[^"]*)?"[^>]*>/g) || [];
+        assert(returns.length > 0 && returns.every(tag => extractHtmlAttribute(tag, "data-google-vignette") === "false"),
+            `${entry.relativePath}: returning to the library should skip full-screen ads`);
     } else {
         assert(smartAppBanners.length === 0, `${entry.relativePath}: noindex secondary-unit page should not have a Smart App Banner`);
     }

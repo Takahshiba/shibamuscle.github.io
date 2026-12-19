@@ -1004,9 +1004,46 @@ dialog[open] { animation: enter .25s ease; }
     .exercise-library-index .exercise-details .name { line-height: 1.48; font-weight: 650; }
     .exercise-cards-container { grid-template-columns: repeat(2,minmax(0,1fr)); }
     .exercise-cards-container .exercise-card > img, .lift-art { border-radius: .75rem; }
-    .exercise-app-cta-band { padding: 1.75rem; border-radius: 1rem; background: var(--paper); align-items: center; text-align: center; gap: 1.25rem; }
-    .exercise-app-cta-band p { display: none; }
-    .exercise-app-cta-band h2 { font-size: 1.25rem; }
+    .exercise-library-app-cta { padding: 1.75rem 1.25rem; border-radius: 1rem; background: var(--paper); align-items: center; text-align: center; gap: 1.25rem; }
+    .exercise-library-app-cta p { display: none; }
+    .exercise-library-app-cta h2 { font-size: 1.25rem; }
+    .exercise-library-app-cta .exercise-app-cta-button { padding: .75rem 1.24rem; font-size: .94rem; }
+    /* The mobile app link follows the final ad. Keep it distinct from a banner. */
+    .exercise-page .exercise-app-cta-band {
+        margin-top: 2rem;
+        border-top: 1px solid var(--divider);
+        border-radius: 0;
+        padding: 1.25rem 0 0;
+        background: transparent;
+        align-items: center;
+    }
+    .exercise-page .exercise-app-cta-band > div { display: none; }
+    .exercise-page .exercise-app-cta-button {
+        padding: .5rem .25rem;
+        font-size: .94rem;
+        font-weight: 640;
+        color: var(--ink);
+        background: transparent;
+        border-radius: .5rem;
+        text-align: start;
+    }
+    .exercise-page .exercise-app-cta-button::before {
+        content: "";
+        flex: none;
+        width: 2rem;
+        height: 2rem;
+        border-radius: .5rem;
+        background: url("assets/icon-192x192.png?v=shiba-4892f51d") center / cover;
+    }
+    .exercise-page .exercise-app-cta-button::after {
+        content: "";
+        flex: none;
+        width: .45rem;
+        height: .45rem;
+        border: solid var(--muted);
+        border-width: 1.5px 1.5px 0 0;
+        transform: rotate(45deg);
+    }
     .toggle-buttons a.active { background: white; color: var(--text); box-shadow: 0 1px 3px #11111322; }
     .exercise-hero { display: flex; gap: .75rem; flex-direction: column; align-items: stretch; padding-top: .5rem; }
     .exercise-hero-copy { display: contents; }
@@ -1041,8 +1078,6 @@ dialog[open] { animation: enter .25s ease; }
     .exercise-page .toggle-buttons a { min-width: 46px; min-height: 44px; display: grid; place-items: center; font-weight: 630; }
     .tabs-container .toggle-buttons { justify-self: end; }
     .exercise-page .exercise-cards-container { grid-template-columns: repeat(2, minmax(0,1fr)); }
-    .exercise-app-cta-band { padding-inline: 1.25rem; }
-    .exercise-app-cta-band .exercise-app-cta-button { padding: .75rem 1.24rem; font-size: .94rem; }
     .average-section-table tbody tr:nth-child(3) > * { background: #fff6ef; }
     .average-section-table tbody tr:nth-child(3) th { color: var(--accent-text); }
     .exercise-disclosure { border-bottom: 1px solid var(--line); }
