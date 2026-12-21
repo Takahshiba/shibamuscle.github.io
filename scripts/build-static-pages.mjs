@@ -703,14 +703,14 @@ function renderContentActions(page, locale) {
             return go(`kg_${slug}.html#reference-standards`, getExerciseName(card, locale));
         });
         return `${renderEstimate(locale, "kg", { example: true })}
-                <nav aria-labelledby="comparison-heading">
-                    <h2 id="comparison-heading">${escapeHtml(copy.standards)} <bdi>(kg)</bdi></h2>
-                    <div class="more-ways">${comparisons.join("")}${go("exercises.html", copy.openLibrary)}</div>
-                </nav>
                 <dl class="data-gloss">
                     <div><dt>1RM</dt><dd>${escapeHtml(copy.strength.replace(/\s*[（(]1RM[）)]/i, ""))}</dd></div>
                     <div><dt>${escapeHtml(copy.repetitions)}</dt><dd>${escapeHtml(copy.perSet)}</dd></div>
-                </dl>`;
+                </dl>
+                <nav class="content-card" aria-labelledby="comparison-heading">
+                    <h2 id="comparison-heading">${escapeHtml(copy.standards)} <bdi>(kg)</bdi></h2>
+                    <div class="more-ways">${comparisons.join("")}${go("exercises.html", copy.library)}</div>
+                </nav>`;
     }
     return "";
 }
