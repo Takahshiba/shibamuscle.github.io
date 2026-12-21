@@ -885,7 +885,7 @@ function getSitemapSourceFiles(file, locale) {
     if (staticPage) {
         const pageSourceFile = file === "index.html" ? "home.json" : file.replace(/\.html$/, ".json");
         const sourceFiles = [join(PAGES_ROOT, pageSourceFile), ...translationSources(locale, file)];
-        if (file === "index.html" || file === "exercises.html") {
+        if (file === "index.html" || file === "exercises.html" || file === "methodology.html") {
             sourceFiles.push(CATALOG_PATH);
         }
         return sourceFiles.filter((filePath) => existsSync(filePath));

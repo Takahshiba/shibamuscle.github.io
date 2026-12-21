@@ -26,6 +26,7 @@ import {
     buildLocalizedCard,
     buildOutputPath,
     getGeneratedLocales,
+    getExerciseName,
     getCategoryLabel,
     getStaticContentOgImageAlt,
     getUiText,
@@ -696,7 +697,16 @@ function renderContentActions(page, locale) {
                 </div>`;
     }
     if (page.file === "methodology.html") {
+        const comparisons = page.comparisonSlugs.map(slug => {
+            const card = libraryRecords.find(record => record.card.slug === slug)?.card;
+            if (card?.measurementKind !== "weight") throw new Error(`Invalid 1RM comparison: ${slug}`);
+            return go(`kg_${slug}.html#reference-standards`, getExerciseName(card, locale));
+        });
         return `${renderEstimate(locale, "kg", { example: true })}
+                <nav aria-labelledby="comparison-heading">
+                    <h2 id="comparison-heading">${escapeHtml(copy.standards)} <bdi>(kg)</bdi></h2>
+                    <div class="more-ways">${comparisons.join("")}${go("exercises.html", copy.openLibrary)}</div>
+                </nav>
                 <dl class="data-gloss">
                     <div><dt>1RM</dt><dd>${escapeHtml(copy.strength.replace(/\s*[（(]1RM[）)]/i, ""))}</dd></div>
                     <div><dt>${escapeHtml(copy.repetitions)}</dt><dd>${escapeHtml(copy.perSet)}</dd></div>
@@ -864,7 +874,7 @@ function getStaticPageDateModified(file, locale) {
     const sourceFile = file === "index.html" ? "home.json" : file.replace(/\.html$/, ".json");
     const sourceFiles = [join(PAGES_ROOT, sourceFile)];
 
-    if (file === "index.html" || file === "exercises.html") {
+    if (file === "index.html" || file === "exercises.html" || file === "methodology.html") {
         sourceFiles.push(CATALOG_PATH);
     }
 

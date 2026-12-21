@@ -41,7 +41,7 @@ export function translationSources(locale, file) {
     if (!originalLanguages.has(key)) files.push(key);
     if (key !== locale) files.push("regions/" + locale);
     if (file === "shiba-privacy-policy.html" && originalLanguages.has(key) && key !== "en") files.push("policies/" + key);
-    if (file === "index.html" || file === "exercises.html" || /^(kg|lb)_/.test(file)) {
+    if (file === "index.html" || file === "exercises.html" || file === "methodology.html" || /^(kg|lb)_/.test(file)) {
         if (!originalLanguages.has(key)) files.push("names/" + key);
         else if (!["ja", "en"].includes(key) && !locale.startsWith("es-")) files.push("../exercise-names");
         if (locale.startsWith("es-")) files.push("names/es-mx");

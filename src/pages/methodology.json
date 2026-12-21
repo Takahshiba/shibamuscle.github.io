@@ -1,9 +1,10 @@
 {
   "file": "methodology.html",
   "kind": "content",
-  "title": "推定1RMの計算方法と筋力基準表の見方 | Shiba Muscle",
-  "description": "ベンチプレスで60kgを5回挙げたら、推定1RMは何kg？ 重量と回数から計算するEpley式と、計算結果を体重別の筋力基準表で比較する手順を具体例で解説します。",
-  "heading": "推定1RMの計算方法と筋力基準表の見方",
+  "title": "1RM計算ツールと筋力基準表の見方 | Shiba Muscle",
+  "description": "挙げた重量と回数から、1回の最大挙上重量（1RM）を推定します。ベンチプレス60kgを5回挙げた例でEpley式の計算方法を解説し、スクワットやデッドリフトも体重別・年齢別の基準表で比較できます。",
+  "heading": "1RM計算ツールと筋力基準表の見方",
+  "comparisonSlugs": ["bench-press", "squat", "deadlift"],
   "ogImage": "https://shibamuscle.com/assets/app/strength-percentile.jpg",
   "appShell": true,
   "shellClass": "policy-shell app-policy-shell",
@@ -15,7 +16,7 @@
     "privacy-policy.css"
   ],
   "intro": [
-    "ベンチプレスで60kgを正しいフォームで挙げられるのが5回までなら、推定1RMは70kgです。この例で、普段のセット記録から1回の最大重量を見積もり、基準表と比べてみましょう。"
+    "挙げた重量と、正しいフォームで続けられた回数を入力すると、1回だけ挙げられる最大重量（1RM）の目安がわかります。ベンチプレスで60kgを5回なら、推定1RMは70kgです。計算した種目を選び、同じ単位で基準表と比べてみましょう。"
   ],
   "sections": [
     {
@@ -58,11 +59,6 @@
             "上級　5年以上、計画的に鍛えている人の目安",
             "プロ　その種目を専門的に鍛えている高い水準の目安"
           ]
-        },
-        {
-          "type": "link",
-          "href": "exercises.html",
-          "text": "ほかの種目の基準を筋トレ種目ライブラリで探す"
         }
       ]
     },

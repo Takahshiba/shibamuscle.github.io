@@ -107,7 +107,19 @@ async function verify(locale) {
         await find("[data-open-search]").click();
         await find("#quick-search input").fill(bench);
         await page.waitForFunction(() => document.querySelector("#quick-search ul a")?.href.endsWith("kg_bench-press.html"));
+        await open("methodology.html", "content");
+        await checkLayout(page, [320, 390, 1081]);
+        const comparison = page.locator('nav[aria-labelledby="comparison-heading"]');
+        for (const slug of ["bench-press", "squat", "deadlift"]) {
+            const href = base + "kg_" + slug + ".html#reference-standards";
+            const link = comparison.locator('a[href="' + href + '"]');
+            assert.equal((await link.innerText()).trim(), index.items.find(item => item.slug === slug).name);
+        }
+        assert.ok(await comparison.locator('a[href="' + base + 'exercises.html"]').isVisible());
         if (staticOnly) return;
+        await comparison.locator('a[href$="kg_squat.html#reference-standards"]').click();
+        await page.waitForURL(base + "kg_squat.html#reference-standards");
+        await page.waitForSelector("#reference-standards[open] table");
         await open("kg_bench-press.html", "exercise");
         await checkLayout(page, [320, 390, 721, 1081]);
         await find(".bookmark").click();
