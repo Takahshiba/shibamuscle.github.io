@@ -5,7 +5,7 @@ import { comparisonTip, exerciseContentSources, standardExample } from "./standa
 import { inferEquipmentTags } from "./exercise-metadata.mjs";
 import { icon, interfaceCopy, rowCopy } from "./interface.mjs";
 import { renderBookmark, renderEstimate } from "./training-tools.mjs";
-import { writeFileSync } from "node:fs";
+import { writeExerciseHtml } from "./build-html.mjs";
 import { join } from "node:path";
 
 import {
@@ -26,7 +26,6 @@ import {
     assetHref,
     buildExerciseDescription,
     buildExerciseSeo,
-    buildExerciseSeoDescription,
     buildExerciseSummary,
     buildOutputPath,
     getCategoryLabel,
@@ -86,7 +85,7 @@ for (const locale of locales) {
     for (const exercise of exercises) {
         for (const [unit, variant] of Object.entries(exercise.variants)) {
             const html = renderExercisePage(exercise, catalog, unit, variant, locale.code);
-            writeFileSync(buildOutputPath(variant.file, locale.code), html);
+            writeExerciseHtml(buildOutputPath(variant.file, locale.code), html);
             generatedPages += 1;
 
             if (generatedPages % 500 === 0) {
@@ -104,7 +103,7 @@ for (const locale of locales) {
         for (const unit of Object.keys(exercise.variants)) {
             const aliasFile = `${unit}_${legacySlug}.html`;
             const html = renderLegacyExerciseAliasPage(exercise, legacySlug, unit, aliasFile, locale.code);
-            writeFileSync(buildOutputPath(aliasFile, locale.code), html);
+            writeExerciseHtml(buildOutputPath(aliasFile, locale.code), html);
             generatedPages += 1;
         }
     }
@@ -120,11 +119,10 @@ function renderExercisePage(exercise, catalogData, unit, variant, locale) {
     const isIndexableUnit = unit === "kg";
     const currentCategory = catalogData.sections.find((section) => section.id === exercise.categoryId);
     const measurementKind = exercise.metadata?.measurementKind || "weight";
-    const title = buildExerciseSeo(exercise, measurementKind, unit, locale).title;
+    const { title, description: seoDescription } = buildExerciseSeo(exercise, measurementKind, unit, locale);
     const categoryLabel = getCategoryLabel(currentCategory || exercise.categoryId, locale);
     const summary = buildExerciseSummary(exercise, currentCategory, measurementKind, locale);
     const description = buildExerciseDescription(exercise, currentCategory, measurementKind, locale);
-    const seoDescription = buildExerciseSeoDescription(exercise, currentCategory, measurementKind, unit, locale);
     const datePublished = getExerciseDatePublished(exercise);
     const dateModified = getSourceLastmodIso(exerciseContentSources(exercise.slug, unit, locale));
     const canonicalUrl = absoluteUrlForFile(canonicalFile, locale);
@@ -579,6 +577,18 @@ function measurementInfo(exercise, locale) {
     };
 }
 
+function renderComparisonTip(slug, unit, locale) {
+    const tip = comparisonTip(slug, unit, locale);
+    if (!tip) return "";
+    const text = escapeHtml(tip).replace(/\{([a-z0-9-]+)\}/g, (_, target) => {
+        const linked = exerciseBySlug.get(target);
+        if (!linked || target === slug) throw new Error(`${slug}: invalid comparison link to ${target}`);
+        return `<a href="${escapeAttribute(linked.variants[unit].file)}"${NO_VIGNETTE}>${escapeHtml(getExerciseName(linked, locale))}</a>`;
+    });
+    if (/[{}]/.test(text)) throw new Error(slug + ": unresolved comparison link");
+    return `<p class="data-source-note">${text}</p>`;
+}
+
 function renderLocalizedExerciseBlock(html, options) {
     const { locale, unit, exercise, block } = options;
     const copy = interfaceCopy(locale);
@@ -589,8 +599,7 @@ function renderLocalizedExerciseBlock(html, options) {
     let content = localizeExerciseHtml(html, options);
     if (block === "average") {
         const example = unit === "kg" ? `<span class="example">${escapeHtml(standardExample(exercise, locale))} </span>` : "";
-        const tip = comparisonTip(exercise.slug, unit, locale);
-        const comparison = tip ? `<p class="data-source-note">${escapeHtml(tip)}</p>` : "";
+        const comparison = renderComparisonTip(exercise.slug, unit, locale);
         const sharedNote = sibling ? `<p class="data-source-note">${escapeHtml(copy.sharedValues.replace("{other}", getExerciseName(exerciseBySlug.get(sibling), locale)))}</p>` : "";
         content = content
             .replace('<div class="container">', '<div class="summary-table">')

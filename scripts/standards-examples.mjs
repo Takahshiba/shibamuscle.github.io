@@ -3,6 +3,8 @@ import { join } from "node:path";
 import { extractTableValue, inferEquipmentTags } from "./exercise-metadata.mjs";
 import { CATALOG_PATH, EXERCISE_SRC_ROOT, SRC_ROOT, readJson } from "./source-data.mjs";
 
+const seoPath = join(SRC_ROOT, "exercise-seo.json");
+export const exerciseSeoCopy = readJson(seoPath);
 const templatePath = join(SRC_ROOT, "standards-examples.json");
 const comparisonsPath = join(SRC_ROOT, "exercise-comparisons-ja.json");
 const templates = readJson(templatePath);
@@ -10,6 +12,7 @@ const comparisons = readJson(comparisonsPath);
 
 export function exerciseContentSources(slug, unit, locale) {
     const sources = [join(EXERCISE_SRC_ROOT, slug + ".json"), CATALOG_PATH];
+    if (exerciseSeoCopy[locale]) sources.push(seoPath);
     if (unit === "kg") {
         sources.push(templatePath);
         if (locale === "ja" && comparisons[slug]) sources.push(comparisonsPath);

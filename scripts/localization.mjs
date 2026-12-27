@@ -3,7 +3,7 @@ import {
     region, translateBlock, translatedTerms, translatePage
 } from "./i18n.mjs";
 import { join } from "node:path";
-import { standardExample } from "./standards-examples.mjs";
+import { exerciseSeoCopy, standardExample } from "./standards-examples.mjs";
 
 import { ROOT, SRC_ROOT, readJson } from "./source-data.mjs";
 
@@ -2718,7 +2718,6 @@ export {
     buildAlternateUrls,
     buildExerciseDescription,
     buildExerciseSeo,
-    buildExerciseSeoDescription,
     buildExerciseSummary,
     buildLocalizedCard,
     buildOutputPath,
@@ -3909,54 +3908,6 @@ function getExerciseName(exerciseOrCard, localeCode = "ja") {
     return exerciseOrCard.names?.ja || exerciseOrCard.name || exerciseOrCard.slug || "";
 }
 
-function getExerciseTitleMetric(kind = "weight", localeCode = "ja") {
-    const metrics = {
-        ja: {
-            reps: "平均・基準レップ",
-            weight: "平均・基準重量"
-        },
-        en: {
-            reps: "Rep standards",
-            weight: "Strength standards"
-        },
-        es: {
-            reps: "Reps",
-            weight: "Fuerza"
-        },
-        "zh-hant": {
-            reps: "次數標準",
-            weight: "力量標準"
-        },
-        "zh-hans": {
-            reps: "次数标准",
-            weight: "力量标准"
-        },
-        de: {
-            reps: "Wdh.-Werte",
-            weight: "Kraftwerte"
-        },
-        fr: {
-            reps: "Répétitions",
-            weight: "Force"
-        },
-        id: {
-            reps: "Repetisi",
-            weight: "Standar"
-        },
-        "pt-br": {
-            reps: "Repetições",
-            weight: "Padrões de força"
-        },
-        ko: {
-            reps: "반복 기준",
-            weight: "중량 기준"
-        }
-    };
-
-    const metricKind = kind === "reps" ? "reps" : "weight";
-    return metrics[localeCode]?.[metricKind] || metrics.ja[metricKind];
-}
-
 function missingTerm(locale, text) {
     throw new Error(`Missing muscle term for ${locale}: ${text}`);
 }
@@ -4056,18 +4007,6 @@ function hasKoreanFinalConsonant(text) {
 
 function topicParticle(text) {
     return hasKoreanFinalConsonant(text) ? "은" : "는";
-}
-
-function objectParticle(text) {
-    return hasKoreanFinalConsonant(text) ? "을" : "를";
-}
-
-function andParticle(text) {
-    return hasKoreanFinalConsonant(text) ? "과" : "와";
-}
-
-function formatKoreanMeasurementPair(copy) {
-    return `${copy.averageLabel}${andParticle(copy.averageLabel)} ${copy.standardsLabel}${objectParticle(copy.standardsLabel)}`;
 }
 
 function buildExerciseSummary(exercise, section, measurementKind, localeCode = "ja") {
@@ -4319,354 +4258,47 @@ function buildExerciseDescription(exercise, section, measurementKind, localeCode
     return `${name}${topicParticle(name)} ${category}의 대표 운동입니다. ${muscles}을 주동근으로 사용하며 평균 중량, 기준 중량, 관련 운동을 함께 비교할 수 있습니다.`;
 }
 
-function buildExerciseSeo(exercise, measurementKind, unit, localeCode = "ja") {
-    const seo = exerciseSeoCopy(exercise, measurementKind, unit, localeCode);
-    if (countCharacters(seo.title) > 75) seo.title = getExerciseName(exercise, localeCode) + " | Shiba Muscle";
-    return seo;
-}
-
-function exerciseSeoCopy(exercise, measurementKind, unit, localeCode) {
-    if (dictionary(localeCode) || region(localeCode)) {
-        const name = getExerciseName(exercise, localeCode);
-        const metric = getMeasurementCopy(measurementKind, localeCode).standardsLabel;
-        const suffix = " | Shiba Muscle";
-        const title = [name + " · " + metric, name].find(text => countCharacters(text + suffix) <= 75) || name;
-        return { title: title + suffix, descriptionPrefix: exerciseSynopsis(exercise, measurementKind, localeCode) };
-    }
-    if (localeCode === "ja") {
-        const copy = getMeasurementCopy(measurementKind, "ja");
-        const titleMetric = getExerciseTitleMetric(measurementKind, "ja");
-        const unitLabel = unit === "lb" ? "lb表" : "kg表";
-        return {
-            title: `${exercise.names.ja}の${titleMetric} | Shiba Muscle`,
-            descriptionPrefix: `${exercise.names.ja}の${copy.averageLabel}と${copy.standardsLabel}を${unitLabel}で確認できるページです。`
-        };
-    }
-
-    if (localeCode === "en") {
-        const copy = getMeasurementCopy(measurementKind, "en");
-        const titleMetric = getExerciseTitleMetric(measurementKind, "en");
-        const name = getExerciseName(exercise, "en");
-        const unitLabel = unit === "lb" ? "lb table" : "kg table";
-
-        return {
-            title: `${name}: ${titleMetric} | Shiba Muscle`,
-            descriptionPrefix: `View ${copy.averageLabel.toLowerCase()} and ${copy.standardsLabel.toLowerCase()} for ${name} with the ${unitLabel}.`
-        };
-    }
-
-    if (localeCode === "es") {
-        const copy = getMeasurementCopy(measurementKind, "es");
-        const titleMetric = getExerciseTitleMetric(measurementKind, "es");
-        const name = getExerciseName(exercise, "es");
-        const unitLabel = unit === "lb" ? "tabla en lb" : "tabla en kg";
-
-        return {
-            title: `${name}: ${titleMetric} | Shiba Muscle`,
-            descriptionPrefix: `Página para consultar ${copy.averageLabel.toLowerCase()} y ${copy.standardsLabel.toLowerCase()} de ${name} con ${unitLabel}.`
-        };
-    }
-
-    if (localeCode === "zh-hant") {
-        const copy = getMeasurementCopy(measurementKind, "zh-hant");
-        const titleMetric = getExerciseTitleMetric(measurementKind, "zh-hant");
-        const name = getExerciseName(exercise, "zh-hant");
-        const unitLabel = unit === "lb" ? "lb 表" : "kg 表";
-
-        return {
-            title: `${name}的${titleMetric} | Shiba Muscle`,
-            descriptionPrefix: `${name}的${copy.averageLabel}與${copy.standardsLabel}可透過${unitLabel}查看。`
-        };
-    }
-
-    if (localeCode === "zh-hans") {
-        const copy = getMeasurementCopy(measurementKind, "zh-hans");
-        const titleMetric = getExerciseTitleMetric(measurementKind, "zh-hans");
-        const name = getExerciseName(exercise, "zh-hans");
-        const unitLabel = unit === "lb" ? "lb 表" : "kg 表";
-
-        return {
-            title: `${name}的${titleMetric} | Shiba Muscle`,
-            descriptionPrefix: `可通过${unitLabel}查看${name}的${copy.averageLabel}与${copy.standardsLabel}。`
-        };
-    }
-
-    if (localeCode === "de") {
-        const copy = getMeasurementCopy(measurementKind, "de");
-        const titleMetric = getExerciseTitleMetric(measurementKind, "de");
-        const name = getExerciseName(exercise, "de");
-        const unitLabel = unit === "lb" ? "lb Tabelle" : "kg Tabelle";
-
-        return {
-            title: `${name}: ${titleMetric} | Shiba Muscle`,
-            descriptionPrefix: `Sieh dir ${copy.averageLabel} und ${copy.standardsLabel} für ${name} in der ${unitLabel} an.`
-        };
-    }
-
-
-    if (localeCode === "fr") {
-        const copy = getMeasurementCopy(measurementKind, "fr");
-        const titleMetric = getExerciseTitleMetric(measurementKind, "fr");
-        const name = getExerciseName(exercise, "fr");
-        const unitLabel = unit === "lb" ? "tableau en lb" : "tableau en kg";
-
-        return {
-            title: `${name} : ${titleMetric} | Shiba Muscle`,
-            descriptionPrefix: `Page pour consulter ${copy.averageLabel.toLowerCase()} et ${copy.standardsLabel.toLowerCase()} de ${name} avec un ${unitLabel}.`
-        };
-    }
-
-    if (localeCode === "id") {
-        const copy = getMeasurementCopy(measurementKind, "id");
-        const titleMetric = getExerciseTitleMetric(measurementKind, "id");
-        const name = getExerciseName(exercise, "id");
-        const unitLabel = unit === "lb" ? "tabel lb" : "tabel kg";
-
-        return {
-            title: `${name}: ${titleMetric} | Shiba Muscle`,
-            descriptionPrefix: `Halaman untuk melihat ${copy.averageLabel.toLowerCase()} dan ${copy.standardsLabel.toLowerCase()} ${name} dengan ${unitLabel}.`
-        };
-    }
-
-    if (localeCode === "pt-br") {
-        const copy = getMeasurementCopy(measurementKind, "pt-br");
-        const titleMetric = getExerciseTitleMetric(measurementKind, "pt-br");
-        const name = getExerciseName(exercise, "pt-br");
-        const unitLabel = unit === "lb" ? "tabela em lb" : "tabela em kg";
-
-        return {
-            title: `${name}: ${titleMetric} | Shiba Muscle`,
-            descriptionPrefix: `Veja ${copy.averageLabel.toLowerCase()} e ${copy.standardsLabel.toLowerCase()} de ${name} com a ${unitLabel}.`
-        };
-    }
-
-    const copy = getMeasurementCopy(measurementKind, "ko");
-    const titleMetric = getExerciseTitleMetric(measurementKind, "ko");
-    const name = getExerciseName(exercise, "ko");
-    const unitLabel = unit === "lb" ? "lb 기준표" : "kg 기준표";
-
-    return {
-        title: `${name} ${titleMetric} | Shiba Muscle`,
-        descriptionPrefix: `${name}의 ${formatKoreanMeasurementPair(copy)} ${unitLabel}로 확인하는 페이지입니다.`
-    };
-}
-
-const SEO_DESCRIPTION_MAX_CHARACTERS = 170;
+const SEO_DESCRIPTION_MAX_CHARACTERS = 180;
 
 function exerciseSynopsis(exercise, kind, locale) {
-    const name = getExerciseName(exercise, locale);
     const text = (dictionary(locale) || region(locale)).detail[kind + "Description"];
-    return text.replace("{name}", () => name);
+    return text.replace("{name}", () => getExerciseName(exercise, locale));
 }
 
-function buildExerciseSeoDescription(exercise, section, measurementKind, unit, localeCode = "ja") {
-    if (dictionary(localeCode) || region(localeCode)) {
-        const copy = exerciseSynopsis(exercise, measurementKind, localeCode);
-        const metric = getMeasurementCopy(measurementKind, localeCode);
-        const summary = [getExerciseName(exercise, localeCode), metric.averageLabel,
-            metric.standardsLabel, getCategoryLabel(section, localeCode)].join(" · ");
-        const specific = countCharacters(copy) <= 174 ? copy : summary;
-        return specific + " (" + unit + ")";
-    }
-    if (localeCode === "ja") {
-        const name = getExerciseName(exercise, "ja");
-        const category = section?.label?.ja || section?.titles?.ja || getCategoryLabel(section || exercise.categoryId, "ja");
-        const unitLabel = unit === "lb" ? "lb表" : "kg表";
-        const metricPhrase = measurementKind === "reps" ? "平均回数・基準回数" : "平均重量・筋力基準";
-        const requiredParts = [
-            `${name}の${metricPhrase}を${unitLabel}で確認できます。`,
-            unit === "kg" ? standardExample(exercise, "ja") : `${category}の代表種目です。`
-        ];
-        const muscleDescription = buildFittingSeoMuscleDescription(requiredParts, exercise, "ja", {
-            separator: "・",
-            format: (muscles) => `主働筋は${muscles}。`
-        });
-        const metricSummary = measurementKind === "reps"
-            ? "関連種目も確認できます。"
-            : "体重別・年齢別の基準表も確認できます。";
-        return buildSeoDescription(requiredParts, [muscleDescription, metricSummary]);
+function buildExerciseSeo(exercise, kind, unit, locale = "ja") {
+    const name = getExerciseName(exercise, locale);
+    const suffix = " | Shiba Muscle";
+    const title = (...choices) => (choices.find(text => countCharacters(text + suffix) <= 75) || name) + suffix;
+    const fields = dictionary(locale) || region(locale);
+    if (fields) {
+        const metric = getMeasurementCopy(kind, locale);
+        const copy = exerciseSynopsis(exercise, kind, locale);
+        const summary = [name, metric.averageLabel, metric.standardsLabel, getCategoryLabel(exercise.categoryId, locale)].join(" · ");
+        return {
+            title: title(name + " · " + metric.standardsLabel),
+            description: (countCharacters(copy) <= 174 ? copy : summary) + " (" + unit + ")"
+        };
     }
 
-    if (localeCode === "en") {
-        const name = getExerciseName(exercise, "en");
-        const category = getCategoryLabel(section || exercise.categoryId, "en").toLowerCase();
-        const unitLabel = unit === "lb" ? "lb table" : "kg table";
-        const metricPhrase = measurementKind === "reps" ? "average reps and rep standards" : "average weight and strength standards";
-        const requiredParts = [
-            `${name}: ${metricPhrase} (${unitLabel}).`,
-            `Category: ${category}.`
-        ];
-        const muscleDescription = buildFittingSeoMuscleDescription(requiredParts, exercise, "en", {
-            separator: ", ",
-            format: (muscles) => `Primary muscles: ${muscles}.`
-        });
-        const metricSummary = measurementKind === "reps"
-            ? "Related exercises included."
-            : "Bodyweight and age tables included.";
-        return buildSeoDescription(requiredParts, [muscleDescription, metricSummary]);
+    const copy = exerciseSeoCopy[locale];
+    const fill = text => text.replace("{name}", () => name).replace("{unit}", unit);
+    const parts = [fill(copy[kind])];
+    // Reuse the exact 70 kg example from the page. Never truncate a number
+    // or imply that a bodyweight-specific reference is the overall average.
+    if (unit === "kg") {
+        const example = standardExample(exercise, locale);
+        if (countCharacters(parts[0] + " " + example) <= SEO_DESCRIPTION_MAX_CHARACTERS) parts.push(example);
     }
-
-    if (localeCode === "es") {
-        const name = getExerciseName(exercise, "es");
-        const category = getCategoryLabel(section || exercise.categoryId, "es").toLowerCase();
-        const unitLabel = unit === "lb" ? "tabla en lb" : "tabla en kg";
-        const metricPhrase = measurementKind === "reps" ? "repeticiones medias y estándares" : "peso medio y estándares de fuerza";
-        const requiredParts = [
-            `${name}: ${metricPhrase} (${unitLabel}).`,
-            `Categoría: ${category}.`
-        ];
-        const muscleDescription = buildFittingSeoMuscleDescription(requiredParts, exercise, "es", {
-            separator: ", ",
-            format: (muscles) => `Músculos principales: ${muscles}.`
-        });
-        const metricSummary = measurementKind === "reps"
-            ? "Incluye ejercicios relacionados."
-            : "Incluye peso corporal y edad.";
-        return buildSeoDescription(requiredParts, [muscleDescription, metricSummary]);
-    }
-
-    if (localeCode === "zh-hant") {
-        const name = getExerciseName(exercise, "zh-hant");
-        const category = getCategoryLabel(section || exercise.categoryId, "zh-hant");
-        const unitLabel = unit === "lb" ? "lb 表" : "kg 表";
-        const metricPhrase = measurementKind === "reps" ? "平均次數與標準次數" : "平均重量與力量標準";
-        const requiredParts = [
-            `${name}的${metricPhrase}可透過${unitLabel}查看。`,
-            `這是${category}的訓練參考頁。`
-        ];
-        const muscleDescription = buildFittingSeoMuscleDescription(requiredParts, exercise, "zh-hant", {
-            separator: "、",
-            format: (muscles) => `主要肌群為${muscles}。`
-        });
-        const metricSummary = measurementKind === "reps"
-            ? "也可查看相關訓練動作。"
-            : "包含體重別與年齡別標準表。";
-        return buildSeoDescription(requiredParts, [muscleDescription, metricSummary]);
-    }
-
-    if (localeCode === "zh-hans") {
-        const name = getExerciseName(exercise, "zh-hans");
-        const category = getCategoryLabel(section || exercise.categoryId, "zh-hans");
-        const unitLabel = unit === "lb" ? "lb 表" : "kg 表";
-        const metricPhrase = measurementKind === "reps" ? "平均次数与标准次数" : "平均重量与力量标准";
-        const requiredParts = [
-            `可通过${unitLabel}查看${name}的${metricPhrase}。`,
-            `这是${category}的训练参考页。`
-        ];
-        const muscleDescription = buildFittingSeoMuscleDescription(requiredParts, exercise, "zh-hans", {
-            separator: "、",
-            format: (muscles) => `主要肌群为${muscles}。`
-        });
-        const metricSummary = measurementKind === "reps"
-            ? "也可查看相关训练动作。"
-            : "包含按体重和年龄的标准表。";
-        return buildSeoDescription(requiredParts, [muscleDescription, metricSummary]);
-    }
-
-    if (localeCode === "de") {
-        const name = getExerciseName(exercise, "de");
-        const category = getCategoryLabel(section || exercise.categoryId, "de");
-        const unitLabel = unit === "lb" ? "lb Tabelle" : "kg Tabelle";
-        const metricPhrase = measurementKind === "reps" ? "Wiederholungen und Standards" : "Durchschnittsgewicht und Kraftwerte";
-        const requiredParts = [
-            `${name}: ${metricPhrase} (${unitLabel}).`,
-            `Bereich: ${category}.`
-        ];
-        const muscleDescription = buildFittingSeoMuscleDescription(requiredParts, exercise, "de", {
-            separator: ", ",
-            format: (muscles) => `Zielmuskulatur: ${muscles}.`
-        });
-        const metricSummary = measurementKind === "reps"
-            ? "Verwandte Übungen enthalten."
-            : "Gewicht und Alter enthalten.";
-        return buildSeoDescription(requiredParts, [muscleDescription, metricSummary]);
-    }
-
-    if (localeCode === "fr") {
-        const name = getExerciseName(exercise, "fr");
-        const category = getCategoryLabel(section || exercise.categoryId, "fr").toLowerCase();
-        const unitLabel = unit === "lb" ? "tableau en lb" : "tableau en kg";
-        const metricPhrase = measurementKind === "reps" ? "répétitions moyennes et standards" : "charge moyenne et standards de force";
-        const requiredParts = [
-            `${name} : ${metricPhrase} (${unitLabel}).`,
-            `Catégorie : ${category}.`
-        ];
-        const muscleDescription = buildFittingSeoMuscleDescription(requiredParts, exercise, "fr", {
-            separator: ", ",
-            format: (muscles) => `Muscles principaux : ${muscles}.`
-        });
-        const metricSummary = measurementKind === "reps"
-            ? "Exercices liés inclus."
-            : "Poids et âge inclus.";
-        return buildSeoDescription(requiredParts, [muscleDescription, metricSummary]);
-    }
-
-    if (localeCode === "id") {
-        const name = getExerciseName(exercise, "id");
-        const category = getCategoryLabel(section || exercise.categoryId, "id").toLowerCase();
-        const unitLabel = unit === "lb" ? "tabel lb" : "tabel kg";
-        const metricPhrase = measurementKind === "reps" ? "repetisi rata-rata dan standar" : "berat rata-rata dan standar kekuatan";
-        const requiredParts = [
-            `${name}: ${metricPhrase} (${unitLabel}).`,
-            `Kategori: ${category}.`
-        ];
-        const muscleDescription = buildFittingSeoMuscleDescription(requiredParts, exercise, "id", {
-            separator: ", ",
-            format: (muscles) => `Otot utama: ${muscles}.`
-        });
-        const metricSummary = measurementKind === "reps"
-            ? "Latihan terkait tersedia."
-            : "Berat badan dan usia tersedia.";
-        return buildSeoDescription(requiredParts, [muscleDescription, metricSummary]);
-    }
-
-    if (localeCode === "pt-br") {
-        const name = getExerciseName(exercise, "pt-br");
-        const category = getCategoryLabel(section || exercise.categoryId, "pt-br").toLowerCase();
-        const unitLabel = unit === "lb" ? "tabela em lb" : "tabela em kg";
-        const metricPhrase = measurementKind === "reps" ? "repetições médias e padrões" : "carga média e padrões de força";
-        const requiredParts = [
-            `${name}: ${metricPhrase} (${unitLabel}).`,
-            `Categoria: ${category}.`
-        ];
-        const muscleDescription = buildFittingSeoMuscleDescription(requiredParts, exercise, "pt-br", {
-            separator: ", ",
-            format: (muscles) => `Músculos principais: ${muscles}.`
-        });
-        const metricSummary = measurementKind === "reps"
-            ? "Exercícios relacionados incluídos."
-            : "Tabelas por peso corporal e idade incluídas.";
-        return buildSeoDescription(requiredParts, [muscleDescription, metricSummary]);
-    }
-
-    const name = getExerciseName(exercise, "ko");
-    const category = getCategoryLabel(section || exercise.categoryId, "ko");
-    const unitLabel = unit === "lb" ? "lb 기준표" : "kg 기준표";
-    const metricPhrase = measurementKind === "reps" ? "평균 반복 횟수와 기준 반복 횟수" : "평균 중량과 기준 중량";
-    const requiredParts = [
-        `${name}의 ${metricPhrase}를 ${unitLabel}로 확인할 수 있습니다.`,
-        `${category} 대표 운동 기준입니다.`
-    ];
-    const muscleDescription = buildFittingSeoMuscleDescription(requiredParts, exercise, "ko", {
-        separator: ", ",
-        format: (muscles) => `주동근은 ${muscles}입니다.`
+    const muscles = buildFittingSeoMuscleDescription(parts, exercise, locale, {
+        separator: copy.separator || ", ",
+        format: value => copy.muscles.replace("{muscles}", () => value)
     });
-    const metricSummary = measurementKind === "reps"
-        ? "관련 운동도 확인할 수 있습니다."
-        : "체중별, 나이별 기준표도 확인할 수 있습니다.";
-    return buildSeoDescription(requiredParts, [muscleDescription, metricSummary]);
-}
-
-function buildSeoDescription(requiredParts, optionalParts, maxLength = SEO_DESCRIPTION_MAX_CHARACTERS) {
-    const parts = requiredParts.filter(Boolean);
-    optionalParts.filter(Boolean).forEach((part) => {
-        const candidate = [...parts, part].join(" ");
-        if (countCharacters(candidate) <= maxLength) {
-            parts.push(part);
-        }
-    });
-
-    return parts.join(" ");
+    if (muscles) parts.push(muscles);
+    const metric = getMeasurementCopy(kind, locale);
+    return {
+        title: title(fill(copy[kind + "Title"]), name + " · " + metric.standardsLabel, name + " · " + metric.detailLabel),
+        description: parts.join(" ")
+    };
 }
 
 function buildFittingSeoMuscleDescription(baseParts, exercise, localeCode, { separator, format }, maxLength = SEO_DESCRIPTION_MAX_CHARACTERS) {

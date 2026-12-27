@@ -5,8 +5,9 @@
 // identical interactive controls only once per language, like the stylesheet.
 // Reject any non-identical content instead of silently using the first copy.
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { readBuildHtml } from "./build-html.mjs";
 import { cardImage } from "./card-images.mjs";
 import { getGeneratedLocales, getUiText } from "./localization.mjs";
 import { interfaceCopy, rowCopy } from "./interface.mjs";
@@ -31,7 +32,7 @@ for (const { code, outputDir } of getGeneratedLocales()) {
         if (!match) continue;
         const [, unit, slug] = match;
         const path = join(folder, file);
-        const html = readFileSync(path, "utf8");
+        const html = readBuildHtml(path);
         if (Object.hasOwn(aliases, slug)) {
             pending.push({ path, html: shortRedirect(html) });
         } else {

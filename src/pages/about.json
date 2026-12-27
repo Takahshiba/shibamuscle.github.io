@@ -1,8 +1,8 @@
 {
   "file": "about.html",
   "kind": "content",
-  "title": "Shiba Muscleについて | Shiba Muscle",
-  "description": "Shiba Muscleの目的、平均重量・筋力基準データの使い方、掲載情報、運営方針をまとめたページです。",
+  "title": "Shiba Muscleについて（シバマッスル）",
+  "description": "Shiba Muscle（シバマッスル）で調べられる筋トレ種目の平均重量や回数、体重別・年齢別の基準表の使い方と運営方針を紹介します。",
   "heading": "Shiba Muscleについて",
   "ogImage": "https://shibamuscle.com/assets/app/muscle-heatmap.png",
   "appShell": true,
@@ -15,7 +15,7 @@
     "privacy-policy.css"
   ],
   "intro": [
-    "Shiba Muscleでは、種目ごとの平均重量や回数、鍛えられる筋肉を調べられます。"
+    "Shiba Muscle（シバマッスル）では、筋トレ種目ごとの平均重量や回数、鍛えられる筋肉を調べられます。"
   ],
   "sections": [
     {

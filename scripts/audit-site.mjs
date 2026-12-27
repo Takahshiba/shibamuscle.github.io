@@ -3,6 +3,8 @@
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, posix } from "node:path";
+import { readBuildHtml } from "./build-html.mjs";
+import { standardExample } from "./standards-examples.mjs";
 import { cardImage } from "./card-images.mjs";
 import { baseLanguage, dictionary, fontFamily, languageTag } from "./i18n.mjs";
 import { escapeAttribute } from "./site-template.mjs";
@@ -26,7 +28,7 @@ import { adSlotScript, pageSecurity, scriptHash } from "./site-security.mjs";
 
 // "audit-site" is also useful on a fresh checkout of the deployed tree.
 // The full build calls this audit before extracting shared controls.
-if (readFileSync("kg_bench-press.html", "utf8").includes("data-layout-header")) {
+if (readBuildHtml("kg_bench-press.html").includes("data-layout-header")) {
     await import("./audit-locales.mjs");
     await import("./audit-public.mjs");
     process.exit(0);
@@ -122,7 +124,7 @@ auditImageSitemapMarkup();
 auditSitemapImageFiles();
 
 for (const entry of htmlEntries) {
-    const html = readFileSync(entry.path, "utf8");
+    const html = readBuildHtml(entry.path);
     if (entry.file === "404.html") console.log("Checking rendered pages: " + entry.locale);
     const sourceStaticPage = staticPageByFile.get(entry.file);
     const localizedStaticPage = sourceStaticPage ? localizeStaticPageForAudit(sourceStaticPage, entry.locale) : null;
@@ -363,32 +365,30 @@ for (const entry of htmlEntries) {
             auditExerciseArticleOpenGraph(entry, html);
         }
 
-        if (entry.locale === "ko") {
-            assert(/<meta name="description" content="[^"]+(kg 기준표|lb 기준표)[^"]*주동근[^"]+">/.test(html), `${entry.relativePath}: Korean exercise description is not specific enough`);
-        } else if (entry.locale === "es") {
-            assert(/<meta name="description" content="[^"]+(tabla en kg|tabla en lb)[^"]*(músculos principales|estándares)[^"]+">/i.test(html), `${entry.relativePath}: Spanish exercise description is not specific enough`);
-        } else if (entry.locale === "zh-hant") {
-            assert(/<meta name="description" content="[^"]+(kg 表|lb 表)[^"]*(主要肌群為|主動肌)[^"]+">/.test(html), `${entry.relativePath}: Traditional Chinese exercise description is not specific enough`);
-        } else if (entry.locale === "zh-hans") {
-            assert(/<meta name="description" content="[^"]+(kg 表|lb 表)[^"]*(主要肌群为|主动肌)[^"]+">/.test(html), `${entry.relativePath}: Simplified Chinese exercise description is not specific enough`);
-        } else if (entry.locale === "fr") {
-            assert(/<meta name="description" content="[^"]+(tableau en kg|tableau en lb)[^"]*(muscles principaux|standards)[^"]+">/i.test(html), `${entry.relativePath}: French exercise description is not specific enough`);
-        } else if (entry.locale === "de") {
-            assert(/<meta name="description" content="[^"]+(kg Tabelle|lb Tabelle)[^"]*(Zielmuskulatur|Tabellen)[^"]+">/.test(html), `${entry.relativePath}: German exercise description is not specific enough`);
-        } else if (entry.locale === "id") {
-            assert(/<meta name="description" content="[^"]+(tabel kg|tabel lb)[^"]*(Otot utama|tabel berdasarkan|standar)[^"]+">/i.test(html), `${entry.relativePath}: Indonesian exercise description is not specific enough`);
-        } else if (entry.locale === "pt-br") {
-            assert(/<meta name="description" content="[^"]+(tabela em kg|tabela em lb)[^"]*(Músculos principais|padrões de força|Tabelas)[^"]+">/i.test(html), `${entry.relativePath}: Portuguese exercise description is not specific enough`);
-        } else if (entry.locale === "en") {
-            assert(/<meta name="description" content="[^"]+(kg table|lb table)[^"]*(Primary muscles|bodyweight tables|strength standards)[^"]+">/i.test(html), `${entry.relativePath}: English exercise description is not specific enough`);
-        } else if (entry.locale === "ja") {
-            assert(/<meta name="description" content="[^"]+(kg表|lb表)[^"]*(主働筋は|主な筋肉は)[^"]+">/.test(html), `${entry.relativePath}: exercise description is not specific enough`);
+        const { exercise, unit } = exerciseFileIndex.byFile.get(entry.file);
+        const name = getExerciseName(exercise, entry.locale);
+        const description = extractFirstGroup(html, /<meta name="description" content="([^"]+)">/i);
+        assert(description.includes(escapeAttribute(name)) && !/[{}]/.test(description),
+            entry.relativePath + ": missing exercise name or unresolved description placeholder");
+        if (dictionary(entry.locale) || baseLanguage(entry.locale) !== entry.locale) {
+            assert(description.endsWith("(" + unit + ")"), entry.relativePath + ": missing localized unit in metadata");
         } else {
-            const { exercise } = exerciseFileIndex.byFile.get(entry.file);
-            const name = getExerciseName(exercise, entry.locale);
-            const description = extractFirstGroup(html, /<meta name="description" content="([^"]+)">/i);
-            assert(description.includes(escapeAttribute(name)) && description.endsWith("(" + entry.file.slice(0, 2) + ")"),
-                entry.relativePath + ": missing localized exercise or unit in metadata");
+            const title = extractFirstGroup(html, /<title>([^<]+)<\/title>/);
+            const repetition = {
+                ja: "1セット", ko: "한 세트", "zh-hans": "每组", "zh-hant": "每組", en: "one set",
+                es: "una serie", fr: "une série", de: "pro Satz", id: "satu set", "pt-br": "uma série"
+            }[entry.locale];
+            assert(weight ? description.includes(unit) && /1RM|one-rep max/.test(description)
+                : description.includes(repetition) && !/1RM|one-rep max|(?:kg|lb)表/.test(description),
+                entry.relativePath + ": description must distinguish a one-rep max from reps per set");
+            if (entry.locale === "ja") {
+                const metric = weight ? "平均重量" : "平均回数";
+                assert(title.includes(metric) && description.includes(metric) && description.includes("主働筋") &&
+                    ["体重別", "年齢別"].every(label => title.includes(label) && description.includes(label)),
+                    entry.relativePath + ": missing Japanese comparison details");
+                if (unit === "kg") assert(description.includes(standardExample(exercise, "ja")),
+                    entry.relativePath + ": bodyweight example must use the displayed reference row");
+            }
         }
     }
 
@@ -971,10 +971,9 @@ function resolveSitemapUrlPath(url) {
 
 function readHeadByRelativePath(relativePath) {
     if (!headCache.has(relativePath)) {
-        const buffer = readFileSync(join(ROOT, relativePath));
-        const headEnd = buffer.indexOf("</head>");
-        const headBuffer = headEnd === -1 ? buffer : buffer.subarray(0, headEnd);
-        headCache.set(relativePath, headBuffer.toString("utf8"));
+        const html = readBuildHtml(join(ROOT, relativePath));
+        const headEnd = html.indexOf("</head>");
+        headCache.set(relativePath, headEnd === -1 ? html : detach(html.slice(0, headEnd)));
     }
 
     return headCache.get(relativePath);
@@ -1230,7 +1229,11 @@ function auditIndexableMetadataQuality() {
         assert(titleLength >= 12 && titleLength <= 75, `${page.path}: title length should stay between 12 and 75 characters`);
         assert(descriptionLength >= 45 && descriptionLength <= 180, `${page.path}: description length should stay between 45 and 180 characters`);
         assert(page.title !== page.description, `${page.path}: title and description should not be identical`);
-        assert(hasBrandedTitleShape(page.title), `${page.path}: title should combine page-specific copy with Shiba or Shiba Muscle branding`);
+        if (page.path.endsWith("about.html")) {
+            assert((page.title.match(/Shiba Muscle/g) || []).length === 1, page.path + ": About title should name Shiba Muscle once");
+        } else {
+            assert(hasBrandedTitleShape(page.title), `${page.path}: title should combine page-specific copy with Shiba or Shiba Muscle branding`);
+        }
         assert(!containsRawUrl(page.title), `${page.path}: title should not contain a raw URL`);
         assert(!containsRawUrl(page.description), `${page.path}: description should not contain a raw URL`);
         assert(!containsImageFilename(page.title), `${page.path}: title should not contain an image filename`);
@@ -1258,7 +1261,7 @@ function auditIndexableInternalReachability() {
     const indexablePages = htmlEntries
         .filter((entry) => !isNoindexHtmlEntry(entry))
         .map((entry) => {
-            const html = readFileSync(entry.path, "utf8");
+            const html = readBuildHtml(entry.path);
             const canonicalUrl = extractFirstGroup(html, /<link rel="canonical" href="([^"]+)">/i);
             return {
                 ...entry,
@@ -1270,7 +1273,7 @@ function auditIndexableInternalReachability() {
     const incomingLinks = new Map(Array.from(indexablePaths, (entryPath) => [entryPath, new Set()]));
 
     indexablePages.forEach((entry) => {
-        const html = readFileSync(entry.path, "utf8");
+        const html = readBuildHtml(entry.path);
         let match;
         const anchorPattern = /<a\b[^>]*>/gi;
 
@@ -2143,6 +2146,7 @@ function auditHomeStructuredData(entry, graph, canonicalUrl, webPage) {
     assert(itemList.itemListOrder === "https://schema.org/ItemListOrderAscending", `${entry.relativePath}: homepage ItemList order is incorrect`);
     assert(itemList.publisher?.["@id"] === "https://shibamuscle.com/#organization", `${entry.relativePath}: homepage ItemList publisher organization is missing`);
     assert(itemList.publishingPrinciples === absoluteUrlForFile("methodology.html", entry.locale), `${entry.relativePath}: homepage ItemList publishingPrinciples URL is incorrect`);
+    assert(referencesStructuredDataNode(webPage?.mainEntity, canonicalUrl + "#application"), entry.relativePath + ": homepage must reference the application");
     assert(referencesStructuredDataNode(webPage?.mainEntity, itemListId), `${entry.relativePath}: WebPage mainEntity should reference homepage ItemList`);
     assert(Array.isArray(itemList.itemListElement) && itemList.itemListElement.length === expectedSlugs.length, `${entry.relativePath}: homepage ItemList entries are incomplete`);
 
@@ -3005,7 +3009,7 @@ function auditSectionDrift(entry, localizedHtml) {
         return;
     }
 
-    if (!standardStructure.has(entry.file)) standardStructure.set(entry.file, buildStructureSignature(readFileSync(jaPath, "utf8")));
+    if (!standardStructure.has(entry.file)) standardStructure.set(entry.file, buildStructureSignature(readBuildHtml(jaPath)));
     const jaSignature = standardStructure.get(entry.file);
     const localizedSignature = buildStructureSignature(localizedHtml);
 
@@ -3128,7 +3132,7 @@ function resolveLocalFragmentTargetPath(from, href) {
 
 function readHtmlIdsByRelativePath(relativePath) {
     if (!htmlIdCache.has(relativePath)) {
-        htmlIdCache.set(relativePath, collectHtmlIds(readFileSync(join(ROOT, relativePath), "utf8")));
+        htmlIdCache.set(relativePath, collectHtmlIds(readBuildHtml(join(ROOT, relativePath))));
     }
 
     return htmlIdCache.get(relativePath);

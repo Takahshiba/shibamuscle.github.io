@@ -7,7 +7,8 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { languageTag } from "./i18n.mjs";
-import { absoluteUrlForFile, getExerciseName, getGeneratedLocales, getOgLocale, localizeStaticPage } from "./localization.mjs";
+import { absoluteUrlForFile, buildExerciseSeo, getExerciseName, getGeneratedLocales, getOgLocale, localizeStaticPage } from "./localization.mjs";
+import { comparisonTip } from "./standards-examples.mjs";
 import { renderStaticHeader, escapeHtml, escapeAttribute } from "./site-template.mjs";
 import { pageSecurity, adSlotScript } from "./site-security.mjs";
 import { loadExercises, loadPages, loadSlugAliases } from "./source-data.mjs";
@@ -16,7 +17,7 @@ const exercises = loadExercises();
 const pages = loadPages();
 const aliases = loadSlugAliases();
 const locales = getGeneratedLocales();
-const exerciseSlugs = new Set(exercises.map(({ slug }) => slug));
+const bySlug = new Map(exercises.map(exercise => [exercise.slug, exercise]));
 const sitemap = readFileSync("sitemap.xml", "utf8");
 const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => url);
 const indexed = new Set(urls);
@@ -134,7 +135,20 @@ for (const locale of locales) {
         scriptsMatch(html, page.file, { ads: false, nested });
         expect(html, '<title>' + escapeHtml(localized.title) + '</title>', path);
         expect(html, '<meta name="description" content="' + escapeAttribute(localized.description) + '">', path);
-        if (page.kind === "home") expect(html, expectedStore, path);
+        if (page.kind === "home") {
+            expect(html, expectedStore, path);
+            const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
+            const home = absoluteUrlForFile("index.html", code);
+            const main = graph.find(node => node["@id"] === home + "#webpage").mainEntity;
+            for (const id of ["application", "exercise-preview-list"]) {
+                assert(main.some(item => item["@id"] === home + "#" + id), path + " missing home entity " + id);
+            }
+            if (code === "ja") {
+                const website = graph.find(node => node["@type"] === "WebSite");
+                assert(website.alternateName.includes("シバマッスル"), path + " missing Japanese site name");
+                expect(html.split("</head>")[1], "シバマッスル", path);
+            }
+        }
         for (const other of locales) {
             expect(html, 'href="' + absoluteUrlForFile(page.noindex ? "index.html" : page.file, other.code) + '" data-lang="' + other.code + '"', path);
         }
@@ -151,6 +165,17 @@ for (const locale of locales) {
             assert(bytes <= 120_000, path + " over 120 KB");
             maxExerciseSize = Math.max(bytes, maxExerciseSize);
             checkHead(html, locale, file, canonical, kg, path);
+            const seo = buildExerciseSeo(exercise, exercise.metadata.measurementKind, unit, code);
+            expect(html, '<title>' + escapeHtml(seo.title) + '</title>', path);
+            expect(html, '<meta name="description" content="' + escapeAttribute(seo.description) + '">', path);
+            if (kg) {
+                expect(html, '<meta property="og:title" content="' + escapeAttribute(seo.title) + '">', path);
+                expect(html, '<meta property="og:description" content="' + escapeAttribute(seo.description) + '">', path);
+            }
+            for (const [, target] of comparisonTip(slug, unit, code).matchAll(/\{([a-z0-9-]+)\}/g)) {
+                const linkedName = getExerciseName(bySlug.get(target), code);
+                expect(html, '<a href="kg_' + target + '.html" data-google-vignette="false">' + escapeHtml(linkedName) + '</a>', path);
+            }
             scriptsMatch(html, file, { nested, ads: kg, layout: asset });
             for (const part of ['<h1>' + escapeHtml(name) + '</h1>', 'data-exercise-slug="' + slug + '"',
                 'data-unit="' + unit + '"', 'data-measurement-kind="' + exercise.metadata.measurementKind + '"',
@@ -162,7 +187,7 @@ for (const locale of locales) {
             const links = [...html.matchAll(/<a class="card-link" href="(kg|lb)_([a-z0-9-]+)\.html"[^>]*>([^<]+)<\/a>/g)];
             assert.equal(links.length, 12, path + " related links");
             for (const [, targetUnit, key] of links) {
-                assert(targetUnit === unit && exerciseSlugs.has(key) && layout.cards[key]?.[2]?.[exercise.categoryId],
+                assert(targetUnit === unit && bySlug.has(key) && layout.cards[key]?.[2]?.[exercise.categoryId],
                     path + " invalid related exercise " + key);
             }
             const placements = Array.from(html.matchAll(/data-ad-placement-key="([^"]+)"/g), (match) => match[1]);

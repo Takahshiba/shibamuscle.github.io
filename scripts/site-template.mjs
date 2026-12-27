@@ -319,6 +319,7 @@ function buildStructuredDataBlock({ canonicalUrl, title, description, locale, do
             "@id": websiteId,
             url: `${SITE_ORIGIN}/`,
             name: SITE_NAME,
+            ...(canonicalUrl === `${SITE_ORIGIN}/` ? { alternateName: ["シバマッスル", "Shiba"] } : {}),
             inLanguage: language,
             hasPart: buildSiteNavigationElements(navigationLocale),
             publisher: { "@id": organizationId }
@@ -823,7 +824,7 @@ function renderStaticFooter(file, locale = "ja", resourceLocale = locale) {
                 </nav>
             </div>
             <div class="footer-bottom">
-                <span>© Shiba Muscle</span>
+                <span>© Shiba Muscle${locale === "ja" && file === "index.html" ? "（シバマッスル）" : ""}</span>
                 <nav aria-label="${escapeAttribute(getUiText(locale, "support"))}">
                     ${link("data-terms.html", "dataTerms")}
                     ${link("privacy-policy.html", "privacy")}

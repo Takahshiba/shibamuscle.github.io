@@ -22,12 +22,14 @@ const executablePath = process.env.CHROME_PATH || [
 const browser = await chromium.launch({ executablePath });
 const failures = [];
 const staticOnly = process.env.SHIBA_STATIC_ONLY === "1";
+const timeoutMs = Number(process.env.SHIBA_BROWSER_TIMEOUT_MS || 4500);
+assert(Number.isFinite(timeoutMs) && timeoutMs > 0, "Invalid browser timeout");
 const widths = [320, 361, 390, 721, 1024, 1081, 1251, 1440];
 const size = width => ({ width, height: width < 390 ? 660 : 844 });
 
 async function newPage(js = true) {
     const page = await browser.newPage({ javaScriptEnabled: js, reducedMotion: "reduce", viewport: size(390) });
-    page.setDefaultTimeout(4500);
+    page.setDefaultTimeout(timeoutMs);
     page.on("pageerror", error => failures.push([page.url(), error.message]));
     page.on("console", message => {
         if (message.type() === "error" && /content security policy/i.test(message.text())) {
@@ -54,7 +56,7 @@ async function checkLayout(page, sizes) {
             await document.fonts.ready;
             await new Promise(resolve => requestAnimationFrame(resolve));
             const issues = [];
-            for (const el of document.querySelectorAll("html, .topbar, h1, .header-download, .showcase h2, .app-benefit, .screen-options button, .language-picker summary")) {
+            for (const el of document.querySelectorAll("html, .topbar, h1, .header-download, .showcase h2, #library-title, #compare-title, .data-source-note, .app-benefit, .screen-options button, .language-picker summary")) {
                 // The compact header deliberately hangs its last button into the gutter.
                 const gutter = el.matches(".topbar") && innerWidth <= 1080 ? 8 : 0;
                 if (el.clientWidth && el.scrollWidth > el.clientWidth + gutter + 2) {
@@ -100,6 +102,14 @@ async function verify(locale) {
         await open("exercises.html", "library");
         await checkLayout(page, [320, 390, 1081]);
         assert.equal(await page.locator("[data-card-slug]").count(), 287);
+        const calculator = find('.exercise-library-hero a[href$="methodology.html#estimate"]');
+        assert.equal(await calculator.getAttribute("href"), base + "methodology.html#estimate");
+        if (code === "ja") {
+            await calculator.click();
+            await page.waitForURL(base + "methodology.html#estimate");
+            await page.waitForSelector("#estimate:visible");
+            await open("exercises.html", "library");
+        }
         await find("[data-library-search]").fill(bench);
         await page.waitForFunction(() => document.querySelector("li:not([hidden]) > a.card-link [data-card-slug]")?.dataset.cardSlug === "bench-press");
         await open("shiba-privacy-policy.html", "content");
@@ -117,6 +127,15 @@ async function verify(locale) {
         }
         assert.ok(await comparison.locator('a[href="' + base + 'exercises.html"]').isVisible());
         if (staticOnly) return;
+        if (code === "ja") {
+            await open("kg_pull-up.html", "exercise");
+            await checkLayout(page, [320, 390, 1081]);
+            assert.match(await page.title(), /懸垂の平均回数/);
+            await find('.data-source-note a[href="kg_chin-up.html"]').click();
+            await page.waitForURL(base + "kg_chin-up.html");
+            assert.equal(await find("h1").innerText(), "チンニング");
+            await open("methodology.html", "content");
+        }
         await comparison.locator('a[href$="kg_squat.html#reference-standards"]').click();
         await page.waitForURL(base + "kg_squat.html#reference-standards");
         await page.waitForSelector("#reference-standards[open] table");

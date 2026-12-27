@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 
 import { spawn } from "node:child_process";
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { getGeneratedLocales } from "./localization.mjs";
@@ -9,6 +10,16 @@ import { getGeneratedLocales } from "./localization.mjs";
 const NORMALIZE_SCRIPT = "scripts/normalize-site.mjs";
 const NORMALIZE_CHUNK_SIZE = Number.parseInt(process.env.SHIBA_NORMALIZE_CHUNK_SIZE || "1000", 10);
 const NORMALIZE_HTML = process.env.SHIBA_NORMALIZE_HTML === "1";
+const compactBuild = process.env.SHIBA_COMPACT_BUILD === "1";
+if (compactBuild && NORMALIZE_HTML) {
+    throw new Error("Full HTML normalization needs intermediate pages on disk. Use only one of SHIBA_COMPACT_BUILD and SHIBA_NORMALIZE_HTML.");
+}
+const htmlCache = compactBuild ? mkdtempSync(join(tmpdir(), "shiba-build-")) : "";
+if (htmlCache) {
+    process.once("exit", () => rmSync(htmlCache, { recursive: true, force: true }));
+    process.once("SIGINT", () => process.exit(130));
+    process.once("SIGTERM", () => process.exit(143));
+}
 
 const steps = [
     ["scripts/audit-locales.mjs", "Checking Apple locale coverage, terms, exercise names and placeholders"],
@@ -84,6 +95,7 @@ function runStep(script, env = {}) {
         cwd: process.cwd(),
         env: {
             ...process.env,
+            SHIBA_BUILD_HTML_CACHE: htmlCache,
             ...env
         }
     });

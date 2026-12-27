@@ -149,7 +149,10 @@ ${renderStaticFooter(page.file, textLocale, resourceLocale)}
                 textLocale,
                 canonicalUrl
             }),
-            mainEntity: { "@id": `${canonicalUrl}#exercise-preview-list` },
+            mainEntity: [
+                { "@id": `${canonicalUrl}#application` },
+                { "@id": `${canonicalUrl}#exercise-preview-list` }
+            ],
             datePublished,
             dateModified
         },
@@ -520,7 +523,7 @@ ${renderBreadcrumb(breadcrumbs, locale)}
         <div class="container exercise-library-hero">
             <div>
                 <div class="library-title"><h1>${escapeHtml(page.heading)}</h1></div>
-                <p class="avg-note">${escapeHtml(page.intro.join(" "))} <a href="${absoluteUrlForFile("methodology.html", locale)}">${escapeHtml(copy.guide)}</a></p>
+                <p class="avg-note">${escapeHtml(page.intro.join(" "))} <a href="${absoluteUrlForFile("methodology.html", locale)}">${escapeHtml(copy.guide)}</a> · <a href="${absoluteUrlForFile("methodology.html", locale)}#estimate">${escapeHtml(copy.calc)}</a></p>
             </div>
             <div class="exercise-library-search-row">
                 <label class="exercise-library-search" for="exercise-library-search">
@@ -822,7 +825,7 @@ function buildStaticContentStructuredData({ page, canonicalUrl, locale, datePubl
         {
             "@type": "Article",
             "@id": `${canonicalUrl}#article`,
-            headline: page.title.replace(/\s*\|\s*(?:Shiba Muscle|Shiba)$/, ""),
+            headline: page.heading,
             name: page.heading,
             description: page.description || (page.intro || []).join(" "),
             url: canonicalUrl,

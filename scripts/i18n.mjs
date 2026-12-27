@@ -103,6 +103,10 @@ export function translatePage(page, locale) {
         applyFields(result, read("policies/" + lang));
     }
     if (edition?.[key]) applyFields(result, edition[key]);
+    // The localized About heading already includes the full site name.
+    if (key === "about" && result.heading.includes("Shiba Muscle") && result.title === result.heading + " | Shiba Muscle") {
+        result.title = result.heading;
+    }
     if (result.ogImage?.endsWith("/shiba-social-card.png")) {
         result.ogImage = localesByCode.get(locale).origin + "/assets/og/app/" + locale + ".jpg";
     }

@@ -10,6 +10,10 @@
   Localized event names, competition conditions, notes and country codes. Figures, athlete names, link targets and dates are in `exercises/*.json`.
 - `exercise-names.json`
   Reviewed local exercise names. Keep the Japanese source and public slugs stable when editing a translation.
+- `exercise-seo.json`
+  Public exercise title and description templates for the original ten editions. The other editions use the corresponding language or region dictionary. Write separate descriptions for a one-rep max and repetitions per set. The renderer inserts the name, unit, main muscles and, where space permits, the same complete 70 kg example that appears on the page. It never truncates an example. The older `metadata.seo` export in each exercise is not used for page rendering.
+- `exercise-comparisons-ja.json`
+  Short tips for comparing Japanese exercise records. A reference such as `{chin-up}` becomes a link to that exercise's kg page using its current Japanese name. Use canonical slugs and plain text. These links work without JavaScript.
 - `library-search.json`
   Locale-specific terms, spelling variants and the reviewed set of equipment-free movements. To add a movement, check the animation as well as the thumbnail.
 - `standards-notes.json`
@@ -63,7 +67,11 @@ The build performs the following checks and updates.
 - audits SEO, analytics, breadcrumbs, locale routing, search indexes, exercise controls and localized output quality on the complete markup
 - factors identical controls into `assets/layout/<code>.js` and then reads back all final HTML, checking table cells against the source, localized links, scripts, structured data and the [GitHub Pages size limit](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
 
-Allow several GB for the intermediate HTML. Before committing, check the build’s final size report. Only the final compact files belong in the published tree. The main text, demonstration, kg/lb links, related exercises and full tables remain in the HTML. Recheck the existing output with `node scripts/audit-site.mjs`. To test page navigation, search, mobile layouts, right-to-left controls, saved exercises, the calculator and tables with JavaScript disabled, use `node scripts/verify-languages.mjs` with Playwright and Chromium. An optional list of codes limits the browser test, e.g. `node scripts/verify-languages.mjs ja ar or zh-hk`. This test serves generated files locally and blocks external requests.
+Allow several GB for the intermediate HTML. On an existing checkout, `SHIBA_COMPACT_BUILD=1 node scripts/build-site.mjs` keeps the intermediate exercise markup in a temporary gzip cache and runs the same audits. New pages still use their normal paths. Full in-place normalization (`SHIBA_NORMALIZE_HTML=1`) requires the standard build.
+
+Before committing, check the build’s final size report. Only the final compact files belong in the published tree. The main text, demonstration, kg/lb links, related exercises and full tables remain in the HTML. Recheck the existing output with `node scripts/audit-site.mjs`. To test page navigation, search, mobile layouts, right-to-left controls, saved exercises, the calculator and tables with JavaScript disabled, use `node scripts/verify-languages.mjs` with Playwright and Chromium. An optional list of codes limits the browser test, e.g. `node scripts/verify-languages.mjs ja ar or zh-hk`. This test serves generated files locally and blocks external requests. Set `SHIBA_BROWSER_TIMEOUT_MS` to increase the default 4,500 ms per action on a busy machine.
+
+For the retired English, Korean and Simplified Chinese hosts, `node scripts/export-legacy-redirects.mjs` prints a CSV of proposed 301 redirects after checking the local destinations. This list includes aliases and paths beyond the Search Console examples. It makes no DNS or hosting changes. The legacy hosts need valid HTTPS certificates and server-side forwarding to serve the redirects.
 
 The shared browser code and styles are in `app.js` and `styles.css`. Exercise links and full reference tables work without JavaScript. The compact comparison uses the rows of those same tables. Bookmarks use exercise slugs in local storage. Temporary return navigation uses the current tab, and calculator inputs stay on the page.
 

@@ -78,6 +78,25 @@ function validatePolicy(code, policy) {
     }
 }
 
+const exerciseSeo = source("exercise-seo");
+assert.deepEqual(new Set(Object.keys(exerciseSeo)), originalLanguages, "Missing or unexpected base SEO locale");
+for (const [code, { separator, ...copy }] of Object.entries(exerciseSeo)) {
+    validateText(code + "/exercise-seo", copy, {
+        weightTitle: "{name}", repsTitle: "{name}", weight: "{name} {unit}", reps: "{name}", muscles: "{muscles}"
+    });
+    if (separator !== undefined) assert(typeof separator === "string" && separator.trim(), code + " muscle separator");
+}
+
+const exerciseSlugs = new Set(exercises.map(exercise => exercise.slug));
+for (const [slug, tip] of Object.entries(source("exercise-comparisons-ja"))) {
+    assert(exerciseSlugs.has(slug), "Unknown comparison source " + slug);
+    const targets = [...tip.matchAll(/\{([a-z0-9-]+)\}/g)].map(match => match[1]);
+    assert.equal(new Set(targets).size, targets.length, "Duplicate comparison link on " + slug);
+    for (const target of targets) {
+        assert(target !== slug && exerciseSlugs.has(target), slug + " invalid comparison target " + target);
+    }
+}
+
 for (const locale of locales) {
     const { code, outputDir, dir, defaultUnit, routePrefix, storefront } = locale;
     assert.equal(outputDir, code === "ja" ? "" : code);

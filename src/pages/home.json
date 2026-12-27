@@ -4,8 +4,8 @@
   "ogImage": "https://shibamuscle.com/assets/app/shiba-social-card.png",
   "unit": "kg",
   "ads": false,
-  "title": "Shiba | iPhoneで筋トレを記録・分析",
-  "description": "ShibaはiPhoneで使える筋トレ記録アプリ。トレーニングの計画、セット記録、推定1RMや総重量の進捗分析、次の種目選びまで。鍛えた部位はヒートマップで確認できます。",
+  "title": "Shiba | iPhoneの筋トレ記録アプリと種目別の筋力基準",
+  "description": "iPhoneの筋トレ記録アプリShibaで、トレーニングの計画からセット記録、推定1RMの進捗分析まで。シバマッスルの種目ライブラリでは、種目選びに役立つ平均重量や回数、鍛えられる筋肉を調べられます。",
   "heading": "iPhoneの筋トレ記録アプリ",
   "lead": "重量と回数を記録すると、週ごとの変化がわかります。",
   "libraryAction": "全{count}種目を見る",
@@ -660,7 +660,7 @@
     "グラフ",
     "に。"
   ],
-  "browse": "種目から探す",
+  "browse": "種目別の平均重量・回数",
   "install": "Shibaで記録する",
   "free": "基本無料・登録不要",
   "preview": "アプリの機能"

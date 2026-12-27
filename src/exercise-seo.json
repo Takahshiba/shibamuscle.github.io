@@ -1,0 +1,75 @@
+{
+  "ja": {
+    "weightTitle": "{name}の平均重量と1RMの目安（体重別・年齢別）",
+    "repsTitle": "{name}の平均回数（男女別・体重別・年齢別）",
+    "weight": "{name}の平均重量を男女別に紹介します。体重別・年齢別の表で、自分の1RM（{unit}）を5段階の基準と比べられます。",
+    "reps": "{name}の1セットあたりの平均回数を男女別に紹介します。体重別・年齢別の表で、自分の回数がどのレベルに当たるかを確認できます。",
+    "muscles": "主働筋は{muscles}です。",
+    "separator": "・"
+  },
+  "ko": {
+    "weightTitle": "{name} 평균 중량과 체중별·나이별 1RM 기준",
+    "repsTitle": "{name} 평균 횟수와 체중별·나이별 반복 횟수 기준",
+    "weight": "{name} 남녀 평균 중량과 체중별·나이별 1RM 기준({unit})을 확인하고 내 기록을 5단계로 비교해 보세요.",
+    "reps": "{name} 한 세트당 평균 횟수를 남녀별로 확인하고 체중과 나이에 따른 기준표로 내 기록을 비교해 보세요.",
+    "muscles": "주동근은 {muscles}입니다."
+  },
+  "zh-hans": {
+    "weightTitle": "{name}平均重量与1RM力量标准（按体重和年龄）",
+    "repsTitle": "{name}一组做多少次？男女平均次数与分级标准",
+    "weight": "查看男女{name}平均重量，按体重或年龄对照五个等级的单次最大重量（1RM，{unit}）。",
+    "reps": "查看男女{name}每组平均次数，按体重或年龄对照五个等级的单组次数标准。",
+    "muscles": "主要锻炼的肌肉为{muscles}。",
+    "separator": "、"
+  },
+  "zh-hant": {
+    "weightTitle": "{name}平均重量與1RM肌力標準（依體重、年齡）",
+    "repsTitle": "{name}一組做幾下？男女平均次數與分級標準",
+    "weight": "查看男女{name}平均重量，依體重或年齡對照五個等級的單次最大重量（1RM，{unit}）。",
+    "reps": "查看男女{name}每組平均次數，依體重或年齡對照五個等級的單組次數標準。",
+    "muscles": "主要訓練的肌群為{muscles}。",
+    "separator": "、"
+  },
+  "en": {
+    "weightTitle": "{name} Strength Standards by Body Weight and Age",
+    "repsTitle": "{name} Rep Standards by Body Weight and Age",
+    "weight": "{name} strength standards for men and women. Compare your one-rep max ({unit}) by body weight, age and experience level.",
+    "reps": "{name} rep standards for men and women. Compare your reps in one set by body weight, age and experience level.",
+    "muscles": "Muscles worked include {muscles}."
+  },
+  "es": {
+    "weightTitle": "{name} – estándares de fuerza por peso y edad",
+    "repsTitle": "{name} – repeticiones por peso y edad",
+    "weight": "{name} – compara tu 1RM ({unit}) con los valores de referencia para hombres y mujeres según el peso corporal, la edad y el nivel.",
+    "reps": "{name} – compara tus repeticiones en una serie con las referencias para hombres y mujeres por peso corporal, edad y nivel.",
+    "muscles": "Músculos principales – {muscles}."
+  },
+  "fr": {
+    "weightTitle": "{name} – niveaux de force par poids et âge",
+    "repsTitle": "{name} – répétitions par poids et âge",
+    "weight": "{name} – compare ton 1RM ({unit}) aux repères pour hommes et femmes selon le poids du corps, l’âge et le niveau.",
+    "reps": "{name} – compare tes répétitions sur une série aux repères pour hommes et femmes selon le poids du corps, l’âge et le niveau.",
+    "muscles": "Muscles sollicités – {muscles}."
+  },
+  "de": {
+    "weightTitle": "{name} – Kraftwerte nach Körpergewicht und Alter",
+    "repsTitle": "{name} – Wiederholungen nach Gewicht und Alter",
+    "weight": "{name} – Vergleiche dein 1RM ({unit}) mit Richtwerten für Männer und Frauen nach Körpergewicht, Alter und Trainingsstand.",
+    "reps": "{name} – Vergleiche deine Wiederholungen pro Satz mit Richtwerten für Männer und Frauen nach Körpergewicht und Alter.",
+    "muscles": "Zielmuskulatur – {muscles}."
+  },
+  "id": {
+    "weightTitle": "{name} – Standar kekuatan menurut berat badan dan usia",
+    "repsTitle": "{name} – Jumlah repetisi menurut berat badan dan usia",
+    "weight": "{name} – Bandingkan 1RM ({unit}) dengan standar pria dan wanita berdasarkan berat badan, usia, dan tingkat pengalaman.",
+    "reps": "{name} – Bandingkan jumlah repetisi dalam satu set dengan standar pria dan wanita berdasarkan berat badan, usia, dan tingkat pengalaman.",
+    "muscles": "Otot utama – {muscles}."
+  },
+  "pt-br": {
+    "weightTitle": "{name} – Padrões de força por peso e idade",
+    "repsTitle": "{name} – Repetições por peso e idade",
+    "weight": "{name} – Compare sua carga máxima para uma repetição (1RM em {unit}) com as referências por sexo, peso corporal, idade e nível.",
+    "reps": "{name} – Compare suas repetições em uma série com as referências para homens e mulheres por peso corporal, idade e nível.",
+    "muscles": "Músculos principais – {muscles}."
+  }
+}
