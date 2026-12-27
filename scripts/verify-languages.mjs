@@ -138,8 +138,10 @@ async function verify(locale) {
         }
         await comparison.locator('a[href$="kg_squat.html#reference-standards"]').click();
         await page.waitForURL(base + "kg_squat.html#reference-standards");
-        await page.waitForSelector("#reference-standards[open] table");
+        await page.waitForSelector("#reference-standards table:visible");
         await open("kg_bench-press.html", "exercise");
+        assert.equal(await page.locator("#reference-standards summary").count(), 0);
+        assert.equal(await page.locator("#reference-standards table:visible").count(), 1);
         await checkLayout(page, [320, 390, 721, 1081]);
         await find(".bookmark").click();
         assert.equal(await find(".bookmark").getAttribute("aria-pressed"), "true");
@@ -152,7 +154,6 @@ async function verify(locale) {
         await page.keyboard.press("Escape");
         await find('[data-view="By bodyweight"]').click();
         assert.ok(await find(".compare-picker").isVisible());
-        await find("#reference-standards summary").click();
         for (const group of ["Male", "Female"]) {
             await find('[data-tab="' + group + '"] button').click();
             for (const axis of ["By bodyweight", "By Age"]) {
@@ -160,7 +161,7 @@ async function verify(locale) {
                 assert.ok(await find('[id="' + group + '-' + axis + '"] table').isVisible());
             }
         }
-        await find('main a[href$="lb_bench-press.html"]').click();
+        await find('#reference-standards a[href$="lb_bench-press.html"]').click();
         await page.waitForURL(base + "lb_bench-press.html");
         await page.waitForSelector('.bookmark[aria-pressed="true"]');
         await checkLayout(page, [320, 390]);
@@ -183,7 +184,6 @@ try {
         const offline = await newPage(false);
         for (const { origin, routePrefix } of checks) {
             await offline.goto(origin + routePrefix + "kg_bench-press.html");
-            await offline.locator("#reference-standards summary").click();
             assert.equal(await offline.locator("#reference-standards table:visible").count(), 4);
             assert.ok(await offline.locator("main a[href$='lb_bench-press.html']").count() >= 1);
         }

@@ -1400,9 +1400,8 @@ dialog[data-keyboard] .quick-library { margin-top: .25rem; min-height: 3rem; }
 }
 
 /* Expanded reference tables */
-.exercise-overview { border-bottom: 1px solid var(--line); }
-.exercise-disclosure { border-bottom: 1px solid var(--line); }
-.exercise-disclosure > summary {
+.exercise-overview, #reference-standards, .exercise-disclosure { border-bottom: 1px solid var(--line); }
+#reference-standards > .section-title, .exercise-disclosure > summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1421,9 +1420,9 @@ dialog[data-keyboard] .quick-library { margin-top: .25rem; min-height: 3rem; }
     transition: transform .18s;
 }
 .exercise-disclosure summary:hover { color: var(--accent-text); }
-.exercise-disclosure[open] { padding-bottom: 2rem; }
+#reference-standards, .exercise-disclosure[open] { padding-bottom: 2rem; }
 .exercise-disclosure[open] > summary::after { transform: translateY(.15rem) rotate(225deg); }
-.exercise-disclosure .section-title { font-weight: 710; font-size: clamp(1.2rem,2.15vw,1.5rem); letter-spacing: -.02em; }
+.reference-section .section-title { font-weight: 710; font-size: clamp(1.2rem,2.15vw,1.5rem); letter-spacing: -.02em; }
 [data-tab-group="Standards Exercise"] {
     display: grid;
     grid-template-columns: auto minmax(0,1fr) auto;
@@ -1457,11 +1456,11 @@ dialog[data-keyboard] .quick-library { margin-top: .25rem; min-height: 3rem; }
 .table-container.shifted tr > :first-child { box-shadow: 2px 0 0 var(--edge); }
 [dir="rtl"] .table-container.shifted tr > :first-child { box-shadow: -2px 0 0 var(--edge); }
 .head-unit { font-weight: 540; font-size: .91em; }
-.exercise-disclosure thead th { background: var(--raised); border-bottom: none; }
-.exercise-disclosure thead th:first-child { border-radius: .75rem 0 0 .75rem; }
-.exercise-disclosure thead th:last-child { border-radius: 0 .75rem .75rem 0; }
+.reference-section thead th { background: var(--raised); border-bottom: none; }
+.reference-section thead th:first-child { border-radius: .75rem 0 0 .75rem; }
+.reference-section thead th:last-child { border-radius: 0 .75rem .75rem 0; }
 .table-container tr > :nth-child(4) { background: var(--tint); color: var(--accent-text); font-weight: 680; }
-@media (hover: hover) { .exercise-disclosure tbody tr:hover > * { background: var(--raised); } }
+@media (hover: hover) { .reference-section tbody tr:hover > * { background: var(--raised); } }
 #reference-about td:nth-child(2) { text-align: start; }
 #reference-about td:last-child { min-width: 7rem; }
 .exercise-disclosure .update-info:first-of-type { margin-top: 0; }
@@ -1510,9 +1509,9 @@ dialog[data-keyboard] .quick-library { margin-top: .25rem; min-height: 3rem; }
     .record-card { padding: 1.25rem; }
 }
 @media (max-width: 720px) {
-    .exercise-disclosure > summary { min-height: 4rem; padding-block: 1.125rem; }
-    .exercise-disclosure .section-title { font-size: 1.1rem; letter-spacing: -.01em; }
-    .exercise-disclosure[open] { padding-bottom: 1.5rem; }
+    #reference-standards > .section-title, .exercise-disclosure > summary { min-height: 4rem; padding-block: 1.125rem; }
+    .reference-section .section-title { font-size: 1.1rem; letter-spacing: -.01em; }
+    #reference-standards, .exercise-disclosure[open] { padding-bottom: 1.5rem; }
     [data-tab-group="Standards Exercise"] { grid-template-columns: minmax(0,1fr) auto; gap: .75rem; }
     .tabs li { flex: 1 1 0; }
     .tabs ul { width: 100%; }
@@ -1520,8 +1519,8 @@ dialog[data-keyboard] .quick-library { margin-top: .25rem; min-height: 3rem; }
     .tabs-container .toggle-buttons { grid-area: 1 / 2; }
     .category-group, .image-group:only-child, .image-group:has(+ div > .toggle-buttons[hidden]) { grid-column: 1 / -1; }
     .subtitle-standards { font-size: 1rem; margin: .625rem 0 .75rem; }
-    .exercise-disclosure table { font-size: .875rem; }
-    .exercise-disclosure :is(td,th) { padding: .75rem .45rem; overflow-wrap: anywhere; }
+    .reference-section table { font-size: .875rem; }
+    .reference-section :is(td,th) { padding: .75rem .45rem; overflow-wrap: anywhere; }
     .table-container :is(td,th) { text-align: center; min-width: 3.2rem; }
     #reference-about td:last-child { min-width: 0; }
     #reference-about th:first-child { width: 23%; }

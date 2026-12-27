@@ -179,7 +179,7 @@ for (const locale of locales) {
             scriptsMatch(html, file, { nested, ads: kg, layout: asset });
             for (const part of ['<h1>' + escapeHtml(name) + '</h1>', 'data-exercise-slug="' + slug + '"',
                 'data-unit="' + unit + '"', 'data-measurement-kind="' + exercise.metadata.measurementKind + '"',
-                'id="reference-standards"', "data-layout-header", "data-layout-footer", "data-layout-levels", expectedStore,
+                '<section class="container reference-section" id="reference-standards">', "data-layout-header", "data-layout-footer", "data-layout-levels", expectedStore,
                 'href="kg_' + slug + '.html"', 'href="lb_' + slug + '.html"', 'class="workout-main-image"']) expect(html, part, path);
             const actual = tables(html, html);
             assert.equal(actual, sourceTables.get(file), path + " reference values or row order differ from Japanese");

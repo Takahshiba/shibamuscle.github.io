@@ -663,9 +663,11 @@ function renderLocalizedExerciseBlock(html, options) {
         const title = exercise.slug === "dumbbell-bench-press" ? copy.inclineRecord : copy.records;
         content = localizeRecordDetails(content, locale, exercise).replace(/<h2 class="section-title">.*?<\/h2>/, `<h2 class="section-title">${escapeHtml(title)}</h2>`);
     }
-    if (block !== "average") {
-        // Native disclosures keep the complete reference tables available
-        // without any JavaScript or reparenting as the viewport changes.
+    if (block === "standards") {
+        content = content.trim()
+            .replace('<div class="container">', '<section class="container reference-section" id="reference-standards">')
+            .replace(/<\/div>$/, "</section>");
+    } else if (block !== "average") {
         content = content.trim()
             .replace(/<div class="container">\s*(<h2\b[^>]*>[\s\S]*?<\/h2>)/, `<div class="container reference-section">
         <details class="exercise-disclosure" id="reference-${block}">

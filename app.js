@@ -512,8 +512,8 @@ function initExercise() {
     const exercise = main.dataset.exerciseSlug;
     const returning = standards?.exercise === exercise ? standards : null;
     createBookmarks().register(main.querySelector(".bookmark"), exercise, main.querySelector("h1").textContent.trim());
-    const group = main.querySelector('[data-tab-group="Standards Exercise"]');
-    const disclosure = group.closest("details");
+    const standardsSection = main.querySelector("#reference-standards");
+    const group = standardsSection.querySelector('[data-tab-group="Standards Exercise"]');
     const units = main.querySelector(".reading-title .toggle-buttons");
     const reps = main.dataset.measurementKind === "reps";
     const genders = [...group.querySelectorAll(".image-group [data-tab]")];
@@ -568,8 +568,8 @@ function initExercise() {
         try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
         const target = document.getElementById(id);
         const details = target?.closest(".exercise-disclosure");
-        if (!details) return;
-        details.open = true;
+        if (details) details.open = true;
+        else if (!standardsSection.contains(target)) return;
         if (panels.includes(target)) {
             const [gender, axis] = target.id.split("-");
             choose(genders, gender);
@@ -586,10 +586,6 @@ function initExercise() {
     }
     arrange();
     compactView.addEventListener("change", arrange);
-    if (returning?.open) disclosure.open = true;
-    disclosure.addEventListener("toggle", () => {
-        if (disclosure.open) trackGrowthEvent("standards_open");
-    });
     showTarget();
     window.addEventListener("hashchange", showTarget);
     function switchUnit(event) {
@@ -600,7 +596,7 @@ function initExercise() {
             return;
         }
         const state = {
-            exercise, open: disclosure.open, gender: selected(genders), axis: selected(axes),
+            exercise, gender: selected(genders), axis: selected(axes),
             view: summary.dataset.view, full: event.currentTarget === extraUnits,
             row: comparison.selection()
         };
@@ -612,7 +608,7 @@ function initExercise() {
     extraUnits.addEventListener("click", switchUnit);
     if (returning && !location.hash) {
         requestAnimationFrame(() => {
-            const target = returning.full ? disclosure : summary;
+            const target = returning.full ? standardsSection : summary;
             if (returning.full || compactView.matches) target.scrollIntoView({ block: "start" });
             target.querySelector('.toggle-buttons [aria-current]')?.focus({ preventScroll: true });
         });
@@ -898,10 +894,9 @@ function navigationState(state) {
         }
     }
     if (state?.standards) {
-        const { exercise, open, gender, axis, view, row, full } = state.standards;
-        if (validSlug(exercise) && typeof open === "boolean" &&
-            ["Male", "Female"].includes(gender) && axes.includes(axis)) {
-            restored.standards = { exercise, open, gender, axis };
+        const { exercise, gender, axis, view, row, full } = state.standards;
+        if (validSlug(exercise) && ["Male", "Female"].includes(gender) && axes.includes(axis)) {
+            restored.standards = { exercise, gender, axis };
             if (view === "average" || axes.includes(view)) restored.standards.view = view;
             if (full === true) restored.standards.full = true;
             if (axes.includes(view) && row?.view === view && ["kg", "lb"].includes(row.unit) &&
