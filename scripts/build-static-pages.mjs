@@ -48,6 +48,7 @@ import {
 const catalog = loadCatalog();
 const search = readJson(join(SRC_ROOT, "library-search.json"));
 const libraryRecords = buildUniqueLibraryRecords(catalog);
+const libraryBySlug = new Map(libraryRecords.map(record => [record.card.slug, record]));
 const pages = loadPages();
 const staticPageByFile = new Map(pages.map((page) => [page.file, page]));
 const locales = getGeneratedLocales();
@@ -115,10 +116,11 @@ function renderHomePage(page, catalogData, locale, { resourceLocale = locale, ro
     const datePublished = getStaticPageDatePublished(page.file);
     const dateModified = getStaticPageDateModified(page.file, locale);
     const appImages = page.appImages;
+    const previewCards = buildHomePreviewCards(page, textLocale, resourceLocale);
     const body = `${renderStaticHeader({ pageType: "home", locale, textLocale, resourceLocale })}
 
     <main class="page-main" id="main">
-${renderAppLanding(page, catalogData, locale, textLocale, resourceLocale)}
+${renderAppLanding(page, catalogData, locale, textLocale, resourceLocale, previewCards)}
     </main>
 
 ${renderStaticFooter(page.file, textLocale, resourceLocale)}
@@ -144,7 +146,7 @@ ${renderStaticFooter(page.file, textLocale, resourceLocale)}
             preloadImages: [previewUrl(appImages[previews[0].key], resourceLocale)],
             structuredData: buildHomeStructuredData({
                 page,
-                catalogData,
+                previewCards,
                 locale,
                 textLocale,
                 canonicalUrl
@@ -165,8 +167,7 @@ ${renderStaticFooter(page.file, textLocale, resourceLocale)}
     });
 }
 
-function buildHomeStructuredData({ page, catalogData, locale, textLocale, canonicalUrl }) {
-    const previewCards = buildHomePreviewCards(catalogData, textLocale, page.unit || "kg", locale).slice(0, 4);
+function buildHomeStructuredData({ page, previewCards, locale, textLocale, canonicalUrl }) {
     const itemListId = `${canonicalUrl}#exercise-preview-list`;
 
     return [
@@ -189,8 +190,7 @@ function buildHomeStructuredData({ page, catalogData, locale, textLocale, canoni
         {
             "@type": "ItemList",
             "@id": itemListId,
-            name: getUiText(textLocale, "exerciseLibrary"),
-            description: page.libraryAction.replace("{count}", String(new Set(catalogData.sections.flatMap(({ cards }) => cards.map(({ slug }) => slug))).size)),
+            name: page.browse,
             url: `${canonicalUrl}#library`,
             inLanguage: getGeneratedLocaleHreflang(locale),
             numberOfItems: previewCards.length,
@@ -226,11 +226,9 @@ function absoluteStructuredDataAssetUrl(href) {
 }
 
 
-function renderAppLanding(page, catalogData, locale, textLocale, assetLocale) {
+function renderAppLanding(page, catalogData, locale, textLocale, assetLocale, previewCards) {
     const copy = interfaceCopy(textLocale);
-    const previewCards = buildHomePreviewCards(catalogData, textLocale, page.unit, assetLocale).slice(0, 4);
-    const exerciseCount = new Set(catalogData.sections.flatMap((section) => section.cards.map((card) => card.slug))).size;
-    const libraryAction = page.libraryAction.replace("{count}", String(exerciseCount));
+    const libraryAction = page.libraryAction.replace("{count}", String(libraryRecords.length));
     const asset = (name) => assetHref(name, assetLocale);
     const background = asset(page.appImages.lcp);
     const [before, accent, after] = page.outcome;
@@ -248,7 +246,7 @@ function renderAppLanding(page, catalogData, locale, textLocale, assetLocale) {
     const libraryCards = previewCards.map((card) => `                    <a class="featured-lift" href="${absoluteUrlForFile(card.href, locale)}">
                         <div class="lift-art"><img src="${escapeAttribute(card.image)}" ${cardSources(card.image)} alt="" aria-hidden="true" loading="lazy" fetchpriority="low" decoding="async"${imageSizeAttributes(card.image)}></div>
                         <h3>${escapeHtml(card.name)}${icon("arrow")}</h3>
-                        <span>${escapeHtml(card.category)}</span>
+                        <span>${escapeHtml(card.metric)} · ${escapeHtml(card.category)}</span>
                     </a>`).join("\n");
     const shortcuts = catalogData.sections.map((section) =>
         `<a href="${absoluteUrlForFile("exercises.html", textLocale)}#${section.id}">${escapeHtml(getCategoryLabel(section, textLocale))}</a>`
@@ -367,54 +365,20 @@ function resolveContentHref(href, locale = "ja") {
     return hash ? `${resolvedFile}#${hash}` : resolvedFile;
 }
 
-function buildHomePreviewCards(catalogData, locale, unit, assetLocale = locale) {
-    const preferredSlugs = ["bench-press", "squat", "deadlift", "lat-pulldown", "dumbbell-curl", "leg-press"];
-    const allCards = catalogData.sections.flatMap((section) => {
-        const sectionTitle = locale === "ja" ? section.titles.ja : getCategoryLabel(section, locale);
-        return section.cards.map((card) => ({ card, section, sectionTitle }));
-    });
-    const bySlug = new Map();
-    for (const item of allCards) {
-        if (!bySlug.has(item.card.slug)) {
-            bySlug.set(item.card.slug, item);
-        }
-    }
-    const picked = [];
-    const seenSlugs = new Set();
-    const seenNames = new Set();
-    const addCard = (item) => {
-        if (!item || picked.length >= 6 || seenSlugs.has(item.card.slug)) {
-            return;
-        }
-        const localizedCard = buildLocalizedCard(item.card, item.section, locale);
-        const name = locale === "en"
-            ? titleFromSlug(item.card.slug) || localizedCard.names?.en || localizedCard.names?.ja || ""
-            : localizedCard.names?.[locale] || localizedCard.names?.ja || titleFromSlug(item.card.slug) || "";
-        const normalizedName = normalizePreviewName(name);
-        if (normalizedName && seenNames.has(normalizedName)) {
-            return;
-        }
-        picked.push({ ...item, localizedCard, name });
-        seenSlugs.add(item.card.slug);
-        seenNames.add(normalizedName);
-    };
-    preferredSlugs.forEach((slug) => addCard(bySlug.get(slug)));
-    allCards.forEach(addCard);
-
-    return picked.map(({ card, section, sectionTitle, localizedCard, name }) => {
+function buildHomePreviewCards(page, locale, assetLocale) {
+    const copy = interfaceCopy(locale);
+    return page.featuredSlugs.map(slug => {
+        const record = libraryBySlug.get(slug);
+        if (!record) throw new Error(`Unknown homepage exercise: ${slug}`);
+        const { card, section } = record;
         return {
-            href: `${unit}_${card.slug}.html`,
+            href: `${page.unit}_${slug}.html`,
             image: assetHref(card.image, assetLocale),
-            name,
-            category: locale === "en"
-                ? englishCategoryLabel(section.id)
-                : localizedCard.categories?.[locale] || localizedCard.categories?.ja || sectionTitle || englishCategoryLabel(section.id)
+            name: getExerciseName(card, locale),
+            category: getCategoryLabel(section, locale),
+            metric: card.measurementKind === "reps" ? copy.reps : copy.weight
         };
     });
-}
-
-function normalizePreviewName(name) {
-    return String(name || "").replace(/\s+/g, "").toLowerCase();
 }
 
 function titleFromSlug(slug) {
@@ -425,20 +389,6 @@ function titleFromSlug(slug) {
         }
         return part.charAt(0).toUpperCase() + part.slice(1);
     }).join(" ");
-}
-
-function englishCategoryLabel(sectionId) {
-    const labels = {
-        "whole-body-section": "Full Body",
-        "chest-section": "Chest",
-        "back-section": "Back",
-        "shoulder-section": "Shoulders",
-        "arm-section": "Arms",
-        "leg-section": "Legs",
-        "core-section": "Core"
-    };
-
-    return labels[sectionId] || "Exercise";
 }
 
 function searchOptions(locale) {

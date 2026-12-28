@@ -6,6 +6,7 @@ import { join, posix } from "node:path";
 import { readBuildHtml } from "./build-html.mjs";
 import { standardExample } from "./standards-examples.mjs";
 import { cardImage } from "./card-images.mjs";
+import { interfaceCopy } from "./interface.mjs";
 import { baseLanguage, dictionary, fontFamily, languageTag } from "./i18n.mjs";
 import { escapeAttribute } from "./site-template.mjs";
 
@@ -2118,7 +2119,7 @@ function auditStructuredData(entry, html, { canonicalUrl, isIndexable, isHomePag
             assert(Array.isArray(application.featureList) && application.featureList.length >= 3, `${entry.relativePath}: SoftwareApplication feature list is incomplete`);
             assert(/^https:\/\/apps\.apple\.com\/[^/]+\/app\/id6785443075$/.test(application.downloadUrl || ""), `${entry.relativePath}: SoftwareApplication App Store URL is incorrect`);
         }
-        auditHomeStructuredData(entry, graph, canonicalUrl, webPage);
+        auditHomeStructuredData(entry, html, graph, canonicalUrl, webPage);
     }
 
     if (isExercisePage) {
@@ -2130,10 +2131,17 @@ function auditStructuredData(entry, html, { canonicalUrl, isIndexable, isHomePag
     }
 }
 
-function auditHomeStructuredData(entry, graph, canonicalUrl, webPage) {
+function auditHomeStructuredData(entry, html, graph, canonicalUrl, webPage) {
     const itemListId = `${canonicalUrl}#exercise-preview-list`;
     const itemList = graph.find((node) => node?.["@id"] === itemListId && hasType(node, "ItemList"));
-    const expectedSlugs = ["bench-press", "squat", "deadlift", "lat-pulldown"];
+    const expectedSlugs = staticPageByFile.get("index.html").featuredSlugs;
+    const links = Array.from(html.matchAll(/<a class="featured-lift" href="([^"]+)">([\s\S]*?)<\/a>/g));
+    const copy = interfaceCopy(entry.locale);
+    assert(new Set(expectedSlugs).size === expectedSlugs.length, `${entry.relativePath}: duplicate homepage exercise`);
+    assert(links.length === expectedSlugs.length, `${entry.relativePath}: incorrect number of homepage exercise links`);
+    for (const slug of ["bench-press", "squat", "deadlift", "lat-pulldown", "pull-up", "push-up"]) {
+        assert(expectedSlugs.includes(slug), `${entry.relativePath}: missing featured exercise ${slug}`);
+    }
 
     assert(Boolean(itemList), `${entry.relativePath}: homepage ItemList schema is missing`);
     if (!itemList) {
@@ -2151,7 +2159,14 @@ function auditHomeStructuredData(entry, graph, canonicalUrl, webPage) {
     assert(Array.isArray(itemList.itemListElement) && itemList.itemListElement.length === expectedSlugs.length, `${entry.relativePath}: homepage ItemList entries are incomplete`);
 
     (itemList.itemListElement || []).forEach((item, index) => {
-        const expectedUrl = absoluteUrlForFile(`kg_${expectedSlugs[index]}.html`, entry.locale);
+        const file = `kg_${expectedSlugs[index]}.html`;
+        const expectedUrl = absoluteUrlForFile(file, entry.locale);
+        const exercise = exerciseFileIndex.byFile.get(file)?.exercise;
+        const metric = exercise?.metadata.measurementKind === "reps" ? copy.reps : copy.weight;
+        const [, href, content] = links[index] || [];
+        assert(href === expectedUrl, `${entry.relativePath}: featured link should point to ${file}`);
+        assert(content?.includes(escapeAttribute(metric)), `${entry.relativePath}: wrong measurement label for ${file}`);
+        assert(content?.includes(escapeAttribute(item.item?.name)), `${entry.relativePath}: visible exercise and schema disagree for ${file}`);
 
         assert(item?.["@type"] === "ListItem", `${entry.relativePath}: homepage ItemList entry ${index + 1} should be a ListItem`);
         assert(item.position === index + 1, `${entry.relativePath}: homepage ItemList entry ${index + 1} position is incorrect`);

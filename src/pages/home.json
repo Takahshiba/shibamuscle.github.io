@@ -3,6 +3,16 @@
   "kind": "home",
   "ogImage": "https://shibamuscle.com/assets/app/shiba-social-card.png",
   "unit": "kg",
+  "featuredSlugs": [
+    "bench-press",
+    "squat",
+    "deadlift",
+    "lat-pulldown",
+    "pull-up",
+    "push-up",
+    "bodyweight-squat",
+    "sit-up"
+  ],
   "ads": false,
   "title": "Shiba | iPhoneの筋トレ記録アプリと種目別の筋力基準",
   "description": "iPhoneの筋トレ記録アプリShibaで、トレーニングの計画からセット記録、推定1RMの進捗分析まで。シバマッスルの種目ライブラリでは、種目選びに役立つ平均重量や回数、鍛えられる筋肉を調べられます。",
