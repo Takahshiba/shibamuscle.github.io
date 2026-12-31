@@ -4,22 +4,24 @@ import { baseLanguage, dictionary, labels as localeLabels, languageTag } from ".
 import { comparisonTip, exerciseContentSources, standardExample } from "./standards-examples.mjs";
 import { inferEquipmentTags } from "./exercise-metadata.mjs";
 import { icon, interfaceCopy, rowCopy } from "./interface.mjs";
-import { renderBookmark, renderEstimate } from "./training-tools.mjs";
+import { exerciseQuestions } from "./exercise-questions.mjs";
+import { exerciseStyles, renderBookmark, renderEstimate } from "./training-tools.mjs";
 import { writeExerciseHtml } from "./build-html.mjs";
 import { join } from "node:path";
 
 import {
     escapeAttribute,
     escapeHtml,
-    getAppStoreUrl,
     NO_VIGNETTE,
     imageSizeAttributes,
     renderAdSlot,
+    renderAppStoreBadge,
     renderBreadcrumb,
     renderDocument,
     renderExerciseLibrary,
     renderStaticFooter,
-    renderStaticHeader
+    renderStaticHeader,
+    versionedFile
 } from "./site-template.mjs";
 import {
     absoluteUrlForFile,
@@ -51,6 +53,8 @@ import {
 } from "./source-data.mjs";
 
 const catalog = loadCatalog();
+const home = readJson(join(SRC_ROOT, "pages/home.json"));
+const analysisPreview = versionedFile("assets/" + home.appImages.analytics);
 const exercises = loadExercises();
 const standardNotes = readJson(join(SRC_ROOT, "standards-notes.json"));
 const stills = new Map(readJson(join(SRC_ROOT, "exercise-thumb-map.json")).map((entry) => [entry.slug, entry.output]));
@@ -113,6 +117,7 @@ console.log(`Generated ${generatedPages} localized exercise pages from src/.`);
 
 function renderExercisePage(exercise, catalogData, unit, variant, locale) {
     const name = getExerciseName(exercise, locale);
+    const questions = exerciseQuestions(exercise, unit, locale);
     const copy = interfaceCopy(locale);
     const currentFile = variant.file;
     const canonicalFile = `kg_${exercise.slug}.html`;
@@ -163,12 +168,12 @@ function renderExercisePage(exercise, catalogData, unit, variant, locale) {
 ${renderBreadcrumb(breadcrumbs, locale)}
     <div class="container exercise-overview">
 ${renderHero(exercise, locale)}
-${renderLocalizedExerciseBlock(variant.averageBlock, { exercise, unit, locale, block: "average", unitSwitchHtml })}
+${renderLocalizedExerciseBlock(variant.averageBlock, { exercise, unit, locale, block: "average", unitSwitchHtml, questions })}
     </div>
 ${measurementKind === "weight" ? `    <dialog class="estimate-dialog" aria-labelledby="estimate-title">${renderEstimate(locale, unit)}</dialog>` : ""}
 ${renderLocalizedExerciseBlock(variant.standardsBlock, { exercise, unit, locale, block: "standards" })}
 ${postMusclesAdSlotHtml}
-${renderAppAnalysisCta(locale)}
+${renderQuestions(name, questions)}${renderAppAnalysisCta(locale, name, measurementKind)}
 ${exercise.sharedBlocks.records ? renderLocalizedExerciseBlock(exercise.sharedBlocks.records, { exercise, unit, locale, block: "records" }) : ""}
 ${exercise.sharedBlocks.about ? renderLocalizedExerciseBlock(exercise.sharedBlocks.about, { exercise, unit, locale, block: "about" }) : ""}
 ${renderExerciseLibrary(catalogData, {
@@ -192,7 +197,7 @@ ${renderStaticFooter(currentFile, locale)}
 
     return renderDocument({
         title,
-        stylesheets: ["styles.css"],
+        stylesheets: exerciseStyles(locale),
         body,
         locale,
         seo: {
@@ -600,6 +605,7 @@ function renderLocalizedExerciseBlock(html, options) {
     if (block === "average") {
         const example = unit === "kg" ? `<span class="example">${escapeHtml(standardExample(exercise, locale))} </span>` : "";
         const comparison = renderComparisonTip(exercise.slug, unit, locale);
+        const jump = options.questions.length ? ' · <a href="#questions">よくある質問</a>' : "";
         const sharedNote = sibling ? `<p class="data-source-note">${escapeHtml(copy.sharedValues.replace("{other}", getExerciseName(exerciseBySlug.get(sibling), locale)))}</p>` : "";
         content = content
             .replace('<div class="container">', '<div class="summary-table">')
@@ -626,7 +632,7 @@ function renderLocalizedExerciseBlock(html, options) {
                 <button type="button" data-offset="1" aria-label="${escapeAttribute(copy.increase)}">${icon("next")}</button>
             </div>
         </div>`)
-            .replace(/<p class="average-section-note">[\s\S]*?<\/p>/, `<p class="avg-note">${example}${note} <a href="methodology.html">${escapeHtml(copy.guide)}</a></p>${comparison}${sharedNote}`);
+            .replace(/<p class="average-section-note">[\s\S]*?<\/p>/, `<p class="avg-note">${example}${note} <a href="methodology.html">${escapeHtml(copy.guide)}</a>${jump}</p>${comparison}${sharedNote}`);
     }
     if (block === "standards") {
         const missing = standardNotes.unconfirmed[exercise.slug];
@@ -830,7 +836,6 @@ function renderHero(exercise, locale) {
     const name = getExerciseName(exercise, locale);
     const muscles = getLocalizedPrimaryMuscles(exercise, locale);
     const copy = interfaceCopy(locale);
-    const appCta = copy.appAction;
     const source = assetHref(exercise.image.src, locale);
     const poster = stills.get(exercise.slug);
     const animate = poster && exercise.image.src.endsWith("-gif.webp");
@@ -853,23 +858,41 @@ function renderHero(exercise, locale) {
             </button>` : image}
         </div>
         <div class="exercise-hero-actions">
-            <a href="${escapeAttribute(getAppStoreUrl(locale))}" class="exercise-hero-cta" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_hero">${escapeHtml(appCta)}${icon("arrow")}</a>
+            ${renderAppStoreBadge(locale, "exercise_hero")}
         </div>
     </section>
 `;
 }
 
-function renderAppAnalysisCta(locale) {
-    const copy = getAppAnalysisCtaCopy(locale);
+function renderQuestions(name, questions) {
+    if (!questions.length) return "";
+    return `    <section class="container exercise-questions" id="questions" aria-labelledby="questions-title">
+        <h2 id="questions-title">${escapeHtml(name)}のよくある質問</h2>
+        ${questions.map(({ question, answer }, index) => `<details class="exercise-disclosure"${index === 0 ? " open" : ""}>
+            <summary><h3>${escapeHtml(question)}</h3></summary>
+            <p>${escapeHtml(answer)}</p>
+        </details>`).join("\n        ")}
+    </section>`;
+}
+
+function renderAppAnalysisCta(locale, name, measurementKind) {
     const ui = interfaceCopy(locale);
+    const japanese = locale === "ja";
+    const reps = measurementKind === "reps";
+    const title = japanese ? name + (reps ? "の回数を記録しよう" : "の成長を記録しよう") : ui.recordWorkout;
+    const description = japanese
+        ? (reps ? "Shibaにセットごとの回数を残して、前回の記録と比べられます。"
+            : "Shibaに重量と回数を記録すると、総重量や推定1RMの変化を週ごとのグラフで振り返れます。")
+        : getAppAnalysisCtaCopy(locale).description;
 
     return `
     <section class="container exercise-app-cta-band">
         <div>
-            <h2>${escapeHtml(ui.recordWorkout)}</h2>
-            <p>${escapeHtml(copy.description)}</p>
+            <h2>${escapeHtml(title)}</h2>
+            <p>${escapeHtml(description)}</p>${japanese ? "<small>iPhone向け・基本無料・登録不要</small>" : ""}
         </div>
-        <a href="${escapeAttribute(getAppStoreUrl(locale))}" class="exercise-app-cta-button" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="exercise_mid">${escapeHtml(ui.appAction)}</a>
+        ${renderAppStoreBadge(locale, "exercise_mid")}${japanese && !reps ? `
+        <img src="${escapeAttribute(analysisPreview)}" alt="${escapeAttribute(home.screens.analytics.alt)}"${imageSizeAttributes(analysisPreview)} loading="lazy" fetchpriority="low" decoding="async">` : ""}
     </section>
 `;
 }
@@ -902,10 +925,6 @@ function getAppAnalysisCtaCopy(locale) {
     if (dictionary(locale)) return { description: dictionary(locale).detail.review };
     locale = baseLanguage(locale);
     const copy = {
-        ja: {
-            title: "記録と分析はShibaアプリで",
-            description: "重量、回数、成長の変化をまとめて確認できます。"
-        },
         ko: {
             title: "기록과 분석은 Shiba 앱에서",
             description: "중량, 반복 횟수, 성장 변화를 한곳에서 확인할 수 있습니다."

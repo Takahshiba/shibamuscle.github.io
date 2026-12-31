@@ -1,4 +1,4 @@
-import { fontFamily, labels, languageTag } from "./i18n.mjs";
+import { appBadge, fontFamily, labels, languageTag } from "./i18n.mjs";
 import { createHash } from "node:crypto";
 import { icon, interfaceCopy } from "./interface.mjs";
 import { cardSources } from "./card-images.mjs";
@@ -39,7 +39,6 @@ const SUPPORT_EMAIL = "info@shibamuscle.com";
 const THEME_COLOR = "#ffffff";
 const APP_STORE_ID = "6785443075";
 const APP_STORE_URL = `https://apps.apple.com/us/app/id${APP_STORE_ID}`;
-const APP_STORE_BADGE_ASSET = "app/download-on-the-app-store.svg";
 const SITE_STYLESHEET = versionedFile("styles.css");
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/app/shiba-favicon.png`;
 const ICON_ASSET_VERSION = "shiba-4892f51d";
@@ -119,7 +118,6 @@ function iconAssetHref(file, locale = "ja") {
 export {
     ADSENSE_CLIENT_ID,
     NO_VIGNETTE,
-    APP_STORE_BADGE_ASSET,
     APP_STORE_URL,
     cleanSectionLabel,
     escapeAttribute,
@@ -131,13 +129,15 @@ export {
     normalizeText,
     renderDiscoveryGrid,
     renderAdSlot,
+    renderAppStoreBadge,
     renderBreadcrumb,
     renderCard,
     renderCardGrid,
     renderDocument,
     renderExerciseLibrary,
     renderStaticFooter,
-    renderStaticHeader
+    renderStaticHeader,
+    versionedFile
 };
 
 function renderDocument({ title, stylesheets = ["styles.css"], body, generatedComment, locale = "ja", resourceLocale = locale, seo = null, ads = true, enableAds = ads, bodyClass = "", htmlLang = null, fontLocale = null }) {
@@ -759,7 +759,7 @@ function renderStaticHeader({ pageType = "content", file = "index.html", locale 
         ? `<button class="find-more" type="button" hidden aria-label="${escapeAttribute(copy.returnSearch)}" aria-controls="exercise-library-search">${icon("search")}</button>`
         : `<a class="search-trigger" data-open-search href="${absoluteUrlForFile("exercises.html", textLocale)}" title="${escapeAttribute(copy.find)}"${workoutLink}>${icon("search")}<span>${escapeHtml(copy.search)}</span></a>`;
     const action = pageType === "home"
-        ? `<a class="button header-download" href="${getAppStoreUrl(textLocale)}" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="header">${escapeHtml(copy.download)}</a>`
+        ? renderAppStoreBadge(textLocale, "header", resourceLocale)
         : "";
 
     return `    <a class="skip-link" href="#main">${escapeHtml(copy.skip)}</a>
@@ -791,6 +791,12 @@ function renderStaticHeader({ pageType = "content", file = "index.html", locale 
             </div>
         </div>
     </header>${pageType === "library" ? "" : renderQuickSearch(textLocale, resourceLocale, workoutLink)}`;
+}
+
+function renderAppStoreBadge(locale, placement, assetLocale = locale) {
+    const badge = assetHref(appBadge(locale), assetLocale);
+    const classes = placement === "header" ? "store-badge header-download" : "store-badge";
+    return `<a href="${getAppStoreUrl(locale)}" class="${classes}" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="${placement}"><img src="${badge}" alt="${escapeAttribute(interfaceCopy(locale).store)}" decoding="async"${imageSizeAttributes(badge)}></a>`;
 }
 
 function getAppStoreUrl(locale = "en") {

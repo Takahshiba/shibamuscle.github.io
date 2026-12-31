@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 
-import { appBadge, baseLanguage, dictionary, labels, languageTag, translationSources } from "./i18n.mjs";
+import { baseLanguage, dictionary, labels, languageTag, translationSources } from "./i18n.mjs";
 import { createHash } from "node:crypto";
 import { icon, interfaceCopy } from "./interface.mjs";
-import { renderBookmark, renderEstimate } from "./training-tools.mjs";
+import { exerciseStyles, renderBookmark, renderEstimate } from "./training-tools.mjs";
 import { cardImage, cardSources } from "./card-images.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -14,6 +14,7 @@ import {
     getAppStoreUrl,
     iconAssetHref,
     imageSizeAttributes,
+    renderAppStoreBadge,
     renderBreadcrumb,
     renderCard,
     renderDocument,
@@ -337,11 +338,6 @@ ${libraryCards}
         </div>`;
 }
 
-function renderAppStoreBadge(locale, placement, assetLocale) {
-    const badge = assetHref(appBadge(locale), assetLocale);
-    return `<a href="${getAppStoreUrl(locale)}" class="store-badge" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="${placement}"><img src="${badge}" alt="${escapeAttribute(interfaceCopy(locale).store)}" decoding="async"${imageSizeAttributes(badge)}></a>`;
-}
-
 function resolveStaticPageHref(file, locale = "ja", { absolute = false } = {}) {
     if (file === "index.html") {
         return absoluteUrlForFile(file, locale);
@@ -556,18 +552,18 @@ ${renderStaticFooter(page.file, locale)}
 function renderLibraryAppCta(locale) {
     const dict = dictionary(locale);
     const copy = dict ? {
-        title: dict.interface.recordWorkout, text: dict.home.lead, cta: dict.home.install
+        title: dict.interface.recordWorkout, text: dict.home.lead
     } : {
-        ja: { title: "見つけた種目を、そのまま記録", text: "Shibaなら重量・回数をすばやく残し、推定1RMや筋力の現在地まで確認できます。", cta: "Shibaを無料で始める" },
-        ko: { title: "찾은 운동을 바로 기록하세요", text: "Shiba에서 중량과 반복 횟수를 빠르게 남기고, 추정 1RM과 현재 근력 수준까지 확인할 수 있습니다.", cta: "Shiba 무료로 시작" },
-        "zh-hant": { title: "找到動作後，直接開始記錄", text: "使用 Shiba 快速記下重量與次數，並查看估算 1RM 與目前肌力位置。", cta: "免費開始使用 Shiba" },
-        "zh-hans": { title: "找到动作后，直接开始记录", text: "使用 Shiba 快速记录重量与次数，并查看估算 1RM 和当前力量位置。", cta: "免费开始使用 Shiba" },
-        es: { title: "Encuentra el ejercicio y regístralo", text: "Con Shiba puedes guardar peso y repeticiones rápido y revisar tu 1RM estimado y nivel de fuerza.", cta: "Empezar gratis con Shiba" },
-        fr: { title: "Trouve l’exercice, puis enregistre-le", text: "Avec Shiba, saisis vite charge et répétitions, puis consulte ton 1RM estimé et ton niveau de force.", cta: "Commencer Shiba gratuitement" },
-        de: { title: "Übung finden und direkt loggen", text: "Mit Shiba erfasst du Gewicht und Wiederholungen schnell und siehst geschätztes 1RM und Kraftniveau.", cta: "Shiba kostenlos starten" },
-        id: { title: "Temukan latihan, lalu langsung catat", text: "Dengan Shiba, simpan beban dan repetisi dengan cepat lalu lihat estimasi 1RM dan level kekuatanmu.", cta: "Mulai Shiba gratis" },
-        "pt-br": { title: "Encontre um exercício e registre na hora", text: "Com Shiba, você salva carga e repetições rapidamente e revisa o 1RM estimado e seu nível de força.", cta: "Começar Shiba grátis" },
-        en: { title: "Find an exercise, then log it", text: "Shiba lets you save weight and reps quickly, then review estimated 1RM and your current strength level.", cta: "Start Shiba free" }
+        ja: { title: "見つけた種目を、そのまま記録", text: "Shibaなら重量・回数をすばやく残し、推定1RMや筋力の現在地まで確認できます。" },
+        ko: { title: "찾은 운동을 바로 기록하세요", text: "Shiba에서 중량과 반복 횟수를 빠르게 남기고, 추정 1RM과 현재 근력 수준까지 확인할 수 있습니다." },
+        "zh-hant": { title: "找到動作後，直接開始記錄", text: "使用 Shiba 快速記下重量與次數，並查看估算 1RM 與目前肌力位置。" },
+        "zh-hans": { title: "找到动作后，直接开始记录", text: "使用 Shiba 快速记录重量与次数，并查看估算 1RM 和当前力量位置。" },
+        es: { title: "Encuentra el ejercicio y regístralo", text: "Con Shiba puedes guardar peso y repeticiones rápido y revisar tu 1RM estimado y nivel de fuerza." },
+        fr: { title: "Trouve l’exercice, puis enregistre-le", text: "Avec Shiba, saisis vite charge et répétitions, puis consulte ton 1RM estimé et ton niveau de force." },
+        de: { title: "Übung finden und direkt loggen", text: "Mit Shiba erfasst du Gewicht und Wiederholungen schnell und siehst geschätztes 1RM und Kraftniveau." },
+        id: { title: "Temukan latihan, lalu langsung catat", text: "Dengan Shiba, simpan beban dan repetisi dengan cepat lalu lihat estimasi 1RM dan level kekuatanmu." },
+        "pt-br": { title: "Encontre um exercício e registre na hora", text: "Com Shiba, você salva carga e repetições rapidamente e revisa o 1RM estimado e seu nível de força." },
+        en: { title: "Find an exercise, then log it", text: "Shiba lets you save weight and reps quickly, then review estimated 1RM and your current strength level." }
     }[baseLanguage(locale)];
 
     return `        <section class="container exercise-app-cta-band exercise-library-app-cta">
@@ -575,7 +571,7 @@ function renderLibraryAppCta(locale) {
                 <h2>${escapeHtml(copy.title)}</h2>
                 <p>${escapeHtml(copy.text)}</p>
             </div>
-            <a href="${escapeAttribute(getAppStoreUrl(locale))}" class="exercise-app-cta-button" target="_blank" rel="noopener noreferrer external" data-analytics-link="app-store" data-analytics-placement="library_hero">${escapeHtml(copy.cta)}</a>
+            ${renderAppStoreBadge(locale, "library_hero")}
         </section>`;
 }
 
@@ -721,7 +717,7 @@ ${renderStaticFooter(page.file, textLocale, locale)}
 
     return renderDocument({
         title: page.title,
-        stylesheets: ["styles.css"],
+        stylesheets: page.file === "methodology.html" ? exerciseStyles(locale) : ["styles.css"],
         body,
         locale,
         htmlLang: appShell ? page.htmlLang || null : (locale === "ja" ? page.htmlLang : null),

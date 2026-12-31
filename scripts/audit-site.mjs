@@ -510,6 +510,9 @@ function auditExerciseGrowthFeatures(entry, html, isIndexablePage) {
         return extractHtmlAttribute(tag, "href").startsWith("https://apps.apple.com/");
     });
     const expectedPlacements = ["exercise_hero", "exercise_mid"];
+    if (entry.locale === "ja" && exerciseFileIndex.byFile.get(entry.file).exercise.metadata.measurementKind === "weight") {
+        expectedPlacements.push("exercise_result");
+    }
 
     assert(Boolean(storefront), `${entry.relativePath}: App Store storefront is not configured for ${entry.locale}`);
     assert(Buffer.byteLength(html, "utf8") <= 180_000, `${entry.relativePath}: full pre-export exercise HTML exceeds 180 KB (120 KB public budget checked at export)`);

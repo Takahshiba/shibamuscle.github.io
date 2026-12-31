@@ -464,7 +464,6 @@ function attachExerciseLayout(layout) {
     replace("[data-layout-header]", parts.header.replaceAll("@@SLUG@@", slug));
     replace("[data-layout-footer]", parts.footer);
 
-    main.querySelector(".exercise-hero-cta").insertAdjacentHTML("beforeend", layout.ctaArrow);
     main.querySelector(".exercise-title").insertAdjacentHTML("beforeend", layout.bookmark);
     main.querySelector("[data-motion]")?.insertAdjacentHTML("afterend", layout.motion);
     main.querySelector(".average-section-table").insertAdjacentHTML("beforebegin", layout.compare);

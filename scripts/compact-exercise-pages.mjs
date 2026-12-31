@@ -175,7 +175,6 @@ function shortBody(html, { layout, unit, slug, code, copy }) {
         .replace(/<div class="compare-tabs"[\s\S]*?(?=<table class="average-section-table")/, save("compare"))
         .replace(/<dialog class="estimate-dialog"[\s\S]*?<\/dialog>/, (fragment) => once(parts, "estimate", fragment, source))
         .replace(/<svg class="icon icon-calculator"[\s\S]*?<\/svg>/, save("calculatorIcon"))
-        .replace(/<svg class="icon icon-arrow"[\s\S]*?<\/svg>/, save("ctaArrow"))
         .replace(/<div class="tabs image-group [\s\S]*?<\/div>/, save("gender"))
         .replace(/<div class="tabs category-group [\s\S]*?<\/div>/, save("axis"))
         .replace(/<div class="container reference-section"><details class="exercise-disclosure" id="reference-about">[\s\S]*?<\/details><\/div>/, (fragment) => {

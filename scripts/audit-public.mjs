@@ -6,9 +6,10 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { languageTag } from "./i18n.mjs";
-import { absoluteUrlForFile, buildExerciseSeo, getExerciseName, getGeneratedLocales, getOgLocale, localizeStaticPage } from "./localization.mjs";
+import { appBadge, languageTag } from "./i18n.mjs";
+import { absoluteUrlForFile, assetHref, buildExerciseSeo, getExerciseName, getGeneratedLocales, getOgLocale, localizeStaticPage } from "./localization.mjs";
 import { comparisonTip } from "./standards-examples.mjs";
+import { exerciseQuestions } from "./exercise-questions.mjs";
 import { renderStaticHeader, escapeHtml, escapeAttribute } from "./site-template.mjs";
 import { pageSecurity, adSlotScript } from "./site-security.mjs";
 import { loadExercises, loadPages, loadSlugAliases } from "./source-data.mjs";
@@ -32,6 +33,19 @@ const htmlPaths = new Set(["Shift2ics.html", "ja/index.html"]);
 
 function expect(haystack, needle, file) {
     assert(haystack.includes(needle), file + " missing " + needle.slice(0, 120));
+}
+
+function checkAppBadges(html, locale, path, placements) {
+    const url = "https://apps.apple.com/" + locale.storefront + "/app/id6785443075";
+    const asset = assetHref(appBadge(locale.code), locale.code);
+    const links = [...html.matchAll(/<a\b[^>]*href="https:\/\/apps\.apple\.com\/[^"]+"[^>]*>([\s\S]*?)<\/a>/g)];
+    assert.equal(links.length, placements.length, path + " App Store link count");
+    for (const [i, [link, contents]] of links.entries()) {
+        expect(link, 'href="' + url + '"', path);
+        expect(link, 'data-analytics-placement="' + placements[i] + '"', path);
+        assert.match(contents, /^<img [^>]*alt="[^"]+"[^>]*>$/, path + " expected a standalone App Store badge");
+        expect(contents, 'src="' + asset + '"', path);
+    }
 }
 function scriptsMatch(html, file, options) {
     const secure = pageSecurity({ ...options, file });
@@ -100,7 +114,7 @@ function checkLayout(locale) {
     assert(script.startsWith(prefix) && script.endsWith(";\n"), file + " expected a single data assignment");
     const layout = JSON.parse(script.slice(prefix.length, -2));
     assert(!/<script|\son[a-z]+\s*=|javascript:/i.test(script), file + " unexpected active markup");
-    for (const key of ["levels", "compare", "bookmark", "motion", "gender", "axis", "calculatorIcon", "ctaArrow"]) {
+    for (const key of ["levels", "compare", "bookmark", "motion", "gender", "axis", "calculatorIcon"]) {
         assert(layout[key], file + " missing " + key);
     }
     for (const unit of ["kg", "lb"]) {
@@ -111,6 +125,7 @@ function checkLayout(locale) {
         expect(footer, 'href="' + absoluteUrlForFile("contact.html", locale.code) + '"', file);
         expect(estimate, "data-calc-unit>" + unit, file);
         expect(estimate, 'id="estimate-value"', file);
+        checkAppBadges(estimate, locale, file, locale.code === "ja" ? ["exercise_result"] : []);
     }
     return { layout, asset: locale.code + ".js?v=" + digest(script).slice(0, 12) };
 }
@@ -131,6 +146,9 @@ for (const locale of locales) {
     for (const page of pages) {
         const { html, path } = readPage(locale, page.file);
         const localized = localizeStaticPage(page, code);
+        if (page.kind === "home") checkAppBadges(html, locale, path, ["header", "hero", "qr", "final_cta"]);
+        if (page.kind === "library") checkAppBadges(html, locale, path, ["library_hero"]);
+        if (page.file === "methodology.html" && code === "ja") checkAppBadges(html, locale, path, ["methodology_result"]);
         checkHead(html, locale, page.file, absoluteUrlForFile(page.file, code), !page.noindex, path);
         scriptsMatch(html, page.file, { ads: false, nested });
         expect(html, '<title>' + escapeHtml(localized.title) + '</title>', path);
@@ -161,11 +179,26 @@ for (const locale of locales) {
             const { file } = variant;
             const { html, path } = readPage(locale, file);
             const kg = unit === "kg";
+            checkAppBadges(html, locale, path, ["exercise_hero", "exercise_mid"]);
             const bytes = Buffer.byteLength(html);
             assert(bytes <= 120_000, path + " over 120 KB");
             maxExerciseSize = Math.max(bytes, maxExerciseSize);
             checkHead(html, locale, file, canonical, kg, path);
             const seo = buildExerciseSeo(exercise, exercise.metadata.measurementKind, unit, code);
+            const questions = exerciseQuestions(exercise, unit, code);
+            assert.equal(html.includes('id="questions"'), questions.length > 0, path + " unexpected FAQ section");
+            if (questions.length) {
+                expect(html, 'href="#questions"', path);
+                for (const { question, answer } of questions) {
+                    expect(html, "<h3>" + escapeHtml(question) + "</h3>", path);
+                    expect(html, "<p>" + escapeHtml(answer) + "</p>", path);
+                }
+            }
+            if (code === "ja") {
+                const reps = exercise.metadata.measurementKind === "reps";
+                expect(html, "<h2>" + escapeHtml(name) + (reps ? "の回数" : "の成長"), path);
+                assert.equal(html.includes("assets/app/website/ja/analytics.jpg"), !reps, path + " incorrect analysis preview");
+            }
             expect(html, '<title>' + escapeHtml(seo.title) + '</title>', path);
             expect(html, '<meta name="description" content="' + escapeAttribute(seo.description) + '">', path);
             if (kg) {

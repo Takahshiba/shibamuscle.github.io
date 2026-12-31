@@ -14,6 +14,8 @@
   Public exercise title and description templates for the original ten editions. The other editions use the corresponding language or region dictionary. Write separate descriptions for a one-rep max and repetitions per set. The renderer inserts the name, unit, main muscles and, where space permits, the same complete 70 kg example that appears on the page. It never truncates an example. The older `metadata.seo` export in each exercise is not used for page rendering.
 - `exercise-comparisons-ja.json`
   Short tips for comparing Japanese exercise records. A reference such as `{chin-up}` becomes a link to that exercise's kg page using its current Japanese name. Use canonical slugs and plain text. These links work without JavaScript.
+- `exercise-questions-ja.json`
+  Questions and answers for selected Japanese kg pages, keyed by canonical exercise slug. Keep both fields in plain text. In answers, use e.g. `{男性:70:中級}` to insert the men's 70 kg intermediate value from the bodyweight table, including its unit. Review any comparisons in the surrounding sentence when the reference data changes. The first answer opens by default. The whole section is in the static HTML.
 - `library-search.json`
   Locale-specific terms, spelling variants and the reviewed set of equipment-free movements. To add a movement, check the animation as well as the thumbnail.
 - `standards-notes.json`
@@ -74,6 +76,8 @@ Before committing, check the build’s final size report. Only the final compact
 For the retired English, Korean and Simplified Chinese hosts, `node scripts/export-legacy-redirects.mjs` prints a CSV of proposed 301 redirects after checking the local destinations. This list includes aliases and paths beyond the Search Console examples. It makes no DNS or hosting changes. The legacy hosts need valid HTTPS certificates and server-side forwarding to serve the redirects.
 
 The shared browser code and styles are in `app.js` and `styles.css`. Exercise links and full reference tables work without JavaScript. The compact comparison uses the rows of those same tables. Bookmarks use exercise slugs in local storage. Temporary return navigation uses the current tab, and calculator inputs stay on the page.
+
+`exercise-ja.css` styles the Japanese questions and app links. The calculator dialog is shared across exercises of the same unit, so keep the exercise name in the page's own app introduction. The existing `app_store_click` event distinguishes `exercise_result` (exercise calculator), `methodology_result` (standalone calculator), and `exercise_mid` (page introduction). Never include input values in these events.
 
 Root and locale HTML files are generated outputs. Do not run the legacy extractor on compact pages. They omit repeated controls that are stored separately.
 

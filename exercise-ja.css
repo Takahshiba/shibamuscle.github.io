@@ -1,0 +1,42 @@
+/* The comparison remains the primary action in the 1RM dialog. */
+.estimate-app {
+    margin-top: 1rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+    font-size: .875rem;
+    text-align: center;
+}
+.use-estimate:disabled + .estimate-app,
+.estimate:has(input:is(:placeholder-shown, [aria-invalid="true"])) .estimate-app { display: none; }
+.estimate-app .store-badge { margin-top: .75rem; }
+.estimate-app .store-badge img { height: 2.875rem; }
+.estimate-app small { display: block; margin-top: .25rem; color: var(--muted); font-size: .8125rem; }
+
+.exercise-app-cta-band:has(> img) { flex-wrap: nowrap; overflow: hidden; padding-block: 0; }
+.exercise-app-cta-band:has(> img) > div { padding-block: 2rem; }
+.exercise-app-cta-band h2 { line-height: 1.5; overflow-wrap: anywhere; }
+.exercise-app-cta-band small { display: block; margin-top: 1rem; color: var(--muted); }
+.exercise-app-cta-band > img {
+    width: clamp(9rem, 17vw, 12.5rem);
+    height: 15rem;
+    align-self: end;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 1.25rem 1.25rem 0 0;
+    margin-top: 1.5rem;
+    box-shadow: 0 .25rem 1.5rem #0002;
+}
+.exercise-questions { margin-top: clamp(2rem, 5vw, 4rem); }
+.exercise-questions h2 { line-height: 1.5; margin-bottom: .5rem; }
+.exercise-questions h3 { font-size: 1rem; line-height: 1.6; font-weight: 650; }
+.exercise-questions p { max-width: 44em; line-height: 1.85; }
+.exercise-questions summary { scroll-margin-top: 1rem; }
+.exercise-questions summary:focus-visible { outline-offset: -2px; }
+.exercise-questions .exercise-disclosure[open] > summary { color: var(--accent-text); }
+@media (max-width: 720px) {
+    .exercise-app-cta-band { align-items: center; text-align: center; }
+    .exercise-app-cta-band:has(> img) { padding-top: 1.5rem; }
+    .exercise-app-cta-band:has(> img) > div { padding-block: 0; }
+    .exercise-app-cta-band > img { width: 11rem; height: 13.75rem; align-self: center; margin-top: 0; }
+    .exercise-questions h2 { font-size: 1.25rem; }
+}

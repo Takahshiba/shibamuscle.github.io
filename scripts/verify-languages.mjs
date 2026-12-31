@@ -65,6 +65,17 @@ async function checkLayout(page, sizes) {
             }
             const button = document.querySelector(".language-picker summary")?.getBoundingClientRect();
             if (button && (button.left < 0 || button.right > innerWidth)) issues.push("Language picker outside viewport");
+            for (const link of document.querySelectorAll('a[data-analytics-link="app-store"]')) {
+                const badge = link.querySelector(":scope > img");
+                if (!badge?.naturalWidth || !badge.alt) {
+                    issues.push(["Missing App Store badge", link.dataset.analyticsPlacement]);
+                    continue;
+                }
+                const rect = badge.getBoundingClientRect();
+                if (rect.width && (rect.left < -1 || rect.right > innerWidth + 1 || rect.height < 40)) {
+                    issues.push(["App Store badge size or position", link.dataset.analyticsPlacement, rect.width, rect.height]);
+                }
+            }
             return issues;
         });
         if (issues.length) failures.push([page.url(), width, issues]);
@@ -108,6 +119,13 @@ async function verify(locale) {
             await calculator.click();
             await page.waitForURL(base + "methodology.html#estimate");
             await page.waitForSelector("#estimate:visible");
+            const store = find('[data-analytics-placement="methodology_result"]');
+            assert.ok(await store.isVisible());
+            await find("#lift-count").fill("");
+            assert.ok(await store.isHidden());
+            await find("#lift-count").fill("10");
+            assert.equal(await find("#estimate-value").textContent(), "80 kg");
+            assert.ok(await store.isVisible());
             await open("exercises.html", "library");
         }
         await find("[data-library-search]").fill(bench);
@@ -131,6 +149,9 @@ async function verify(locale) {
             await open("kg_pull-up.html", "exercise");
             await checkLayout(page, [320, 390, 1081]);
             assert.match(await page.title(), /懸垂の平均回数/);
+            assert.match(await find(".exercise-app-cta-band h2").innerText(), /懸垂の回数/);
+            assert.equal(await page.locator(".estimate-app").count(), 0);
+            assert.match(await find("#questions").innerText(), /連続10回/);
             await find('.data-source-note a[href="kg_chin-up.html"]').click();
             await page.waitForURL(base + "kg_chin-up.html");
             assert.equal(await find("h1").innerText(), "チンニング");
@@ -143,14 +164,26 @@ async function verify(locale) {
         assert.equal(await page.locator("#reference-standards summary").count(), 0);
         assert.equal(await page.locator("#reference-standards table:visible").count(), 1);
         await checkLayout(page, [320, 390, 721, 1081]);
+        if (code === "ja") {
+            await find('a[href="#questions"]').click();
+            const max = page.locator("#questions details").filter({ hasText: "60kgを10回" });
+            await max.locator("summary").press("Enter");
+            assert.match(await max.locator("p:visible").innerText(), /推定1RMは80kg/);
+            assert.match(await find(".exercise-app-cta-band p").innerText(), /推定1RM/);
+        }
         await find(".bookmark").click();
         assert.equal(await find(".bookmark").getAttribute("aria-pressed"), "true");
         await find(".estimate-trigger").click();
+        const resultLink = page.locator('[data-analytics-placement="exercise_result"]');
+        assert.ok(await resultLink.isHidden());
         await find("#lift-load").fill("٦٠");
         await find("#lift-count").fill("५");
         assert.ok((await find("#estimate-value").textContent()).endsWith(" kg"));
+        assert.equal(await resultLink.isVisible(), code === "ja");
+        if (code === "ja") assert.equal(await resultLink.getAttribute("href"), "https://apps.apple.com/jp/app/id6785443075");
         await find("#lift-count").fill("१३");
         assert.equal(await find("#estimate-value").textContent(), "—");
+        assert.ok(await resultLink.isHidden());
         await page.keyboard.press("Escape");
         await find('[data-view="By bodyweight"]').click();
         assert.ok(await find(".compare-picker").isVisible());
@@ -166,6 +199,7 @@ async function verify(locale) {
         await page.waitForSelector('.bookmark[aria-pressed="true"]');
         await checkLayout(page, [320, 390]);
         assert.equal(await find("main").getAttribute("data-unit"), "lb");
+        assert.equal(await page.locator("#questions").count(), 0);
         assert.ok(await find('[id="Female-By Age"] table').isVisible());
         await find(".language-picker summary").click();
         await input.fill(next.code);
@@ -182,9 +216,10 @@ async function verify(locale) {
 try {
     if (!staticOnly) {
         const offline = await newPage(false);
-        for (const { origin, routePrefix } of checks) {
+        for (const { origin, routePrefix, code } of checks) {
             await offline.goto(origin + routePrefix + "kg_bench-press.html");
             assert.equal(await offline.locator("#reference-standards table:visible").count(), 4);
+            assert.equal(await offline.locator("#questions details").count(), code === "ja" ? 4 : 0);
             assert.ok(await offline.locator("main a[href$='lb_bench-press.html']").count() >= 1);
         }
         await offline.context().close();

@@ -1,4 +1,5 @@
 import { baseLanguage, dictionary, region, translationSources } from "./i18n.mjs";
+import { questionSource } from "./exercise-questions.mjs";
 import { join } from "node:path";
 import { extractTableValue, inferEquipmentTags } from "./exercise-metadata.mjs";
 import { CATALOG_PATH, EXERCISE_SRC_ROOT, SRC_ROOT, readJson } from "./source-data.mjs";
@@ -15,6 +16,8 @@ export function exerciseContentSources(slug, unit, locale) {
     if (exerciseSeoCopy[locale]) sources.push(seoPath);
     if (unit === "kg") {
         sources.push(templatePath);
+        const questions = questionSource(slug, unit, locale);
+        if (questions) sources.push(questions);
         if (locale === "ja" && comparisons[slug]) sources.push(comparisonsPath);
     }
     return [...sources, ...translationSources(locale, unit + "_" + slug + ".html")];

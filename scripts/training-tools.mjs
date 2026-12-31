@@ -1,5 +1,11 @@
 import { escapeHtml } from "./exercise-metadata.mjs";
+import { renderAppStoreBadge, versionedFile } from "./site-template.mjs";
 import { icon, interfaceCopy } from "./interface.mjs";
+
+const japaneseStyles = ["styles.css", versionedFile("exercise-ja.css")];
+export function exerciseStyles(locale) {
+    return locale === "ja" ? japaneseStyles : ["styles.css"];
+}
 
 // A separate button, never a second action nested in an exercise link.
 export function renderBookmark(locale) {
@@ -42,6 +48,11 @@ export function renderEstimate(locale, unit = "kg", { example = false } = {}) {
                     <output id="estimate-value" for="lift-load lift-count" aria-live="polite" aria-atomic="true">—</output>
                 </div>
                 <p class="calc-note">${escapeHtml(copy.caution)}${example ? "" : ` <a href="methodology.html#estimate">${escapeHtml(copy.guide)}</a>`}</p>
-                ${example ? "" : `<button type="button" class="button use-estimate" disabled>${escapeHtml(copy.compareResult)}${icon("arrow")}</button>`}
+                ${example ? "" : `<button type="button" class="button use-estimate" disabled>${escapeHtml(copy.compareResult)}${icon("arrow")}</button>`}${locale === "ja" ? `
+                <div class="estimate-app">
+                    <strong>推定1RMの変化を週ごとのグラフで確認</strong>
+                    <small>iPhone向け・基本無料・登録不要</small>
+                    ${renderAppStoreBadge(locale, example ? "methodology_result" : "exercise_result")}
+                </div>` : ""}
             </div>`;
 }
